@@ -1,0 +1,651 @@
+# Introducción {#intro}
+
+JaCaMo es una plataforma de programación multiagente que combina tres tecnologías, una por cada dimensión de un sistema multiagente:
+
+- **Jason**, para los agentes: agentes BDI programados en AgentSpeak, con creencias, objetivos y planes (reglas de la forma `+!objetivo : contexto <- cuerpo.`).
+- **CArtAgO**, para el entorno: artefactos, agrupados en workspaces, que ofrecen operaciones a los agentes y propiedades observables que los agentes perciben como creencias; los artefactos también pueden emitir señales.
+- **Moise**, para la organización: grupos y roles (especificación estructural), esquemas de objetivos y misiones (especificación funcional) y normas que obligan o permiten a los roles comprometerse con misiones (especificación normativa).
+
+El perfil AgentSpeak del editor del IADK modela estas tres dimensiones con diagramas INGENIAS, y el **generador Jason/JaCaMo AgentSpeak** produce a partir de ellos un proyecto JaCaMo 1.3 estándar. El proyecto se ejecuta con Gradle (./gradlew run), que descarga JaCaMo la primera vez.
+
+## El perfil AgentSpeak
+
+El perfil se elige con Profiles > AgentSpeak. Entonces el editor:
+
+- ofrece en cada diagrama solo las entidades y relaciones que usa el generador (paleta, entradas *Insert* del menú contextual y relaciones que se ofrecen al relacionar dos elementos), y oculta las relaciones de especificaciones existentes que el perfil no usa (siguen en el modelo, y el perfil Full INGENIAS las vuelve a mostrar);
+- muestra en los diálogos de edición solo los atributos que usa el generador (se conservan los valores de los demás);
+- organiza el árbol de entidades según la organización: sus primeros nodos son las organizaciones, con sus roles, grupos, agentes miembros y esquemas;
+- lista en el menú Modules los módulos de los proyectos JaCaMo ({fig:tools}).
+
+!fig tools | as_modules_tools.png | 11 | Las herramientas del perfil AgentSpeak (Modules > Tools)
+
+!table 5.6 11
+| Módulo (menú) | Para qué sirve |
+| Jason/JaCaMo AgentSpeak generator (Code Generator) | Genera el proyecto JaCaMo de la especificación. |
+| JaCaMo project creator (Tools) | Crea un proyecto a partir de un ejemplo (Hello world, Hello world with Python) o vacío, genera su código y lo abre. |
+| CodeUploader (AgentSpeak) (Tools) | Sube a los componentes de código del modelo las reglas editadas en los ficheros .asl. |
+| AppLinker (AgentSpeak) (Tools) | Actualiza los artefactos y las acciones internas del modelo a partir de su código (Java o Python). |
+| Code synchronizer (AgentSpeak) (Tools) | Ambas cosas ({sec:sync}). |
+| HTML Document generator (Code Generator) | Documentación HTML de la especificación. |
+
+## De INGENIAS a JaCaMo
+
+La tabla siguiente resume cómo se traducen los elementos del modelo. Los capítulos siguientes explican cada uno.
+
+!table 4.4 4.4 7.8
+| Diagrama | Elemento | JaCaMo |
+| Agent Model | Agent | Agente Jason: src/agt/<agente>.asl y su entrada en el .jcm. |
+| Agent Model | MentalState (AHasMS) con FrameFacts y Goals (AContainsME), GTPursues | Creencias iniciales (`count(5).`) y objetivos iniciales (`!start.`). |
+| Agent Model | Plan del agente o de un rol que desempeña (WFResponsable) que satisface un Goal (GTSatisfies) | Reglas para el objetivo, `+!objetivo : contexto <- cuerpo.`: las de sus tareas y el código de su componente de código, en el .asl de cada agente responsable de él. |
+| Agent Model | Role (WFPlays) | El agente recibe el estado mental y los objetivos del rol, y lo desempeña en la organización. |
+| Tasks and Goals Model | Task de un Plan (WFContainsTask) | Una regla del plan, refinada por sus relaciones ({sec:tasks}). |
+| Tasks and Goals Model | WFProduces y WFConsumes de una Task a un FrameFact, GTCreates a un Goal | `+creencia`, `-creencia` y `!objetivo` en el cuerpo de su regla ({sec:tasks}). |
+| Tasks and Goals Model | SatisfactionBeliefs de la GTSatisfies de una Task | Condición de la tarea: el contexto de su regla, `+!objetivo : enough <- cuerpo.` ({sec:satisfaction}). |
+| Component Diagram | AslCodeComponent (CDUsesCode) | Código AgentSpeak de un plan, una tarea o un agente. |
+| Component Diagram | FrameFact con un AslCodeComponent (CDUsesCode) | Una creencia definida por una regla: `enough :- count(C) & C >= 3.` ({sec:beliefrules}). |
+| Environment Model | Workspace, EnvironmentApplication (EContainsArtifact) | Workspace y artefacto CArtAgO (src/env/tools/<Artefacto>.java). |
+| Environment Model | Methods de una EnvironmentApplication; FrameFact (EHasObservableProperty) | Operaciones del artefacto; propiedades observables. |
+| Environment Model | EPerceives, EPerceivesPolling, EPerceivesNotification | Focus del agente en el artefacto, las operaciones que usa y las percepciones y señales que disparan sus reglas. |
+| Environment Model | InternalApplication | Biblioteca de acciones internas (src/agt/<biblioteca>/<acción>.java). |
+| Organization Model | Organization, OrganizationGroup, Role, Scheme, Mission, Goal, WFParticipates | Organización Moise src/org/<organización>.xml, sus grupos y esquemas en el .jcm, y los roles de los agentes. |
+| Interaction Model | InteractionUnit (UIInitiates, UIColaborates, UIPrecedes), UMLSendsMessage | Un mensaje: una regla +!unidad con el .send en el .asl del emisor, a la que llama la tarea que lo envía, y el disparador de la tarea que lo recibe ({sec:messages}). |
+| Deploy Diagram | DeploymentPackage, unidades de despliegue | Instancias de los agentes en el .jcm, con sus creencias y objetivos iniciales. |
+
+# Primeros pasos {#start}
+
+## Requisitos
+
+- JDK 17 o posterior (el JDK completo) y conexión a Internet la primera vez que se ejecuta un proyecto: Gradle y las bibliotecas de JaCaMo 1.3.0 se descargan y quedan guardados.
+- La distribución AgentSpeak del IADK (IADK-1.0-AgentSpeak-<fecha>.zip), o una distribución con todos los perfiles. Arranca el editor como explica el manual del IADK (IADK.bat, IADK.command o scripts/run-editor).
+- Opcionalmente, Python 3, para artefactos y acciones internas escritos en Python ({sec:python}).
+
+## Crear un proyecto {#creating}
+
+1. Arranca el editor y elige Profiles > AgentSpeak.
+2. Elige Modules > Tools > JaCaMo project creator ({fig:creator}).
+3. Elige la carpeta del proyecto (no debe contener ya una especificación) y el punto de partida: *Hello world*, un agente que saluda y usa un artefacto contador; *Hello world with Python*, lo mismo con el artefacto contador y una acción interna escritos en Python; *Interaction protocol*, un comprador y dos vendedores que intercambian mensajes ({sec:interaction-example}); o *Empty specification*.
+4. Pulsa *Create*. El creador escribe la especificación (spec/specification.xml), genera el código del proyecto y abre la especificación en el editor.
+
+!fig creator | as_creator.png | 12 | El creador de proyectos JaCaMo
+
+El proyecto tiene esta estructura:
+
+```
+myjacamo/
+  spec/specification.xml           el modelo
+  myjacamo.jcm                     la aplicación JaCaMo (se reescribe en cada generación)
+  src/agt/<agente>.asl             el código AgentSpeak de cada agente (se reescribe)
+  src/env/tools/<Artefacto>.java   los artefactos CArtAgO (se escriben una vez)
+  src/agt/<biblioteca>/<acc>.java  las acciones internas (se escriben una vez)
+  src/org/<organización>.xml       las organizaciones Moise (se reescriben)
+  src/python/                      los módulos Python de los artefactos (Python)
+  build.gradle, settings.gradle, gradlew, gradlew.bat, logging.properties  (se escriben una vez)
+```
+
+Los ficheros que se *reescriben* en cada generación no deben editarse a mano, salvo las regiones de los componentes de código de los ficheros .asl, que se suben al modelo ({sec:sync}). Los ficheros que se *escriben una vez* pertenecen desde entonces al desarrollador: el generador nunca los sustituye, y lo dice en la pestaña Logs.
+
+## Generar y ejecutar el código
+
+El código se genera con Modules > Code Generator > Jason/JaCaMo AgentSpeak generator > Generate. La pestaña Logs lista los ficheros escritos y los errores y avisos del modelo, con enlaces a los elementos a los que se refieren. El generador escribe el proyecto junto a la especificación (la carpeta que contiene su carpeta spec); las propiedades *JaCaMo project folder* y *JaCaMo application name* de Project > Properties permiten elegir otra carpeta y otro nombre para el .jcm (vacías: la carpeta de la especificación y su nombre; {fig:asprops}). El código también se puede generar desde la línea de órdenes, en la carpeta editor del IADK:
+
+```
+cd editor
+java -cp "lib/ingeniaseditor.jar:lib/*:lib/commons-codec/*:ext/modagentspeak.jar" \
+     ingenias.codeproc.AgentSpeakGenerator <proyecto>/spec/specification.xml
+```
+
+En Windows, el classpath se separa con ; en lugar de :.
+
+!fig asprops | as_props.png | 15 | Propiedades del generador AgentSpeak (Project > Properties)
+
+La aplicación se ejecuta en la carpeta del proyecto:
+
+```
+cd myjacamo
+./gradlew run          (Windows: gradlew.bat run)
+```
+
+Lo que imprimen los agentes (.print) aparece en el terminal. Mientras la aplicación se ejecuta, JaCaMo ofrece inspectores web, cuyas direcciones se imprimen al arrancar: el inspector de la mente de los agentes (http://127.0.0.1:3272 por defecto) y los inspectores de CArtAgO y de Moise. La aplicación se detiene con Ctrl+C. Para usar la ventana de consola de JaCaMo en lugar del terminal, cambia el handler de logging.properties como indica su comentario.
+
+## El ejemplo de esta guía {#example}
+
+Esta guía convierte el proyecto Hello world del creador en una pequeña aplicación, que muestran las figuras de los capítulos siguientes. El agente *greeter* saluda (plan greet, para su objetivo inicial start) y usa el artefacto *counter*, cuya operación inc incrementa la propiedad observable count. El ejemplo añade:
+
+- un objetivo *reach_target*, que alcanza el plan *counting*, cuya tarea *step* incrementa el contador hasta llegar a 3 y entonces cree *enough*, y cuya tarea *stop*, con la condición *enough*, termina el objetivo (capítulos {sec:agents} y {sec:tasks});
+- el workspace *env* del artefacto (capítulo {sec:env});
+- una organización Moise, *counting_org*, con un grupo *team*, un rol *counter_role* que desempeña el greeter y un esquema *count_sch* cuya misión *m_count* tiene el objetivo reach_target; una norma obliga al rol a comprometerse con la misión (capítulo {sec:org}).
+
+Al ejecutarse, el agente saluda, se compromete con su misión por la norma y cuenta hasta alcanzar el objetivo:
+
+```
+[Moise] OrgBoard counting_org created.
+[Moise] scheme created: count_sch: count_sch using artifact SchemeBoard
+[Moise] group created: team: team using artifact ora4mas.nopl.GroupBoard
+[Cartago] artifact counter: tools.Counter() at env created.
+[greeter] join workspace /main/env: done
+[greeter] focus on counter: done
+[greeter] Hello world!
+[greeter] I am obliged to commit to m_count on count_sch... doing so
+[greeter] The counter is now 1
+[greeter] The counter is now 2
+[greeter] The counter is now 3
+[greeter] Target reached
+```
+
+La {fig:main} muestra el editor con la especificación del ejemplo.
+
+!fig main | as_main.png | 16 | El editor con el perfil AgentSpeak y la especificación del ejemplo. El árbol de entidades empieza por la organización
+
+# Desarrollo del ejemplo paso a paso {#steps}
+
+Este capítulo construye paso a paso el ejemplo de la {sec:example} a partir del proyecto Hello world. Los capítulos siguientes explican cada elemento en detalle. Recuerda las operaciones básicas del editor (manual del IADK, capítulo "El editor gráfico"): una entidad se inserta con la paleta del diagrama o con las entradas *Insert* de su menú contextual; con un doble clic se abre su diálogo de edición, donde su id es su nombre; dos entidades se relacionan arrastrando desde el centro de la primera hasta la segunda, y el editor pregunta qué relación crear si hay varias posibles; una entidad existente se añade a otro diagrama con *Add to current graph* en la vista de entidades (o copiando y pegando).
+
+**Paso 1. Crear y ejecutar el proyecto Hello world.** Crea el proyecto con el creador de proyectos JaCaMo (*Hello world*, {sec:creating}). Su especificación tiene tres diagramas: *Greeter agent* (el agente, su estado mental con el objetivo start y su plan greet), *Environment* (el artefacto Counter con su operación inc y su propiedad observable count) y *AgentSpeak code* (el código del plan greet). Ejecútalo con ./gradlew run en la carpeta del proyecto: el agente imprime "Hello world!" y "The counter is now 1".
+
+**Paso 2. Un objetivo nuevo y su plan (Agent Model).** Abre el diagrama *Greeter agent*. Inserta un Goal llamado reach_target y un Plan llamado counting. Relaciona Greeter con counting (elige WFResponsable: el agente es responsable del plan) y counting con reach_target (GTSatisfies: el plan se declara para el objetivo). El diagrama queda como el de la {fig:agentdiag}.
+
+**Paso 3. Las reglas del plan (Tasks and Goals Model).** Pulsa el botón derecho sobre *Project* en la vista del proyecto, elige *Add TasksAndGoalsModel* y llama *Counting plan* al diagrama. Añádele los existentes Greeter, counting, reach_target y Counter (vista de entidades, *Add to current graph*). Inserta dos Tasks llamadas step y stop, y un FrameFact llamado enough. Relaciona counting con step y con stop (WFContainsTask: cada tarea es una regla del plan), step con enough (WFProduces: la regla añade la creencia), step con reach_target (GTCreates: la regla vuelve a perseguir el objetivo, !reach_target), step con Counter (WFUses) y stop con reach_target (GTSatisfies: la tarea satisface ella misma el objetivo). Haz doble clic sobre la WFUses y marca la operación inc en sus Operations ({fig:wfusesdlg}). El diagrama queda como el de la {fig:plandiag}.
+
+**Paso 4. El código de las tareas (Component Diagram).** Abre *AgentSpeak code*, añade la tarea step, inserta un AslCodeComponent llamado step_code y relaciona step con step_code (CDUsesCode). Haz doble clic sobre step_code y escribe en su Code el cuerpo de la regla ({fig:codedlg}):
+
+```
+inc;
+?count(N);
+.print("The counter is now ", N);
+if (N >= 3) { +enough };
+!reach_target
+```
+
+Haz lo mismo con la tarea stop, con un componente stop_code cuyo Code sea `.print("Target reached")`.
+
+**Paso 5. La condición de la tarea stop.** Haz doble clic sobre la GTSatisfies de stop a reach_target (diagrama *Counting plan*) y marca la creencia enough en sus SatisfactionBeliefs ({fig:satdlg}): la tarea satisface el objetivo solo cuando el agente cree enough. Su regla va antes que la de step, así que el agente cuenta mientras no cree enough y para cuando lo cree.
+
+**Paso 6. El workspace del artefacto (Environment Model).** Abre *Environment*, inserta un Workspace llamado env y relaciónalo con Counter (EContainsArtifact). El workspace por defecto de JaCaMo también se llama env, así que la aplicación generada no cambia, pero el modelo dice ahora dónde está el artefacto ({fig:envdiag}).
+
+**Paso 7. La organización (Organization Model).** Añade al proyecto un OrganizationModel (*Add OrganizationModel*) llamado *Team organisation*. Inserta una Organization llamada counting_org, un OrganizationGroup llamado team, un Role llamado counter_role, un Scheme llamado count_sch y una Mission llamada m_count, y añade los existentes reach_target y Greeter. Relaciónalos ({fig:orgdiag}):
+
+1. counting_org con team (OHasGroup) y con count_sch (OHasWF);
+2. team con counter_role (OHasMember: el grupo tiene el rol);
+3. count_sch con m_count (WFDecomposesWF: la misión del esquema), y count_sch y m_count con reach_target (GTSatisfies: el objetivo del esquema y de la misión);
+4. counter_role con m_count (WFParticipates: la norma); en su diálogo, Deontic es obligation ({fig:normdlg});
+5. Greeter con counter_role (WFPlays: el agente desempeña el rol).
+
+**Paso 8. Generar y ejecutar.** Guarda la especificación (File > Save), genera el código (Modules > Code Generator > Jason/JaCaMo AgentSpeak generator > Generate) y revisa la pestaña Logs. El generador escribe src/org/counting_org.xml, reescribe greeter.asl y el .jcm, y conserva Counter.java, que ya tiene el código de inc. Vuelve a ejecutar la aplicación: el agente saluda, se compromete con su misión y cuenta hasta alcanzar el objetivo, como muestra la {sec:example}.
+
+**Paso 9. Cambiar el código y subirlo al modelo.** Edita src/agt/greeter.asl y cambia, en el bloque de la tarea step, la comprobación `N >= 3` por `N >= 5`. Ejecuta la aplicación: el agente cuenta hasta 5. Después ejecuta Modules > Tools > Code synchronizer (AgentSpeak): muestra el cambio del código de la tarea step ({fig:sync}). Pulsa *Apply selected* y guarda la especificación: el componente de código de step recibe el nuevo cuerpo (su disparador y su contexto siguen saliendo del modelo). Al volver a generar el código se conserva el cambio, porque ya está en el modelo.
+
+# Agentes, creencias, objetivos y planes {#agents}
+
+El Agent Model describe cada agente: su estado mental (creencias y objetivos iniciales), los planes de los que es responsable y los objetivos que satisfacen, y los roles que desempeña ({fig:agentdiag}).
+
+!fig agentdiag | as_diag_agent.png | 11 | Agent Model del ejemplo
+
+## Agentes
+
+Cada Agent es un agente Jason, con su programa AgentSpeak en src/agt/<agente>.asl y una entrada en el .jcm. Los nombres se convierten en átomos AgentSpeak válidos: el agente Greeter es greeter, y greeter.asl es su programa. El atributo aslFile del componente de código del agente puede indicar otro fichero ("greeter" para src/agt/greeter.asl).
+
+Los ficheros .asl salen de los Agents del modelo, estén en el diagrama que estén, no de los diagramas: un agente recibe los planes de los que es responsable y los de los roles que desempeña (WFPlays). Cuando se elimina o se renombra un agente, el generador borra el .asl que escribió para él si todas sus reglas están en el modelo; si tiene reglas escritas allí que no lo están, conserva el fichero con un aviso, y el Code synchronizer (AgentSpeak) puede subirlas. También avisa de un rol responsable de planes que no desempeña ningún agente: sus reglas no estarían en ningún .asl.
+
+Sin despliegues (capítulo {sec:deploy}), el .jcm arranca un agente de cada tipo, que se une a los workspaces que usa y hace focus en los artefactos que percibe:
+
+```
+agent greeter : greeter.asl {
+    roles: counter_role in counting_org.team
+    join: env
+    focus: env.counter
+}
+```
+
+## Creencias y objetivos iniciales
+
+El MentalState del agente (AHasMS) contiene sus creencias y objetivos iniciales (AContainsME):
+
+- Un **FrameFact** es una creencia: el término de sus slots con sus valores. Un FrameFact count con un slot cuyo Value es 5 es la creencia `count(5).` Para dar un valor, edita el FrameFact, abre su slot (campo Slots) y escribe su Value. Da valor a todos los slots ({fig:slot}) y escribe las cadenas entre comillas dobles ("hello").
+- Un **Goal** es un objetivo inicial: `!start.` Los objetivos que persigue el agente (GTPursues) también son objetivos iniciales.
+
+!fig slot | as_slot.png | 7 | Diálogo de edición de un slot: la creencia count(5) del agente
+
+Un agente recibe también el estado mental y los objetivos de los roles que desempeña (WFPlays) y de los roles que estos extienden (ARoleInheritance).
+
+### Creencias definidas por una regla {#beliefrules}
+
+Una creencia también puede ser una regla lógica sobre las demás creencias: pon el FrameFact en el Component Diagram y únelo con CDUsesCode a un AslCodeComponent cuyo código sea la condición de la regla. El generador escribe `cabeza :- código.`, con una variable por cada slot del FrameFact en la cabeza, en lugar del hecho:
+
+```
+//#start_node:enough <--- DO NOT REMOVE THIS
+enough :-
+    count(C) & C >= 3.
+//#end_node:enough <--- DO NOT REMOVE THIS
+```
+
+Un FrameFact expensive con un slot price y el código `price(Price) & Price > 30` da `expensive(Price) :- price(Price) & Price > 30.` El código también puede ser reglas completas, varias cláusulas de la misma creencia (`expensive(P) :- luxury(P).`). Tienen la regla los agentes con el FrameFact en su MentalState (o en el de un rol que desempeñan) o, si no, los que lo usan en la condición de una tarea (SatisfactionBeliefs, {sec:satisfaction}): en el ejemplo, enough puede ser esta regla en lugar de una creencia que añade la tarea step. El generador avisa cuando ningún agente tiene la regla, cuando el FrameFact es además una propiedad observable de un artefacto y cuando una tarea lo añade, cambia o elimina (GTCreates, GTModifies, GTDestroys), porque una regla no se añade ni se elimina. El CodeUploader sube al componente la condición cambiada en el .asl ({sec:sync}).
+
+## Planes
+
+El agente es responsable de sus Plans (WFResponsable), y de los de los roles que desempeña (WFResponsable del Role al Plan). Un Plan declarado para satisfacer un Goal (GTSatisfies) es un conjunto de reglas para ese objetivo: `+!objetivo : contexto <- cuerpo.` Las reglas salen de:
+
+- las tareas del plan, una regla cada una (capítulo {sec:tasks}); primero las que tienen condición;
+- el componente de código del plan (capítulo {sec:code}), después de las reglas de sus tareas: un plan sin tareas es una única regla.
+
+El .asl de cada agente responsable de un plan tiene todas sus reglas, también el código del plan. Un plan satisface sus objetivos sin condiciones: la condición de una regla se le da a una tarea ({sec:satisfaction}).
+
+Un plan (o tarea) del agente que no satisface ningún objetivo ni consume ningún evento es una intención inicial: el generador añade al agente el objetivo !<plan>, si sus reglas se disparan con él. En el ejemplo, el plan greet tiene reglas completas para +!start, el objetivo inicial del agente, y el plan counting satisface reach_target.
+
+El .asl del agente tiene una sección por cada tipo de elemento del modelo: creencias iniciales, objetivos iniciales, planes, otras reglas del agente, los artefactos en los que hace focus, las percepciones y señales que disparan sus reglas, las operaciones que usa, los roles que desempeña, los protocolos de interacción y los mensajes que envía y recibe. Los comentarios de cada sección indican de qué elementos del modelo sale. Este es el programa del greeter del ejemplo:
+
+```
+!start.
+
+//#start_node:greet <--- DO NOT REMOVE THIS
++!start : true <-
+    .print("Hello world!");
+    inc;
+    ?count(N);
+    .print("The counter is now ", N).
+//#end_node:greet <--- DO NOT REMOVE THIS
+
+//#start_node:stop <--- DO NOT REMOVE THIS
+@stop
++!reach_target : enough <-
+    .print("Target reached").
+//#end_node:stop <--- DO NOT REMOVE THIS
+
+//#start_node:step <--- DO NOT REMOVE THIS
+@step
++!reach_target : true <-
+    inc;
+    ?count(N);
+    .print("The counter is now ", N);
+    if (N >= 3) { +enough };
+    !reach_target.
+//#end_node:step <--- DO NOT REMOVE THIS
+
+{ include("$jacamo/templates/common-cartago.asl") }
+{ include("$jacamo/templates/common-moise.asl") }
+{ include("$moise/asl/org-obedient.asl") }
+```
+
+# Código de planes, tareas y agentes {#code}
+
+El código AgentSpeak del modelo está en componentes de código: un AslCodeComponent unido con CDUsesCode a un plan, una tarea o un agente en un Component Diagram ({fig:codediag}). Su Language debe ser AgentSpeak, el valor por defecto de AslCodeComponent: el generador solo escribe código AgentSpeak en los ficheros .asl, y da un error con un componente en otro lenguaje. INGENIASCodeComponent solo se usa para las aplicaciones.
+
+!fig codediag | as_diag_code.png | 9 | Component Diagram del ejemplo: el código del plan greet y de las tareas step y stop
+
+Un componente contiene o bien:
+
+- **reglas completas**, como `+!start : true <- .print("Hello world!").`, que se escriben tal cual (el plan greet del ejemplo); o
+- **solo el cuerpo de la regla**, como `.print("Hello world!"); inc`, que el generador completa con el disparador (el objetivo que satisface la tarea o el plan, o el objetivo de su plan; sin objetivos, el nombre del plan o de la tarea), el contexto (la condición de la tarea, {sec:satisfaction}, o true) y una etiqueta con el nombre de la tarea: `@step +!reach_target : true <- cuerpo.` (la tarea step del ejemplo).
+
+Un componente de código del agente contiene otras reglas del agente (sección "Other rules of the agent" del .asl). En el .asl, el código de cada componente está entre las marcas //#start_node:<elemento> y //#end_node:<elemento>. Las reglas se pueden editar allí y subir al modelo con el CodeUploader (AgentSpeak) ({sec:sync}); lo que se escriba fuera de las marcas se pierde al volver a generar el código.
+
+!fig codedlg | as_edit_aslcode.png | 10 | Diálogo de edición del AslCodeComponent de la tarea step
+
+# Reglas de un plan: Tasks and Goals Model {#tasks}
+
+En el Tasks and Goals Model un Plan contiene sus reglas, las Tasks (WFContainsTask). Cada Task es una regla `+!objetivo : contexto <- cuerpo.` para el objetivo de su plan, o para el objetivo que satisface la propia tarea (GTSatisfies). Las relaciones de la tarea refinan su regla ({fig:plandiag}):
+
+!table 5.2 11.4
+| Relación de la Task | En la regla |
+| GTSatisfies Goal | El objetivo de la regla (+!objetivo) y, con sus SatisfactionBeliefs, la condición de la tarea: el contexto de la regla ({sec:satisfaction}). |
+| GTCreates Goal | Un objetivo que la regla crea: `!objetivo` en su cuerpo. El agente necesita una regla para él (una tarea o un plan suyo, o de un rol que desempeña, que lo satisfaga); si no, el generador avisa. |
+| WFProduces FrameFact | Una creencia que la regla añade: `+b` en su cuerpo, con los valores de sus slots o, para un slot sin valor, una variable con su nombre (`+count(N)`), que el disparador o el código de la regla deben ligar. |
+| GTCreates FrameFact | Como WFProduces, una creencia que la regla añade. En el IAF se diferencian: lo que produce con GTCreates va al estado mental, y lo que produce con WFProduces, a la conversación de la tarea. |
+| WFConsumes FrameFact | Una creencia que la regla elimina: `-b` en su cuerpo, con `_` para un slot sin valor (`-count(_)`). Con WFProduces también, la regla la actualiza. |
+| WFConsumes ApplicationEventSlots | La percepción o señal que dispara la regla: `+tick(N) : true <- ...` ({sec:events}). |
+| GTCreates / WFCancels Conversation | Mensajes que inicia o cancela. |
+| WFDecomposes Task | Una subtarea, que se llama con !subtarea; es una regla del mismo agente. |
+| WFUses, GTCreates, GTDestroys, WFCancels con entidades del entorno y de la organización | Acciones de la regla ({sec:actions}). |
+
+Entre una tarea y un FrameFact, el perfil AgentSpeak ofrece WFProduces y GTCreates, que añaden la creencia, y WFConsumes, que la elimina; entre una tarea y un Goal, GTSatisfies y GTCreates. Un FrameFact que es el contenido de un achieve, de una pregunta o de una respuesta que envía o recibe la tarea no se añade ni se elimina: es el mensaje ({sec:messages}). Uno que la tarea recibe en un tell se elimina con la anotación de su emisor: `-spot(_, _)[source(Sender)]`. Si la tarea no tiene componente de código, el generador escribe su cuerpo con el modelo, tras un mensaje TODO, en este orden: las creencias que elimina, sus acciones de entorno y de organización ({sec:actions}), las creencias que añade, sus subtareas y los objetivos que crea. Si tiene código, avisa de lo que su código no hace. En una especificación de una versión anterior del perfil, una GTDestroys de una tarea a un FrameFact se ignora con un aviso: cámbiala por WFConsumes.
+
+!fig plandiag | as_diag_plan.png | 11 | Tasks and Goals Model del ejemplo: la tarea step del plan counting añade la creencia enough (WFProduces), vuelve a perseguir reach_target (GTCreates) y usa la operación inc del contador; la tarea stop satisface reach_target cuando el agente cree enough
+
+En el ejemplo, la tarea *step* del plan *counting* tiene el cuerpo `inc; ?count(N); .print("The counter is now ", N); if (N >= 3) { +enough }; !reach_target`: incrementa el contador, lee su propiedad observable count, añade la creencia enough cuando el contador llega a 3 y vuelve a perseguir el objetivo. El modelo dice lo mismo con la WFProduces a enough y la GTCreates a reach_target; como su código hace las dos cosas, el generador no avisa. La tarea *stop*, cuya condición es enough (sección siguiente), lo termina.
+
+## Condición de una tarea {#satisfaction}
+
+Las SatisfactionBeliefs de la GTSatisfies de una tarea a un objetivo son creencias (FrameFacts) de su agente: la tarea satisface el objetivo solo cuando se cumplen todas. Son la condición de la tarea, el contexto de su regla. Su diálogo de edición ({fig:satdlg}) lista, para marcarlas, las creencias del agente: las de su MentalState y de sus roles, las propiedades observables de los artefactos que percibe y las creencias que sus reglas añaden o eliminan (WFProduces, WFConsumes). Un FrameFact es el término de sus slots, `count(3)`, con `_` para un slot sin valor.
+
+!fig satdlg | as_edit_gtsatisfies.png | 11 | Las SatisfactionBeliefs de la GTSatisfies de la tarea stop: satisface reach_target solo cuando el agente cree enough
+
+La tarea stop del ejemplo se genera con su condición como contexto de su regla:
+
+```
+@stop
++!reach_target : enough <-
+    .print("Target reached").
+```
+
+Para un objetivo, Jason ejecuta la primera regla cuyo contexto se cumple. El generador escribe las reglas de las tareas con condición antes que las que no la tienen, y avisa de una regla que nunca se ejecuta porque antes va una regla sin condición para el mismo objetivo. Si el componente de código de una tarea tiene reglas completas, el generador no las cambia: escribe la condición en su contexto, o avisa.
+
+Solo las tareas tienen condiciones. La satisfacción de un objetivo por un plan (la GTSatisfies del plan) no se restringe: su diálogo de edición no ofrece SatisfactionBeliefs, y el generador ignora, con un aviso, las que una especificación de una versión anterior le dé a un plan. Dáselas a una tarea del plan.
+
+## Acciones de entorno y de organización de una regla {#actions}
+
+En el Tasks and Goals Model una Task también se puede unir a workspaces, artefactos, bibliotecas de acciones internas, roles, grupos, esquemas y misiones. Si la tarea no tiene componente de código, el generador escribe las acciones correspondientes en el cuerpo de su regla (tras un mensaje TODO); si tiene código, avisa de las acciones que su código no hace.
+
+!table 5 11.6
+| Relación de la Task | Acciones de la regla |
+| GTCreates Workspace | `createWorkspace("lab"); joinWorkspace("lab", _);`, makeArtifact para cada artefacto del workspace (EContainsArtifact) y focus en los que percibe el agente. Un workspace creado por una regla no está en el .jcm (ni sus artefactos). |
+| WFUses EnvironmentApplication / InternalApplication | Llama a las operaciones marcadas en las Operations de la relación: `inc`, `util.show(X)`. El agente debe hacer focus en el artefacto (EPerceives). |
+| WFUses Role | `adoptRole(worker)[artifact_name(team), wsp(shop)]`, en el grupo que usa la tarea, o en el grupo que tiene el rol. |
+| WFUses OrganizationGroup | El grupo donde adopta sus roles; hace focus en él (lookupArtifact, focus). |
+| WFUses Scheme | Hace focus en el esquema. |
+| WFUses Mission | `commitMission(m)[artifact_name(scheme), wsp(org)]`. |
+| WFCancels Role / Mission | leaveRole / leaveMission. |
+| WFCancels OrganizationGroup | Abandona todos sus roles en el grupo. |
+| GTDestroys OrganizationGroup | `destroy[artifact_name(team), wsp(shop)]`. |
+| WFDecomposes Task | `!subtarea`. |
+
+El agente se une en el .jcm al workspace de las organizaciones que usa (el id de la organización). Moise comprueba sus normas: un agente no puede abandonar una misión cuyos objetivos no se han alcanzado, ni un rol que el grupo necesita para los esquemas de los que es responsable.
+
+!fig wfusesdlg | as_edit_wfuses.png | 10 | Las Operations de la WFUses de la tarea step al artefacto counter
+
+# Entorno: artefactos CArtAgO {#env}
+
+El Environment Model describe el entorno CArtAgO ({fig:envdiag}):
+
+!table 4.6 12
+| Elemento | Traducción |
+| Workspace | Un workspace CArtAgO (bloque workspace del .jcm). Los artefactos que no están en ningún workspace van al workspace por defecto, env. |
+| EnvironmentApplication | Un artefacto, src/env/tools/<Artefacto>.java, creado en su workspace (EContainsArtifact : Workspace -> EnvironmentApplication). |
+| Methods de la EnvironmentApplication | Sus operaciones (@OPERATION), con sus Parameters y su Result; un Result distinto de void es un parámetro de salida (OpFeedbackParam). |
+| FrameFact (EHasObservableProperty) | Una propiedad observable del artefacto (defineObsProperty en init). |
+| EPerceives, EPerceivesPolling, EPerceivesNotification : Agent -> EnvironmentApplication | El agente se une al workspace del artefacto y hace focus en él. Las Operations de la relación son las operaciones que usa el agente, y sus Events las percepciones y señales que disparan sus reglas. |
+| EJoinsWorkspace : Agent -> Workspace | El agente se une al workspace. |
+| InternalApplication | Una biblioteca de acciones internas: cada Method es una clase src/agt/<biblioteca>/<método>.java, que se llama como biblioteca.método(...). |
+
+!fig envdiag | as_diag_env.png | 11 | Environment Model del ejemplo: el artefacto counter, su propiedad observable count y su workspace env
+
+El diálogo de edición de la EnvironmentApplication ({fig:artdlg}) tiene sus Methods; cada Method tiene un Name, sus Parameters (Name y Type; Type out para un parámetro de salida) y su Result. El diálogo de la EPerceives del agente ({fig:percdlg}) lista los Methods de la aplicación, y los marcados son las operaciones que usa el agente.
+
+!fig artdlg | as_edit_counter.png | 8 | Diálogo de edición del artefacto counter (EnvironmentApplication) con su operación inc
+
+!fig percdlg | as_edit_eperceives.png | 10.5 | La EPerceives del greeter: las operaciones que usa y los eventos que disparan sus reglas
+
+La clase Java de un artefacto nuevo se genera una vez, con una operación por cada Method, la definición de sus propiedades observables y la lista de las señales que debe emitir; el desarrollador escribe el código de las operaciones. En el ejemplo, la operación inc incrementa la propiedad observable count:
+
+```
+package tools;
+import cartago.*;
+
+public class Counter extends Artifact {
+    void init() {
+        defineObsProperty("count", 0);
+    }
+
+    @OPERATION
+    void inc() {
+        ObsProperty count = getObsProperty("count");
+        count.updateValue(count.intValue() + 1);
+    }
+}
+```
+
+Las propiedades observables de los artefactos en los que el agente hace focus son creencias del agente (count(N) en el ejemplo), y sus operaciones son acciones de sus reglas (inc). Cuando se escriben operaciones o propiedades observables nuevas en la clase, el AppLinker (AgentSpeak) las añade al modelo ({sec:sync}).
+
+## Percepciones y señales: disparadores de las reglas {#events}
+
+En el perfil AgentSpeak, un ApplicationEventSlots es el disparador de reglas de los agentes: una percepción de una propiedad observable o una señal de un artefacto. La relación del agente con el artefacto los lista en sus Events (en su diálogo de edición se pueden marcar o crear varios, porque una operación de CArtAgO puede cambiar varias propiedades observables y emitir varias señales), y su tipo indica qué son:
+
+- **EPerceivesPolling**: percepciones de propiedades observables: el evento cuyo id empieza por el nombre de la propiedad (count para count_changed, o la única que haya) dispara `+count(Valor)`.
+- **EPerceivesNotification**: señales que el artefacto emite con signal("tick", n): `+tick(N)`, siendo los slots del evento los argumentos de la señal.
+- **EPerceives**: percepciones (los eventos cuyo id empieza por el nombre de una propiedad observable) y señales (los demás).
+
+La tarea del agente que consume el evento (WFConsumes, Tasks and Goals Model) se dispara con él: `@onTick +tick(N) : true <- cuerpo.` En el Agent Model, la relación de un agente (o rol) con un ApplicationEventSlots (AExecutes) es una composición, dibujada con un rombo relleno en el agente: el disparador y sus reglas forman parte del código del agente. Un evento puede tener también su propio componente de código (CDUsesCode), cuyas reglas se generan para los agentes que lo perciben o reaccionan a él.
+
+El .asl lista las percepciones y señales del agente y la tarea que atiende cada una, el esqueleto Java de un artefacto nuevo lista las señales que debe emitir, y el generador avisa de las señales que no atiende ninguna tarea y de las que el código del artefacto nunca emite.
+
+## Acciones internas
+
+Una InternalApplication es una biblioteca de acciones internas de Jason: cada uno de sus Methods es una clase src/agt/<biblioteca>/<método>.java, generada una vez, que los agentes llaman como `biblioteca.método(Args)`. Sus Parameters y su Result son los argumentos de la acción; un Result distinto de void es un argumento de salida, que unifica la acción.
+
+## Artefactos y acciones internas en Python {#python}
+
+Un INGENIASComponent con Language Python que realiza (UMLRealizes, Component Diagram) una EnvironmentApplication o una InternalApplication indica que sus operaciones son funciones de un módulo Python de src/python: el File indicado en los Files del componente (un FileSpecMapping), o <componente>.py. El generador escribe entonces:
+
+```
+src/python/<módulo>.py            una función por cada operación (se escribe una vez)
+src/env/tools/<Artefacto>.java    el artefacto como pasarela al módulo
+src/agt/<biblioteca>/<op>.java    cada acción interna como una llamada a él
+src/java/pygateway               el soporte de las pasarelas (Java)
+src/python/jacamo_gateway.py, jacamo_api.py     el soporte de las pasarelas (Python)
+```
+
+Las pasarelas y el soporte se reescriben cada vez; una clase escrita a mano nunca se sustituye.
+
+- Cada operación es una función con sus parámetros de entrada (los Parameters de su Method); un parámetro con Type out, o su Result, es una salida, cuyo valor es lo que devuelve la función (una tupla si hay varias). Una excepción de Python hace fallar la operación o la acción interna.
+- Cada artefacto ejecuta su propio proceso Python, así que las variables del módulo son el estado del artefacto. `jacamo_api.update(nombre, *valores)` actualiza (o define) sus propiedades observables y `jacamo_api.signal(nombre, *valores)` envía una señal a los agentes que hacen focus en él. Las acciones internas de una biblioteca comparten un proceso.
+- Los agentes pueden llamar a cualquier función del módulo, esté o no modelada: `pycall("f", [Args], Resultado)` en el artefacto, `<biblioteca>.pycall(...)` como acción interna. Listas, números, cadenas y booleanos van en los dos sentidos; un diccionario llega como una lista de pares.
+- El AppLinker y el Code synchronizer (AgentSpeak) leen los módulos: las funciones nuevas pasan a ser operaciones, y las propiedades actualizadas con jacamo_api.update, propiedades observables.
+- Python 3 debe estar instalado: python3 (python en Windows), o la orden de la variable de entorno JACAMO_PYTHON. Lo que imprime el módulo aparece en el terminal de la aplicación.
+
+El ejemplo *Hello world with Python* del creador de proyectos JaCaMo implementa en Python el contador y una acción interna.
+
+# Organización: Moise {#org}
+
+La organización Moise se modela en el Organization Model ({fig:orgdiag}):
+
+!table 3.2 13.4
+| Especificación | Elementos del Organization Model |
+| Estructural | Organization (el grupo raíz), con sus grupos (OHasGroup) y sus propios roles y agentes (OHasMember : Organization -> Role / Agent); OrganizationGroup con sus roles (OHasMember), cada uno con la cardinalidad del rol (1, 0..1, `1..*`, 2..5...); Role (ARoleInheritance : Role -> Role, el rol que extiende; ORoleDependency : Role -> Role, un enlace Moise: conocimiento, comunicación o autoridad, con su alcance, si vale en los subgrupos y si es en los dos sentidos). |
+| Funcional | Scheme de la Organization (OHasWF); sus Missions (WFDecomposesWF : Scheme -> Mission, con la cardinalidad de la misión); los objetivos del esquema y de las misiones (GTSatisfies), con MinAgents (cuántos agentes comprometidos deben alcanzarlo; por defecto, todos); los planes de los objetivos (GTDecomposesAND: subobjetivos en secuencia o en paralelo, en el orden en que se crearon las relaciones; GTDecomposesOR: elección). |
+| Normativa | WFParticipates : Role -> Mission, una norma: obligación o permiso, con su condición y su restricción de tiempo ({fig:normdlg}). |
+
+!fig orgdiag | as_diag_org.png | 12 | Organization Model del ejemplo
+
+!fig normdlg | as_edit_norm.png | 10 | La norma del ejemplo: obligación de counter_role de comprometerse con m_count
+
+Cada Organization se genera como src/org/<organización>.xml, una especificación Moise. Para el ejemplo:
+
+```
+<structural-specification>
+  <role-definitions> <role id="counter_role"/> </role-definitions>
+  <group-specification id="counting_org">
+    <subgroups>
+      <group-specification id="team" min="1" max="1">
+        <roles> <role id="counter_role" min="1" max="1"/> </roles>
+      </group-specification>
+    </subgroups>
+  </group-specification>
+</structural-specification>
+<functional-specification>
+  <scheme id="count_sch">
+    <goal id="reach_target"/>
+    <mission id="m_count" min="1" max="1"> <goal id="reach_target"/> </mission>
+  </scheme>
+</functional-specification>
+<normative-specification>
+  <norm id="n1" type="obligation" role="counter_role" mission="m_count"/>
+</normative-specification>
+```
+
+y su bloque del .jcm, con las instancias de sus grupos, los grupos responsables de los esquemas y los esquemas:
+
+```
+organisation counting_org : counting_org.xml {
+    group counting_org_group : counting_org {
+        group team : team {
+            responsible-for: count_sch
+        }
+    }
+    scheme count_sch : count_sch
+}
+```
+
+Un agente desempeña sus roles (WFPlays) en los grupos que los tienen (el grupo raíz, para los roles de la Organization), o solo en los grupos de los que es miembro (OHasMember : grupo -> agente; un miembro de la Organization los desempeña en el grupo raíz y en todos sus grupos): `roles: counter_role in counting_org.team`. Si sus roles tienen normas, su programa incluye los planes obedientes de Moise (org-obedient.asl): se compromete con las misiones a las que está obligado y alcanza sus objetivos con sus planes para ellos (GTSatisfies). En el ejemplo, el greeter se compromete con m_count y alcanza reach_target con su plan counting.
+
+El generador avisa de lo que Moise no admite: un esquema o una misión sin objetivos, una norma sobre un esquema, objetivos que no forman un único árbol, un objetivo repetido en un plan, ciclos de extensión de roles...
+
+En el árbol de entidades, las organizaciones son los primeros nodos, con sus roles, grupos (con sus roles), agentes miembros y esquemas (con sus misiones y objetivos), y los agentes que desempeñan cada rol. Las entidades de la organización se pueden desplegar para ver sus relaciones (grupo, rol, extiende, esquema, misión, obligación...).
+
+# Mensajes entre agentes {#messages}
+
+Los mensajes entre agentes se modelan en el Interaction Model, como en el IAF: cada mensaje es una InteractionUnit que envían los agentes o roles unidos a ella con UIInitiates y que reciben los unidos con UIColaborates. Su SpeechAct es la performativa de Jason (las performativas KQML de .send) y su TransferredInfo lo que lleva: FrameFacts (creencias) y Goals. Con el perfil AgentSpeak el diálogo de edición solo ofrece las performativas de Jason: tell, untell, achieve, unachieve, askOne, askAll, tellHow, untellHow y askHow ({fig:iudialog}). Los perfiles IAF e INGENIAS completo ofrecen en su lugar los actos comunicativos de FIPA-ACL. Una unidad modelada con ellos se muestra con su equivalente de Jason (tell por inform, achieve por request, askOne por query-if, askAll por query-ref, untell por disconfirm, unachieve por cancel), y el generador la envía con ese equivalente sin avisar, de modo que un mismo modelo puede servir también al IAF (el ejemplo común a los perfiles, doc/CommonExampleGuide-es.pdf). Un acto FIPA-ACL sin equivalente (propose, cfp, agree...) lo envía como un tell de su contenido envuelto en el acto, `propose(price(V))`, con un aviso.
+
+!fig iudialog | as_edit_iu.png | 9 | Una InteractionUnit con el perfil AgentSpeak: un tellHow envía las reglas de la tarea elegida en PlanLabel
+
+Las relaciones ternarias de una unidad dicen qué tareas la envían y la reciben: la envía la tarea del extremo UIExecutes de su UIInitiates, y la tarea del extremo UIExecutes de su UIColaborates se dispara cuando llega. El generador escribe, en el .asl de cada agente que la envía (el agente, o los agentes que desempeñan el rol), una regla que la envía, +!unidad, entre //#start_generated y //#end_generated (se reescribe en cada generación y no se sube al modelo). La tarea que la envía debe llamar a !unidad en su cuerpo: si no tiene código, el generador lo escribe ahí; si lo tiene, avisa cuando el código no lo hace. Un rol recibe el mensaje en todos los agentes que lo desempeñan o que desempeñan un rol que lo extiende (ARoleInheritance), que se buscan en sus grupos de Moise (play/3); el emisor debe desempeñar un rol en esa organización para verlos, y el .jcm le hace observar (focus) esos grupos cuando no desempeña ningún rol en ellos. Mientras nadie desempeña el rol, por ejemplo mientras arranca la organización, la regla espera a que alguien lo adopte: `+!unidad : not play(_, rol, _) <- .wait({+play(_, rol, _)}); !unidad.`
+
+Una tarea que recibe mensajes se dispara solo con ellos: los objetivos que satisface (GTSatisfies) no le añaden reglas para el objetivo. Lo mismo ocurre con una tarea que consume una percepción o una señal. Un objetivo que solo satisfacen tareas así es un objetivo de servicio, como los del IAF: el agente lo persigue reaccionando, y el .asl no lo tiene como objetivo inicial, sino como un comentario.
+
+!table 3.4 6.2 6.2
+| Performativa | Emisor: la regla +!unidad | Receptor: qué ocurre y disparador de su tarea |
+| tell | `.send(R, tell, price(Value))` por cada creencia price(Value) del emisor (`for`); sus Goals, o el nombre de la unidad si no transfiere nada | El contenido pasa a ser una creencia con source(emisor); la tarea: `+price(Value)[source(Sender)]` |
+| untell | `.send(R, untell, price(_))` | Se elimina esa creencia; la tarea: `-price(Value)[source(Sender)]` |
+| achieve, unachieve | `.send(R, achieve, deliver)` con sus Goals | El receptor persigue el objetivo (achieve), y su tarea: `+!deliver[source(Sender)]`; o lo abandona (unachieve) |
+| askOne, askAll | `.send(R, askOne, price(_))` | Jason responde con las creencias del receptor, o con la regla de su tarea: `+?price(Value)` |
+| tellHow | `.plan_label(Plan1, wrap_gift); .send(R, tellHow, Plan1)` por cada regla de la tarea o plan de su PlanLabel | El receptor añade las reglas a sus planes |
+| untellHow | `.send(R, untellHow, wrap_gift)` con las etiquetas de esas reglas | El receptor las elimina |
+| askHow | `.send(R, askHow, "+!wrap")` con sus Goals | Jason responde con las reglas del receptor para el objetivo |
+
+tellHow y untellHow nombran las reglas por sus etiquetas: el generador etiqueta cada regla con el nombre de su tarea o plan, así que el PlanLabel de la unidad se elige entre las tareas y planes del modelo, en una lista que solo está activa para esas dos performativas ({fig:iudialog}). El emisor debe ser responsable de esa tarea (WFResponsable), para que las reglas estén en su .asl.
+
+**Respuestas.** Una unidad que envía la tarea que recibió la unidad anterior (UIPrecedes), dirigida a quien envió esa unidad, es una respuesta: va solo al emisor del mensaje que disparó la tarea, como en una conversación del IAF. Su regla recibe el destinatario y, en un tell, el contenido: `+!spot_assigned(To, Content) <- .send(To, tell, Content).` La tarea la llama con el emisor y lo que responde: `!spot_assigned(Sender, spot(Sender, Number))`. El contenido es el que da la tarea, no las creencias del emisor, para que dos conversaciones que se atienden a la vez no mezclen sus respuestas.
+
+Un tell después de un askOne o askAll (UIPrecedes), y un tellHow después de un askHow, son las respuestas que Jason envía por sí mismo: no tienen regla +!unidad, y la tarea del receptor de la respuesta se dispara cuando llega. El generador avisa también de una unidad sin emisor o sin receptor, de un tellHow o untellHow sin PlanLabel, de un askHow sin objetivo, de una tarea receptora para una performativa que no dispara nada (unachieve, tellHow, untellHow, askHow) y de un agente que recibe un achieve de un objetivo para el que no tiene reglas.
+
+## El ejemplo de interacción {#interaction-example}
+
+El creador de proyectos JaCaMo tiene un ejemplo de protocolo, *Interaction protocol* ({sec:creating}). En el Organization Model, bob desempeña buyer y sam y sue desempeñan seller en el grupo market de shop; la interacción purchase la inicia buyer con seller. El comprador persigue buy con su tarea ask_prices; el protocolo ({fig:protocol}) tiene cuatro unidades:
+
+- teach_wrapping (tellHow, PlanLabel wrap_gift): ask_prices enseña a los vendedores a envolver un regalo, las reglas de su tarea wrap_gift.
+- ask_price (askOne de price): ask_prices pregunta su precio a los vendedores; su tarea quote responde, +?price(Value).
+- offer (tell de price, después de ask_price): la respuesta, que envía Jason; dispara collect_offer del comprador, +price(Value)[source(Sender)].
+- order (achieve de deliver): ask_prices encarga un regalo a cada vendedor; su tarea deliver_item, +!deliver[source(Sender)], lo envuelve con las reglas que aprendió.
+
+!fig protocol | as_diag_protocol.png | 16 | El protocolo del ejemplo de interacción (diagrama Purchase protocol)
+
+Este es el código de la tarea ask_prices y la regla que escribe el generador para ask_price en bob.asl:
+
+```
+@ask_prices
++!buy : true <-
+    .print("Waiting for the sellers to join the market");
+    .wait(1000);
+    .print("Teaching the sellers to wrap gifts and asking them for their prices");
+    !teach_wrapping;
+    !ask_price;
+    .wait(1000);
+    .findall(V, price(V)[source(_)], Prices);
+    .print("Offers ", Prices, ": ordering a gift from each seller");
+    !order.
+
+//#start_generated:ask_price
+// askOne price(_) from bob to role seller (InteractionUnit ask_price)
+@ask_price
++!ask_price : true <-
+    .my_name(Me);
+    .findall(Ag, play(Ag, seller, _) & Ag \== Me, ToSeller);
+    .send(ToSeller, askOne, price(_)).
+//#end_generated:ask_price
+```
+
+Al ejecutarlo, cada vendedor responde con su precio, collect_offer muestra las ofertas y cada vendedor entrega el regalo y lo envuelve con el plan que le enseñaron:
+
+```
+[bob] Teaching the sellers to wrap gifts and asking them for their prices
+[sam] My price is 30
+[sue] My price is 13
+[bob] Offer of sam: 30
+[bob] Offer of sue: 13
+[bob] Offers [13,30]: ordering a gift from each seller
+[sue] Delivering the gift to bob
+[sue] sue wraps the gift as the buyer taught
+[sam] Delivering the gift to bob
+[sam] sam wraps the gift as the buyer taught
+```
+
+## Un mensaje entre dos agentes
+
+Una UMLSendsMessage de un agente a otro es un mensaje suelto, sin protocolo: su SpeechAct es la performativa, su Message el contenido (un término, `greeting("hi")`, o el objetivo de un askHow) y su PlanLabel la tarea de un tellHow o untellHow. El emisor recibe una regla con ese nombre, `+!tell_greeting_to_sam <- .send(sam, tell, greeting("hi")).`, para llamarla donde deba enviarse.
+
+# Despliegues {#deploy}
+
+Sin despliegues, el .jcm arranca un agente de cada tipo. El Deploy Diagram describe cuántos agentes de cada tipo se arrancan y con qué estado inicial, como en el IAF ({fig:deploydiag}): cuando hay DeploymentPackages, los agentes del .jcm son los de sus unidades de despliegue (unidas al paquete con DefinesDeployment, o listadas en su AgentsDeployed). Cada unidad arranca NumberInstances agentes de su AgentTypeDeployed:
+
+- un **DeploymentUnitByType** los arranca con el estado inicial de su tipo de agente;
+- un **DeploymentUnitByTypeEnumInitMS** añade las creencias de su InitialState ({fig:deployunit}): cada MentalInstanceSpecification es una instancia de un FrameFact (su InstanceType) con valores para sus slots (sus SlotsValues; un slot sin valor toma el Value del slot del FrameFact);
+- un **DeploymentUnitByTypeMSEntity** añade las creencias y objetivos de un MentalState.
+
+!fig deploydiag | as_diag_deploy.png | 7 | Un despliegue del ejemplo: el paquete two_counters con la unidad greeters
+
+!fig deployunit | as_edit_deployunit.png | 8 | La unidad greeters: dos instancias de Greeter, con una creencia inicial target cuyo slot vale 5
+
+Para el despliegue de las figuras, el agente del .jcm es:
+
+```
+agent greeter : greeter.asl {
+    instances: 2
+    beliefs: target(5)
+    roles: counter_role in counting_org.team
+    join: env
+    focus: env.counter
+}
+```
+
+Con varios DeploymentPackages, la propiedad asdeployment del generador (Project > Properties) elige el que arranca el .jcm; vacía, arranca las unidades de todos. Los tipos de agente que no despliega ninguna unidad no se arrancan, con un aviso. En el ejemplo, dos greeters que desempeñan counter_role necesitan que la cardinalidad del rol en el grupo team los admita (1..2, en la OHasMember de team a counter_role); si no, Moise rechaza el segundo.
+
+# Mantener sincronizados el modelo y el código {#sync}
+
+Durante el desarrollo se edita directamente el código del proyecto: reglas de los ficheros .asl, operaciones de los artefactos, funciones de los módulos Python. Tres módulos del perfil AgentSpeak suben esos cambios al modelo, para que la siguiente generación no los pierda. Primero muestran las diferencias ({fig:sync}) y solo se aplican las que se dejan seleccionadas; después hay que guardar la especificación.
+
+!table 5.4 11.2
+| Módulo (Modules > Tools) | Qué actualiza |
+| CodeUploader (AgentSpeak) | Los componentes de código de los planes, tareas, agentes y creencias definidas por una regla, a partir de las reglas entre las marcas //#start_node y //#end_node de los ficheros .asl; las reglas nuevas de un plan se convierten en tareas nuevas. |
+| AppLinker (AgentSpeak) | Las EnvironmentApplications e InternalApplications, a partir de las operaciones (@OPERATION) y propiedades observables (defineObsProperty) de los artefactos y de las acciones internas, en Java o en los módulos Python de src/python. Crea las que solo existen en el código. |
+| Code synchronizer (AgentSpeak) | Ambas cosas. |
+
+Las reglas que envían los mensajes, entre //#start_generated y //#end_generated, salen del Interaction Model y no se suben al modelo: los mensajes se cambian en el modelo ({sec:messages}). El disparador de una tarea que recibe un mensaje (+price(Value)[source(Sender)]) también sale del modelo, así que solo se sube el cuerpo de su regla.
+
+!fig sync | as_sync.png | 14 | El Code synchronizer (AgentSpeak) tras cambiar el código de la tarea step en greeter.asl
+
+Un ciclo típico es:
+
+1. Generar el código y ejecutar la aplicación.
+2. Cambiar las reglas de un plan en su .asl, entre sus marcas, y las operaciones de los artefactos en sus clases; volver a ejecutarla.
+3. Cuando funcione, ejecutar Modules > Tools > Code synchronizer (AgentSpeak), revisar los cambios y pulsar *Apply selected*.
+4. Guardar la especificación y volver a generar el código: el .asl conserva los cambios, que ahora salen del modelo.
+
+Si solo cambia el cuerpo de una regla escrita por el generador, se sube solo el cuerpo: su disparador y su contexto siguen saliendo del modelo. El código de un plan está en el .asl de cada agente responsable de él: se sube el que ha cambiado, y si ha cambiado de forma distinta en varios, no se sube nada y un aviso lo indica.
+
+**Las reglas nuevas de un plan se convierten en tareas.** Una regla añadida al bloque de un plan, o al de una de sus tareas, que no sea una de las reglas de ese bloque es una tarea nueva del plan. Una regla así tiene otra etiqueta, o no tiene etiqueta y su disparador o su contexto son distintos. El CodeUploader y el Code synchronizer crean la Task y la unen al plan con WFContainsTask, en un diagrama de tareas y objetivos donde esté el plan (o en un diagrama nuevo, «Tasks from code»), junto al plan y donde sus relaciones no crucen las demás. También le dan un componente de código, en el diagrama «AgentSpeak code». El disparador y el contexto de la regla pasan al modelo:
+
+!table 5.4 11.2
+| Regla | Tarea creada |
+| +!g <- cuerpo. | GTSatisfies al objetivo g (un Goal g nuevo si el modelo no lo tiene); el cuerpo es su código. |
+| +!g : enough & count(0) <- cuerpo. | Lo mismo, con las creencias del contexto como SatisfactionBeliefs del GTSatisfies (la condición de la tarea). Deben ser FrameFacts del modelo escritos como los escribe una condición: los valores de sus slots, _ para un slot sin valor. |
+| +tick(N) <- cuerpo. | WFConsumes del evento que representa esa señal o percepción. |
+| Cualquier otra regla (un contexto con variables o comparaciones, un objetivo con argumentos, -!g...) | Las mismas relaciones cuando se pueden encontrar; la regla completa es su código. |
+
+La tarea recibe el nombre de la etiqueta de la regla; sin etiqueta, el del plan y el objetivo (counting_reach_target). Por ejemplo, estas líneas añadidas al bloque de la tarea stop, en greeter.asl:
+
+```
+@finish
++!reach_target : enough <-
+    .print("Finished").
+```
+
+crean la tarea finish del plan counting, con un GTSatisfies a reach_target cuyas SatisfactionBeliefs son enough, y el componente de código finish_code con `.print("Finished")`. Al volver a generar el código, la regla está en su propio bloque. Una regla con la etiqueta de otra tarea del plan no se sube: hay que moverla al bloque de esa tarea. Si la regla nueva tiene el disparador y la condición de otra regla del plan, un aviso indica que Jason solo ejecuta la primera. En el .asl las tareas de un plan van antes que su propio código, y las que tienen condición, primero.
+
+Las reglas escritas fuera de las marcas del .asl se pierden al generar el código: hay que cambiar el modelo.
+
+Una especificación hecha con una versión anterior del perfil, en la que las operaciones eran ApplicationEventSlots (EProvidesOperation, AExecutes), se convierte al cargarla con el perfil AgentSpeak: las operaciones pasan a ser Methods, marcados en las Operations de las EPerceives de los agentes que las usaban, y la pestaña Logs dice qué ha cambiado. Guarda la especificación para conservar la conversión.
+
+!include ai-agents.txt
+
+# Problemas frecuentes
+
+!table 5.4 11.2
+| Problema | Qué comprobar |
+| `./gradlew run` falla la primera vez | Necesita Internet para descargar Gradle y JaCaMo; detrás de un proxy, configúralo en ~/.gradle/gradle.properties. |
+| El agente no hace nada | Sus objetivos iniciales: un plan que no satisface ningún objetivo solo es una intención inicial si sus reglas se disparan con su nombre. Mira la sección "Initial goals" del .asl. |
+| No hay plan aplicable para un objetivo | Falta el plan del objetivo, o no se cumple el contexto de sus reglas. Revisa las GTSatisfies de los planes y las tareas. |
+| Una tarea no se ejecuta nunca | Su condición (las SatisfactionBeliefs de su GTSatisfies) no se cumple nunca, o antes va una regla sin condición para el mismo objetivo (la pestaña Logs avisa). Revisa las creencias con el inspector de la mente. |
+| "artifact_name only works if either wid or wsp is also informed" | Una acción de organización sin el workspace de la organización: el generador añade wsp(org); haz lo mismo en el código escrito a mano. |
+| No se encuentra una operación de un artefacto | El agente no hace focus en el artefacto: añade la EPerceives del agente a la EnvironmentApplication. |
+| Falla leaveMission o leaveRole | Normas de Moise: no se puede abandonar una misión hasta alcanzar sus objetivos, ni un rol que el grupo necesita para sus esquemas. |
+| Mis reglas han desaparecido del .asl | Estaban fuera de las marcas, o no se subieron antes de generar. Usa el CodeUploader (AgentSpeak) antes de generar. |
+| Falla un artefacto Python | Python 3 debe estar instalado (o JACAMO_PYTHON definida); el error del módulo aparece en el terminal. |
+| El generador escribe el proyecto en otra carpeta | La propiedad JaCaMo project folder de Project > Properties: déjala vacía para usar la carpeta de la especificación. |
+| Un elemento del modelo no se genera | La pestaña Logs dice por qué (relaciones que el perfil no usa, elementos sin objetivo...) y cómo modelarlo. |

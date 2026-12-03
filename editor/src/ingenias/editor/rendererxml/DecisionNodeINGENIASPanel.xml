@@ -1,0 +1,7 @@
+
+
+						##panel layout="BorderLayout" Background="white"#
+						##figure Foreground="blue" icon="images/decisionnode.png" constraints="BorderLayout.CENTER" HorizontalAlignment="CENTER" /#
+						##/panel#
+					
+		

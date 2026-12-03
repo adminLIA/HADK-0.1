@@ -1,0 +1,95 @@
+
+@@@program xmlns:xsi="http://www.w3.org/2000/10/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../plantilla.xsd"@@@
+@@@repeat id="testdefinition"@@@
+  @@@saveto@@@
+  @@@file overwrite="no"@@@@@@v@@@jadeproject@@@/v@@@/@@@v@@@jadeperm@@@/v@@@/ingenias/tests/@@@v@@@test@@@/v@@@.java@@@/file@@@
+  @@@text@@@
+
+/*
+    Copyright (C) 2005 Jorge Gomez Sanz
+
+    This file is part of INGENIAS Agent Framework, an agent infrastructure linked
+    to the DTA Development Kit, and availabe at http://grasia.fdi.ucm.es/ingenias or
+    http://ingenias.sourceforge.net. 
+
+    INGENIAS Agent Framework is free software; you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation; either version 2 of the License, or
+    (at your option) any later version.
+
+    INGENIAS Agent Framework is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with INGENIAS Agent Framework; if not, write to the Free Software
+    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+
+*/
+
+
+package ingenias.tests;
+
+import static org.junit.Assert.*;
+
+import java.util.Vector;
+
+import org.junit.Before;
+import org.junit.After;
+import org.junit.Test;
+
+import jade.core.*;
+import jade.wrapper.StaleProxyException;
+import ingenias.editor.entities.MentalEntity;
+import ingenias.jade.MentalStateManager;
+import ingenias.jade.graphics.MainInteractionManager;
+import ingenias.jade.mental.*;
+import ingenias.testing.MSMRepository;
+import ingenias.testing.TestUtils;
+import ingenias.testing.*;
+import ingenias.jade.IAFProperties;
+import ingenias.testing.BasicMASTest;
+
+public class @@@v@@@test@@@/v@@@ extends BasicMASTest{
+
+
+@Test
+  public void testDemo(){			
+  			// Involved agent local ids for this test are:
+  			@@@repeat id="deploynode"@@@@@@repeat id="agents"@@@  			
+        	// -@@@v@@@agentid@@@/v@@@
+        	@@@/repeat@@@@@@/repeat@@@
+  			// write here the agent id whose 
+  			// mental state manager you want to get access to
+			// MentalStateManager msm = MSMRepository.getInstance().get("MY_AGENT_ID"); // provides access to the
+			// For current agents, these are the variables containing their mental states
+			@@@repeat id="deploynode"@@@@@@repeat id="agents"@@@  			
+        	MentalStateManager msm@@@v@@@agentid@@@/v@@@=MSMRepository.getInstance().get("@@@v@@@agentid@@@/v@@@");
+        	@@@/repeat@@@@@@/repeat@@@
+			
+			// Example (replace msm with one of the variables above and MY_TYPE
+			// with a mental entity type of that agent):
+			//
+			// Vector<MentalEntity> frameFactEntitiesBefore = msm
+			// 		.getMentalEntityByType("MY_TYPE"); // Obtains entities of a given type
+			//
+			// assertTrue("There should be two MY_TYPE entities",frameFactEntitiesBefore.size()==2);
+			//
+			// MainInteractionManager.goAutomatic(); // tells the agents to start working
+			// TestUtils.doNothing(1000); // waits for 1 second
+			// Vector<MentalEntity> frameFactEntitiesAfter = msm
+			// 		.getMentalEntityByType("MY_TYPE");
+			//
+			// assertTrue("There should be no any MY_TYPE entities",
+			//   frameFactEntitiesAfter.size() == 0); // checks that all entities of type MY_TYPE
+			//   // do not exist
+  }
+}
+
+ @@@/text@@@
+ @@@/saveto@@@
+
+ @@@/repeat@@@
+
+@@@/program@@@

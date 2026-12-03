@@ -1,0 +1,59 @@
+@@@program xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"@@@
+
+	@@@saveto@@@
+		@@@file overwrite="no"@@@@@@v@@@projectfolder@@@/v@@@/build.gradle@@@/file@@@
+		@@@text@@@// JaCaMo project @@@v@@@projectname@@@/v@@@, generated once by the IDK (AgentSpeak profile).
+//     ./gradlew run      runs the application (@@@v@@@projectname@@@/v@@@.jcm)
+//     ./gradlew build    compiles the artifacts and internal actions
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://raw.githubusercontent.com/jacamo-lang/mvn-repo/master' }
+    maven { url = 'https://repo.gradle.org/gradle/libs-releases' }
+}
+
+dependencies {
+    implementation 'org.jacamo:jacamo:1.3.0'
+}
+
+sourceSets {
+    main {
+        java { srcDirs = ['src/env', 'src/agt', 'src/org', 'src/java'] }
+        resources { srcDirs = ['src/resources'] }
+    }
+}
+
+tasks.register('run', JavaExec) {
+    group = 'JaCaMo'
+    description = 'Runs the JaCaMo application @@@v@@@projectname@@@/v@@@.jcm'
+    dependsOn 'classes'
+    mainClass = 'jacamo.infra.JaCaMoLauncher'
+    args '@@@v@@@projectname@@@/v@@@.jcm'
+    classpath = sourceSets.main.runtimeClasspath
+    standardInput = System.in
+}
+@@@/text@@@
+	@@@/saveto@@@
+
+	@@@saveto@@@
+		@@@file overwrite="no"@@@@@@v@@@projectfolder@@@/v@@@/settings.gradle@@@/file@@@
+		@@@text@@@rootProject.name = '@@@v@@@projectname@@@/v@@@'
+@@@/text@@@
+	@@@/saveto@@@
+
+	@@@saveto@@@
+		@@@file overwrite="no"@@@@@@v@@@projectfolder@@@/v@@@/logging.properties@@@/file@@@
+		@@@text@@@# Where the agents print (.print) and the platform logs: the terminal that runs
+# ./gradlew run. For the JaCaMo console window use instead
+#     handlers = jason.runtime.MASConsoleLogHandler
+handlers = java.util.logging.ConsoleHandler
+.level = INFO
+java.util.logging.ConsoleHandler.level = INFO
+java.util.logging.ConsoleHandler.formatter = jason.runtime.MASConsoleLogFormatter
+@@@/text@@@
+	@@@/saveto@@@
+
+@@@/program@@@

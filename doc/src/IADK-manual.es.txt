@@ -1,0 +1,815 @@
+# Introducción {#intro}
+
+Este documento presenta el IAg Development Kit (IADK), un conjunto de herramientas para el desarrollo de sistemas multiagente (SMA). IADK 1.0 es la evolución del INGENIAS Development Kit (IDK) 2.8: conserva su lenguaje de modelado y sus herramientas, funciona con las versiones actuales de Java (JDK 17 o posterior), se construye con Gradle y añade la generación de código para Jason/JaCaMo, perfiles del editor para cada plataforma de destino y agentes de IA que ayudan al desarrollador dentro del editor.
+
+INGENIAS sigue un enfoque de ingeniería dirigida por modelos: los desarrolladores crean y trabajan con modelos gráficos de sistemas multiagente. Con el IADK, estos modelos se transforman en implementaciones para su despliegue y ejecución. El IADK favorece también el desarrollo ágil, con iteraciones rápidas de especificación, implementación y prueba, y mantiene el modelo y el código sincronizados en los dos sentidos.
+
+El IADK se compone de las siguientes herramientas:
+
+- Un **editor gráfico**. Permite crear y modificar especificaciones de un SMA con conceptos de agentes. El modelo de agentes subyacente es el de la metodología INGENIAS. Los **perfiles** adaptan el editor a la plataforma de destino: Full INGENIAS muestra todos los elementos de la metodología, IAF solo los que usa el INGENIAS Agent Framework, y AgentSpeak los que usa el generador para Jason/JaCaMo.
+- **Módulos**. Trabajan con las especificaciones para generar código y documentación y para verificarlas. El IADK incluye generadores de código para el INGENIAS Agent Framework (Java sobre JADE) y para Jason/JaCaMo (AgentSpeak, CArtAgO y Moise), el generador de documentación HTML y herramientas que sincronizan el modelo con el código (CodeUploader, AppLinker y Code synchronizer). Los desarrolladores pueden ampliar el IADK con sus propios módulos.
+- **Agentes de IA**. Cada usuario puede configurar uno o varios agentes de IA (Claude Code, otros agentes de línea de órdenes como Codex o Gemini, la API de Anthropic o servidores compatibles con OpenAI como Ollama), cada uno en su propia pestaña del editor. Reciben como contexto la especificación abierta y el perfil activo.
+
+La metodología INGENIAS guía a los desarrolladores en el análisis, el diseño y la implementación de un SMA. Aunque el IADK se ha concebido para dar soporte a INGENIAS, también se puede usar con otros procesos de desarrollo.
+
+## Alcance y uso
+
+Este documento presenta el uso del IADK y sirve como manual de usuario. Algunas secciones contienen además información de referencia, en concreto la especificación de los metamodelos que soporta el IADK. Los metamodelos describen en detalle los conceptos en los que se basa el IADK, y quien quiera crear módulos nuevos debe conocerlos bien.
+
+El IADK incluye dos guías de desarrollo y una guía del ejemplo común a los perfiles, que se distribuyen en la carpeta doc de la instalación junto con este manual (en inglés y, con el sufijo -es, en español):
+
+- *INGENIAS Agent Framework: guía de desarrollo* (IAFDevelopmentGuide-es.pdf), para desarrollar agentes JADE con el perfil IAF.
+- *Perfil AgentSpeak (Jason/JaCaMo): guía de desarrollo* (AgentSpeakDevelopmentGuide-es.pdf), para desarrollar aplicaciones JaCaMo con el perfil AgentSpeak.
+- *Un modelo, dos plataformas* (CommonExampleGuide-es.pdf): un aparcamiento modelado con una sola especificación que se genera para el IAF y para JaCaMo (workspace/carpark). Explica qué código genera cada modelo en cada plataforma y cómo condiciona el modelo cada lenguaje.
+
+El manual original del IDK se cita así:
+
+!note [Gómez-Sanz y Pavón, 2004] Gómez-Sanz, Jorge y Pavón, Juan (2004). INGENIAS Development Kit (IDK) Manual. Facultad de Informática, Universidad Complutense de Madrid. Disponible en http://ingenias.sourceforge.net
+
+## Créditos
+
+A los miembros del grupo de investigación Grasia!, en especial a los autores del informe técnico original (Jorge J. Gómez Sanz, Juan Pavón e Iván García Magariño). También a las demás personas que colaboraron en el desarrollo del IDK (Rubén Fuentes) y a quienes participaron como probadores (Guillermo Jiménez, Juan Antonio Recio, Carlos Celorrio, Alberto Fernández y muchos otros). Y a los colaboradores de otras instituciones que probaron el IDK y aportaron módulos, especialmente de la Universidad de Murcia (Juan A. Botía) y de la Universidade de Vigo (Juan Carlos González Moreno), donde se ha desarrollado la actualización IADK 1.0.
+
+El trabajo original se desarrolló en el proyecto INGENIAS (TIC2002-04516-C03), financiado por la Comisión Interministerial de Ciencia y Tecnología.
+
+## Novedades de IADK 1.0 {#new}
+
+!table 4.2 12.4
+| Área | Cambios respecto al IDK 2.8 |
+| Plataforma | JDK 17 o posterior (probado con 17, 21, 23 y 25). Gradle sustituye a Ant para construir el IADK y los proyectos generados (se incluye el wrapper de Gradle; los proyectos antiguos con Ant se siguen ejecutando con Ant). |
+| Instalación | Un zip por perfil (AgentSpeak, IAF) o con todos los perfiles, listo para usar: sin instalador ni plugin de Eclipse. El editor se arranca con IADK.bat (Windows), IADK.command (macOS) o scripts/run-editor. |
+| Editor | Aspecto nuevo (FlatLaf, con los colores del logotipo; -Didk.theme=classic mantiene el anterior), menú Profiles, campo Search entities, pestaña Search, una sola fila de pestañas de diagramas. |
+| Perfiles | Full INGENIAS, IAF y AgentSpeak: cada perfil muestra los elementos, relaciones, atributos y módulos que usa su plataforma ({sec:profiles}). |
+| Generación de código | Generador IAF (JADE) actualizado; nuevo generador para Jason/JaCaMo (agentes AgentSpeak, artefactos CArtAgO en Java o Python, organizaciones Moise, .jcm). |
+| Ida y vuelta | Code synchronizer, CodeUploader y AppLinker para proyectos IAF y AgentSpeak: se muestran los cambios hechos en el código y los seleccionados actualizan el modelo ({sec:sync}). |
+| Agentes de IA | Una pestaña por cada agente de IA que configura cada usuario ({sec:ai}). |
+| Documentación | Este manual, la guía del IAF (actualizada) y la nueva guía de AgentSpeak, en inglés y en español. |
+
+## Cómo leer este documento
+
+El documento tiene tres partes.
+
+La primera va dirigida a casi cualquier usuario y describe el uso básico del IADK para modelar SMA: cómo instalarlo ({sec:start}), cómo usar el editor y sus perfiles ({sec:editor}), los agentes de IA del editor ({sec:ai}) y las copias de seguridad automáticas ({sec:backups}).
+
+La segunda trata de los módulos y describe cómo generar la implementación de un SMA a partir de su especificación. El capítulo {sec:modules} explica qué es un módulo, cómo se usa y cómo crear módulos nuevos para ampliar el IADK, por ejemplo un generador de código propio. El capítulo {sec:ingenias} describe los fundamentos de INGENIAS y, en concreto, su metamodelo, necesario para construir módulos nuevos.
+
+La tercera (capítulo {sec:crisis}) presenta un ejemplo completo de uso del IADK y del proceso de INGENIAS. Se recomienda como guía para desarrollar un SMA con el IADK, desde la especificación hasta la implementación.
+
+Por último, la sección de referencias recoge documentos que complementan la información sobre INGENIAS y el IADK.
+
+# Primeros pasos con el IADK {#start}
+
+Este capítulo describe los requisitos del IADK, su instalación y un ejemplo sencillo de un sistema con dos configuraciones (una con un solo agente y otra con varios). El ejemplo muestra cómo especificar un SMA, cómo generar automáticamente su implementación con el INGENIAS Agent Framework y cómo desplegar los agentes en la plataforma JADE [16]. El ejemplo equivalente para Jason/JaCaMo está en la guía de AgentSpeak.
+
+## Requisitos
+
+El IADK está escrito en Java, así que funciona en cualquier plataforma con Java (Windows, macOS y Linux). Necesita:
+
+- **JDK 17 o posterior** (probado con JDK 17, 21, 23 y 25). Hace falta el JDK completo, no solo el JRE, porque los proyectos generados se compilan. Por ejemplo, Eclipse Temurin: https://adoptium.net. Si hay varios JDK instalados, la variable de entorno JAVA_HOME indica cuál se usa. La orden `java -version` muestra el actual.
+- **Conexión a Internet** la primera vez que se compila un proyecto: Gradle y, en los proyectos AgentSpeak, las bibliotecas de JaCaMo se descargan automáticamente y quedan guardadas para las siguientes veces.
+- Opcionalmente, **Python 3**, para los artefactos CArtAgO y las acciones internas escritos en Python (perfil AgentSpeak).
+- Opcionalmente, los agentes de IA que el usuario quiera usar desde el editor, por ejemplo Claude Code (véase el {sec:ai}).
+
+Apache Ant ya no es necesario: el IADK y los proyectos que genera se construyen con Gradle, cuyo wrapper (gradlew) se incluye. Los proyectos creados con versiones antiguas que solo tienen un build.xml de Ant se pueden seguir ejecutando con Ant.
+
+## Instalación desde una distribución
+
+El IADK se distribuye como un fichero zip con la instalación ya compilada. Hay una distribución por perfil, ambas con el perfil base Full INGENIAS:
+
+- **IADK-1.0-AgentSpeak-<fecha>.zip**: el editor, el perfil AgentSpeak, el generador Jason/JaCaMo con su creador de proyectos y ejemplos, y el generador de documentación HTML.
+- **IADK-1.0-IAF-<fecha>.zip**: el editor, el perfil IAF, el IAF con su generador de código, su creador de proyectos y sus herramientas de sincronización, el generador de documentación HTML y proyectos de ejemplo (crisis y cinema).
+
+Para instalarlo basta con descomprimir el fichero en cualquier carpeta, preferiblemente con una ruta sin espacios ni acentos (por ejemplo C:\\IADK o ~/IADK). La instalación es la carpeta descomprimida: para desinstalarlo, se borra. Para actualizarlo, se descomprime la versión nueva en otra carpeta y se copian a ella los proyectos propios (normalmente de workspace/) y, si se configuraron agentes de IA, la carpeta editor/config/users/. Cada distribución incluye una guía de instalación en español, INSTALAR.txt.
+
+## Instalación desde el código fuente
+
+Una copia de desarrollo del IADK (por ejemplo, un clon de su repositorio) se construye desde su carpeta raíz con el wrapper de Gradle:
+
+```
+./gradlew compile        (gradlew.bat compile en Windows)
+```
+
+La tarea construye el editor (editor/lib/ingeniaseditor.jar), sus módulos (editor/ext), el IAF y el generador AgentSpeak. Otras tareas útiles de la carpeta raíz son:
+
+!table 5 11.6
+| Tarea | Para qué sirve |
+| ./gradlew runide | Arranca el editor. |
+| ./gradlew create -PmainP=<carpeta> | Crea un proyecto IAF vacío (como scripts/create-iaf-project). |
+| ./gradlew test-iaf-all | Genera y compila los ejemplos del IAF: comprueba toda la cadena del IAF. |
+| ./gradlew distAgentSpeak, distIAF, dist | Zip de la instalación de un perfil, o con todos los perfiles (build/distributions). |
+| ./gradlew distribucion | Las distribuciones de cada perfil y la que tiene todos los perfiles, con sus guías de instalación, en la carpeta Distribucion. |
+
+Las distribuciones no incluyen los datos de quien usa la copia: los agentes de IA de cada usuario (editor/config/users, que pueden tener claves de API), la configuración de entornos de desarrollo, la salida de compilación ni las clases compiladas y los logs de los proyectos.
+
+## Estructura de carpetas
+
+!table 3.4 13.2
+| Carpeta | Contenido |
+| editor/ | El editor visual: sus fuentes, bibliotecas (lib), módulos (ext y modules), perfiles (configs) y la configuración de los agentes de IA (config). |
+| iaf/ | El INGENIAS Agent Framework: generador de código JADE, plantillas, biblioteca de ejecución (modiaf.jar) y creador de proyectos (distribuciones IAF). |
+| agentspeak/ | El generador Jason/JaCaMo y sus ejemplos (distribuciones AgentSpeak). |
+| workspace/ | Proyectos de ejemplo y del usuario. |
+| scripts/ | run-editor (arranca el editor) y create-iaf-project (distribuciones IAF). |
+| doc/ | Este manual y las guías de desarrollo. |
+| licenses/ | La licencia GPL del IADK y las licencias de las bibliotecas incluidas. |
+
+Un proyecto IAF tiene las carpetas spec (la especificación), gensrc (código generado desde el modelo, que se reescribe en cada generación), permsrc (código generado una sola vez, que completa el desarrollador), src (otras fuentes), lib (bibliotecas), config y jade, y un build.gradle. Un proyecto JaCaMo tiene las carpetas spec y src (agt, env, org y python) y su fichero .jcm (véase la guía de AgentSpeak).
+
+## Arrancar el editor
+
+!table 2.6 14
+| Plataforma | Cómo se arranca el editor |
+| Windows | Doble clic en IADK.bat (o, en un terminal, scripts\\run-editor.bat). |
+| macOS | Doble clic en IADK.command. La primera vez macOS puede no permitirlo por venir de Internet: botón derecho > Abrir > Abrir, o en un terminal `xattr -dr com.apple.quarantine <carpeta del IADK>`. |
+| Linux | En un terminal: scripts/run-editor |
+
+En una copia de desarrollo también lo arranca ./gradlew runide. Se le puede pasar una especificación como argumento (`scripts/run-editor workspace/crisis/spec/specification.xml`) para abrirla al arrancar. El editor arranca con el perfil Full INGENIAS; el menú Profiles lo cambia ({sec:profiles}). La {fig:main} muestra el editor con la especificación del ejemplo Hello World de las secciones siguientes.
+
+!fig main | idk_main.png | 16 | El editor del IADK con el perfil IAF y la especificación Hello World
+
+## El ejemplo Hello World {#hello}
+
+"Hello World" es el ejemplo típico para presentar una herramienta. Esta sección lo usa para presentar el IADK con el INGENIAS Agent Framework: un sistema multiagente muy sencillo, con un único agente que dice "Hello World" al mundo exterior. En la {sec:several} el ejemplo se amplía a varios agentes. La guía de AgentSpeak desarrolla el mismo ejemplo para Jason/JaCaMo a partir del creador de proyectos JaCaMo.
+
+### Crear un proyecto IAF
+
+Para aprovechar todo el IADK, desde la especificación gráfica de un SMA hasta su implementación, lo primero es crear un proyecto: una carpeta con la estructura que organiza la especificación y los ficheros que producen los generadores de código. Hay dos formas de crearlo:
+
+1. Desde un terminal, en la carpeta del IADK (distribución IAF o copia de desarrollo):
+
+```
+scripts/create-iaf-project workspace/HelloWorld
+            (Windows: scripts\create-iaf-project.bat workspace\HelloWorld)
+```
+
+2. Desde el editor, con Modules > Tools > IAFProjectCreator (perfil IAF), que muestra el asistente de la {fig:iafcreator}: se elige la carpeta del proyecto y la plantilla de su especificación: vacía, *Hello world* (la especificación de esta sección, ya dibujada), un agente con interfaz gráfica o una interacción. El asistente también genera el código del proyecto y abre su especificación.
+
+!fig iafcreator | iaf_creator.png | 12.5 | El asistente de creación de proyectos IAF (Modules > Tools > IAFProjectCreator)
+
+Las dos formas crean las carpetas del proyecto con su especificación en spec/specification.xml (vacía, con el script), preparada para colocar correctamente el código generado, un build.gradle con las tareas para generar, compilar y ejecutar el proyecto, y el wrapper de Gradle. Para seguir esta sección dibujando los diagramas, parte de la especificación vacía; para ver el resultado, elige la plantilla Hello world.
+
+Las propiedades de la especificación definen los parámetros de la generación de código. Abre la especificación nueva y ve al menú Project > Properties ({fig:props}). La propiedad *JADE main project folder* es la carpeta del proyecto; una ruta relativa es relativa a la carpeta editor del IADK (por ejemplo ../workspace/HelloWorld). El creador de proyectos la inicializa, pero si se mueve o se renombra la carpeta hay que cambiarla para que la generación siga funcionando. Las rutas de las demás propiedades son relativas a la carpeta del proyecto: *JADE generated output folder* (gensrc por defecto) es donde el código se regenera cada vez, *JADE generate only once folder* (permsrc) donde se genera pero nunca se sobrescribe, y *Main source folder for the project* (src) donde el programador añade el resto del código. *HTML document folder* es donde se genera la documentación HTML, y *Extension Module Folder* la carpeta de la que el editor carga los módulos (ext).
+
+!fig props | idk_project_properties.png | 16 | Propiedades del proyecto Hello World (Project > Properties). Solo se edita la columna Value
+
+### Abrir la especificación
+
+Para trabajar con la especificación de un proyecto, selecciona File > Load y abre su spec/specification.xml (workspace/HelloWorld/spec/specification.xml en este ejemplo; el creador de proyectos ya la abre). La especificación se puede renombrar (HelloWorld.xml, por ejemplo): los generadores toman la carpeta del proyecto de sus propiedades.
+
+Elige el perfil con el menú Profiles ({fig:profiles}). El perfil IAF muestra solo los elementos, relaciones y módulos del INGENIAS Agent Framework, lo que acorta la paleta de cada diagrama. La especificación no depende del perfil: se puede abrir con cualquiera. Un perfil también puede limitar los valores de un atributo: la performativa (SpeechAct) de un mensaje es uno de los actos comunicativos de FIPA-ACL con los perfiles INGENIAS completo e IAF, y una de las performativas de Jason con el perfil AgentSpeak; un valor puesto con otro perfil se muestra como su equivalente en el activo (inform y tell, request y achieve...).
+
+!fig profiles | idk_profiles.png | 7 | El menú Profiles
+
+### Trabajar con una especificación de SMA
+
+Una especificación de SMA consta de varios diagramas, que se revisan, crean y modifican con el editor del IADK.
+
+El primer diagrama del ejemplo describe el agente que dirá "Hello World". Se crea con la opción *Add AgentModel* del menú contextual del elemento *Project* de la vista del proyecto (el menú contextual aparece al pulsar el botón derecho del ratón sobre él); los demás diagramas se añaden igual (*Add TasksAndGoalsModel*, *Add ComponentDiagram*...). Los diagramas de agente ayudan a especificar los agentes. Los casos de uso deberían definirse antes, pero aquí se omite ese paso por simplicidad.
+
+El diagrama de agente del ejemplo ({fig:helloagent}) describe un agente que persigue un objetivo (saludar al mundo) y tiene un estado mental para representar lo que sabe del mundo. Se dibuja en varios pasos:
+
+1. Inserta en el diagrama un agente llamado HelloWorldAgent. Los agentes son las piezas básicas de un SMA. Un agente se crea con su icono de la paleta, a la izquierda del diagrama, o con la opción *Insert Agent* del menú contextual del diagrama. Con un doble clic sobre el agente se abre su diálogo de edición, donde se cambia su id (su nombre).
+2. Del mismo modo, define un objetivo para el agente, GreetWorld. Los objetivos son el motor de las arquitecturas BDI (creencias, deseos e intenciones): los agentes ejecutan tareas e interactúan entre sí para satisfacer sus objetivos. En este ejemplo, el objetivo de HelloWorldAgent es saludar al mundo.
+3. Crea un estado mental (InitialMentalState) con un frame fact, GreetTriggerer, que representa conocimiento explícito. El IADK especifica los estados mentales de los agentes con piezas de conocimiento llamadas frame facts. Aquí, GreetTriggerer es la información que desencadena el saludo.
+4. Relaciona el agente con su objetivo (GTPursues) y con su estado mental (AHasMS), y el estado mental con el frame fact (AContainsME). Las relaciones se dibujan llevando el cursor al centro del agente y, cuando el cursor cambia a una mano, arrastrándolo hasta el elemento que se quiere asociar. Si hay varias relaciones posibles, el editor pregunta cuál crear.
+
+!fig helloagent | idk_diag_agent.png | 11 | Diagrama de agente del ejemplo Hello World
+
+Toda relación muestra su nombre, «WFUses», en todas las vistas y perfiles. Las relaciones nuevas se dibujan como líneas entre sus entidades con su nombre en medio (vista NOICON). La entrada *views* del menú contextual de una relación la cambia a la vista INGENIAS, que muestra el nombre con los atributos de la relación, o a las vistas UML o LABEL (la vista LABEL añade tras el nombre el Label de la relación). Las líneas siguen la notación UML que indica el nombre de la relación, en todos los perfiles:
+
+!table 3.6 6.6 6.2
+| Relación UML | Relaciones (por su nombre) | Línea |
+| Composición | *Has*, *Contains*, *Decomposes*: AHasMS, AContainsME, OHasMember, OHasGroup, EContainsArtifact, EHasObservableProperty, WFContainsTask, GTDecomposes, WFDecomposes... | Rombo relleno en el todo (el origen). |
+| Agregación | *BelongsTo*: ApplicationBelongsTo, EResourceBelongsTo, GroupBelongsToOrganization; GTSatisfies de una Mission | Rombo vacío en el todo. |
+| Generalización (herencia) | *Inherits*, *Inheritance*, Generalizes: AInherits, GTInherits, ARoleInheritance | Triángulo hueco en el padre (el destino). |
+| Realización | *Realizes*, *Satisfies*, *Pursue(s)*: UMLRealizes, GTSatisfies, GTPursues, IPursues, WFPursue | Línea discontinua, triángulo hueco en lo que se realiza. |
+| Uso | *Uses*, *Consumes*, *Accesses*: WFUses, CDUsesCode, WFConsumes, IAccesses, AUMLUseProtocol | Línea discontinua, flecha abierta en lo que se usa. |
+| Dependencia | *Depends*, *Dependency*, InstanceOf, Extends, Includes, Contribute: GTDepends, ORoleDependency, AInstanceOf... | Línea discontinua, flecha abierta en aquello de lo que depende. |
+| Asociación | Las demás: WFResponsable, WFPlays, GTCreates, EPerceives... | Línea con flecha abierta en el destino. |
+
+Definido el agente, el siguiente paso es especificar las tareas que puede ejecutar ({fig:hellotask}, un diagrama de tareas y objetivos). Una tarea se caracteriza por el objetivo que pretende satisfacer y por sus entradas y salidas. Se ejecuta si el agente persigue el objetivo que la tarea satisface y si sus entradas están en el estado mental del agente. En este caso, la tarea HelloWorldTask satisface (GTSatisfies) el objetivo GreetWorld, consume (WFConsumes) el frame fact GreetTriggerer, y el agente es responsable de ella (WFResponsable).
+
+!fig hellotask | idk_diag_task.png | 10 | Definición de la tarea del ejemplo Hello World
+
+La tarea se asocia a código Java mediante un componente de código, en el que se escribe el código fuente ({fig:hellocode}, un diagrama de componentes, y {fig:hellocodedlg}). El atributo Language del componente indica en qué lenguaje está escrito su código (Java, Python, AgentSpeak u Other): el IAF solo incluye código Java en las clases que genera.
+
+!fig hellocode | idk_diag_code.png | 15 | El componente de código de la tarea (diagrama de componentes)
+
+!fig hellocodedlg | idk_edit_code.png | 9 | Diálogo de edición del componente de código, con su Language y su Code
+
+Este ejemplo es una de las posibilidades más sencillas del IADK; otros SMA necesitan más diagramas. Los diagramas de casos de uso permiten definir casos de uso y relacionarlos con objetivos y roles. Los diagramas de interacción son la piedra angular de la mayoría de los SMA desarrollados con el IADK: definen la actividad social entre agentes, que hace posibles comportamientos emergentes como la cooperación y la toma de decisiones colectiva. Los diagramas de organización dan una estructura social que permite organizar el SMA con un alto nivel de abstracción. Por último, los diagramas de despliegue indican cuántos agentes de cada tipo se inician, su estado mental al comienzo de la ejecución y las pruebas del sistema.
+
+### Generación de código
+
+INGENIAS promueve un enfoque dirigido por modelos: el código se genera a partir de la especificación. El código del ejemplo se genera con Modules > Code Generator > Ingenias Agent Framework generator > Generate ({fig:codegen}). La actividad de la generación aparece en la pestaña Logs: los mensajes "writing to ..." indican los ficheros escritos. La generación ha terminado bien si no aparece ningún error (en rojo). Los errores y avisos enlazan con el elemento de la especificación al que se refieren.
+
+!fig codegen | idk_modules_codegen.png | 10 | Los generadores de código del perfil IAF (Modules > Code Generator)
+
+El código también se puede generar sin el editor, desde la carpeta del proyecto:
+
+```
+cd workspace/HelloWorld
+../../gradlew generate                      (usa spec/specification.xml)
+../../gradlew generate -Pspecfile=<fichero> (cualquier otra especificación)
+```
+
+### Compilar y ejecutar el código
+
+Una vez generado, el código se compila y ejecuta con las tareas Gradle del proyecto, desde su carpeta (los proyectos fuera de workspace usan su propio ./gradlew):
+
+```
+cd workspace/HelloWorld
+../../gradlew compile              compila gensrc, permsrc y src
+../../gradlew runProdStandAlone    arranca JADE y los agentes en un solo proceso
+```
+
+El mensaje "Hello World" aparece cuando arrancan los agentes. Este modo de ejecución se llama "Product Stand Alone". El SMA también se puede ejecutar con el entorno de depuración del IAF, que muestra los agentes en ejecución, sus estados mentales, las interacciones entre agentes, los eventos de las aplicaciones y la ejecución de las tareas. En este caso se usan dos terminales, ambos en la carpeta del proyecto:
+
+```
+../../gradlew runjade     terminal 1: arranca la plataforma JADE, con su interfaz
+../../gradlew run         terminal 2: arranca los agentes y el depurador del IAF
+```
+
+`./gradlew tasks --all` lista todas las tareas de un proyecto. Cada generación de código reescribe build.gradle con las tareas de los despliegues de la especificación ({sec:several}). Los proyectos que solo tienen un build.xml de Ant (creados con versiones antiguas) usan `ant compile`, `ant runjade`, `ant run`... con los mismos nombres.
+
+Cualquier entorno de desarrollo Java que importe proyectos Gradle (IntelliJ IDEA, Eclipse, VS Code, NetBeans) puede abrir la carpeta del proyecto para editar el código. Las carpetas gensrc, permsrc y src son sus carpetas de fuentes.
+
+### Modificar el código generado {#upload}
+
+Las tareas se generan en gensrc/ingenias/jade/components. Cada clase de tarea tiene una región, entre las marcas //#start_node y //#end_node, donde se escribe el código de su componente de código. Los cambios hechos en esa región se pueden subir a la especificación para que la siguiente generación no los pierda:
+
+- Modules > Tools > **CodeUploader** sube el código entre las marcas de cada tarea a su componente de código.
+- Modules > Tools > **Code synchronizer** actualiza además el modelo con el resto del código: los métodos de las aplicaciones, los slots de los hechos y las entradas y salidas de las tareas ({sec:sync}).
+
+Lo que se cambie fuera de las regiones se pierde en la siguiente generación. Por ejemplo, no se puede añadir un método nuevo a la tarea: en su lugar, se crean esos métodos en clases externas (en src) y se usan desde la tarea, con métodos estáticos públicos o con un singleton. Los imports añadidos a la clase de la tarea también se eliminan: usa nombres completamente cualificados.
+
+## Hello World con varios agentes {#several}
+
+Este ejemplo amplía el Hello World para mostrar cómo se configura el despliegue de un SMA en INGENIAS.
+
+Un diagrama de despliegue (Deployment) define las unidades (grupos de agentes de ciertos tipos) que forman el SMA. Este ejemplo considera un SMA de tres agentes Hello World. Para especificarlo, crea un diagrama de despliegue con un DeploymentPackage y un DeploymentUnitByType conectado a él. En el DeploymentUnitByType se indica el tipo de agente y el número de instancias (3), como muestra la {fig:deploy}. El tipo de agente se elige en el diálogo de edición del DeploymentUnitByType ({fig:deployunit}).
+
+!fig deploy | old_idk_fig22.png | 3.5 | Despliegue de tres agentes
+
+!fig deployunit | old_idk_fig23.png | 7.5 | Selección del tipo de agente del DeploymentUnitByType
+
+Genera el código de nuevo. El build.gradle del proyecto recibe tareas nuevas para el despliegue: un DeploymentPackage llamado ThreeAgentsDeployment produce las tareas runThreeAgentsDeployment, runThreeAgentsDeploymentProdStandAlone, runjadeThreeAgentsDeployment, runfederatedjadeThreeAgentsDeployment y debugThreeAgentsDeployment:
+
+```
+../../gradlew runThreeAgentsDeploymentProdStandAlone
+```
+
+# El editor gráfico {#editor}
+
+El propósito principal del editor gráfico ({fig:main}) es crear y modificar especificaciones de sistemas multiagente. Una especificación es un conjunto de diagramas que representan las distintas vistas del SMA. Los diagramas forman un proyecto y se organizan en paquetes.
+
+El editor guarda las especificaciones en XML, de modo que otras herramientas puedan analizarlas y producir otros resultados. Además, da acceso en tiempo de ejecución a los complementos instalados, llamados módulos ({sec:modules}), y carga módulos nuevos mientras se ejecuta.
+
+## Partes del editor y operaciones
+
+La {fig:parts} muestra las partes del editor. Cada una se describe en las secciones siguientes.
+
+!fig parts | idk_parts.png | 16 | Partes del editor
+
+### Vista del proyecto
+
+La vista del proyecto (PROJECT) presenta, en forma de árbol, los diagramas del proyecto. Los diagramas se representan con iconos de su tipo y son las hojas del árbol. Se pueden agrupar en paquetes, representados como carpetas. Las acciones habituales en la vista del proyecto son:
+
+- **Arrastrar y soltar.** Un diagrama se puede arrastrar a un paquete, y un paquete a otro paquete.
+- **Cambiar el orden de los hermanos.** Selecciona un nodo y usa las teclas Q y Z.
+- **Abrir un diagrama.** Doble clic sobre el diagrama.
+- **Crear un paquete.** Selecciona un paquete, pulsa el botón derecho y elige *Add package*. Después escribe un nombre.
+- **Crear un diagrama.** Selecciona un paquete, pulsa el botón derecho y elige el tipo de diagrama (*Add AgentModel*, *Add TasksAndGoalsModel*...). Después escribe un nombre.
+- **Eliminar.** Selecciona el diagrama o el paquete, pulsa el botón derecho y elige *Remove package/diagram*. Las entidades del diagrama no se borran, pero sí las relaciones del diagrama.
+- **Renombrar.** Selecciona el diagrama, pulsa el botón derecho, elige *Rename* y escribe el nombre nuevo.
+- **Modificar las propiedades de un diagrama.** Algunos diagramas tienen propiedades, accesibles desde su menú contextual.
+
+### Vista de entidades
+
+La vista de entidades (ENTITIES) contiene un árbol con los tipos de entidades de la especificación y sus instancias (las entidades de la especificación, que pueden aparecer en varios diagramas). Los tipos se representan con carpetas, y solo se muestran las carpetas de los tipos que tienen entidades. Con el perfil AgentSpeak el árbol sigue la organización: sus primeros nodos son las organizaciones, con sus roles, grupos, miembros y esquemas.
+
+Con el botón derecho sobre una entidad se pueden hacer estas operaciones:
+
+- **Add to current graph.** Añade la entidad al diagrama actual, si el diagrama admite ese tipo de entidad. Una entidad puede aparecer en varios diagramas.
+- **Edit.** Muestra el diálogo de edición de la entidad.
+- **Remove.** Elimina la entidad de todos los diagramas y pone a null los atributos de otras entidades que apuntan a ella.
+- **Search occurrences.** Lista, en la pestaña Search, los diagramas que contienen la entidad; al pulsar un enlace se abre el diagrama y se selecciona la entidad.
+
+El menú contextual de una carpeta tiene la opción **Expand**, que despliega todas sus subcarpetas.
+
+El campo *Search entities*, al pie de la vista, localiza entidades en el árbol: escribe el nombre de la entidad y pulsa Intro; pulsando Intro de nuevo se encuentra la siguiente aparición.
+
+### Editor de diagramas
+
+El editor de diagramas tiene tres partes:
+
+- La **barra de herramientas**, con la disposición de las relaciones (automática o manual), ajustar a la ventana, deshacer y rehacer, copiar, pegar y borrar, y los botones de zoom (con información emergente). Deshacer y rehacer se limitan a los cambios de posición de las entidades.
+- La **paleta** del diagrama actual, a su izquierda, con un botón por cada tipo de entidad que admiten el diagrama y el perfil activo. Al pasar el ratón por un botón se ve su nombre; al pulsarlo se inserta una entidad nueva de ese tipo.
+- Las **pestañas de diagramas**, una por cada diagrama abierto, en una sola fila que se desplaza; la flecha del final lista las ocultas.
+
+Los diagramas se manejan así:
+
+- **Abrir un diagrama.** Doble clic sobre él en la vista del proyecto. Aparece una pestaña nueva y el diagrama pasa a ser el actual.
+- **Cerrar un diagrama.** Clic en la cruz de su pestaña.
+- **Elegir el diagrama actual.** Clic en su pestaña.
+- **Mostrar el diagrama en la vista del proyecto.** Botón derecho sobre el fondo del diagrama y opción de mostrar su posición en la vista del proyecto.
+
+Las acciones habituales con el diagrama actual son:
+
+- **Insertar una entidad.** El menú contextual del diagrama tiene una entrada *Insert* por cada entidad que admiten el diagrama y el perfil. Equivale a pulsar un botón de la paleta.
+- **Relacionar entidades.** Pon el ratón en el centro de una entidad, arrástralo hasta la otra entidad y suéltalo cuando se resalte el destino. Si hay más de una relación posible, el editor muestra las válidas (con el perfil activo, solo las que usa) y, si hay varias asignaciones posibles de los extremos, pregunta cuál usar. También se pueden seleccionar varias entidades y usar la opción *Connect* del menú contextual.
+- **Añadir una entidad a una relación existente.** Algunas relaciones admiten más de dos entidades (n-arias). Arrastra desde la relación hasta la entidad nueva y elige el papel que desempeña.
+- **Editar una entidad o relación.** Doble clic sobre ella. El diálogo de edición ({fig:editagent}) muestra sus atributos: campos de texto, listas de valores fijos, referencias a diagramas y listas de otras entidades. En una lista de entidades, el menú contextual añade una entidad existente, crea una nueva, abre o elimina la seleccionada. Con los perfiles IAF y AgentSpeak los diálogos solo muestran los atributos que usan sus generadores; los valores de los demás se conservan y el perfil Full INGENIAS los muestra.
+- **Cambiar la vista de una entidad o relación.** La entrada *views* de su menú contextual ofrece la vista INGENIAS (iconos), la vista UML (cajas) y, para las relaciones, las vistas NOICON y LABEL.
+
+!fig editagent | idk_edit_agent.png | 10 | Diálogo de edición de un agente
+
+### Logs, Module Output, Search y agentes de IA
+
+Las pestañas del pie del editor muestran los mensajes del editor y de los módulos (Logs, con enlaces a los elementos de la especificación a los que se refiere un error o aviso), la salida de los módulos (Module Output), los resultados de las búsquedas (Search) y una pestaña por cada agente de IA del usuario ({sec:ai}). Las pestañas Logs y Module Output se vacían con la opción *Clear* de su menú contextual.
+
+### Menú principal
+
+El menú principal da acceso a:
+
+- **File.** New, Load, Import file (une otra especificación con la actual, útil para reutilizar trabajo previo), Save, Save as y Exit, y la lista de ficheros usados recientemente.
+- **Edit.** Deshacer, rehacer, copiar, pegar, borrar, seleccionar todo, *Copy diagram to clipboard* y *Copy diagram as a file*, que guarda una imagen del diagrama actual en PNG, SVG o EPS (EPS y SVG conservan la calidad del diagrama en documentos).
+- **Project.** Abre las propiedades del proyecto ({fig:props}): una tabla con el nombre, el valor y la descripción de cada propiedad, agrupadas por módulo. Solo se puede editar la columna Value.
+- **Modules.** Los módulos instalados en el editor, en dos submenús: *Tools* (módulos que analizan o actualizan la especificación) y *Code Generator* (módulos que generan código). El menú sigue al perfil activo ({fig:tools}).
+- **Profiles.** Los perfiles del editor ({sec:profiles}).
+- **Preferences.** *Agentes de IA...* ({sec:ai}); redimensionar todas las entidades del diagrama actual, o de todos, para que se vea toda su información; *Eliminate overlap* (tecla F3), que separa un poco cada vez las entidades solapadas; *Modelling language*, para crear las entidades nuevas con la notación INGENIAS o UML o cambiarlas todas; y *Edit Properties Mode*, para editar las propiedades en una ventana emergente o en el panel de mensajes ({fig:prefs}).
+- **Help.** *Tool manual* abre los manuales PDF de la carpeta doc (este manual y las guías de los perfiles instalados) con el visor de PDF del sistema; *About* y *Force GC*.
+
+!fig tools | idk_modules_tools.png | 10 | Las herramientas del perfil IAF (Modules > Tools)
+
+!fig prefs | idk_preferences.png | 10 | El menú Preferences
+
+## Perfiles {#profiles}
+
+Un perfil adapta el editor a una plataforma de destino. Decide qué entidades y relaciones ofrece cada diagrama (paleta, entradas *Insert* del menú contextual y relaciones que se ofrecen al relacionar entidades), qué atributos muestran los diálogos de edición y qué módulos lista el menú Modules. La especificación no cambia con el perfil: se conservan los valores de los atributos que un perfil oculta, y una especificación se puede abrir con cualquier perfil.
+
+!table 3 13.6
+| Perfil | Qué muestra |
+| Full INGENIAS | Todos los elementos de la metodología INGENIAS y todos los módulos. Es el perfil con el que arranca el editor. |
+| IAF | Los elementos que usa el INGENIAS Agent Framework (agentes JADE): agentes, roles, tareas y objetivos, hechos y eventos, interacciones y protocolos, aplicaciones, despliegues y pruebas. Sus módulos son el generador IAF, el creador de proyectos IAF, CodeUploader, AppLinker y Code synchronizer. |
+| AgentSpeak | Los elementos que usa el generador Jason/JaCaMo: agentes, planes, objetivos y creencias, workspaces y artefactos CArtAgO, organizaciones Moise, grupos, roles, esquemas, misiones y normas, mensajes y despliegues. Sus módulos son el generador AgentSpeak, el creador de proyectos JaCaMo y las versiones AgentSpeak de CodeUploader, AppLinker y Code synchronizer. |
+
+Los perfiles se definen en la carpeta editor/configs (agentspeakFilter.xml e iafFilter.xml), que listan las entidades y relaciones de cada diagrama, las conexiones que admite cada relación y los atributos ocultos. La distribución de un perfil solo incluye ese perfil y el perfil base, Full INGENIAS.
+
+## Mantener sincronizados el modelo y el código {#sync}
+
+El desarrollador completa el código generado desde una especificación, y puede cambiarlo de formas que también cambian el modelo: métodos nuevos de una aplicación, slots nuevos de un hecho, reglas nuevas de un agente... Tres módulos actualizan el modelo a partir del código. Primero muestran las diferencias y solo se aplican las que se dejan seleccionadas; después hay que guardar la especificación.
+
+!table 3.4 13.2
+| Módulo | Qué actualiza |
+| CodeUploader | El código de los componentes de código, a partir de las regiones entre //#start_node y //#end_node del código generado (clases de tareas en los proyectos IAF, reglas de los .asl en los proyectos JaCaMo). |
+| AppLinker | Las aplicaciones a partir de su código: los métodos públicos de las aplicaciones IAF, las operaciones y propiedades observables de los artefactos CArtAgO y las acciones internas (Java o Python). También crea las que solo existen en el código. |
+| Code synchronizer | Ambas cosas y, en los proyectos IAF, los slots de los hechos y las entradas y salidas de las tareas. Lo que está en el modelo pero no en el código se avisa, y solo se elimina si la propiedad removeMissing del módulo vale yes. |
+
+En el perfil AgentSpeak los tres módulos se llaman *CodeUploader (AgentSpeak)*, *AppLinker (AgentSpeak)* y *Code synchronizer (AgentSpeak)*. El Code synchronizer también se ejecuta desde la línea de órdenes, en la carpeta editor:
+
+```
+java -cp "ext/modcodesync.jar:lib/ingeniaseditor.jar:lib/*" \
+     ingenias.module.codesync.CodeSynchronizer <spec.xml> [--save]
+```
+
+En Windows, el classpath se separa con ; en lugar de :, y la orden se escribe en una sola línea.
+
+## Consejos para trabajar con el editor
+
+En general el editor es fácil de usar, pero conviene seguir estas recomendaciones:
+
+1. **No hace falta crear una entidad nueva cada vez.** Una entidad se reutiliza en otro diagrama copiándola (Ctrl+C en un diagrama y Ctrl+V en el otro) o con *Add to current graph* en la vista de entidades. Los dos diagramas muestran la misma entidad, y la vista de entidades solo tiene una instancia.
+2. **Piensa con antelación qué diagramas harán falta y crea paquetes para ellos.** Los paquetes son muy útiles para organizar los diagramas de sistemas complejos. Por ejemplo, si varios diagramas describen cómo un agente ejecuta una tarea A, crea un paquete con su nombre.
+3. **Usa nombres significativos.** Ayudan a seguir los diagramas y hacen la documentación más legible. Rellena también los campos de descripción de las entidades y los diagramas: los usan la documentación HTML y los agentes de IA.
+4. **Si no encuentras una entidad**, usa el campo *Search entities* y la opción *Search occurrences* de la vista de entidades.
+5. **No te asustes si hay muchos diagramas.** Es lo habitual en cualquier desarrollo. Los paquetes también se pueden crear después y mover a ellos los diagramas arrastrándolos.
+6. **Imágenes de los diagramas.** *Copy diagram to clipboard* copia el diagrama actual para pegarlo en un documento; *Copy diagram as a file* lo guarda en PNG, SVG o EPS, que dan la mejor calidad en documentos.
+7. **Usa el perfil de la plataforma de destino.** La paleta y los diálogos son más cortos, y el editor solo ofrece las relaciones que entiende el generador.
+
+!include ai-agents.txt
+
+# Copias de seguridad automáticas {#backups}
+
+El IADK hace copias de seguridad periódicas, de modo que, si el editor se cierra inesperadamente, se puede recuperar el trabajo hecho. Cada 5 minutos, si la especificación ha cambiado, el editor guarda una copia en la carpeta .idk de la carpeta por defecto de sus diálogos de ficheros (la carpeta personal del usuario; Documentos en Windows), como idkbackupX.xml, siendo X un número entre 0 y 9. Hay 10 copias, así que se conservan los últimos 50 minutos de trabajo. Para recuperarlo:
+
+1. No abras todavía el editor: se sobrescribirían las copias.
+2. Ve a la carpeta .idk y revisa los ficheros idkbackup0.xml ... idkbackup9.xml.
+3. Copia el que tenga la fecha de modificación más reciente (o todos) a otra carpeta.
+4. Abre el editor y carga el fichero copiado para comprobar que es el que buscas.
+5. Guárdalo con otro nombre para seguir trabajando.
+
+No abras nunca directamente con el editor un fichero de la carpeta .idk: las copias automáticas podrían escribir en él mientras se edita. Cópialo antes.
+
+# Módulos {#modules}
+
+Los módulos ({fig:modulesrel}) son programas que procesan especificaciones y producen un resultado, que puede ser:
+
+- **Código fuente.** Hay una infraestructura que facilita la generación de código, basada en plantillas definidas con XML. Las plantillas se rellenan con información extraída de los diagramas.
+- **Informes.** Los diagramas también se pueden analizar para comprobar, por ejemplo, si cumplen ciertas propiedades o una semántica definida por el desarrollador, o para obtener estadísticas de uso de los elementos.
+- **Modificaciones de los diagramas.** Un módulo puede insertar y modificar entidades en los diagramas, o insertar y borrar diagramas. Así funcionan los creadores de proyectos y las herramientas de sincronización del IADK.
+
+!fig modulesrel | old_idk_fig52.png | 12 | Relación entre el IDK, los modelos y los componentes
+
+## Uso de los módulos
+
+El IADK trae los módulos siguientes. Los módulos nuevos se integran dejando su fichero jar en la carpeta de extensiones (editor/ext por defecto; es la propiedad *Extension Module Folder* del proyecto), y el editor los detecta automáticamente, incluso mientras se ejecuta. Si un módulo tiene el mismo nombre que uno existente, la versión nueva sustituye a la antigua.
+
+!table 4.6 3 9
+| Módulo (menú) | Perfiles | Para qué sirve |
+| Ingenias Agent Framework generator (Code Generator) | Full INGENIAS, IAF | Código Java de los agentes para JADE (guía del IAF). |
+| Jason/JaCaMo AgentSpeak generator (Code Generator) | Full INGENIAS, AgentSpeak | Proyecto JaCaMo: agentes .asl, artefactos CArtAgO, organizaciones Moise, .jcm (guía de AgentSpeak). |
+| HTML Document generator (Code Generator) | Todos | Documentación HTML de la especificación, con las imágenes de sus diagramas. |
+| IAFProjectCreator (Tools) | Full INGENIAS, IAF | Crea un proyecto IAF. |
+| JaCaMo project creator (Tools) | Full INGENIAS, AgentSpeak | Crea un proyecto JaCaMo a partir de un ejemplo o vacío. |
+| CodeUploader, AppLinker, Code synchronizer (Tools) | IAF; versiones AgentSpeak | Actualizan el modelo a partir del código ({sec:sync}). |
+| Example stats report (Tools) | Todos | Módulo de ejemplo: estadísticas de la especificación. |
+
+Los módulos se invocan desde el menú principal, Modules > Tools o Modules > Code Generator. Los generadores de código tienen la opción *Generate* y, algunos, otras acciones. Sus mensajes van a la pestaña Logs y su salida a la pestaña Module Output. Las propiedades de un módulo (carpetas, opciones) están en Project > Properties, agrupadas por módulo, y se guardan con la especificación.
+
+## Desarrollo de módulos nuevos
+
+Los módulos se construyen sobre un framework que facilita recorrer especificaciones, extraer información de ellas y volcarla en plantillas. Desarrollar un módulo supone varios pasos:
+
+1. **Hacer un prototipo de la aplicación.** El desarrollador se centra en una o varias características, a ser posible fáciles de implementar, expresadas con diagramas INGENIAS. El resultado es un prototipo que realiza una parte de la especificación: el código que se espera generar para esa parte.
+2. **Marcar el código del prototipo.** Partes del prototipo deben corresponderse con partes de la especificación. El desarrollador identifica esas correspondencias y marca el código con etiquetas. Las piezas de código marcadas son las plantillas.
+3. **Crear o modificar el módulo.** El módulo recorre la especificación y obtiene la información que necesitan las plantillas. El resultado son una o varias clases Java que extienden BasicToolImp o BasicCodeGeneratorImp.
+4. **Desplegar el módulo.** Las clases y las plantillas se empaquetan en un jar en la carpeta de extensiones, donde el editor lo carga.
+5. **Probar el módulo.** Ejecutándolo sobre especificaciones, el desarrollador comprueba que los diagramas se recorren bien y que las plantillas se rellenan como deben. Como las plantillas piden información concreta, puede resultar que la especificación no fuera correcta.
+6. **Depurar.** Si algo falla, se depura el prototipo y se vuelve al paso 2 (código nuevo sin marcar), al 3 (un fallo del módulo y del recorrido de los datos) o al 4 (un fallo del prototipo que se resuelve sin volver a marcar el código).
+7. **Refinar y ampliar.** El módulo traduce un conjunto reducido de la especificación. El siguiente paso es ampliarlo para cubrir otras partes, volviendo al paso 1.
+
+Los módulos producen código con plantillas. Por ejemplo, la plantilla siguiente genera un conjunto de reglas JESS (Friedman-Hill, 2002). Las reglas necesitan un nombre, una condición y una acción, que se extraen de la especificación. La misma plantilla produce dos reglas distintas:
+
+```
+Plantilla                        Datos                         Código generado
+<repeat id="rules">              repeat id="rules"             (defrule R1
+(defrule <v>name</v>               var name="R1"                 A => (assert B)
+  <v>cond</v> => <v>action</v>     var cond="A"                )
+)                                  var action="(assert B)"     (defrule R2
+</repeat>                        repeat id="rules"               B => (printout t done)
+                                   var name="R2"               )
+                                   var cond="B"
+                                   var action="(printout t done)"
+```
+
+Este enfoque supone que hay partes de la especificación muy parecidas entre sí, y partes del código muy parecidas entre sí. Lo uno puede ser consecuencia de lo otro: el código debe satisfacer una especificación, y si hay partes de la especificación que se repiten, también se repetirán partes del código.
+
+Un módulo puede ser de dos tipos: un generador de código o un procesador de especificaciones. Un procesador de especificaciones (por ejemplo, una herramienta de verificación) extiende la clase ingenias.editor.extension.BasicToolImp y define sus métodos getName, getDescription, defaultProperties (las propiedades del módulo, que se ven en Project > Properties) y run (lo que hace el módulo). Un generador de código extiende ingenias.editor.extension.BasicCodeGeneratorImp, una subclase de BasicToolImp, añade sus plantillas (addTemplate) y define generate, que recorre la especificación y devuelve los datos que rellenan las plantillas. Ambas clases dan acceso a la especificación (getBrowser) y a las propiedades del proyecto. Un módulo que implementa ingenias.editor.extension.ProfileAware decide con qué perfiles aparece en el menú Modules. El módulo de ejemplo de editor/modules/srcexample (*Example stats report*) es un buen punto de partida.
+
+### Recorrer la especificación
+
+Las especificaciones de SMA son grafos con los elementos y relaciones de la {fig:datamodel}. Esta estructura, una interpretación del modelo GOPRR, hay que conocerla para recorrer las especificaciones desde un módulo. Los tipos de elementos de una especificación son:
+
+- *Project*: representa una especificación de SMA. Cada proyecto consta de varios diagramas.
+- *Graph*: representa un diagrama. Un grafo tiene varias entidades, unidas por relaciones, y puede tener atributos.
+- *Entity*: un elemento de la especificación. Cada entidad tiene varios atributos; algunas pueden referenciar diagramas.
+- *Relationship*: une entidades. Cada relación puede tener dos o más extremos (GraphRole), y cada extremo puede tener atributos.
+- *Attribute*: puede ser una entidad o una referencia a otros grafos.
+
+Una relación es n-aria: puede tener muchos extremos, no solo un origen y un destino. Esto es útil para representar conceptos de agentes, porque hay muchas relaciones de este tipo.
+
+!fig datamodel | old_idk_fig55.png | 9 | Vista lógica de los datos que guarda el IADK
+
+El acceso a esta estructura se hace con un conjunto de interfaces, que muestra la {fig:interfaces}. Estas interfaces aprovechan lo que tienen en común los elementos de la {fig:datamodel}, como que todos tienen propiedades (grafos, relaciones y entidades).
+
+!fig interfaces | old_idk_fig56.png | 13 | Interfaces de acceso a los datos guardados en XML
+
+Un módulo obtiene instancias de Graph, GraphRelationship y GraphEntity a través del browser, un singleton de la clase ingenias.generator.browser.BrowserImp. Dentro del editor, el módulo lo recibe ya inicializado (método getBrowser() de BasicToolImp y BasicCodeGeneratorImp, o BrowserImp.getInstance()):
+
+```
+Browser browser = BrowserImp.getInstance();
+```
+
+Si el módulo se ejecuta fuera del editor, directamente sobre un fichero de especificación, inicializa el browser en su método main:
+
+```
+ingenias.editor.Log.initInstance(new java.io.PrintWriter(System.err));
+Browser browser = ingenias.generator.browser.BrowserImp.initialise(new File(specFile));
+```
+
+Recorrer la especificación consiste en definir un algoritmo de recorrido del grafo que pase por elementos de la especificación y:
+
+1. Compruebe que están todos los elementos necesarios. Un recorrido busca ciertos elementos y, desde ellos, pasa a otros elementos de los diagramas.
+2. Extraiga la información de esos elementos, con los métodos de GraphEntity, Graph y GraphRelationship.
+
+Inicialmente el desarrollador tiene la lista de grafos o la lista de entidades de todos los grafos. Algunas entidades pueden estar en varios diagramas. Un ejemplo sencillo que recorre los diagramas e imprime sus nombres es:
+
+```
+Graph[] gs = browser.getGraphs();
+StringBuilder result = new StringBuilder();
+for (Graph g : gs) {
+    result.append("\n###### Diagram " + g.getName() + " ######\n");
+    for (GraphEntity e : g.getEntities())
+        result.append(e.getType() + " " + e.getID() + "\n");
+}
+System.out.println(result);
+```
+
+Las clases GraphEntityFactory, GraphRelationshipFactory y GraphFactory del mismo paquete crean entidades, relaciones y diagramas, para los módulos que modifican la especificación.
+
+### Marcar el prototipo
+
+El código del prototipo se marca según la DTD siguiente. Esta DTD hace que cualquier fragmento de código fuente sea un documento XML, de modo que las plantillas pueden escribirse en cualquier lenguaje, siempre que el código se pueda marcar.
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<!ELEMENT file (#PCDATA | v)*>
+<!ATTLIST file overwrite (yes|no) #REQUIRED>
+<!ELEMENT program (#PCDATA|repeat|saveto|v)*>
+<!ELEMENT repeat (#PCDATA | saveto | v | repeat)*>
+<!ATTLIST repeat id CDATA #REQUIRED>
+<!ELEMENT saveto (file, text)>
+<!ELEMENT text (#PCDATA | repeat | v | saveto)*>
+<!ELEMENT v (#PCDATA)>
+```
+
+Las etiquetas tienen una semántica concreta:
+
+- **program**. La etiqueta principal del documento.
+- **repeat**. El texto entre etiquetas repeat se duplica una vez por cada estructura repeat de los datos con el mismo id. Cada copia se analiza buscando variables y otras etiquetas.
+- **v**. Una variable. El texto que encierra es su id, y se sustituye por el dato de la variable con ese id.
+- **saveto**. Guarda el texto que contiene en un fichero. El nombre del fichero (file, que puede indicar si se sobrescribe un fichero existente) y el texto (text) van en sus propias etiquetas, y pueden contener otras etiquetas.
+
+Escribir programas como XML no es cómodo, porque los símbolos < y >, muy frecuentes, hay que escribirlos como &lt; y &gt;. Para ahorrar trabajo, las plantillas pueden escribir las etiquetas XML con el símbolo @@@ en lugar de < y >. En lugar de:
+
+```
+<program>
+if (a &lt; b)
+  cout &lt;&lt; "hello"
+</program>
+```
+
+se escribe:
+
+```
+@@@program@@@
+if (a < b)
+  cout << "hello"
+@@@/program@@@
+```
+
+Entonces no se puede usar @@@ con otro fin en el código. Los dos formatos sirven para generar código, invocando métodos específicos en cada caso. La clase ingenias.generator.util.Conversor traduce un formato al otro (-a2t de @@@ a XML, -t2a al revés):
+
+```
+java -cp editor/lib/ingeniaseditor.jar ingenias.generator.util.Conversor -a2t mi_plantilla
+```
+
+### Generar el código
+
+La generación de código toma una plantilla que cumple la DTD anterior y los datos que rellenan sus etiquetas v y repeat. Los datos tienen la estructura de la {fig:sequences}: un objeto Sequences con estructuras Repeat (con un id) y Var (con un id y un dato). Los ids distinguen las distintas etiquetas v y repeat de la plantilla. El resultado sustituye las variables de la plantilla por datos concretos y duplica sus bloques repeat.
+
+!fig sequences | old_idk_fig58.png | 5 | Descripción UML de la estructura de datos
+
+Para una plantilla de un índice HTML con una lista de paquetes, cada uno con sus diagramas, la estructura Java, construida con las clases de ingenias.generator.datatemplate, es así:
+
+```
+Sequences seq = new Sequences();
+Repeat r1 = new Repeat("package");
+Repeat r2 = new Repeat("package");
+seq.addRepeat(r1);
+seq.addRepeat(r2);
+r1.add(new Var("name", "mypackage1"));
+r1.add(new Var("type", "agent diagram"));
+r2.add(new Var("name", "mypackage2"));
+r2.add(new Var("type", "interaction diagram"));
+```
+
+Para lanzar el generador, se pasan al intérprete la plantilla y los datos (el flujo de entrada lee la plantilla; el toString() de las secuencias produce su XML):
+
+```
+ingenias.generator.interpreter.Codegen.applyArroba(seq.toString(), templateStream);
+```
+
+El intérprete analiza la plantilla y produce el código. Si la plantilla tiene etiquetas saveto, guarda los resultados en los ficheros indicados; si no, la salida va a la salida estándar (la pestaña Module Output, en el editor).
+
+### Desplegar un módulo
+
+Un módulo tiene plantillas (si genera código) y clases que extienden BasicToolImp o BasicCodeGeneratorImp. Las plantillas van en una carpeta llamada templates en la raíz de las fuentes del módulo. El despliegue consiste en:
+
+1. Compilar las fuentes del módulo en una carpeta aparte, la carpeta binaria, con editor/lib/ingeniaseditor.jar en el classpath.
+2. Copiar la carpeta templates en la carpeta binaria.
+3. Crear un jar con los binarios y las plantillas.
+4. Mover el jar a la carpeta de extensiones del editor (editor/ext).
+
+Si el editor está en marcha, la pestaña Logs muestra un mensaje que confirma que se ha cargado el módulo nuevo, y el editor sustituye la versión anterior del módulo, si la había.
+
+En el IADK estos pasos son una tarea Gradle. El fichero editor/build.gradle define una tarea por módulo con la función addModule; por ejemplo:
+
+```
+moduleJarTasks << addModule('modexample', 'modules/srcexample',
+                             ['modules/srchtmldoc/templates'])
+```
+
+compila editor/modules/srcexample, añade las plantillas y deja editor/ext/modexample.jar. Un módulo nuevo solo necesita una línea parecida con su nombre, la carpeta de sus fuentes y sus plantillas. Se construye con:
+
+```
+./gradlew :editor:build_modexample      (o ./gradlew :editor:buildModules, todos)
+```
+
+# INGENIAS {#ingenias}
+
+Este capítulo presenta la metodología INGENIAS, que se desarrolló a partir de MESSAGE (Caire et al., 2001). MESSAGE propuso una notación para especificar SMA que amplía UML con conceptos de agentes como agente, organización, rol, objetivos y tareas. También adoptó el Rational Unified Process como proceso de desarrollo y definió actividades de identificación y especificación de los componentes de un SMA en el análisis y, en parte, en el diseño. INGENIAS mejora MESSAGE en varios aspectos:
+
+- **Integración de las vistas de diseño del sistema.** INGENIAS enlaza conceptos de distintos diagramas y permite que varias referencias apunten al mismo objeto.
+- **Integración de resultados de investigación.** Cada metamodelo se ha elaborado teniendo en cuenta resultados de investigación en áreas como la coordinación, el razonamiento y la gestión de flujos de trabajo.
+- **Integración del ciclo de vida del desarrollo.** El acoplamiento entre el Rational Unified Process e INGENIAS es más fuerte, con actividades concretas y su reparto a lo largo del ciclo de vida.
+- **Herramientas de soporte.** La herramienta de MESSAGE se basaba en una herramienta meta-CASE comercial, METAEDIT+. El IADK está programado íntegramente en Java y usa bibliotecas de código abierto, lo que lo hace portable, ampliable y configurable. Además del editor gráfico, ofrece un framework para implementar módulos de verificación y de generación de código.
+- **Aspectos de implementación.** El framework del IADK permite traducir los diagramas de la especificación a cualquier lenguaje y plataforma: Java sobre JADE con el IAF, y Jason/JaCaMo con el generador AgentSpeak. Esto permite un proceso con prototipado rápido, en el que especificaciones e implementaciones se alimentan mutuamente.
+
+## Presentación de INGENIAS
+
+El desarrollo de sistemas multiagente (SMA) plantea problemas nuevos respecto a la ingeniería del software convencional, porque exige integrar conceptos de la inteligencia artificial distribuida como la autonomía, el modelado del estado mental de los agentes, las interacciones y la organización de los agentes, o la definición de los objetivos y tareas asignados a los agentes de un SMA.
+
+El propósito de INGENIAS es definir una metodología para desarrollar SMA que integre resultados de la investigación en tecnología de agentes con un proceso de desarrollo de software bien asentado, el Rational Unified Process (RUP). La metodología se basa en un conjunto de metamodelos que describen los elementos de un SMA desde varios puntos de vista, y que permiten definir un lenguaje de especificación de SMA. La especificación de un SMA se estructura en cinco puntos de vista:
+
+1. la definición, control y gestión del estado mental de cada agente,
+2. las interacciones de los agentes,
+3. la organización del SMA,
+4. el entorno, y
+5. las tareas y objetivos asignados a cada agente.
+
+La integración de este lenguaje de especificación con las prácticas de ingeniería se consigue definiendo un conjunto de actividades que guían el análisis y el diseño, con los resultados que produce cada actividad. El proceso se apoya en herramientas generadas a partir de la especificación de los metamodelos mediante un procesador de metamodelado (el núcleo del IADK). El modelado se facilita con un editor gráfico y herramientas de verificación. Como complemento, hay un proceso genérico de parametrización e instanciación de frameworks de SMA a partir de una especificación concreta. La usabilidad del lenguaje y de sus herramientas, y su integración con las prácticas de ingeniería del software, se han validado con ejemplos de distintos dominios, como la gestión de PC, la bolsa, un asistente de procesador de textos y sistemas de información de filtrado colaborativo.
+
+## Metamodelado
+
+Este documento sigue la definición de metamodelado de la especificación Meta Object Facilities (MOF) (OMG, 2000), según la cual un lenguaje se define en varios niveles. Define cuatro niveles, cada uno de los cuales define la gramática del siguiente ({fig:mof}).
+
+!fig mof | old_idk_fig61.png | 11 | Niveles de metamodelado según (OMG, 2000)
+
+INGENIAS usa este esquema para estructurar la definición de sus diagramas, pero con un metamodelo distinto del de MOF, que es el de UML: INGENIAS usa los conceptos de GOPRR (Lyytinen & Rossi, 1999), más sencillos que los de MOF. La mayoría de los diagramas que INGENIAS necesitaba no usaban casi ninguna primitiva de MOF, sobre todo porque INGENIAS no define un lenguaje orientado a objetos sino un lenguaje de modelado de agentes, y los diagramas entidad-relación bastan para definir sus diagramas. GOPRR significa Graph Object Property Relationship and Role, los elementos con los que se define cualquier diagrama entidad-relación. GOPRR basta también para definir los diagramas UML: METAEDIT+, una herramienta meta-CASE de METACASE, implementa todos los diagramas UML salvo los de secuencia.
+
+!fig goprr | old_idk_fig62.png | 13 | Ejemplo de metamodelo definido con GOPRR
+
+Los metamodelos de INGENIAS se definen en el nivel M2. El IADK implementa metamodelos M2 y se usa para crear especificaciones de modelos M3: los diagramas concretos que define el desarrollador. El nivel M4, con instancias de los modelos M3, queda en manos del desarrollador.
+
+La {fig:goprr} muestra un ejemplo de metamodelo M2, parte del metamodelo de agente. Se representa con diagramas de clases UML y estereotipos: las primitivas de GOPRR aparecen como estereotipos de los elementos del diagrama. Básicamente, el diagrama dice que un agente es una entidad autónoma que persigue objetivos. Los objetivos son entidades mentales que forman parte del estado mental del agente. Un agente desempeña roles y, así, asume responsabilidades. Un agente usa tareas para modificar su estado mental y el entorno; estas tareas se asignan a los agentes directamente o a través de los roles que desempeñan. Los cambios del estado mental los controla el gestor del estado mental, que cuida de su consistencia y ofrece las primitivas para cambiarlo. Los procedimientos de decisión del agente están en el procesador del estado mental.
+
+## Metamodelos de INGENIAS
+
+Los metamodelos de INGENIAS definen cinco puntos de vista de un SMA ({fig:viewpoints}).
+
+!fig viewpoints | old_idk_fig63.png | 9 | Puntos de vista de la especificación de un SMA
+
+INGENIAS usa cinco metamodelos que describen cinco tipos de diagramas del mismo nombre. Las entidades de estos metamodelos no son exclusivas de uno de ellos: una entidad puede aparecer en distintos diagramas.
+
+- **Metamodelo de organización.** Define los diagramas de organización. La organización equivale a la arquitectura del SMA y tiene estructura y funcionalidad. La estructura es similar a la del framework AALAADIN (Ferber & Gutknecht, 1998), del que surgió MADKIT: el desarrollador define la organización según los grupos de agentes previstos. La funcionalidad se determina al definir los objetivos de la organización y los flujos de trabajo esperados. Con el perfil AgentSpeak, los diagramas de organización definen organizaciones Moise (grupos, roles, esquemas, misiones y normas).
+- **Metamodelo de entorno.** Define los diagramas de entorno. El entorno es lo que rodea al SMA y lo que origina la percepción y la acción de los agentes. Una de las primeras tareas del desarrollador es identificar los recursos, las aplicaciones y los agentes. Las aplicaciones envuelven lo que no es un agente ni un recurso, y equivalen a los objetos en INGENIAS. Con el perfil AgentSpeak, las aplicaciones del entorno son artefactos CArtAgO, agrupados en workspaces.
+- **Metamodelo de tareas y objetivos.** Describe cómo cambia el estado mental de los agentes con el tiempo, qué consecuencia tiene ejecutar una tarea sobre el estado mental de un agente, cómo se alcanzan los objetivos y qué ocurre cuando un objetivo no se puede alcanzar. También recoge las dependencias entre sistemas u objetivos de los agentes.
+- **Metamodelo de agente.** Define primitivas para describir un agente: sus capacidades y su estado mental. El estado mental es un agregado de entidades mentales que cumplen ciertas condiciones. El estado mental inicial o intermedio se expresa con entidades mentales como las de AOP (Shoham, 1993) y BDI (Kinny, Georgeff, & Rao, 1997).
+- **Metamodelo de interacción.** Describe dos o más agentes que interactúan. La interacción es un elemento de primera clase cuyo comportamiento se describe con distintos lenguajes, como los diagramas de colaboración UML, los diagramas de interacción GRASIA o los diagramas de protocolo AUML. Una interacción tiene un propósito que los participantes comparten o persiguen en parte, normalmente relacionado con algún objetivo de la organización.
+
+## Preguntas frecuentes sobre INGENIAS
+
+- **¿Por qué elegir INGENIAS y no otras metodologías de ingeniería del software orientada a agentes (como Prometheus, Tropos o PASSI)?** INGENIAS tiene el soporte del IADK, que genera SMA plenamente funcionales para JADE y para Jason/JaCaMo a partir del mismo tipo de modelos. El IAF incluye una plataforma de depuración en la que se ve el estado mental de los agentes, sus interacciones, las tareas ejecutadas, etc. INGENIAS y el IDK ganaron el premio a la mejor demostración académica en AAMAS'08.
+- **¿Cuál es la semántica de los metamodelos?** La semántica de las meta-entidades definidas con GOPRR es bastante simple: no va más allá de lo que significa una relación o una entidad. Respecto a los SMA, se puede decir algo más. El trabajo original de INGENIAS (Gómez-Sanz, 2002) explica en lenguaje natural el significado de cada elemento. Los generadores dan una semántica concreta a cada elemento: las guías del IAF y de AgentSpeak explican cómo se traduce cada uno.
+- **¿Cuándo se usan los diagramas de agente?** Se recomiendan para expresar la configuración inicial de los agentes y sus estados intermedios ({fig:faqms}).
+- **¿Cómo se detalla una interacción?** Se le pueden asociar distintos tipos de especificación ({fig:faqint}).
+- **¿Debo preocuparme por los avisos?** Los avisos de la generación de código informan al diseñador, pero no significan que algo esté mal y no detienen la generación. Léelos, de todos modos: dicen qué no ha podido traducir el generador. Los errores, en cambio, significan que el código generado está incompleto.
+- **¿Por qué la generación de código no escribe nada, o escribe en otro sitio?** Lo más probable es que la carpeta del proyecto se haya movido o renombrado, o que la especificación venga de otro ordenador y sus propiedades apunten a la carpeta antigua. Abre Project > Properties y cambia la carpeta del proyecto (*JADE main project folder* en el IAF; *JaCaMo project folder*, que puede dejarse vacía para usar la carpeta de la especificación, en el generador AgentSpeak). Después guarda la especificación y genera de nuevo el código.
+- **¿Cómo aprendo a usar INGENIAS?** Este documento es un buen primer paso. Las guías de desarrollo del IAF y de AgentSpeak de la carpeta doc explican cada generador, y los agentes de IA del editor pueden responder preguntas sobre la especificación abierta.
+
+!fig faqms | old_idk_fig64.png | 11 | Estado mental necesario para decidir si un agente debe excluirse o no
+
+!fig faqint | old_idk_fig65.png | 11 | Especificación de un protocolo de interacción con distintos mecanismos
+
+# Un ejemplo completo: gestión de crisis {#crisis}
+
+Este capítulo presenta el desarrollo completo de un SMA que resuelve el caso de estudio de la gestión de crisis. En este caso, se ha liberado accidentalmente un material tóxico en una ciudad. Hay demasiados afectados para atenderlos solo con una solución centralizada, y los servicios médicos oficiales no bastan para curar a todos. Hace falta, por tanto, una solución distribuida y la colaboración de las personas sobre el terreno.
+
+La solución se basa en estos hechos. Los ciudadanos con capacidades médicas pueden ayudar a los afectados que estén suficientemente cerca. Se puede avisar rápidamente a los ciudadanos de los lugares contaminados para que los eviten. El sistema central oficial debe estar informado de todos los lugares contaminados. Las comunicaciones deben ser eficientes. En resumen, los tres objetivos del SMA son la coordinación entre ciudadanos, la eficiencia de la red y la información a los servicios centrales. La especificación y el código fuente completos son el proyecto crisis de la carpeta workspace (distribución IAF).
+
+El ejemplo se presenta así: primero, los requisitos del SMA; después, las principales decisiones de diseño; por último, los diagramas de la especificación.
+
+## Requisitos
+
+Los requisitos del caso de estudio se formalizan con casos de uso en el diagrama MainUseCases ({fig:usecases}). El primer caso de uso es CoordinationForHelpingEachOtherUC. Su objetivo es coordinar a las personas sobre el terreno: las que tienen capacidades médicas ofrecen ayuda, y las afectadas por el tóxico la piden. El caso de uso las coordina para que se ayuden entre sí.
+
+!fig usecases | old_idk_fig66.png | 11 | Diagrama MainUseCases
+
+El segundo caso de uso es InformCentralServicesUC. Su objetivo es informar a los servicios centrales de los lugares afectados. Está incluido en CoordinationForHelpingEachOtherUC porque la coordinación entre personas sobre el terreno incluye comunicar los lugares contaminados a los servicios centrales, para que puedan atender las zonas con muchos afectados.
+
+Los dos casos de uso emplean la red para comunicarse, y la red es importante para que la comunicación sea eficiente. Por eso ambos incluyen un participante que gestiona la red: el participante de red es el intermediario de las comunicaciones, y su objetivo es mejorar la eficiencia de la red.
+
+## Solución
+
+El SMA usa agentes coordinadores, agentes de red y un agente de información. Los agentes coordinadores se encargan de la coordinación entre las personas sobre el terreno: cada dispositivo móvil de esas personas aloja un agente coordinador, y cada usuario interactúa con uno. Los agentes de red se encargan de la comunicación correcta entre los demás tipos de agentes. El agente de información organiza los lugares contaminados y los muestra a los servicios centrales oficiales.
+
+### Principales decisiones de diseño
+
+!fig roles | old_idk_fig67.png | 15 | Definición de roles y agentes del SMA
+
+**Roles y objetivos.** Cada tipo de agente ({fig:roles}) se representa con un rol:
+
+- *Rol coordinador.* Lo desempeñan varios agentes. Su objetivo es coordinar a las personas sobre el terreno para que se ayuden y se avisen de los lugares afectados. Cada usuario interactúa con un agente coordinador.
+- *Rol de red.* Lo desempeñan varios agentes. Los agentes de red son los intermediarios de las comunicaciones, lo que aísla en este rol los posibles problemas de comunicación. Su objetivo es mejorar la eficiencia de la red.
+- *Rol de información.* Lo desempeña un solo agente. Su objetivo es informar de los lugares contaminados: tiene un mapa de la ciudad con ellos.
+
+**Estados mentales.** El estado mental de un agente coordinador contiene el estado de su usuario: su posición en la ciudad y uno de los valores need-help, can-help, being-helped y helping, necesarios para la cooperación entre agentes. El estado mental del agente de información contiene un mapa de la ciudad con los lugares afectados. El de los agentes de red solo contiene los hechos necesarios para las comunicaciones.
+
+**Interacciones.** El usuario puede pedir ayuda si está afectado y ofrecerla si puede curar las lesiones del tóxico. Si hay un afectado, el agente coordinador interactúa con un agente de red con la interacción Coordinator-networker. Al recibir un mensaje de infección, el agente de red busca ayuda cerca del lugar afectado entre otros ciudadanos (a través de sus agentes coordinadores), avisa a los demás ciudadanos y comunica el lugar al agente de información. Las dos primeras operaciones se hacen con la interacción Networker-coordinator y la tercera con la interacción Networker-informer.
+
+En todas las comunicaciones el intermediario es un agente de red, de modo que los problemas de la red los resuelven los agentes de red con independencia de otros problemas. Un único mensaje sirve para pedir ayuda y para avisar del lugar afectado: a los receptores que pueden ayudar se les pide que acudan, y los demás avisan a sus usuarios. Así hay menos interacciones y la red es más eficiente.
+
+!fig ncprotocol | old_idk_fig68.png | 15 | Protocolo Networker-coordinator. Un agente de red busca ayuda: pregunta a todos los coordinadores, estos responden si pueden ayudar y el agente de red pide a uno solo que acuda
+
+Varias personas pueden poder atender al mismo afectado, pero solo hace falta una: las demás pueden ser necesarias para otros afectados. Por eso, en el protocolo ({fig:ncprotocol}), el agente de red pregunta primero a todos los coordinadores, todos responden si pueden ayudar o no, y el agente de red pide a un único coordinador que acuda.
+
+**Participantes de las interacciones.** El IAF genera un comportamiento por defecto para las interacciones uno a uno y uno a muchos, pero no siempre es el más adecuado. Cuando un agente coordinador pide ayuda, interactúa con un agente de red, y por defecto se elegiría siempre el primero, que podría colapsarse. Los despliegues crean el mismo número de agentes coordinadores que de agentes de red, y cada coordinador interactúa con su agente de red asociado (o con otro elegido al azar si no puede contactar con él). Cuando un agente de red busca ayuda, inicia una interacción uno a muchos que por defecto incluiría a todos los coordinadores, también al que pide ayuda; el agente de red incluye a todos menos a ese, lo que evita mensajes innecesarios.
+
+**Tareas.** Un grupo de tareas reacciona a los eventos que generan las personas sobre el terreno desde la interfaz de su agente coordinador (need-help, can-help, update-location o none): cada una consume el evento y actualiza el estado del usuario; la tarea need-help lanza además una conversación Coordinator-networker. Otro grupo de tareas pertenece a la interacción Coordinator-networker: la tarea CNNHelpT, que ejecuta el agente de red, recibe la petición de ayuda y lanza dos conversaciones, una para buscar ayuda entre los coordinadores y otra para informar al agente de información. Otras tareas devuelven la respuesta al solicitante, con el nombre del agente coordinador cuyo usuario acude a ayudar. Las tareas de la interacción Networker-coordinator entregan la petición (el frame fact NCHelpFF, con el solicitante y su posición); la tarea NCCHelpT comprueba si su usuario puede curar los efectos del tóxico y está suficientemente cerca, y responde; otra tarea del agente de red gestiona las respuestas y pide a un usuario como mucho que acuda. Por último, algunas tareas transfieren el nuevo lugar afectado al agente de información, que actualiza su mapa de la ciudad, mostrado en una interfaz.
+
+### Implementación y ejecución
+
+El esqueleto de la implementación se genera con el generador del IAF, y se completa con el código de las tareas y aplicaciones, que está en los componentes de código de la especificación. El SMA se ejecuta sobre la plataforma JADE. Para regenerarlo y ejecutarlo, abre workspace/crisis/spec/specification.xml con el perfil IAF, genera el código (Modules > Code Generator > Ingenias Agent Framework generator) y ejecuta, en la carpeta del proyecto:
+
+```
+cd workspace/crisis/iaf
+./gradlew runSimpleProdStandAlone      (o runjadeSimple y runSimple, en dos terminales)
+```
+
+La carpeta del proyecto, workspace/crisis/iaf, solo tiene el código escrito a mano: al generarlo se añade el resto, también las bibliotecas (lib/) y el wrapper de Gradle. La misma especificación genera una versión JaCaMo en workspace/crisis/jacamo (véase el README.txt del ejemplo).
+
+La {fig:crisisrun} muestra un ejemplo de ejecución. Cuatro personas sobre el terreno usan el SMA. Los usuarios de CoordA_1 y CoordA_3 tienen capacidades médicas y pulsan el botón Can Help. El usuario de CoordA_0 está afectado por el tóxico y pulsa Need Help. CoordA_1 puede ayudar a CoordA_0, porque tiene capacidades médicas y está suficientemente cerca. CoordA_0 recibe la respuesta "CoordA_1 is coming to help you", a las demás personas se les avisa con "Alert! Infection in (0,3). Avoid this location", y el mapa de los servicios centrales marca el nuevo lugar afectado.
+
+!fig crisisrun | old_idk_fig69.png | 15 | Ejemplo de ejecución
+
+### Pruebas
+
+El SMA incluye una batería de pruebas modeladas con INGENIAS. GeneralTest inicializa el SMA como en el ejemplo de ejecución: un ciudadano pide ayuda y, de los otros tres, uno está demasiado lejos, otro no tiene capacidades médicas y el tercero está cerca y tiene capacidades médicas. La prueba comprueba que solo se pide acudir a un ciudadano cercano y con capacidades médicas, y comprueba al final el mapa de los servicios centrales. OnlyOneComesTest usa el despliegue SeveralDoctors, en el que varios médicos pueden ayudar al solicitante, y comprueba que se pide acudir a uno y solo uno.
+
+Las pruebas se ejecutan, en workspace/crisis/iaf, con `./gradlew alljunit`, o una a una con las tareas junit del build.gradle del proyecto. Ambas necesitan que el usuario pulse el botón Need Help de cierto agente coordinador para iniciar la cooperación, como indica un mensaje de la consola.
+
+## Diagramas de la especificación
+
+Esta sección muestra las partes más relevantes de la especificación. Los agentes ya se mostraron en la {fig:roles}. Un grupo de tareas percibe los eventos de las personas sobre el terreno y reacciona a ellos: el diagrama StateTasks ({fig:statetasks}).
+
+!fig statetasks | old_idk_fig70.png | 15 | Diagrama StateTasks: tareas que perciben los eventos del usuario. Todas actualizan el estado del agente coordinador y su posición; el evento NeedHelpE lanza además una conversación Coordinator-networker
+
+La interacción CNInt va de un agente coordinador a un agente de red. Se define en el diagrama CNDef ({fig:cndef}), su protocolo en el diagrama CNProtocol ({fig:cnprotocol}) y sus tareas en el diagrama CNTasks ({fig:cntasks}).
+
+!fig cndef | old_idk_fig71.png | 11 | Diagrama CNDef: definición de la interacción Coordinator-networker
+
+!fig cnprotocol | old_idk_fig72.png | 14 | Diagrama CNProtocol: protocolo de la interacción Coordinator-networker. El agente coordinador pide ayuda; el agente de red busca otro agente coordinador que pueda ayudar y responde con el resultado
+
+!fig cntasks | old_idk_fig73.png | 14 | Diagrama CNTasks: tareas de la interacción Coordinator-networker. Cuando el agente de red recibe el mensaje de ayuda, lanza dos conversaciones: una busca ayuda entre los coordinadores y la otra informa a los servicios centrales
+
+La interacción NCInt va de un agente de red a varios agentes coordinadores: busca ayuda y avisa a las personas sobre el terreno. La define el diagrama NCDef ({fig:ncdef}), su protocolo es el diagrama NCProtocol ({fig:ncprotocol}) y sus tareas el diagrama NCTasks ({fig:nctasks}).
+
+!fig ncdef | old_idk_fig74.png | 11 | Diagrama NCDef: definición de la interacción Networker-coordinator
+
+!fig nctasks | old_idk_fig75.png | 14 | Diagrama NCTasks: tareas de la interacción Networker-coordinator. NCCHelpT calcula la distancia al solicitante y comprueba el estado del agente coordinador para responder; NCNRespT continúa la conversación con el solicitante con el frame fact NRespFF; NCCComeT muestra un mensaje al usuario
+
+La interacción NIInt va de un agente de red al agente de información e informa a los servicios centrales de un nuevo lugar afectado: diagrama NIDef ({fig:nidef}), diagrama NIProtocol ({fig:niprotocol}) y diagrama NITasks ({fig:nitasks}).
+
+!fig nidef | old_idk_fig76.png | 8.5 | Diagrama NIDef: definición de la interacción Networker-informer
+
+!fig niprotocol | old_idk_fig77.png | 14 | Diagrama NIProtocol: el agente de red comunica el nuevo lugar contaminado al agente de información
+
+!fig nitasks | old_idk_fig78.png | 7 | Diagrama NITasks: la tarea NIDangerT actualiza el mapa de la ciudad con los lugares afectados
+
+Todas las tareas tienen código en la especificación, y las aplicaciones internas tienen código de inicialización. El diagrama de despliegues ({fig:crisisdeploy}) indica cuántos agentes se crean: el despliegue Simple tiene cuatro agentes coordinadores, cuatro de red y uno de información; el despliegue Serious tiene diez coordinadores, diez de red y uno de información. La {fig:crisistests} muestra los componentes de las pruebas, y la {fig:generaltest} y la {fig:onlyonecomes} sus despliegues, con agentes coordinadores inicializados con distintos valores (definidos como agentes adicionales que desempeñan el rol coordinador, {fig:crisisagents}).
+
+!fig crisisdeploy | old_idk_fig79.png | 14 | Diagrama de despliegue con los despliegues Simple y Serious
+
+!fig crisistests | old_idk_fig80.png | 14 | Componentes de las pruebas GeneralTest y OnlyOneComesTest
+
+!fig generaltest | old_idk_fig81.png | 14 | Despliegue de GeneralTest: cuatro agentes coordinadores, dos de ellos con capacidades médicas, repartidos por el mapa de la ciudad
+
+!fig onlyonecomes | old_idk_fig82.png | 13 | Despliegue de OnlyOneComesTest: tres agentes coordinadores, la mayoría con capacidades médicas, muy cerca unos de otros
+
+!fig crisisagents | old_idk_fig83.png | 7.5 | Agentes coordinadores adicionales definidos para los despliegues de las pruebas
+
+# Referencias
+
+Además de este manual, hay otras publicaciones sobre INGENIAS y el IDK. El comentario de cada referencia indica si puede servir para completar la información. Algunas publicaciones están en francés o en español.
+
+Documentación del IADK:
+
+- [1] *INGENIAS Agent Framework: guía de desarrollo* (doc/IAFDevelopmentGuide-es.pdf; en inglés, doc/IAFDevelopmentGuide.pdf). El IAF genera código para la plataforma JADE y permite animar la especificación para comprobar si se comporta como se espera.
+- [2] *Perfil AgentSpeak (Jason/JaCaMo): guía de desarrollo* (doc/AgentSpeakDevelopmentGuide-es.pdf; en inglés, doc/AgentSpeakDevelopmentGuide.pdf). La generación de aplicaciones Jason/JaCaMo.
+- [3] *Un modelo, dos plataformas* (doc/CommonExampleGuide-es.pdf; en inglés, doc/CommonExampleGuide.pdf). El ejemplo común a los perfiles, workspace/carpark: una especificación generada para el IAF y para JaCaMo.
+- [4] README.txt, INSTALAR.txt y ReleaseNotes.txt de la carpeta del IADK: descripción de los perfiles, generadores y módulos, instalación y cambios de cada versión.
+
+Más documentación sobre INGENIAS:
+
+- [5] J. Pavón, J.L. Pérez de la Cruz (eds.). Agentes Software y Sistemas Multiagente: Conceptos, Arquitecturas y Aplicaciones. Pearson Educación-Prentice Hall. 2005. La sección 5.7 contiene un ejemplo detallado de cómo guiar el diseño de un SMA con INGENIAS, desde los requisitos hasta la implementación.
+- [6] Botía, J.A., Gómez-Sanz, J., Pavón, J. Intelligent Data Analysis for the Verification of Multi-Agent Systems Interactions. En: 7th Int. Conference on Intelligent Data Engineering and Automated Learning (IDEAL 2006). LNAI 4224, Springer-Verlag (2006) 1207-1214.
+- [7] Gómez Sanz, J. Modelado de Sistemas Multi-Agente. Tesis doctoral. Universidad Complutense de Madrid. 2002. Descripción detallada de los metamodelos de INGENIAS y de su proceso, según el Proceso Unificado.
+- [8] Gómez Sanz, J. & Pavón, J. Meta-modelling in Agent Oriented Software Engineering. En: Proc. 8th Ibero-American Conference on AI (Iberamia 2002), LNAI 2527, Springer-Verlag (2002) 606-615. Uno de los primeros artículos sobre metamodelado de SMA, base del metamodelo de INGENIAS.
+- [9] Gómez-Sanz, J. & Pavón, J. Implementing Multi-agent Systems Organizations with INGENIAS. En: Programming Multi-Agent Systems: Third International Workshop, ProMAS 2005, LNCS 3862, Springer-Verlag (2006) 236-251. Cómo modelar organizaciones con INGENIAS y cómo se relaciona el punto de vista de la organización con los demás.
+- [10] Pavón, J. INGENIAS: Développement Dirigé par Modèles des Systèmes Multi-Agents. Dossier d'Habilitation à Diriger des Recherches de l'Université Pierre et Marie Curie (2006) (en francés).
+- [11] Pavón, J. & Gómez-Sanz, J. Agent Oriented Software Engineering with INGENIAS. En: Proc. CEEMAS 2003, LNAI 2691, Springer-Verlag (2003) 394-403. El primer artículo con una visión general de INGENIAS.
+- [12] Pavón, J., Gómez-Sanz, J.J., Fuentes, R. The INGENIAS Methodology and Tools. En: Agent Oriented Methodologies. B. Henderson-Sellers y P. Giorgini (eds.) IDEA Group Publishing (2005) 236-276. Lectura recomendada como introducción a INGENIAS.
+- [13] Pavón, J., Gómez-Sanz, J.J. & Fuentes, R. Model Driven Development of Multi-Agent Systems. En: European Conference on Model Driven Architecture (2006), LNCS 4066, Springer-Verlag (2006) 284-298. Los principios del enfoque de INGENIAS para el desarrollo de SMA dirigido por modelos.
+- [14] Gómez-Sanz, J.J., Fuentes-Fernández, R., Pavón, J., García-Magariño, I. INGENIAS Development Kit: a visual multi-agent system development environment (mejor demostración académica de AAMAS'08). En: AAMAS'08, págs. 1675-1676, 2008.
+- [15] García-Magariño, I., Gómez-Sanz, J.J., Pérez Agüera, J.R. A Multi-Agent Based Implementation of a Delphi Process. En: AAMAS'08, págs. 1543-1546, 2008.
+- [16] García-Magariño, I., Gómez-Sanz, J.J., Fuentes-Fernández, R. INGENIAS Development Assisted with Model Transformation By-Example: A Practical Case. En: PAAMS'09, 2009.
+
+Documentación relacionada:
+
+- [17] JADE. Java Agent DEvelopment Framework. https://jade-project.gitlab.io
+- [18] JaCaMo (Jason, CArtAgO y Moise). https://jacamo-lang.github.io
+- [19] Gradle Build Tool. https://gradle.org
+- [20] Claude Code. https://claude.com/claude-code
+- [21] OMG. Meta Object Facility (MOF) Specification. Version 1.4 (2002) formal/02-04-03.

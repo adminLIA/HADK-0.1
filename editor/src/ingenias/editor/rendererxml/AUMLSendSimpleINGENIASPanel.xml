@@ -1,0 +1,9 @@
+
+
+##panel layout="BorderLayout"  Background="white"#
+##vbox Background="white" constraints="BorderLayout.CENTER"#
+##label id="Label"  /#
+##stereotype text="AUMLSendSimple" HorizontalAlignment="CENTER" /#
+##label id="SpeechAct" /#
+##/vbox#
+##/panel#

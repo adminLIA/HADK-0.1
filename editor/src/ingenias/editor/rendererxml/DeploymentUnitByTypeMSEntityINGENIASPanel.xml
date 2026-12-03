@@ -1,0 +1,8 @@
+
+
+							##panel layout="BorderLayout" Background="white"#
+							##label id="Id" constraints="BorderLayout.NORTH"/#
+							##figure Foreground="blue" icon="images/imtypedepl.png" constraints="BorderLayout.CENTER" HorizontalAlignment="CENTER" /#
+							##/panel#
+						
+		

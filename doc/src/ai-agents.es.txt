@@ -1,0 +1,218 @@
+# Agentes de IA en el editor {#ai}
+
+Cada usuario del IADK puede añadir al editor uno o varios agentes de IA; cada agente tiene su propia pestaña junto a Logs, Module Output y Search ({fig:aitab}). Los agentes reciben como contexto con qué trabaja el usuario (el perfil activo, o uno fijo) y, opcionalmente, la especificación abierta y las carpetas de su proyecto. Pueden ayudar a completar las descripciones del modelo, comprobar su coherencia, escribir o revisar el código generado y el escrito a mano, y explicar conceptos de INGENIAS, el IAF, JADE, Jason, CArtAgO, Moise o JaCaMo.
+
+!only iadk, iaf
+!fig aitab | idk_ai_tab.png | 16 | La pestaña del agente de IA "Claude" en el editor
+!end
+!only agentspeak
+!fig aitab | as_ai_tab.png | 16 | La pestaña del agente de IA "Asistente JaCaMo" en el editor
+!end
+
+## Usar la pestaña de un agente
+
+Escribe una petición en el campo del pie de la pestaña y pulsa Intro o *Enviar*. La respuesta aparece a medida que se genera, y *Detener* la interrumpe. *Limpiar* empieza una conversación nueva y *Configurar...* abre la configuración de los agentes. La línea de estado indica qué programa o servicio usa el agente, y avisa si no lo encuentra o si falta la clave de API.
+
+Si el agente tiene marcada la opción *Enviar como contexto la especificación abierta*, la especificación abierta se envía con la petición (el fichero guardado: guarda la especificación antes de preguntar por cambios recientes), junto con las carpetas de su proyecto (gensrc y permsrc en los proyectos IAF; src/agt, src/env, src/org y src/python en los proyectos JaCaMo). Claude Code solo la vuelve a enviar cuando cambia. Los agentes que pueden leer ficheros, como Claude Code con la herramienta Read, pueden abrir entonces el código del proyecto.
+
+## Los agentes de una instalación
+
+Los agentes de cada usuario se guardan por usuario y por instalación en editor/config/users/<usuario>/agents.json, que solo puede leer su propietario porque puede contener claves de API. La primera vez que un usuario arranca el editor, el fichero se crea a partir de los agentes predeterminados de la instalación, editor/config/agents-default.json:
+
+!only iadk
+!table 3.2 13.4
+| Agente | Contexto |
+| Claude | Automático: el perfil activo del editor, que se lee en cada mensaje. |
+| Asistente JaCaMo | Siempre AgentSpeak (Jason/JaCaMo: .asl, artefactos CArtAgO, organizaciones Moise, .jcm). Solo en las distribuciones AgentSpeak y completa. |
+| Asistente IAF | Siempre IAF (Java/JADE, gensrc y permsrc). Solo en las distribuciones IAF y completa. |
+
+Los tres usan Claude Code, con el modelo sonnet, esfuerzo bajo y las herramientas Read, Glob y Grep (pueden leer los ficheros del proyecto, pero no cambiarlos). Si Claude Code no está instalado pero está definida la variable de entorno ANTHROPIC_API_KEY, usan en su lugar la API de Anthropic. Quien despliega el IADK puede editar agents-default.json antes de desplegarlo; editor/config/README.txt describe su formato. En una instalación compartida, los usuarios necesitan permiso de escritura en editor/config/users para guardar sus agentes (chmod 1777 editor/config/users).
+!end
+!only iaf
+!table 3.2 13.4
+| Agente | Contexto |
+| Claude | Automático: el perfil activo del editor, que se lee en cada mensaje. |
+| Asistente IAF | Siempre IAF (Java/JADE, gensrc y permsrc). |
+
+Son los agentes de la distribución IAF (la distribución completa tiene además el *Asistente JaCaMo*). Los dos usan Claude Code, con el modelo sonnet, esfuerzo bajo y las herramientas Read, Glob y Grep (pueden leer los ficheros del proyecto, pero no cambiarlos). Si Claude Code no está instalado pero está definida la variable de entorno ANTHROPIC_API_KEY, usan en su lugar la API de Anthropic. Quien despliega el IADK puede editar agents-default.json antes de desplegarlo; editor/config/README.txt describe su formato. En una instalación compartida, los usuarios necesitan permiso de escritura en editor/config/users para guardar sus agentes (chmod 1777 editor/config/users).
+!end
+!only agentspeak
+!table 3.2 13.4
+| Agente | Contexto |
+| Claude | Automático: el perfil activo del editor, que se lee en cada mensaje. |
+| Asistente JaCaMo | Siempre AgentSpeak (Jason/JaCaMo: .asl, artefactos CArtAgO, organizaciones Moise, .jcm). |
+
+Son los agentes de la distribución AgentSpeak (la distribución completa tiene además el *Asistente IAF*). Los dos usan Claude Code, con el modelo sonnet, esfuerzo bajo y las herramientas Read, Glob y Grep (pueden leer los ficheros del proyecto, pero no cambiarlos). Si Claude Code no está instalado pero está definida la variable de entorno ANTHROPIC_API_KEY, usan en su lugar la API de Anthropic. Quien despliega el IADK puede editar agents-default.json antes de desplegarlo; editor/config/README.txt describe su formato. En una instalación compartida, los usuarios necesitan permiso de escritura en editor/config/users para guardar sus agentes (chmod 1777 editor/config/users).
+!end
+
+## Gestionar los agentes
+
+Preferences > *Agentes de IA...*, o el botón *Configurar...* de la pestaña de un agente, abre el gestor de agentes ({fig:aimanager}). Permite añadir (*Añadir...*), editar (*Editar...*), duplicar, reordenar (*Subir*, *Bajar*) y eliminar agentes; *Guardar* guarda los cambios y las pestañas cambian en el momento, sin reiniciar el editor. *Predeterminados...* añade los agentes predeterminados de la instalación a los que ya tiene el usuario ({fig:aidefaults}).
+
+!fig aimanager | idk_ai_manager.png | 14 | El gestor de agentes (Preferences > Agentes de IA...)
+
+!fig aidefaults | idk_ai_defaults.png | 14 | Añadir los agentes predeterminados de la instalación (Predeterminados...)
+
+El diálogo de edición de un agente solo muestra los campos de su tipo ({fig:aiclaude}). Los campos comunes a todos los tipos son:
+
+!table 4.2 12.4
+| Campo | Significado |
+| Nombre (pestaña) | Nombre del agente y de su pestaña. |
+| Tipo | Claude Code (CLI), Agente de línea de órdenes (cualquier programa), API de Anthropic o API compatible con OpenAI. |
+| Modelo | Modelo del agente. Depende del tipo: un alias como sonnet u opus para Claude Code; el nombre del modelo para las API. |
+| Contexto | Con qué se le dice al agente que trabaja el usuario: Automático (el perfil activo), INGENIAS, IAF (Java/JADE) o AgentSpeak (Jason/JaCaMo). |
+| Enviar como contexto la especificación abierta | Envía la especificación abierta y las carpetas de su proyecto. |
+| Guardar la conversación y el historial en el proyecto | Guarda las conversaciones con el agente y la historia del proyecto en su carpeta history/ ({sec:aihistory}). Marcada por defecto. |
+| Versionar además el proyecto con git | Con la anterior marcada, hace del proyecto un repositorio git con un commit por evento ({sec:aihistory}). Desmarcada por defecto; necesita git. |
+| Instrucciones adicionales | Texto que se añade a las instrucciones del agente (por ejemplo "Responde en inglés" o "Sigue las convenciones de la asignatura"). |
+
+## Paso a paso: Claude Code {#aiclaude}
+
+Claude Code es el agente predeterminado. El editor lo ejecuta en modo no interactivo para cada mensaje y Claude Code mantiene la conversación, así que cada vez solo se envía el texto nuevo.
+
+1. Instala Claude Code (https://claude.com/claude-code), por ejemplo con su instalador (`curl -fsSL https://claude.ai/install.sh | bash` en macOS y Linux) o con npm (`npm install -g @anthropic-ai/claude-code`). También sirve el binario que incluye la extensión de Claude Code para VS Code.
+2. Abre un terminal, ejecuta `claude` una vez e inicia sesión con una cuenta de Claude (o configura una clave de API). Ciérralo con /exit.
+3. Arranca el editor. La pestaña *Claude* ya usa Claude Code: su línea de estado muestra el modelo y el esfuerzo. Si dice "NO ENCONTRADO", el editor no ha encontrado el programa.
+4. Si no lo encuentra, abre *Configurar...*, edita el agente y escribe en *Programa* la ruta completa de claude (el resultado de `which claude` en macOS y Linux, o de `where claude` en Windows). El editor busca claude en el PATH, en el PATH de un shell de inicio de sesión, en ~/.local/bin, /opt/homebrew/bin, /usr/local/bin, ~/.npm-global/bin y en la extensión de VS Code.
+5. Si quieres, cambia los demás campos ({fig:aiclaude}): *Modelo* (sonnet, opus, haiku o el nombre completo de un modelo; vacío, el de la cuenta), *Esfuerzo* (low, medium, high, xhigh, max), *Herramientas* (vacío: ninguna, el agente solo conversa; "default": todas, incluidas editar ficheros y ejecutar órdenes; o una lista como Read,Glob,Grep o Read,Glob,Grep,Edit), *Carpeta de trabajo* (vacía: la carpeta del proyecto de la especificación abierta) y *Argumentos* (argumentos adicionales de claude).
+6. *No cargar mis servidores MCP* (marcado por defecto) hace que arranque más rápido, sin los servidores MCP de la configuración del usuario.
+7. Pulsa *Aceptar* y *Guardar*, y escribe una petición en la pestaña, por ejemplo: *"Revisa los objetivos y tareas de la especificación abierta: ¿hay alguna tarea que no satisfaga ningún objetivo?"*.
+
+!fig aiclaude | idk_ai_edit_claude.png | 11 | Configuración de un agente Claude Code
+
+!note Con las herramientas Read, Glob y Grep el agente puede leer el proyecto pero no cambiarlo. Dale Edit (y Write) solo cuando quieras que cambie el código, y revisa sus cambios antes de volver a generar el código: el código de los componentes de código está en el modelo, y los generadores reescriben gensrc y los ficheros .asl.
+
+## Paso a paso: otros agentes de línea de órdenes (Codex, Gemini, Ollama...) {#aicli}
+
+El tipo *Agente de línea de órdenes* ejecuta cualquier programa para cada mensaje: la petición (con las instrucciones, la especificación abierta y los mensajes anteriores de la conversación) sustituye a {prompt} en los *Argumentos*; si los argumentos no tienen {prompt}, la petición se escribe en la entrada estándar del programa. Lo que imprime el programa es la respuesta. La carpeta de trabajo es la del campo *Carpeta de trabajo* o, si está vacío, la del proyecto.
+
+Se recomienda enviar la petición por la entrada estándar: la especificación puede ser larga, y la longitud de la línea de órdenes es limitada (sobre todo en Windows). Las configuraciones siguientes se han preparado con las versiones de estos programas en el momento de escribir esta guía; comprueba sus opciones con `<programa> --help`, porque cambian de una versión a otra.
+
+**OpenAI Codex CLI** ({fig:aicli}):
+
+1. Instálalo (`npm install -g @openai/codex`) e inicia sesión una vez ejecutando `codex` en un terminal.
+2. En el gestor de agentes, *Añadir...*: *Nombre* Codex, *Tipo* Agente de línea de órdenes, *Programa* codex.
+3. *Argumentos*: `exec --skip-git-repo-check --sandbox read-only -` (exec atiende una sola petición; el - final la lee de la entrada estándar; read-only le deja leer el proyecto pero no cambiarlo; --skip-git-repo-check admite proyectos que no son repositorios git).
+4. Elige el *Contexto* (Automático, o el de tu perfil: IAF (Java/JADE) o AgentSpeak (Jason/JaCaMo)), *Aceptar* y *Guardar*.
+
+!fig aicli | idk_ai_edit_cli.png | 11 | Configuración de un agente de línea de órdenes (Codex CLI)
+
+**Google Gemini CLI**:
+
+1. Instálalo (`npm install -g @google/gemini-cli`) e inicia sesión una vez ejecutando `gemini`.
+2. *Nombre* Gemini, *Tipo* Agente de línea de órdenes, *Programa* gemini.
+3. *Argumentos*: `-p "Responde a la petición recibida por la entrada estándar"`. Con -p, Gemini responde una vez y termina; el texto de -p se añade a la petición leída de la entrada estándar.
+
+**Ollama (un modelo local, desde la línea de órdenes)**:
+
+1. Instala Ollama (https://ollama.com) y descarga un modelo: `ollama pull qwen2.5-coder`.
+2. *Nombre* Ollama CLI, *Tipo* Agente de línea de órdenes, *Programa* ollama, *Argumentos* `run qwen2.5-coder`.
+
+Para Ollama es preferible la API compatible con OpenAI de la sección siguiente: muestra la respuesta a medida que se genera y mantiene la conversación como mensajes.
+
+**Cualquier otro programa o script.** Un script que lea la entrada estándar e imprima la respuesta se usa del mismo modo, por ejemplo para llamar a un modelo de un servidor de la empresa.
+
+## Paso a paso: API de Anthropic {#aianthropic}
+
+El tipo *API de Anthropic* llama directamente a la Messages API, sin Claude Code ({fig:aianthropic}).
+
+1. Crea una clave de API en la consola de Anthropic (https://console.anthropic.com).
+2. Defínela en una variable de entorno antes de arrancar el editor, por ejemplo ANTHROPIC_API_KEY. En macOS y Linux, añade `export ANTHROPIC_API_KEY=sk-ant-...` a ~/.zshrc o ~/.bashrc; en Windows, `setx ANTHROPIC_API_KEY sk-ant-...` y abre un terminal nuevo. Arranca el editor desde un terminal con ese entorno (con doble clic en IADK.command o IADK.bat puede no leerse la configuración del shell).
+3. *Añadir...*: *Nombre* Claude API, *Tipo* API de Anthropic, *Variable con la clave* ANTHROPIC_API_KEY.
+4. *Modelo*: vacío usa el modelo predeterminado del editor (claude-sonnet-5); también se puede escribir el nombre de otro modelo de la API. *URL*: vacía usa https://api.anthropic.com/v1/messages. *Máximo de tokens*: la longitud máxima de las respuestas (8192).
+5. *Aceptar*, *Guardar*, y escribe una petición en la pestaña nueva.
+
+!fig aianthropic | idk_ai_edit_anthropic.png | 11 | Configuración de un agente de la API de Anthropic
+
+!note La clave también se puede escribir en el campo *Clave API*, pero entonces se guarda en agents.json. Una variable de entorno es más segura: nunca se guarda en la instalación, y agents.json se puede copiar a otras instalaciones sin exponer la clave.
+
+## Paso a paso: API compatibles con OpenAI (OpenAI, Ollama, LM Studio) {#aiopenai}
+
+El tipo *API compatible con OpenAI* usa la API de chat completions, que ofrecen OpenAI y muchos servidores locales ({fig:aiopenai}). El *Modelo* es obligatorio.
+
+**Ollama (modelo local, sin clave)**:
+
+1. Instala Ollama (https://ollama.com), arráncalo y descarga un modelo, por ejemplo `ollama pull qwen2.5-coder` (o llama3.1).
+2. *Añadir...*: *Nombre* Ollama, *Tipo* API compatible con OpenAI.
+3. *URL*: `http://localhost:11434/v1/chat/completions`; *Modelo*: qwen2.5-coder; deja vacíos los campos de la clave.
+4. *Aceptar*, *Guardar*. El modelo se ejecuta en el ordenador: la especificación no se envía a ningún servicio externo.
+
+**LM Studio**: arranca su servidor local (pestaña Developer) con un modelo cargado, y usa la URL `http://localhost:1234/v1/chat/completions` y el nombre del modelo.
+
+**OpenAI**: crea una clave de API (https://platform.openai.com), defínela en la variable de entorno OPENAI_API_KEY, deja vacía la *URL* (https://api.openai.com/v1/chat/completions), escribe el modelo y pon OPENAI_API_KEY en *Variable con la clave*.
+
+!fig aiopenai | idk_ai_edit_openai.png | 11 | Configuración de un agente compatible con OpenAI (Ollama)
+
+## Agentes para un perfil
+
+El *Contexto* de un agente decide con qué se le dice que trabaja el usuario. Con *Automático* el agente sigue al perfil elegido en el editor; un agente con un contexto fijo (por ejemplo, el *Asistente JaCaMo*) habla siempre de su plataforma, sea cual sea el perfil activo. Se pueden tener a la vez varios agentes de distintos tipos y contextos, y el usuario elige la pestaña que quiere usar: por ejemplo, Claude Code para el código y un modelo local para las preguntas que no deben salir del ordenador.
+
+## Historial del proyecto {#aihistory}
+
+Mientras algún agente tenga marcada *Guardar la conversación y el historial en el proyecto*, el editor guarda la historia del proyecto en su carpeta history/, junto a spec/:
+
+!table 5.2 11.4
+| Fichero | Contenido |
+| history/journal.jsonl | Un evento por línea, que solo se añade al final: fecha, usuario, tipo (message, save, generation, sync o sync-cancelled), la especificación con la huella de su contenido (sha) y los datos del evento. |
+| history/conversaciones/agente-fecha.md | Cada conversación con un agente, legible: los mensajes y las respuestas y, con Claude Code, las herramientas que usó y el identificador de su sesión. |
+| history/spec/specification-fecha-sha.xml.gz | Una copia comprimida de la especificación cada vez que se guarda, una por cada contenido distinto. |
+
+Los eventos son:
+
+- Cada mensaje a un agente con la casilla marcada, con su respuesta, también si se detuvo o falló. Se guardan el agente, el motor, el modelo y las herramientas permitidas, pero nunca la clave de la API.
+- Cada vez que se guarda la especificación.
+- Cada generación de código, con sus errores, sus avisos y los ficheros que escribió.
+- Cada sincronización (CodeUploader, AppLinker, Code synchronizer), con todos los cambios propuestos, marcados o no, y si se aplicaron o se canceló.
+
+La huella de cada evento identifica la versión de la especificación que leyó el agente o con la que se generó o sincronizó. Así se puede reconstruir la secuencia: el agente respondió con la versión X, se aplicaron los cambios Y y el modelo pasó a la versión Z. Los eventos de una especificación que aún no se ha guardado se escriben al guardarla.
+
+Cada línea del journal lleva la huella de la anterior (prev). Esta orden comprueba la cadena y señala las líneas cambiadas o borradas después:
+
+```
+java -cp editor/lib/ingeniaseditor.jar ingenias.editor.assistant.ProjectHistory proyecto/history/journal.jsonl
+```
+
+Con *Versionar además el proyecto con git* marcada en algún agente, el proyecto es además un repositorio git. La primera vez se crea con git init y un .gitignore que deja fuera lo que se compila o se ejecuta (build/, bin/, tmp/, output/, .class, .jar, .log). Después de cada evento se hace un commit de todo el proyecto, history/ incluida. El mensaje del commit dice qué pasó y en qué evento del journal está, por ejemplo "IADK message to Claude (ok): ...", "IADK generation with ..." o "IADK CodeUploader: 2 change(s) applied". Así git log y git diff muestran qué cambió en la especificación y en el código entre dos eventos, también lo que cambió un agente con las herramientas Edit o Write. Con git ya no se guardan las copias de history/spec. Si git no está instalado, o el proyecto está dentro de otro repositorio git, el editor avisa una vez en Logs, no toca ese repositorio y sigue guardando las copias.
+
+!note La carpeta history/ viaja con el proyecto cuando se entrega o se comparte, con las conversaciones. Para no guardarla, desmarca la casilla en todos los agentes. Para no enviarla, borra history/ antes de entregar el proyecto. Las distribuciones del IADK no incluyen la carpeta history/ de los proyectos de workspace/.
+
+## Peticiones útiles
+
+Guarda la especificación antes de preguntar: el agente recibe el fichero guardado.
+
+!only iadk
+- "Revisa los objetivos y tareas de la especificación abierta: ¿hay alguna tarea que no satisfaga ningún objetivo?"
+- "Escribe la descripción de los agentes de la especificación, para la documentación HTML."
+- "¿Qué diagramas de INGENIAS debo usar para modelar una negociación entre dos agentes?"
+- "Explícame la relación WFConsumes y la cardinalidad de sus extremos."
+!end
+!only iaf
+- "Explica qué hace la tarea HelloWorldTask y qué entradas y salidas le genera el IAF."
+- "¿Por qué no se ejecuta nunca la tarea CNNHelpT?" (pegando en la petición los logs del depurador).
+- "Escribe el código de la tarea Process offer para que se quede con la oferta más barata."
+- "¿Qué métodos debe tener la aplicación UserGUI para que los agentes muestren la entrada al usuario?"
+- "Revisa los despliegues de la especificación: ¿tienen todas las unidades de despliegue un tipo de agente?"
+
+El código de las tareas está en los componentes de código del modelo: si el agente cambia el código de una tarea en gensrc (con la herramienta Edit), súbelo con el CodeUploader o el Code synchronizer antes de volver a generar el código.
+!end
+!only agentspeak
+- "Explica las reglas de greeter.asl y su relación con los planes del modelo."
+- "¿Por qué no se satisface nunca el objetivo reach_target?" (pegando en la petición la salida de la aplicación).
+- "Escribe el cuerpo de la tarea step para que pare cuando el contador llegue al valor de la creencia target."
+- "Revisa la organización Moise: ¿hay algún rol con una misión cuyos objetivos no pueda alcanzar ningún agente?"
+- "Escribe la operación reset del artefacto Counter y dime cómo añadirla al modelo."
+
+El código de los planes y las tareas está en el modelo: si el agente cambia el .asl (con la herramienta Edit), sube los cambios con el CodeUploader o el Code synchronizer antes de volver a generar el código.
+!end
+
+## Problemas frecuentes con los agentes de IA
+
+!table 5 11.6
+| Problema | Solución |
+| "Claude Code ... NO ENCONTRADO" en la línea de estado | Instala Claude Code o escribe la ruta completa de claude en Programa ({sec:aiclaude}). |
+| "SIN CLAVE API" en la línea de estado | La variable de la clave no está definida en el entorno del editor: arranca el editor desde un terminal donde esté definida, o revisa el nombre en Variable con la clave. |
+| HTTP 401 o 403 | La clave es incorrecta o no tiene permisos para el modelo. |
+| HTTP 404 con un servidor compatible con OpenAI | URL o nombre del modelo incorrectos (con Ollama, `ollama list` muestra los modelos). |
+| Un agente de línea de órdenes termina con un código de error | Ejecuta la misma orden en un terminal, en la carpeta del proyecto, para ver su mensaje (por ejemplo, que no ha iniciado sesión). |
+| El agente no ve los últimos cambios | Guarda la especificación: se envía el fichero guardado. |
+| No se pueden guardar los cambios (Guardar) | El usuario no tiene permiso de escritura en editor/config/users. |

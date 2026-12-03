@@ -1,0 +1,3 @@
+
+rootProject.name = settings.settingsDir.canonicalFile.name
+  

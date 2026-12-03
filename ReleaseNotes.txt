@@ -1,0 +1,1293 @@
+JDK 17 baseline (2026)
+----------------------
+
+  - All modules (editor, plug-in modules, IAF, project creator, AgentSpeak)
+    and the build.gradle of generated projects compile with --release 17:
+    the JARs run on JDK 17 or later whichever JDK 17+ builds them.
+  - Removed the hard-coded JDK paths (jdk23Home, org.gradle.java.home) from
+    gradle.properties; Gradle, javac and java use the JDK in JAVA_HOME/PATH.
+    The build stops with a clear message when that JDK is older than 17.
+  - Gradle wrapper upgraded from 8.13 to 9.2.0 (Gradle 8.13 cannot run on
+    JDK 25). The build scripts still work with Gradle 8.x: replaced fileMode,
+    Project.javaexec and Project.copy at execution time with filePermissions,
+    ExecOperations and FileSystemOperations.
+  - scripts/run-editor and scripts/create-iaf-project rewritten to use the
+    Gradle build and to check the Java version.
+  - workspace/ projects: refreshed lib/ingeniaseditor.jar and lib/modiaf.jar,
+    removed stale classes compiled for Java 23, release 17 in build.xml and
+    build.gradle, no hard-coded JDK in gradle.properties, wrapper 9.2.0, and
+    fixed the backslash in the Class-Path of crisisVigo/crisis/lib/jade.jar.
+  - Removed 13 "Copia en conflicto" JARs (sync conflict copies from 2013) from
+    iaf/lib, iaf/tests/*/lib, iaf/tmp/lib and workspace/interaction2026/lib;
+    modpcreator.jar no longer ships one to every new project.
+  - iaf/src/templates/test.xml: the generated test skeleton used an undeclared
+    variable msm and never compiled; the example is now commented out.
+  - workspace/crisis, crisisVigo/crisis and crisisVigo: gensrc regenerated with
+    the current IAF (crisisVigo from spec/s-4-NewTasksAndFF.xml); their test
+    classes now extend BasicMASTest; xstream added to crisisVigo/crisis/lib.
+  - workspace/cinema: presentTicket declared as void presentTicket(int, int)
+    (Result=void also set in spec/specification.xml); added the missing
+    showGUI() and apologizeForFailure() stubs, the jade/ runtime directory and
+    the test skeleton fix.
+  - workspace/myCrisisVigo removed (unfinished copy of the crisisVigo tutorial).
+
+Build clean-up
+  - Ant builds of the toolchain removed (build.xml, editor/build.xml,
+    iaf/build.xml, iaf/generate.xml); Gradle is the only build. Ant is only
+    needed by the older workspace projects that still have a build.xml.
+  - Removed the tasks that could not work: marathon, runMarathonTests and
+    test-editor-all (editor/tests did not exist), and iaf generatetests/runtests
+    (the iaf/tests specifications were lost; iaf/tests only held jar copies and
+    has been removed). test-iaf-all now generates and compiles the three
+    examples of iaf/examples (:iaf:testExamples, output in iaf/build/examples).
+  - editor/build.gradle: removed the modiaf, modiafpcreator, modiam and modatai
+    module declarations (no sources). cleanModules only deletes the JARs that
+    buildModules rebuilds: it used to delete modiaf.jar and modpcreator.jar
+    from editor/ext without rebuilding them.
+  - Projects: new "generate" task in build-project.gradle and in the generated
+    build.gradle (./gradlew generate [-Pspecfile=...]), also added to the Gradle
+    projects of workspace/. generate.gradle is gone: it could only be run with
+    -b, which Gradle 9 removed.
+  - createProject now creates the same Gradle project as the editor wizard
+    (build.gradle, settings.gradle, gradle.properties, wrapper, same jars)
+    instead of copying the Ant generate.xml, and keeps an existing spec.
+  - Code generation keeps Ant-based projects runnable: build.xml is again
+    regenerated (with the targets of every deployment package) when the
+    project has one, next to build.gradle; new Gradle projects do not get a
+    build.xml (new overwrite="ifexists" mode of the template <file> tag).
+    Projects without the Gradle wrapper get gradlew, now packed in modiaf.jar.
+  - Language of the code components (INGENIASCodeComponent, AslCodeComponent):
+    the editor offers a closed list, Java, Python, AgentSpeak and Other
+    (ingenias.editor.CodeLanguage; values of previous versions are shown as
+    their equivalent: Jason/JaCaMo as AgentSpeak, C++/Prolog/Jess as Other).
+    The generators include the code only in files of its language: the IAF
+    only Java code in the Java classes (task code, system init/shutdown), the
+    AgentSpeak generator only AgentSpeak code in the .asl files. A component in
+    another language is not generated and the Logs tab gives an error with a
+    link to it; a component without Language is taken as Java by the IAF and
+    as AgentSpeak (with a warning) by the AgentSpeak generator, which also
+    warns about code joined to elements whose code it does not take from the
+    model (artifacts, internal actions). AslCodeComponent is AgentSpeak by
+    default, and the Code synchronizer (AgentSpeak) never writes .asl rules
+    into a component in another language.
+  - AgentSpeak profile: artifacts and internal actions written in Python. An
+    INGENIASComponent with Language Python that realizes (UMLRealizes) an
+    EnvironmentApplication or an InternalApplication implements its operations
+    in a module of src/python (FileSpecMapping in Files, or <component>.py).
+    The generator writes the module once (a function per operation) and, every
+    time, the artifact as a CArtAgO gateway to it and each internal action as a
+    call to it, plus the runtime (src/java/pygateway: PythonGateway, a
+    JSON-lines protocol over a Python process per artifact; src/python:
+    jacamo_gateway.py and jacamo_api.py, with update and signal for the
+    observable properties and signals). Slots with Type out are output
+    parameters; pycall(F, [Args], R) calls any function of the module. A Java
+    class written by hand is never replaced. The AppLinker and the Code
+    synchronizer (AgentSpeak) read the modules (functions, jacamo_api.update)
+    and link the modules not linked yet; the cells they create get the size of
+    their content. New "Hello world with Python" in the JaCaMo project creator
+    (agentspeak/src/examples/jacamo-hello-python*). The Language of
+    INGENIASComponent uses the same list as the code components. Output slots
+    (Type out or OpFeedbackParam) are also OpFeedbackParam in the Java
+    skeletons of the artifacts.
+  - The IAF modules have AgentSpeak counterparts (AgentSpeak profile only):
+    JaCaMo project creator, CodeUploader (AgentSpeak), AppLinker (AgentSpeak)
+    and Code synchronizer (AgentSpeak) (agentspeak/src/ingenias/module/jacamo,
+    in modagentspeak.jar). See "JASON/JACAMO PROJECTS" in README.txt.
+  - The AgentSpeak generator writes a standard JaCaMo 1.3.0 project next to
+    the specification (it wrote .asl, .jcm and .mas2j into src/ of the
+    current folder, which in the editor is its own folder): the .jcm with
+    join/focus, each .asl with the include of the JaCaMo plans it needs,
+    artifact and internal action classes, build.gradle with a run task and the
+    Gradle wrapper; tested with Gradle 9.2 and JDK 25. The .mas2j is no longer
+    generated (the agents need JaCaMo). The code of plans, tasks and agents
+    comes from their code components (CDUsesCode); the generator used
+    attributes (planBody, taskBody, trigger...) that these entities do not
+    have, so every plan was a TODO. Names become valid AgentSpeak atoms
+    (Explore -> explore; an uppercase name was read as a variable).
+  - Component Diagram: Plan and Agent can be placed in it, so that their code
+    components can be joined with CDUsesCode (only Task could).
+  - Opening a specification from the command line (scripts/run-editor
+    spec.xml) now records its file, as File > Load does: Save wrote nowhere
+    (it behaved as Save as), and the modules and AI agents did not know it.
+  - The Modules menu follows the active profile, for tools as well as code
+    generators (ProfileAware now applies to both): the IAF modules
+    (IAFProjectCreator, Code synchronizer, CodeUploader, AppLinker and the IAF
+    generator) appear with the IAF and Full INGENIAS profiles, the AgentSpeak
+    generator with AgentSpeak, ReflectionDemo (a demo for module developers)
+    only with Full INGENIAS, and the HTML document generator and the stats
+    report with every profile. A Tools or Code Generator menu left empty by
+    the profile is disabled.
+  - The context menu of the diagrams follows the active profile: "Insert ..."
+    only offers the entities that the profile uses in the diagram (as its
+    palette) and "Refinement" only the subtypes it uses in every diagram where
+    the entity appears (disabled, with the reason, when there is none). The
+    menu starts with the element it refers to ("Entity: Agent "Worker"",
+    not selectable), the ends of a relationship are shown as "Role source
+    (Worker)" instead of "role:AHasMSsource", and refining an entity no longer
+    writes its progress in the Logs tab as errors.
+  - Profiles hide the relationships they do not use: with a profile other than
+    Full INGENIAS, the relationships of a diagram that the profile does not
+    use there (and their lines) are not painted, cannot be clicked and are
+    left out of any selection, both in the specifications opened with the
+    profile active and when the profile is chosen. They are only hidden: they
+    stay in the model, are saved with the specification and are shown again
+    with Full INGENIAS. The Logs tab says which ones each diagram hides. The
+    AgentSpeak generator does not generate them either and says how to model
+    them (it generated them before, e.g. an AObserves as a belief); it reads
+    the AgentSpeak profile from ingeniaseditor.jar when it runs outside the
+    editor folder, and its internal errors now mark the generation as failed.
+  - Relating elements that cannot be related no longer shows "Relationship not
+    allowed": the editor explains why (what each element can be related with
+    in that diagram, the relationships the active profile does not use there,
+    and the diagrams where they can be related). It only offers the
+    relationships that the active profile uses in the diagram (all of them
+    with Full INGENIAS). Cancelling the choice of the ends of a relationship
+    no longer shows "Assignation not allowed", and selections where no
+    assignment of ends is possible no longer raise an exception.
+  - A Plan can contain its Tasks (WFContainsTask only accepted a Workflow),
+    and the Agent Model of the AgentSpeak profile has the relationships the
+    profile listed but the diagram did not offer: WFContainsTask, GTSatisfies
+    and AExecutes; the Tasks and Goals Model has WFContainsTask.
+  - Messages of the code generators in the Logs tab rewritten: each one says
+    what is wrong, why it matters for the generated code and how to fix it
+    (relationship, attribute and diagram), with the names between quotes and
+    links to the diagram and the element. A message is given once per
+    generation (it was repeated for every agent or role), errors no longer end
+    with the Java file and line of the generator (they go to the standard
+    error), and the files kept because they hold user code are reported as
+    "Kept ..." instead of a warning.
+  - AgentSpeak profile: each JaCaMo dimension is modelled in its diagram.
+    Beliefs and the goals of an agent go in the Agent Model (MentalState, or
+    GTPursues for goals); Role is added there, and an agent gets the
+    MentalState and the goals of the roles it plays. The Organization Model
+    keeps agents, roles, groups, interactions and the goals of roles; it no
+    longer offers Resource, FrameFact, ApplicationEventSlots, WFUses,
+    WFProduces, WFConnects (it joins tasks, not agents), AObserves or
+    AExecutes. The Environment Model drops Resource and EResourceBelongsTo
+    and adds FrameFact as observable property of an EnvironmentApplication
+    (new relationship EHasObservableProperty).
+  - AgentSpeak generator: artifacts come from EnvironmentApplication (with
+    their observable properties and operations in the .jcm), internal
+    actions from InternalApplication, focus from EPerceives and the operations
+    an agent uses from AExecutes (with their artifact or library). Models of
+    the previous version (Resource, FrameFacts connected to agents, goals of
+    agents in the Organization Model) are still generated with a warning that
+    says where to model them. It used to read only the relationships of one
+    diagram of each agent, lose the goals of roles and list every FrameFact of
+    the specification as a perception; and the .asl of an agent with beliefs
+    was cut after the first one (a malformed marker in jasonagent.xml).
+  - AgentSpeak profile, Environment Model: ApplicationEventSlots can be added
+    (operations that the agents can use), connected with the new relationship
+    EProvidesOperation to the EnvironmentApplication (CArtAgO artifact) or
+    InternalApplication (Jason internal actions) that offers them, and with
+    AExecutes to the agents that use them.
+  - AgentSpeak profile, Environment Model: new entity Workspace (CArtAgO
+    workspace), with the new relationships EContainsArtifact (Workspace →
+    EnvironmentApplication, the artifacts created in it) and EJoinsWorkspace
+    (Agent → Workspace). The AgentSpeak generator writes a workspace block
+    in the .jcm for each Workspace, with its artifacts; the artifacts in no
+    workspace go to the default one, env, as before. An agent joins the
+    workspaces it is connected to and those of the artifacts it perceives or
+    uses, and focuses on each artifact in its workspace.
+  - AgentSpeak generator: the deployments of the Deploy Diagram were ignored
+    (the .jcm always started one agent of each type). Now, when there are
+    DeploymentPackages, the agents of the .jcm are those of their deployment
+    units (AgentsDeployed or DefinesDeployment), as in the IAF: NumberInstances
+    instances of AgentTypeDeployed (instances:) with the initial state of the
+    unit as beliefs and goals (beliefs:, goals:), a MentalInstanceSpecification
+    being its FrameFact with the values of its slots. The agent types that no
+    unit deploys are not started, with a warning. Without deployments the .jcm
+    does not change.
+  - Profiles can restrict which elements a relationship joins in a diagram
+    with <connection relationship="R" source="A, B" target="C"/> rules: the
+    editor only offers R (and its role assignations) between those types,
+    explains it when two elements cannot be related, and hides (as it hides
+    the relationships the profile does not use) the existing ones that break
+    the rules; the AgentSpeak generator ignores them with a warning.
+  - HTML documentation: index.html shows the logo of the editor (images/
+    logo.png, copied next to the pages) instead of ../images/logograsia.jpg,
+    which was not found from the output folder. The diagrams had no image:
+    their copy (cloneJGraph, made with copy and paste) came out empty, so no
+    .png was written. The diagram itself is now painted (at scale 1, without
+    selection, grid or ports, from (0, 0) so that the image maps still fit),
+    in a hidden window when it is not open in a tab.
+  - HTML documentation: the page of a component diagram has a "Code of the
+    components" section with the code of each code component (Java, AgentSpeak
+    or any other language), its language and the elements it is related to
+    (the task or plan that uses it through CDUsesCode), in the order they are
+    drawn. The code is shown literally (characters such as <, > and &
+    included), and the entity table links each code component to its code.
+    Component diagrams without code get no section. The diagram image was
+    left in an unclosed centred block, so the rest of every page (the entity
+    and relationship tables) came out centred; the block is now closed.
+  - HTML documentation uses the colours of the editor theme: a blue (#1464C8)
+    bar with the name of the kit in amber (#DC8C28), blue titles and links,
+    amber table headings and section underlines, and rows in the warm
+    off-white of the theme (templates/index.xml and diagram.xml, with a style
+    sheet in each page). The relationship table no longer leaves rows open.
+  - Component diagram: INGENIASComponent, INGENIASCodeComponent and
+    AslCodeComponent have new icons in the style of the other elements
+    (glossy, with the blue and amber of the theme): a block with the two tabs
+    of the UML component, a page of code with the tabs and a { } badge, and
+    the same page with the agent for AgentSpeak code (images/icomponent.png,
+    iccomponent.png and the new aslcomponent.png, drawn at 100 x 100 so that
+    they are sharp on HiDPI screens; m*.png and *40 variants regenerated).
+    Their renderers now draw the name above the figure and the attributes
+    below it, like the other elements.
+  - All the elements are drawn with the same size: the figure of an element
+    (new ##figure tag of the renderers, FigureLabel) is scaled to fit a
+    40 x 40 square (EntityIcons.FIGURE_SIZE) whatever the size of its image,
+    with a double resolution variant for HiDPI screens. Before, the figures
+    went from 34 x 35 (StateGoal) or 35 x 35 (Agent) to 80 x 72 (AUML
+    specification). The UML control nodes (initial, final, fork and join)
+    keep their own size, and so do the elements drawn as a UML box with a
+    small icon (MentalInstanceSpecification).
+  - When a specification is loaded, an element drawn as a figure that was
+    saved smaller than its renderer needs is enlarged around its centre, so
+    that its figure and texts are no longer cut (text boxes, such as
+    UMLComment, keep their size) (they were already cut in some diagrams, for instance
+    the roles and goals of workspace/cinema). Elements saved larger keep
+    their size. workspace/carpark: the rows of the AgentSpeak code diagram
+    were moved apart, since its code components are now taller.
+  - AgentSpeak: the condition of a task for its goal (SatisfactionBeliefs of
+    a GTSatisfies) offers the beliefs of all the agents that run the task:
+    for a task of a role, also those of the agents that play the role (or a
+    role that extends it), their own MentalState and the other roles they
+    play, as the generator puts them in their .asl. Before, only the beliefs
+    of the role were offered, unless the agent was made responsible for the
+    task too (for instance, by adding it to the diagram with WFResponsable).
+    The dialog names them: "beliefs of Customer (played by Driver)".
+  - Guides (doc/*.pdf): the figures of the component diagrams and of the
+    common example are drawn again with the new icons and figure sizes
+    (cm_*.png, as_diag_code, as_diag_plan, idk_diag_agent, idk_diag_task,
+    idk_diag_code).
+  - Help > About shows IAg Development Kit Version 1.0 (Release Arenteiro), its
+    authors, and that it is based on IDK 2.8 (Release Aranjuez); it uses the
+    blue and amber of the editor theme.
+  - New example common to the IAF and AgentSpeak profiles, workspace/gamsfire:
+    GAMS-Fire, a night wildfire response (HAC-ER) governed as an agentic MAS,
+    made from the INGENIAS model of the case study. Nine agent types, an
+    organisation with two groups and Bronze roles that extend Responder,
+    eleven tasks with their Java and AgentSpeak code, three protocols, five
+    applications (MCP harness with its policies, emulated LLM, knowledge
+    space, audit log and clock) and a deployment. Both systems give the same
+    audit (see its README.txt). Not included in the distributions.
+  - IAF: an EPerceives* with Operations and no events is an agent of the
+    AgentSpeak profile that only calls operations of the artifact (it focuses
+    on it): the IAF ignores it. Before, it was an error, so a model common to
+    both platforms could not say which artifacts an agent uses.
+  - IAF: a role that takes part in interactions as a role it extends
+    (ARoleInheritance) is no longer warned of taking part in none.
+  - AgentSpeak: a message to a role also reaches the agents that play a role
+    that extends it (ARoleInheritance), as in the IAF, where an agent
+    registers the roles its roles extend: the rule that sends it looks for
+    the players of all of them in their Moise groups (play/3 only has the
+    roles the agents adopt). A role in no group, but whose descendants are,
+    is no longer warned of not being played.
+  - AgentSpeak: the agent that sends a message to a role of a Moise group
+    where it plays no role focuses on that group (focus: org.group in the
+    .jcm), so that it sees who plays it. Before, it waited for a player
+    forever.
+  - AgentSpeak: the relationships the profile does not use in a diagram but
+    the IAF profile does (GTModifies, for instance) are ignored without
+    warnings, as the IAF ignores the AgentSpeak ones.
+  - workspace/carpark: the GTSatisfies from ParkCar to Park (Customer tasks),
+    removed on 19/11 because it adds no rule in AgentSpeak, is back: the IAF
+    requires every task to satisfy a goal, and without it the IAF generation
+    failed (ParkCar satisfied no goal, and so the protocol Parking had no
+    units). The generated code of both projects is the same as before. Its
+    figure in the guide of the example (cm_customer) is drawn again.
+  - IAF, choosing the collaborators of an interaction: addCollaborators takes
+    an ingenias.jade.AgentExternalDescription (the AID of the agent and the
+    role it plays), not the local id, which stopped the agent with a
+    ClassCastException. The IAF guide says so, with an example that takes the
+    AID from the yellow pages, and the commented code of the tasks that launch
+    an interaction uses it (it named the conversation eo<Interaction> instead
+    of outputsdefault<Interaction>).
+  - Examples: the five examples of the workspace (carpark, cinema, crisis,
+    gamsfire and hospital) work with both platforms and go in every
+    distribution, each with the projects of its platforms (the IAF one leaves
+    out the JaCaMo projects, and the AgentSpeak one the IAF projects):
+    - hospital (new, from the JaCaMo project hospital_iadk): a nurse asks for
+      material, the manager awards each order to a robot with a contract net
+      and the robot delivers it, with the lift (a shared resource) when it
+      changes floor.
+    - cinema, rebuilt as a model common to both platforms with the same agents,
+      roles, interactions and tasks: the previous one could not run (an empty
+      user interface, no initial data). Its specification is kept in
+      spec/specification.idk28.xml and its Java code in legacy/.
+    - crisis, extended for AgentSpeak: its organisation, the AgentSpeak code of
+      its tasks and the same windows as CArtAgO artifacts. Its IAF version
+      chose the collaborators of its conversations with local ids (Yellow.java),
+      which stopped the coordinators when a user asked for help.
+      The map of the information window is now a city of Galicia chosen at
+      random (Vigo, Ourense, Santiago de Compostela, A Coruña; OpenStreetMap
+      maps in img/maps and jacamo/img/maps, any image left there takes part),
+      in the foreground, with its name in the title. The window has room for
+      the whole grid, and the JaCaMo version draws the map at its full height
+      (it drew it 2 pixels high: HEIGHT inside the panel is
+      ImageObserver.HEIGHT).
+  - Examples: the five have the same structure, that of carpark: spec/, iaf/
+    (IAF project), jacamo/ (JaCaMo project) and README.txt; hospital, cinema
+    and crisis had the IAF project in the folder of the example. They only
+    keep what cannot be generated: the specification and the code written by
+    hand (the applications and artifacts, the shared classes, the helpers and
+    tests of crisis and its maps); the code is generated before running them.
+    Left out: the generated code, build output, Ant scripts, backups, the HTML
+    of the models and the Java code of the IDK 2.8 cinema (legacy/) and its
+    specifications v1 and v2. Kept: the IDK 2.8 specifications
+    (spec/specification.idk28.xml) and the instructions of crisis (doc/). The
+    property jadeproject of hospital and cinema pointed to a temporary folder;
+    all point now to ../workspace/<example>/iaf.
+  - Editor, names of the elements: Enter in the id (or another one-line
+    field) of the properties of an element accepts the changes, as the Accept
+    button, in the pop-up window and in the tab of the messages panel; before
+    it did nothing. In the description (a text area) Enter is still a new
+    line. A pasted name with a line break no longer keeps it as a space at
+    the end ("Agent\n" was the id "Agent "): the spaces at the ends are
+    removed, and an empty id is refused with a warning. The same in the
+    dialogs that ask for the name of a new diagram or package or for a new
+    name; a blank name is taken as cancelled.
+  - IAF runtime: a task that searched the yellow pages (YellowPages, as
+    addCollaborators examples do) could wait until its timeout ("timeout
+    exceeded when executing task") when other conversations were active: the
+    communications behaviour of the agent took the reply of the DF and put it
+    back without waking the thread of the task. It no longer takes the
+    messages of df, ams and rma. It showed in hospital when two orders were
+    auctioned at the same time.
+  - IAF generator: when a project lacks lib/, config/Properties.prop or the
+    Gradle wrapper, it adds them as the project creator does (from
+    modpcreator.jar), creating the folder of the project if needed. A project
+    can thus keep only its specification and its code written by hand.
+  - Guide "One Model, Two Platforms" (doc/CommonExampleGuide.pdf, -es.pdf):
+    a new chapter presents gamsfire, hospital, cinema and crisis (how to run
+    each one and what it adds to the car park: role inheritance, contract
+    net, decisions through events, tasks that follow one another in an
+    agent, several deployments), and the tables of what only one platform
+    uses include addCollaborators, EPerceivesNotification without Events and
+    asdeployment.
+  - AgentSpeak: the property asdeployment of the generator chooses the
+    DeploymentPackage the .jcm starts (empty: all of them, as before).
+  - AgentSpeak: the Java code of the applications (their initialization) and
+    the tests of the IAF, in a model shared by both profiles, are ignored
+    without warnings.
+  - IAF: a role an agent only plays because one of its roles extends it is no
+    longer warned of taking part in no interaction.
+  - Distributions: the AI agents of each user of the workspace projects
+    (workspace/*/config/users) are left out, as those of the editor.
+  - Icons: Plan takes the former image of Task (an agent with two gears) and
+    Task has a new one, a single gear (images/task.png, task40.png,
+    mtask.png). The diagram, the toolbars and the trees show the same image.
+  - AgentSpeak profile: in the Agent Model the agent is responsible for Plans
+    (WFResponsable), declared for the goals they satisfy; Task is no longer
+    offered there. In the Tasks and Goals Model a Plan contains its rules,
+    the Tasks (WFContainsTask), refined as before. The generator: a Plan of
+    an agent (WFResponsable) is generated as a Task was (an initial intention
+    when it satisfies no goal, consumes no event and its rules are triggered
+    by it), the subtasks (WFDecomposes) are generated in the same agent and
+    are not initial intentions, and a plan or task whose complete rules are
+    written for another goal (+!start) is no longer made an initial
+    intention, which had no rules to run.
+  - Refining an entity into a subtype (context menu of a diagram) now also
+    changes the class saved in its relationships, which otherwise were
+    discarded when the specification was opened again.
+  - Diagrams: the cardinality of the roles of a relationship (WFConsumes,
+    WFProduces, OHasMember, IColaborates...) was not shown on its edge. JGraph
+    only gives an edge a label position when its label has text as the view
+    is made, and the cardinality of a new relationship is empty; the edges now
+    always have one (RoleEdgeView), near the entity. The diagram is repainted
+    from its cells after editing a role or choosing the field it shows, and the
+    "Show field" menu of a role only lists its own attributes.
+  - Cardinality of the roles: 1 by default (also in the specifications saved
+    without it). Besides the values of its list (1, 0..1, 0..*, 1..*) a number
+    or range can be written instead of *: 3, 2..5, 1..4 (CardinalityComboBox);
+    what is not a cardinality, or a reversed range, is shown in red and the
+    last valid one is kept; an emptied field is 1.
+  - UML notation in the diagrams (RoleEdgeView, also for the specifications
+    made before, which do not change): the OHas relationships (OHasGroup,
+    OHasMember, OHasWF) are drawn as compositions, with a filled diamond on the
+    whole (the organization or group) and a plain line to the part; the
+    *Pursues relationships (GTPursues, IPursues, UseCasePursues) and WFPursue as
+    realizations, dashed with a hollow triangle on the goal.
+  - New relationships are shown in the NOICON view (lines between their
+    entities, without the icon of the relationship); the INGENIAS, UML and
+    LABEL views can still be chosen in their menu. The relationships saved
+    before keep their view. In NOICON the cardinalities are written
+    horizontally, as in the other views.
+  - Organization Model: ARoleInheritance (a role extends another role, from
+    the role that extends to the role extended) can be used in it, as in the
+    Agent Model, in all the profiles. It is drawn as a UML generalization, a
+    solid line with a hollow triangle on the role extended. In the AgentSpeak
+    profile an agent that plays a role also gets the MentalState and the goals
+    of the roles it extends, directly or through others.
+  - AgentSpeak profile, Moise organisations: the Organization Model has the
+    schemes (Scheme of an Organization, OHasWF), their missions (Mission of a
+    Scheme, WFDecomposesWF, with the cardinality of the mission), their
+    goals (GTSatisfies) and plans (GTDecomposesAND with an Operator, sequence
+    or parallel; GTDecomposesOR, choice), and the norms (WFParticipates : Role
+    -> Mission, with its Deontic type, obligation or permission, Condition and
+    TimeConstraint). The generator writes each Organization as a Moise 1.1
+    specification, src/org/<organisation>.xml (structural, functional and
+    normative specifications), and its block in the .jcm; the agents play
+    their roles there (roles: of the .jcm) and those with norms include the
+    obedient plans of Moise. It warns about what Moise cannot take (a scheme
+    without goals, a mission without goals, a norm on a scheme, goals that are
+    not in one tree, a goal twice in a plan, cycles of role extensions...).
+    ChoiceComboBox: the widget of the attributes with a closed list.
+  - Workflow icons (workflow, workflow40, mworkflow, png and gif): a tree of
+    three glossy green nodes, in the style of the other icons, instead of the
+    black and white drawing of ovals.
+  - New entities Scheme and Mission, subtypes of Workflow (Organization
+    Model; AgentSpeak and Full INGENIAS profiles), for the Moise schemes and
+    missions, with icons in the style of the others: Scheme, a tree of goals
+    (scheme, scheme40, mscheme); Mission, a pennant with a goal (mission,
+    mission40, mmission). In the AgentSpeak profile they replace Workflow in
+    the Organization Model, with connection rules: OHasWF Organization ->
+    Scheme, WFDecomposesWF Scheme -> Mission, GTSatisfies Scheme or Mission ->
+    Goal, WFParticipates Role -> Mission. A Workflow of a previous
+    specification is refined into a Scheme or a Mission (Refinement menu, Full
+    INGENIAS profile) keeping its relationships; the generator says so in its
+    warning. It also warns about a Mission in no Scheme or in more than one.
+    WFDecomposesWF from a Scheme to a Mission is drawn as a UML composition,
+    as the OHas relationships: a filled diamond on the scheme and a plain line
+    to the mission (with its cardinality); between other workflows it does
+    not change.
+    GTSatisfies from a Mission to a Goal is drawn as a UML aggregation (a
+    hollow diamond on the mission): the mission groups goals of the tree of
+    its scheme.
+  - AgentSpeak profile, edition dialogs: they only show the attributes the
+    AgentSpeak generator and the JaCaMo modules use. A profile declares the
+    attributes the dialog hides (<hiddenAttribute type attribute> in its
+    configs/*.xml; a type hides them in its subtypes too, and the values are
+    kept): Methods of Application, Source of ApplicationEventSlots, the IAF
+    search, initiator and collaborators of Conversation, Nature of
+    Interaction, Parameters of DeploymentPackage, the tests of TestingPackage,
+    Condition of GTCreates/GTDestroys/GTModifies/WFConsumes/WFProduces/
+    WFCancels and of UIInitiates/UIColaborates (and their Timeout),
+    SatisfactionCondition of GTSatisfies, Event of EPerceives,
+    ApplicationMethod of EPerceivesNotification/EPerceivesPolling (and Event
+    of the latter), Order of UMLSendsMessage and the cardinalities Jason and
+    Moise do not have (IColaborates, WFConsumes and WFProduces targets, the
+    source of OHasGroup and OHasMember, OHasWF). The relationships of the
+    environment and AExecutes (EContainsArtifact, EHasObservableProperty,
+    EJoinsWorkspace, EProvidesOperation) had no widget preferences: their
+    dialog was empty, and now shows their Label.
+  - Fixed: the edition of the properties opened from a diagram (double click:
+    in the Messages panel or in a window) was built and shown from a thread
+    other than the event thread of Swing, so the caret and the selection of
+    its fields could get out of step with what was typed (typing over the
+    selected id sometimes overwrote only part of it). It is now built in the
+    event thread. The edition windows (also Edit of the trees and menus, which
+    gave the focus back to the main window) and the properties panel give the
+    focus to the first field, the id, with all its text selected, so that what
+    is typed replaces it.
+  - Fixed: the edition dialog of a Slot (and of an ObjectSlot) did not show
+    its Value, because it was not in the order of its fields (the dialog only
+    shows the attributes listed there), so the initial value of a belief
+    (FrameFact in a MentalState: count(5)) or of an observable property could
+    not be given in the editor. It is shown now, after Type, in every profile.
+  - Documentation (doc/): the IDK manual 2.8 is replaced by the IADK manual
+    1.0 (IADKmanual-1.0.pdf): installation from the distributions, Gradle,
+    the Hello World example with the IAF project creator, the editor with its
+    new look, profiles and synchronization modules, module development with
+    Gradle, and a new chapter on the AI agents of the editor with step by step
+    configurations (Claude Code, Codex CLI, Gemini CLI, Ollama, Anthropic API,
+    OpenAI-compatible servers such as Ollama and LM Studio). The IAF
+    Development Guide is updated to IADK 1.0 (project creation, Gradle tasks
+    of the deployments and tests, IAF profile, Code synchronizer). New
+    AgentSpeak Development Guide (AgentSpeakDevelopmentGuide.pdf): the
+    AgentSpeak profile and the JaCaMo generator, with an example developed
+    step by step from the Hello world project (plan with tasks, condition of
+    satisfaction, workspace, Moise organisation with a norm, deployment) that
+    runs in JaCaMo. The screenshots are taken from the editor itself. The
+    guides are built from doc/src (python3 doc/src/build_docs.py, with
+    reportlab); the distributions include the PDF files of their profiles and
+    leave doc/src out.
+  - Documentation in Spanish: IADKmanual-1.0-es.pdf, IAFDevelopmentGuide-es.pdf
+    and AgentSpeakDevelopmentGuide-es.pdf (sources doc/src/*.es.txt), in the
+    distributions of their profiles. The chapter on the AI agents of the
+    editor is now in the three guides (doc/src/ai-agents.txt, included in
+    each one, with the default agents of each distribution and requests for
+    its platform), since each profile has its own distribution.
+  - Examples of workspace/: the project folders of their specifications
+    (JADE main project folder, HTML document folder, JaCaMo project folder,
+    Extension Module Folder) pointed to folders of other computers
+    (/home/jj/..., /Users/.../PepitoJose/...), to the wrong project
+    (crisisVigo/spec/s-1-original.xml and crisisVigo/crisis wrote into
+    workspace/crisis) or to folders relative to the editor (the html folder
+    of cinema went to editor/html). They are now ../workspace/<project>/...
+    in HelloWorld, cinema, crisisVigo, exInteraction, hello2026,
+    interaction2026, newInteractionProject and pepitoJose.
+  - workspace/cinema (IAF distribution) could not be built with Gradle: the
+    AgentSpeak generator had been run on it, which left a JaCaMo build.gradle,
+    mymas.jcm, src/agt/*.asl and src/env/tools/Clock.java (a CArtAgO class
+    that the IAF compile could not compile), and its specification was
+    behind its code (task code, application methods, slot types such as
+    Hashtable<String,Hashtable<String,Integer>>>, and gensrc in outputjade
+    instead of gensrc). The specification was updated from the code with the
+    Code synchronizer, the code was generated again with the IAF (build.gradle
+    with its deployments, gensrc) and the JaCaMo files were removed; it
+    compiles with ../../gradlew compile.
+  - Help > Tool manual opens the PDF manuals of the doc folder with the PDF
+    viewer of the system (it loaded doc/index.htm, which does not exist).
+  - Presentations in Spanish to explain the tool in class (doc/presentaciones):
+    IADK (the tool, its editor and INGENIAS), IAF, AgentSpeak and AI agents,
+    each one as an editable PowerPoint file, with speaker notes, and as a PDF
+    file. They summarise the manuals, with their screenshots; their content is
+    in doc/src/slides_es.py and doc/src/build_slides.py builds them. The
+    distribution of a profile includes the presentation of its profile.
+  - ./gradlew distribucion also makes, by default, the distribution with every
+    profile (Distribucion/IADK-1.0-<date>.zip) when the copy has more than one
+    profile; before, it had to be asked for with -Pperfiles=...,All.
+  - AgentSpeak profile, code of a plan: the code component of a plan that
+    has tasks is now generated too (it was lost without a warning), as one more
+    rule after those of its tasks, in the .asl of every agent responsible for
+    the plan, including the agents that play a role responsible for it
+    (WFResponsable : Role -> Plan, which was ignored). The Code synchronizer
+    (AgentSpeak) reads the block of a plan in all those .asl files: it uploads
+    the one changed, and warns without uploading when it is changed in a
+    different way in several of them.
+  - AgentSpeak profile, conditions: only a task can restrict the satisfaction
+    of a goal. The SatisfactionBeliefs of the GTSatisfies from a task are its
+    condition, the context of its rule (+!goal : enough <- body.), and the
+    rules with a condition go before the others; the generator warns about a
+    rule that never runs behind a rule without condition for the same goal, and
+    about complete rules that do not write the condition of their task. The
+    GTSatisfies of a plan no longer offers SatisfactionBeliefs (those of a
+    previous version are listed to be unchecked, and ignored with a warning).
+    The declarative goal rules (+!goal : b <- true. and .succeed_goal), and the
+    //#start_generated section of the .asl, are no longer generated. The
+    example of the AgentSpeak guide gets a task stop with the condition
+    enough, which ends the goal reach_target.
+  - Diagrams, in every profile: every relationship shows its name («WFUses»)
+    in every view. In the NOICON view (the one of a new relationship, which
+    was drawn as a bare line) and in the LABEL view (which showed only its
+    Label) the relationship is a borderless box with its name, and its Label
+    after it in the LABEL view, kept by the editor in the middle of the line;
+    the edges end at its border, so no line crosses the name. The INGENIAS
+    view shows the name of the relationship in every box (GTSatisfies showed
+    "Satisfaction", GTFails "Failure", UMLRealizes "Realizes", WFFollows,
+    WFStarts and WFEnds "follows", "starts", "ends"; DecisionNodeInput and
+    AUMLSelection the name of another relationship; AUMLSendSimple,
+    AUMLUseProtocol, UMLAssociation, UMLAnnotatedElement, UMLSendsMessage,
+    WFDecides and WFFollowsGuarded none), and a box saved with another size
+    than its content is drawn at the size of its content, keeping its centre
+    (in a bigger one the edges stopped short of the name, which looked like a
+    broken line).
+  - Diagrams, in every profile: the lines of the relationships follow the UML
+    notation that their INGENIAS name indicates (ingenias.editor.cell.
+    UmlNotation): composition (*Has*, *Contains*, *Decomposes*: a filled
+    diamond on the whole), aggregation (*BelongsTo*, and GTSatisfies from a
+    Mission: a hollow diamond), generalization (*Inherit*, Generalizes: a
+    hollow triangle on the parent), realization (*Realizes*, *Satisfies*,
+    *Pursue*: dashed, a hollow triangle), usage (*Uses*, *Consumes*,
+    *Accesses*: dashed, an open arrow) and dependency (*Depend*, InstanceOf,
+    Extends, Includes, Contribute: dashed, an open arrow); the others are
+    directed associations (an open arrow on the target). Before, only a few
+    relationships had it, and the relationship was taken from the name of the
+    role, which is wrong for WFCancels (role WFUsessource) or Consumes.
+  - The Hello world examples of the project creators (iaf/examples/
+    exampleHelloWorld.idk, agentspeak/src/examples/jacamo-hello*.xml) have a
+    layout with room for the names of the relationships, and those of the
+    IAF one are drawn without icon, as the ones the editor creates.
+  - AgentSpeak generator, .asl files of removed agents: the .asl written for
+    an agent that is no longer in the model (removed or renamed, as the
+    greeter of the Hello world project replaced by agents that play a role)
+    stayed in src/agt with the code of its plans. It is now removed when all
+    its rules are in the model, and kept with a warning when it has rules that
+    are not; the Code synchronizer (AgentSpeak) reads it to upload them. A
+    role responsible for plans that no agent plays is reported, as their rules
+    are in no .asl file.
+  - Code synchronizer (AgentSpeak): when only the body of a rule written by
+    the generator changes, only the body is uploaded to the code component
+    (before, the whole rule with its trigger was), so that its trigger and its
+    context still come from the model.
+  - CodeUploader and Code synchronizer (AgentSpeak), new rules of a plan: a
+    rule added to the block of a plan, or of one of its tasks, that is not one
+    of the rules of that block (another label, or none and another trigger or
+    context) becomes a new Task of the plan (WFContainsTask) in a Tasks and
+    Goals diagram where the plan is ("Tasks from code" if there is none),
+    placed next to the plan where its relationships cross no entity nor name.
+    Its trigger and context become the model: +!g a GTSatisfies to the goal
+    (a new Goal if the model has none), the beliefs of the context (FrameFacts
+    as a condition writes them) its SatisfactionBeliefs, +tick(N) a WFConsumes
+    of the event; its body is the code of a new code component. A rule that
+    the model cannot give (a context with comparisons, a goal with arguments,
+    -!g...) is kept whole as its code. The task is named after the label of
+    the rule, or the plan and the goal. Before, the block was uploaded whole
+    as complete rules of the plan or task. A rule labelled with another task
+    of the plan is not uploaded (a warning says to move it), one already
+    uploaded is not created again, and a new rule with the trigger and the
+    condition of another rule of the plan is reported (only the first runs).
+    The code components of the synchronizers are placed in a new row of
+    their diagram, at the right of their element (they were piled up at its
+    top).
+  - AgentSpeak generator: a code component whose complete rules start with a
+    comment is taken as complete rules (it was taken as the body of a rule,
+    which wrote a rule inside another one), and a task whose complete rules
+    all have a context goes with the tasks with a condition, before those
+    without one.
+  - Interaction model, performatives by profile: the performative (SpeechAct)
+    of an InteractionUnit or a UMLSendsMessage is chosen from the values of
+    the active profile (attributeValues of its filter in editor/configs):
+    those of Jason (tell, untell, achieve, unachieve, askOne, askAll, tellHow,
+    untellHow, askHow) with the AgentSpeak profile, the communicative acts of
+    FIPA-ACL with the IAF and Full INGENIAS profiles. A value set with another
+    profile is shown as its equivalent (ingenias.editor.Performatives: inform
+    and tell, request and achieve, query-if and askOne, query-ref and askAll,
+    disconfirm and untell, cancel and unachieve); one without equivalent is
+    kept. The InteractionUnit list of FIPA-ACL acts had repeated values and
+    "query", which is not one of them.
+  - AgentSpeak profile, messages of the Interaction Model: the diagram has
+    Role, Task, Plan, Interaction, InteractionUnit and GRASIASpecification,
+    with IHasSpec and UIPrecedes. Each InteractionUnit is a message, sent by
+    the agents or roles of its UIInitiates and received by those of its
+    UIColaborates (the players of a role, play/3 of its Moise group). The
+    generator writes in the .asl of each sender a rule +!unit with the .send
+    of its content (the beliefs of the sender of its FrameFacts, its Goals),
+    between //#start_generated and //#end_generated; the task that sends it
+    (UIExecutes of the UIInitiates) calls !unit, and the task that receives it
+    (UIExecutes of the UIColaborates) is triggered when it arrives:
+    +belief[source(Sender)] for a tell, -belief for an untell,
+    +!goal[source(Sender)] for an achieve, +?belief for an askOne or askAll.
+    A tell after an askOne or askAll (UIPrecedes), and a tellHow after an
+    askHow, are the answers Jason sends by itself. The CodeUploader and the
+    Code synchronizer (AgentSpeak) use the same triggers. Before, the
+    messages (UMLSendsMessage) were only listed as comments.
+  - tellHow and untellHow name the rules of a task or plan by their labels:
+    the new attribute PlanLabel of InteractionUnit and UMLSendsMessage is
+    chosen among the tasks and plans of the model (TaskLabelComboBox), only
+    for those two performatives. The rule of a tellHow gets each rule with
+    .plan_label and sends it; that of an untellHow sends their labels. The
+    attribute is hidden with the IAF and Full INGENIAS profiles, and the
+    Timeout of an InteractionUnit with the AgentSpeak one.
+  - JaCaMo project creator: new example *Interaction protocol*
+    (agentspeak/src/examples/jacamo-interaction.xml): a buyer asks two sellers
+    for their prices (askOne, answered by Jason), teaches them how to wrap a
+    gift (tellHow) and orders from them (achieve).
+  - AgentSpeak profile, beliefs defined by a rule: the Component Diagram has
+    FrameFact (palette button, Insert action and views), joined with
+    CDUsesCode to an AslCodeComponent whose code is the condition of the
+    rule. The generator writes head :- code (a variable for each slot in the
+    head), or the code when it is complete rules, instead of the fact, in a
+    block of the initial beliefs, in the agents with the FrameFact in their
+    MentalState (or that of a role they play) or else that use it in the
+    condition of a task (SatisfactionBeliefs). It warns when no agent has it,
+    when it is also an observable property, and when a task adds, changes or
+    removes it. The CodeUploader and the Code synchronizer (AgentSpeak) upload
+    the condition edited in the .asl.
+  - Example common to the profiles, workspace/carpark: one specification of a
+    car park (three drivers, an attendant, two spots) from which the IAF
+    generates a JADE system (iaf/) and the AgentSpeak generator a JaCaMo
+    system (jacamo/) that behave the same; new guide "One Model, Two
+    Platforms" (doc/CommonExampleGuide.pdf, -es.pdf), on what each profile
+    shows, the code each model generates on each platform and how each
+    language conditions the model. It goes in every distribution, with the
+    project of its platform.
+  - Models shared by the IAF and AgentSpeak profiles: each generator ignores
+    without warnings what only the other uses. The AgentSpeak generator
+    ignores the Java code components of the tasks (CDUsesCode) and of the
+    applications (INGENIASComponent), and sends a FIPA-ACL act with an
+    equivalent in Jason (inform, request...) as it, without a warning. The
+    IAF uses the Java code component of a task among those of other
+    languages (an AslCodeComponent), reads the Events of a perception as well
+    as its Event, ignores a GTCreates from a task to a goal (the !goal of
+    AgentSpeak: its goals are service goals) and does not treat the task
+    that launches a conversation (GTCreates) as a task of it, although it is
+    the UIExecutes of the UIInitiates of the first unit.
+  - AgentSpeak generator: a task triggered by messages or perceptions is not
+    a rule of the goals it satisfies, and a goal that only such tasks satisfy
+    is a service goal (a comment in the .asl, not an initial goal). A reply in
+    a protocol (a unit sent by the task that received the previous one, to
+    whoever sent it) goes to the sender of the message, +!unit(To, Content),
+    with the content the task gives. The FrameFacts that are the content of
+    an achieve, a question or a reply are not added nor removed as beliefs;
+    one received in a tell is removed with its source,
+    -spot(_, _)[source(Sender)]. A message to a role waits until somebody
+    plays it (.wait({+play(_, role, _)})). The output parameter of an
+    operation with a Result is typed (OpFeedbackParam<Integer>), and the
+    synchronizers see it as the Result. GTCreates from a task to a FrameFact
+    adds the belief again, as WFProduces (in the IAF it goes to the mental
+    state). The body written from the model was indented twice.
+  - IAF: getInitiator() of a conversation gives the local name of the agent
+    that started it; getOwner() of a shared application (Singleton) gives its
+    owner when there is only one; the method skeletons of an application
+    return the default value of a primitive type (they returned null); a task
+    in several units of the same interaction had its conversation variable
+    declared twice; the generate task of the build uses the specification it
+    was generated from (../spec/specification.xml in workspace/carpark); the
+    optional code of the applications and the optional mental condition of
+    a collaboration are no longer warnings; the information an agent sends
+    in its interactions is not reported as piling up in its mental state.
+  - History of the project: a generator run from the command line in a
+    project folder no longer creates config/users/<user>/agents.json there
+    (the configuration is only read, and without one nothing is recorded).
+  - AgentSpeak profile, Tasks and Goals Model: between a Task (or Plan) and
+    a FrameFact it only offers WFProduces (the rule adds the belief, +b, with
+    the values of its slots or else their variables) and WFConsumes (it
+    removes it, -b, with _ for a slot without value; with both, it updates
+    it); between a Task and a Goal, GTSatisfies (the goal of the rule, as
+    before) and GTCreates (the rule creates the goal, !goal in its body, with
+    a warning when the agent has no rule for it). The generator writes them
+    in the body of a rule without code (-b, actions, +b, !subtasks, !goals)
+    and warns when the code of a rule lacks them. GTDestroys from a task to
+    a FrameFact (previous version of the profile) is hidden and ignored with
+    a warning that says how to replace it; GTModifies is no longer offered. The SatisfactionBeliefs dialog lists the beliefs added
+    with WFProduces. The step by step example of the AgentSpeak guide uses
+    WFProduces to enough and GTCreates to reach_target (new figure).
+  - AgentSpeak generator: the body of a rule written from the model (a task
+    without code) was indented twice.
+  - History of the project (ingenias.editor.assistant.ProjectHistory): new
+    checkbox of the AI agents "Guardar la conversación y el historial en el
+    proyecto" (keepHistory in agents.json, on by default). In the folder
+    history/ of the project: journal.jsonl, one event per line with the
+    user, the specification and the SHA-256 of its content (messages to the
+    agents with their reply, engine, model, tools, the session and tools
+    used by Claude Code; saves; code generations with their errors, warnings
+    and files; the changes proposed by the CodeUploader, AppLinker and Code
+    synchronizer, checked or not, applied or cancelled); conversaciones/,
+    each conversation in Markdown; spec/, a gzip copy of the specification
+    for each content saved. Each line holds the hash of the previous one;
+    java ingenias.editor.assistant.ProjectHistory <journal> checks the
+    chain. The distributions leave out the history/ of workspace/.
+    Second checkbox "Versionar además el proyecto con git" (gitHistory, off
+    by default): the project becomes a git repository (git init and a
+    .gitignore of what is built or run) with a commit of the whole project
+    after each event, whose message says what happened; the copies of
+    history/spec are then not kept. A project inside another repository, or
+    without git installed, is not versioned (one warning in Logs).
+  - AgentSpeak generator: a task that receives a message is not an initial
+    intention of its agent; the interactions of the roles an agent plays are
+    listed in its .asl; a FIPA-ACL act of another profile is sent as its Jason
+    equivalent, or as a tell of propose(content) when it has none, with a
+    warning.
+  - AgentSpeak generator: the body of a rule taken from a code component is
+    indented in every line (only its first line was). The CodeUploader and the
+    Code synchronizer (AgentSpeak) compare the rules ignoring the indentation,
+    so the .asl files generated before do not show changes.
+  - AgentSpeak profile, environment and organisation actions of a rule: the
+    Tasks and Goals Model has Workspace, Mission, Scheme and
+    OrganizationGroup (new in the diagram, with their palette buttons, views
+    and Insert actions) and, with this profile, EnvironmentApplication,
+    InternalApplication and Role. A Task creates a workspace (GTCreates), calls
+    the operations of an artifact or the internal actions of a library
+    (WFUses, with a new Operations attribute: several Methods, check boxes of
+    those of the application; hidden with the IAF profile), adopts a role,
+    joins a group, focuses on a scheme or commits to a mission (WFUses), leaves
+    a role, a group or a mission (WFCancels) and removes a group (GTDestroys).
+    The metamodel admits those ends now (GTCreates: Workspace; WFUses: Role,
+    OrganizationGroup, Mission, Scheme; WFCancels: Role, OrganizationGroup,
+    Mission; GTDestroys: OrganizationGroup); the IAF profile restricts WFUses
+    and WFCancels to the ends it had, and the AgentSpeak one WFContainsTask
+    to Plan -> Task. The generator writes the actions in the body of a rule
+    without code component (createWorkspace, joinWorkspace, makeArtifact,
+    focus, adoptRole, commitMission, the operations, !subtask, leaveMission,
+    leaveRole, destroy; the organisational ones with [artifact_name(...),
+    wsp(organisation)]) and warns, once per task, when the code of a task
+    does not do them; the agent joins the workspaces of those organisations
+    in the .jcm. A workspace created by a rule and its artifacts are not in the
+    .jcm; an agent that focuses on one of its artifacts and does not create it
+    gets a warning with what to do. Checked running JaCaMo.
+  - Fixed: the Code synchronizer (AgentSpeak), which also reads the
+    environment (artifacts of src/env, internal actions of src/agt, Python
+    modules of src/python), stopped with an error and proposed nothing, not
+    even the rules of the .asl, when one of those parts could not be read (a
+    Python module not saved in UTF-8, for instance); the CodeUploader, which
+    only reads the .asl, did upload them. Now a part that cannot be analysed
+    is a warning naming the file, and the other changes are listed.
+  - AgentSpeak profile, condition of satisfaction of a goal: GTSatisfies has
+    a new SatisfactionBeliefs attribute, several FrameFacts (hidden with the
+    IAF profile, which uses SatisfactionCondition). Its edition dialog lists,
+    as check boxes, the beliefs of the agent responsible (WFResponsable) for
+    the plan or task, or for the plan that contains the task: the FrameFacts
+    of its MentalState and of its roles, the observable properties of the
+    applications it perceives and the ones its rules add, change, remove or
+    consult (GTCreates, GTModifies, GTDestroys, WFConsumes); all the
+    FrameFacts when the plan has no agent, and nothing for the goals of a
+    Scheme or Mission. Each one shows the term generated for it (count(0),
+    count(_) for a slot without value). The goal is satisfied when all the
+    checked ones hold; the generator writes, before the plans of the agent,
+    "+!goal : b1 & b2 <- true." (no plan runs while they hold) and, for each
+    belief, "+b1 : b2 & .desire(goal) <- .succeed_goal(goal)." (the intention
+    ends when they come to hold). The conditions of several plans for a goal
+    are alternatives. These rules go between //#start_generated and
+    //#end_generated: the Code synchronizer and the CodeUploader do not take
+    them as code components nor as rules outside the marks. A warning says
+    when a checked FrameFact is not a belief of the agent.
+  - AgentSpeak profile, Events of the perceptions: the relationship of an
+    agent with an application (EPerceives, EPerceivesNotification,
+    EPerceivesPolling) has a new Events attribute, several
+    ApplicationEventSlots (check boxes with those of the specification, and a
+    button to create one), instead of a single Event of any kind of event
+    (hidden with this profile; Events is hidden with the IAF profile): an
+    operation of CArtAgO may change several observable properties and emit
+    several signals. Those of an EPerceivesPolling are perceptions, of an
+    EPerceivesNotification signals, and of an EPerceives perceptions when their
+    id begins with the name of an observable property, else signals. The
+    Event of a perception is converted into one of its Events when the
+    specification is loaded with the profile.
+  - AgentSpeak profile, Agent Model: AExecutes from an agent or role to an
+    ApplicationEventSlots is drawn as a composition (filled diamond on the
+    agent): the trigger and its rules are part of the code of the agent.
+  - AgentSpeak profile, ApplicationEventSlots: it is only the trigger of
+    rules of the agents, the perception of an observable property or a
+    signal, and it is only offered in the Agent, Tasks and Goals and Component
+    diagrams (new in the Component Diagram, with CDUsesCode to an
+    AslCodeComponent: the rules of the trigger). The relationship of the agent
+    with the artifact says which one it is, in its Event: EPerceivesPolling, an
+    observable property (the one whose name begins the id of the event, or the
+    only one of the artifact), +count(Value); EPerceivesNotification, a signal,
+    +tick(N). The tasks that consume it (WFConsumes) are triggered by it, and
+    the .asl lists the perceptions and signals with the rules that handle them.
+  - AgentSpeak profile, operations of the artifacts and internal actions: the
+    Methods of the EnvironmentApplication / InternalApplication (Name,
+    Parameter, Result; a Result other than void is an output parameter),
+    shown again in the edition dialog, instead of ApplicationEventSlots joined
+    with EProvidesOperation. The agent uses the ones checked in the new
+    Operations attribute of EPerceives, EPerceivesNotification and
+    EPerceivesPolling (several; the dialog lists the Methods of the
+    application; hidden with the IAF profile). EProvidesOperation, AExecutes
+    (in the Environment Model) and WFProduces (Tasks and Goals Model) are no
+    longer offered; ApplicationMethod of the perceptions is hidden. The
+    generator, the Python bindings and the AppLinker / Code synchronizer
+    (AgentSpeak) read and write Methods; the code synchronizer uses the same
+    triggers as the generator for the rules of the perceptions and signals.
+  - Conversion: a specification with operations as ApplicationEventSlots is
+    converted when it is loaded (or the profile chosen) with the AgentSpeak
+    profile (ingenias.editor.AgentSpeakMigration): the operations become
+    Methods of their application, checked in the Operations of the EPerceives
+    of the agents that used them with AExecutes (created in the Environment
+    Model if there was none); those relationships and the old operations are
+    removed, and the other ApplicationEventSlots leave the Environment Models.
+    The Logs pane lists the changes; save to keep them. The examples of the
+    JaCaMo project creator (Hello world, Hello world with Python) are
+    converted, and generate the same code. Without converting, the generator
+    says how to do it.
+  - Fixed: with the AgentSpeak profile active no specification could be
+    loaded or imported (File > Load, File > Import file, the JaCaMo project
+    creator): the entities tree (MASMODEL) compared the type of the entities
+    as they were being created, still without type, and the load ended with
+    an empty project and no message. Load and import now report any
+    unexpected error (dialog and Logs pane) instead of failing silently, and
+    Import file enables the editor again when it ends (it was left disabled).
+  - Diagram icons (project tree, diagram tabs, Project menu): new images
+    images/diag_<Diagram>.png made of the iconography of the main elements
+    of each diagram and of its modelling purpose: the main element with a
+    badge of the second one (Agent Model: agent and mental state;
+    Organization Model: organization and scheme; Tasks and Goals Model: goal
+    and task; Interaction Model: interaction and interaction unit;
+    Environment Model: application tools and workspace; Component Diagram:
+    code component and task; Use Case Diagram: use case and actor; Deploy
+    Diagram: deployment node and agent) or a small drawing of its notation
+    (Activity Diagram: initial node, action, decision and final node; AUML
+    Interaction Diagram: lifelines and messages). Five diagrams shared
+    musediag.png before; the old m*diag.png images are kept.
+  - Icon size: every icon of the editor has the same size, 16 points
+    (EntityIcons.SIZE): the element toolbars of the diagrams (24 before), the
+    project and entities trees and the tabs (20), the edition toolbar (18)
+    and the close button of the tabs (18); larger images are scaled down
+    with a double resolution variant for HiDPI screens. The rows of the
+    trees are 20 points high (22 before).
+  - UMLSendsMessage: new SpeechAct attribute (tell, untell, achieve,
+    unachieve, askOne, askAll, tellHow, untellHow, askHow). The AgentSpeak
+    generator read the attributes speechAct and content, which do not exist,
+    so every message was "tell, message(content)"; it now uses SpeechAct and
+    Message, and only in the agent that sends it (the receiver also had the
+    .send).
+  - Entities tree, AgentSpeak profile: the folders follow the organisation.
+    The model folder is MASMODEL (INGENIASObject in the other profiles), and
+    its first nodes are the organizations with their roles, groups (and their
+    roles), member agents and schemes (missions and goals); under a role of
+    an organization or group, the agents that play it there (with the rules
+    of the Moise organisation for the members of groups and organizations).
+    The entities in the organisation are no longer in the folders of their
+    types (Organization, OrganizationGroup, Workflow are hidden when empty);
+    the search and the location from a diagram select them in it. The
+    entities of the ObjectManager and the saved specification do not change:
+    it is a view of the tree model (EntitiesTreeModel).
+  - Organization Model: an Organization has roles and agents (OHasMember :
+    Organization -> Role / Agent, the roles with their cardinality), besides
+    its groups (OHasGroup); OHasMember only accepted an OrganizationGroup as
+    source. The AgentSpeak profile allows OHasMember from an Organization or
+    a group to a Role or an Agent. In Moise the roles of the Organization are
+    those of the root group (<roles> of its group-specification), its links
+    go there, the agents that play them adopt them in the root group
+    (roles: director in shop.shop_group) and the root group is responsible
+    for the schemes of their norms. An agent that is a member of the
+    Organization plays its roles in the root group and in all the groups of
+    the organisation (only in its groups, if it is also a member of some of
+    them). The entities tree shows them under the Organization ("role
+    Director [1]", "agent Greeter").
+  - AI agents per profile: new Contexto of an agent (context in agents.json):
+    Automático follows the active profile of the editor, or always INGENIAS,
+    IAF or AgentSpeak. The system prompt speaks of what the user works with
+    (Full INGENIAS: the methodology and both generators; IAF: Java/JADE,
+    gensrc and permsrc; AgentSpeak: the .asl and its code components,
+    CArtAgO artifacts, Moise organisations and the .jcm), and the folders of
+    the project given to the agent are those that exist (gensrc, permsrc,
+    src/agt, src/env, src/org, src/python, the .jcm). The installation
+    defaults are "Claude" (Automático), "Asistente JaCaMo" and "Asistente
+    IAF"; the distribution of a profile only has the default agents with no
+    context and those of its profile. "Predeterminados..." in the agent
+    manager adds the defaults the user chooses to their agents. Agents saved
+    before have no context: they follow the active profile.
+  - Distributions per profile: ./gradlew distribucion makes one zip for the
+    AgentSpeak profile (Distribucion/AgentSpeak/IADK-1.0-AgentSpeak-<date>.zip)
+    and one for the IAF profile (Distribucion/IAF/IADK-1.0-IAF-<date>.zip),
+    each with the base profile Full INGENIAS, the modules that do not depend
+    on a profile (HTML documentation...) and its installation guide; the
+    distribution of a profile leaves out what only the other one uses (its
+    profile, subproject, modules and their sources, JADE, scripts, guides and
+    example projects: list distProfiles of build.gradle). -Pperfiles chooses
+    them (AgentSpeak, IAF, All: the zip with every profile, as before); the
+    tasks are distAgentSpeak, distIAF and dist. INSTALAR.txt has blocks for
+    each distribution ([[IAF, All]] ... [[/IAF, All]]). settings.gradle only
+    includes iaf/ and agentspeak/ when they are there, so the distribution of
+    a profile builds (./gradlew compile) and makes its own distribution.
+  - Moise goals: MinAgents attribute of Goal (all by default, or a number),
+    generated as the min of the goal in the scheme; a value that is not a
+    number is warned and generated as all.
+  - New relationship ORoleDependency : Role -> Role (Organization Model;
+    AgentSpeak and Full INGENIAS profiles), the Moise links between roles:
+    LinkType (acquaintance, communication or authority), Scope (intra-group
+    or inter-group), ExtendsSubgroups and BiDirectional. It is drawn as a UML
+    dependency (dashed, open arrow on the target role) and listed in the
+    entities tree ("authority link Clerk"). The generator writes each link in
+    the groups that have its roles (both, if intra-group; the source, if
+    inter-group), or in the root group for its subgroups, with a warning.
+  - Entities tree, AgentSpeak profile: the entities of the organisation can
+    be expanded to see their relationships, as the Moise specification:
+    groups and schemes of an organization, roles of a group (with their
+    cardinality), the role a role extends, its goals and norms (obligation or
+    permission of a mission), the missions and goals of a scheme and the
+    subgoals of a goal (sequence, parallel or choice). Each node is the related
+    entity (its icon, menu and edition); the tree is updated when a
+    relationship is created or removed. With the other profiles the tree does
+    not change.
+  - AgentSpeak profile: the AGO relationships (AGORelationship*,
+    AGO*SubordinationRelationship*, AGOClientServerRelationship*) are no
+    longer used in the Organization Model; the editor hides those of existing
+    specifications and the generator warns about them.
+  - Organization Model: creating an IPursues, AHasMS or AContainsME failed
+    (NullPointerException), because the diagram had no view for them.
+  - Entities tree: only the folders of the entity types that hold entities of
+    the specification are shown, directly or in the folders of their subtypes
+    (EntitiesTreeModel); a folder appears with the first entity of its type.
+  - AgentSpeak profile: EPerceivesNotification is translated as a signal. Its
+    Event (an ApplicationEventSlots whose slots are the arguments) is the
+    signal the artifact emits (signal("tick", n)); the task of the agent that
+    consumes it (WFConsumes) is triggered by it (@task +tick(N) : true <- ...,
+    and it is not an initial goal). The .asl lists the signals and their
+    tasks; the Java skeleton of a new artifact lists the signals to emit; the
+    generator warns about a relationship without Event, a signal no task
+    handles and a signal the code of the artifact never emits. The CodeUploader
+    uses the same triggers.
+  - Distribution: ./gradlew distribucion puts the zip of the installation and
+    INSTALAR.txt (installation guide in Spanish) in the Distribucion folder.
+    New launchers: IADK.bat and scripts\run-editor.bat (Windows), IADK.command
+    (macOS, double click) and scripts\create-iaf-project.bat. compile (and so
+    dist) also rebuilds the AgentSpeak module, and dist leaves out the settings
+    of Claude Code and the Distribucion folder.
+  - AgentSpeak generator: the rules of a task or plan are triggered by the goal
+    it satisfies (GTSatisfies), or by the goal of its plan, and are labelled
+    with the task (@task +!goal : true <- body.); they used to be triggered by
+    the name of the plan or task, ignoring GTSatisfies. A task joined to its
+    agent (WFResponsable) that satisfies a goal is no longer an initial goal of
+    its own. Complete rules written for another goal are reported. Without
+    GTSatisfies nothing changes. The CodeUploader uses the same triggers and
+    does not take the .asl files of the previous version as changes.
+  - AgentSpeak generator: the aslFile attribute of the AslCodeComponent of an
+    agent was ignored (the code went to <agent>.asl). Now it names the .asl of
+    the agent ("greeter" -> src/agt/greeter.asl, used in the .jcm), and the
+    CodeUploader and the Code synchronizer read that file. Two agents with the
+    same aslFile are reported, and so is the <agent>.asl generated before,
+    which is no longer used.
+  - Profiles also hide the entities left without a role: an entity whose
+    relationships the profile hides in a diagram, and that has no relationship
+    the profile shows in any diagram (with AgentSpeak, the INGENIASCodeComponent
+    with the Java code of a task, as GreetWorldCode in hello2026), and the
+    comments (UMLComment) of hidden elements only. An entity with relationships
+    the profile shows elsewhere (the task itself) stays visible.
+  - AgentSpeak profile, Component Diagram: tasks, plans and agents only take
+    their code from an AslCodeComponent (CDUsesCode); INGENIASCodeComponent
+    is only for the applications (Application, EnvironmentApplication,
+    InternalApplication), and INGENIASComponent only realizes (UMLRealizes)
+    applications.
+  - Diagrams with relationships missing in the lists of the loaders
+    (AExecutes and AObserves of the AgentSpeak profile, DecisionNodeInput)
+    lost them when the specification was opened again: the relationships were
+    saved but not drawn. The loaders now find the cell class of any
+    relationship by its name.
+  - New look of the editor: FlatLaf 3.7.2 (editor/lib/flatlaf-3.7.2.jar,
+    Apache 2.0, licenses/FlatLaf_LICENSE) replaces Metal, with the colours of
+    the logo: blue #1464C8 for selection, focus and default buttons, amber
+    #DC8C28 for the selected tab and progress bars, navy tool tips. System
+    font, rounded controls, thin scroll bars, side panels with headings
+    (PROJECT, ENTITIES) instead of black frames, a "Search entities" field,
+    one row of scrolling diagram tabs with a list of the hidden ones, outline
+    vector icons in the diagram toolbar (with tool tips), monospaced Logs and
+    Module Output. Light mode only: the entity icons and diagrams are black
+    line drawings for a white background. The previous theme is kept
+    (IDKClassicTheme) and used with java -Didk.theme=classic or without the
+    FlatLaf jar. scripts/run-editor and ./gradlew runide pass
+    --enable-native-access=ALL-UNNAMED (FlatLaf's native library; avoids the
+    warning of Java 24+) and no longer select the GTK look on Linux.
+  - AI agents in the editor: the "Claude" tab is replaced by one tab per agent
+    configured by each user in editor/config/users/<user>/agents.json
+    (Preferences > "Agentes de IA..."; tabs are updated without restarting).
+    Types: Claude Code CLI, any command-line agent, Anthropic API and
+    OpenAI-compatible APIs (OpenAI, Ollama, LM Studio). Replies are streamed
+    and can be stopped; Claude Code keeps the conversation (--resume) and only
+    resends the specification when it changes. New users start with the
+    agents of editor/config/agents-default.json (editable before deploying);
+    without Claude Code, ANTHROPIC_API_KEY makes the Claude agent use the API,
+    as before. Package ingenias.editor.assistant replaces ClaudeAssistPanel.
+  - IAF: a code component connected to an application with CDUsesCode outside
+    the packages "system init" and "system shutdown" is used as its system init
+    code (<App>Init.initialize), with a warning; it used to be ignored. The
+    packages still choose between initialisation and shutdown code. An
+    exception while generating is now an error (the editor warns) instead of
+    silently writing incomplete files.
+  - IAF: an application is associated to its file with either a FileSpecMapping
+    or a FileSpecPatternMapping in the Files of its INGENIASComponent (only the
+    latter was accepted, so "has not any associated file" was reported); without
+    a pattern the application is generated as a singleton, with one warning.
+    The warning about the optional system init/shutdown code of applications
+    no longer calls them tasks.
+  - UMLRealizes now goes from the INGENIASComponent (source) to the element it
+    realizes (target: application, test...), as in UML; it was the other way
+    round. Specifications saved with the old direction are turned when they
+    are loaded (the relationships are logged) and saved in the new one;
+    TestGenerator finds the component of a test at the new source end.
+  - Logs tab: errors raised as exceptions are shown again (Log.logERROR(Throwable)
+    looped forever and ran out of memory), and text with < or & (generic
+    types such as Vector<String>) is no longer swallowed by the HTML pane.
+  - IAF code generation with errors in the specification is no longer silent:
+    the editor shows a warning when it finishes (the code is written but
+    incomplete; after an error, for instance, task inputs and outputs are not
+    generated) and IAFGenerator from the command line (./gradlew generate)
+    exits with status 1. IAFGenerator.isError() reports its errors (they were
+    kept in a private flag the editor never saw).
+  - New Code synchronizer module (Modules > Tools, editor/modules/srccodesync),
+    based on CodeUploader, AppLinker and ReflectionDemo: updates the model from
+    the code of an IAF project (task code, application methods and parameters,
+    fact slots, task WFConsumes/WFProduces) after showing the changes to apply;
+    rewrites the abstract <App>App.java classes, creates the applications and
+    facts that only exist in the code, and reads Java with the JDK parser.
+  - GraphFactory and RelationshipFactory work again (diagram classes moved to
+    ingenias.editor.models, relationship classes to ingenias.editor.entities
+    and ingenias.editor.cell): modules can create diagrams and relationships;
+    ReflectionDemo runs again.
+  - Example stats report module (Modules > Tools): after the global count of
+    each entity and relationship type, the report now has the same count for
+    every diagram (name and diagram type, entities and relationships with
+    their totals), sorted by diagram name.
+  - New ./gradlew dist: zip of the installation to deploy it
+    (build/distributions/<folder>-<date>.zip), without the users' agents and
+    API keys, build output or runtime files of the projects, and with only the
+    crisis and cinema projects of workspace/ (distProjects); it keeps the
+    execute permission of gradlew and the scripts.
+  - The "Ingenias Agent Framework generator" entry of Modules > Code Generator
+    is only visible with the IAF or Full INGENIAS profile (Profiles menu).
+    ProfileAware generators can now name several profiles
+    (getRequiredProfiles); ProfileManager.PROFILE_INGENIAS is "Full INGENIAS",
+    the name of the profile in editor/configs/default.xml.
+  - Templates are read as UTF-8: the non-ASCII characters of builders.xml
+    came out garbled in build.gradle (they are now plain ASCII as well).
+  - IAFGenerator: application methods are generated with their parameters
+    (MethodParameter Name/Type) and a method without Result is generated as
+    void; return and parameter types keep their dots (java.lang.String).
+
+Deprecated APIs
+  - The editor, IAF, the modules, AgentSpeak and the generated code compile
+    without deprecation warnings on JDK 17 and on JDK 25:
+      Class.newInstance()        -> getDeclaredConstructor().newInstance()
+                                    (widgets: EntityWidgetPreferences.newWidget)
+      Window/Dialog show()/hide() -> setVisible(true/false)
+      new URL(String)            -> URI.create(...).toURL()
+      JList.getSelectedValues()  -> getSelectedValuesList()
+      InputEvent.CTRL_MASK       -> CTRL_DOWN_MASK
+      Observable/Observer        -> removed (leftovers without use)
+      Date.getHours()...         -> java.time.LocalTime
+      TimeSeries(name, Class)    -> TimeSeries(name)
+      XStream writeItem/readItem -> writeCompleteItem/readBareItem (same XML)
+      new Boolean(b)             -> Boolean.valueOf(b) (crisis examples)
+  - Removed gnujaxp.jar from iaf/lib, from the jars copied into new projects
+    and from the workspace projects: it registered an old JAXP parser without
+    setFeature, so XStream could not read inter-agent messages whenever it came
+    before xercesImpl.jar in the classpath (alphabetical order, e.g. Windows).
+  - workspace/*/lib: refreshed ingeniaseditor.jar and modiaf.jar.
+
+Libraries
+  - Removed 114 unused or duplicated jars (27 MB), checked with a class-level
+    reachability analysis (including library-to-library references, classes
+    loaded by name and META-INF/services) and runtime tests:
+      editor/lib: Base64, SpeedJG, ant, antl (2008 fat jar with Ant and
+        Xerces 2.8.1), antlr (2 copies), epsgraphics (its source is in the
+        editor), http and iiop (included in editor/lib/jade.jar), the SWT and
+        experimental JFreeChart jars, js, oy-lm, pdf-transcoder, resolver,
+        stringtemplate, xercesSamples, xerces_2_5_0, xml-apis and xml-apis-ext
+        (the JDK provides javax.xml/org.w3c) and the 26 batik-*.jar files
+        already contained in batik-all-1.18.jar.
+      iaf/lib: AntelopeTasks, Base64, ant, iText, iiop, the SWT and
+        experimental JFreeChart jars, swtgraphics2d and the duplicated
+        commons-codec/ folder.
+      New projects no longer receive Base64, iiop, iText,
+        jfreechart-experimental or swtgraphics2d; removed from the workspace
+        projects too. Also removed modteditor.jar and modjade.jar from the
+        module source folders (not used by any build).
+  - The editor used to load and save models with the Xerces 2.8.1 bundled in
+    antl.jar; it now uses xercesImpl.jar (Xerces 2.9.0), the same parser as
+    IAF. Saved models only differ in internal cell ids and the order derived
+    from them; code generated from them is identical.
+  - Removed an unused import of the oy-lm library in GraphTransferHandler.
+
+Unused code
+  - Removed 57 classes without any use (reachability analysis over the
+    bytecode, with the classes loaded by reflection, the editor modules and
+    the IAF templates as roots): 9 of the 10 panels of editor/panels and a
+    duplicated ComponentDiagramPanel, empty classes (IDEStateManager,
+    ExtensionManager, Main, UMLOptions, 8 in editiondialog), replaced or
+    orphan classes (EmbeddedCellEditor, PopupCellEditor, DiagramChangesManager,
+    CenterRelationships, ResizeRelationships, AdjustMainLLPorts,
+    EventRedirectorCut, ObservableModel, AudioPlayer, StatsManager, Splash,
+    SMJFrame, TextAreaCellRenderer, UMLActivityDiagramCellViewFactory,
+    SaveRelationship, browser.NotFound, 4 in rendererxml, PSTabbedPaneUI),
+    old tests (Runme, Prueba, XMLGUITester, MessageWindowItem, XMLOutputter),
+    srccodegen leftovers (ObtainInstantiationStructure, CannotJoin,
+    IncorrectOutput, UnknownVersion) and IAF internals (HashtableVector,
+    HastableMultipleEntries, TaskManager, NoAnyTask, TaskInput, NotSyncMessage,
+    NullFieldsDetector, MyMath, EventStore, EventListener).
+    Kept on purpose, as IAF API for user code: EventFileLogger,
+    EventSequenceChecker, EventSequenceCheckerListener, EventStateMachine.
+  - Removed 54 demo main() methods from production classes (575 lines). The
+    command-line entry points are kept: IDE, IAFGenerator, ProjectGenerator,
+    BrowserImp, SplitHandler, Conversor, FormatVerifier, DOMAddLines,
+    TestJadeDFSearch and the HTMLDocumentGenerator, AppLinker and
+    ReflectionDemo modules.
+  - Removed editor/jade (generated code no build compiled), pounder_0.95.jar,
+    editor/testlibs (Marathon), arpa.wav/watershot.wav and the licenses of
+    Pounder, Marathon, Jython and JRuby.
+
+Obsolete files
+  - Removed the .svn folders (old SVN 1.4-1.6 working copy metadata), iaf/tmp,
+    editor/src/javadocs, editor/logs and the IntelliJ .iml files.
+
+Fixes
+  - The editor loads the org.jgraph classes it overrides (GraphTransferHandler)
+    from ingeniaseditor.jar again: scripts/run-editor, runide/debugide and the
+    run tasks of the projects put ingeniaseditor.jar before jgraph.jar (the
+    "-cp lib/*" launcher picked jgraph.jar's version).
+  - runfederatedjade: jadeMisc.jar (jade.misc.DFFederatorAgent) is now copied
+    into new projects and added to the workspace projects.
+
+IDK 2.8 — JDK 23+ Compatibility Update (2026)
+----------------------------------------------
+
+This update brings full compatibility with JDK 17 through JDK 25 (tested on
+JDK 23 and JDK 25) and migrates the build system from a hybrid Ant/shell setup
+to Gradle 8.x as the primary build tool.
+
+Build system
+  - Gradle 8.x is now the primary build tool for the editor, IAF, and module
+    compilation. Workspace projects continue to use Ant (build.xml) as before.
+  - The root build.gradle provides the following key tasks:
+      buildEditorJar      — compiles and packages the visual editor
+      iaf:buildModiafJar  — compiles and packages modiaf.jar (IAF runtime)
+      iaf:deployModiaf    — deploys modiaf.jar to editor/ext and IAF test libs
+      compile             — full toolchain build in dependency order
+      runide              — launches the visual editor
+
+JDK 23+ fixes in the editor (editor/src/)
+  - Replaced deprecated new URL(String) calls with new URI(String).toURL()
+    throughout editor source and IAF source to comply with JDK 20+ deprecation
+    (removed in JDK 25).
+  - Removed uses of the removed SecurityManager API.
+  - Updated reflection calls that relied on internal sun.reflect.* APIs to use
+    standard java.lang.reflect.* equivalents.
+  - Fixed Thread.stop() / Thread.destroy() calls (removed in JDK 20) to use
+    interrupt-based cooperative cancellation.
+
+JADE jar manifest fix
+  - The bundled jade.jar MANIFEST.MF contained a Windows-style backslash in
+    the Class-Path entry:
+        commons-codec\commons-codec-1.3.jar
+    JDK 23 enforces stricter URI parsing and rejects backslashes, throwing a
+    URISyntaxException at platform startup. The manifest has been corrected to:
+        commons-codec-1.3.jar
+    The fixed jade.jar is included in workspace/crisis/lib/,
+    workspace/crisisVigo/lib/, and iaf/lib/.
+
+IAF runtime (modiaf.jar)
+  - StateBehavior: added notifyStateTransitionExecuted(String, String),
+    notifyProtocolFinished(), notifyProtocolStarted(), and getTimeout() methods
+    required by the smachines.xml code generation template.
+  - BasicMASTest: added addStartedAgent(String) and addAgentRole(String, String)
+    methods required by the testinglauncher.xml template; all user-editable test
+    classes in permsrc/ must extend BasicMASTest.
+  - Updated modiaf.jar deployed to all workspace project lib/ directories:
+    interaction2026, crisis, crisisVigo, hello2026, HelloWorld,
+    newInteractionProject.
+
+Code generator fix — slot type mapping (IAFGenerator.java)
+  - Old INGENIAS models stored slot types using the convention "Java.String",
+    "Java.Integer", etc. These were passed literally to the generated Java source,
+    producing invalid identifiers (package Java does not exist).
+  - IAFGenerator.generateFactSlots() now calls mapSlotType() to convert these
+    legacy names to valid Java types before writing them to the template data:
+        Java.String  -> String
+        Java.Integer -> Integer
+        Java.Boolean -> Boolean
+        Java.Float   -> Float
+        Java.Double  -> Double
+        Java.Long    -> Long
+        Java.Short   -> Short
+        Java.Byte    -> Byte
+        Java.Char    -> Character
+    Any other type string is passed through unchanged.
+
+XStream dependency
+  - Inter-agent communication templates (commcontrol.xml) use XStream 1.4.21
+    to serialize mental entities into ACL message content. The jar is now
+    included in workspace/crisisVigo/lib/ and is part of the standard project
+    lib/ set for newly created projects.
+
+Test class inheritance fix
+  - User-editable test classes generated by older IDK versions did not extend
+    BasicMASTest. The current testinglauncher.xml template generates a launcher
+    that calls addStartedAgent(), which is defined in BasicMASTest. Affected
+    classes in crisisVigo/permsrc/ and crisisVigo/crisis/permsrc/ have been
+    updated to extend BasicMASTest.
+
+All workspace projects compile and pass ant compile with JDK 23/25 + Gradle 8:
+  interaction2026, crisis, crisisVigo, hello2026, HelloWorld, newInteractionProject
+
+
+IDK 2.8 — Original Release
+---------------------------
+
+- The editor can generate PostScript captures of the files. Just choose the
+  proper file format when saving the capture.
+- Important improvements in the performance of the editor in terms of speed
+  and memory.
+- The GUI has been modified to facilitate editing of entities. Among other
+  changes, the edition dialogue now does not embed other edition dialogs. When
+  an entity contains references to another, the editing dialog will show the
+  name of the entity and a button to open another different editing dialog.
+- The definition of links among entities is easier now. It saves some
+  intermediate steps and speeds up the production of specifications.
+- Specification merge capabilities. Now you can mix two different
+  specifications. This is useful to reuse results from different developments.
+- The general structure of the IDK has been modified to give more relevance to
+  the development with the INGENIAS Agent Framework. In concrete, the folder
+  structure has changed, decoupling the editor from the INGENIAS Agent
+  Framework. It also incorporates project creation scripts, so that users find
+  it easier to create their own MAS. The distribution comes with several
+  examples of development.
+- The INGENIAS Agent Framework has gone through major changes. Among the most
+  important are the management of the mental state of the agents, the definition
+  of agent-specific debugging features, the possibility of disabling GUIs,
+  testing capabilities, and mental state garbage collector. For more details on
+  the elements of the INGENIAS Agent Framework, it is recommended to read the
+  development guide.
+- Tons of bugfixes.

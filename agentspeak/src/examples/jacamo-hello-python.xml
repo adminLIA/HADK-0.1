@@ -1,0 +1,929 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project cid="11" version="1.2">
+<projectproperties>
+<projectproperty id="extfolder" module="IDK"  name="Extension Module Folder" value="ext"  tooltip="Folder where the IDE will find its new modules" />
+</projectproperties>
+<leafpackages>
+   <path>
+    <package id="Project"/>
+    <package id="Greeter agent"/>
+   </path>
+   <path>
+    <package id="Project"/>
+    <package id="Environment"/>
+   </path>
+   <path>
+    <package id="Project"/>
+    <package id="AgentSpeak code"/>
+   </path>
+   <path>
+    <package id="Project"/>
+    <package id="Python code"/>
+   </path>
+</leafpackages>
+<objects>
+<object id="Counter" type="ingenias.editor.entities.EnvironmentApplication">
+<objectproperty id="Methods" collection="true">
+<object id="Counter_inc" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="Name">inc</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Counter_add" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+<object id="Counter_add_x" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">x</key>
+<key id="Type"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Counter_add_sum" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">sum</key>
+<key id="Type">out</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Name">add</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="mathlib" type="ingenias.editor.entities.InternalApplication">
+<objectproperty id="Methods" collection="true">
+<object id="mathlib_square" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+<object id="mathlib_square_x" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">x</key>
+<key id="Type"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="mathlib_square_result" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">result</key>
+<key id="Type">out</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Name">square</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="greet" type="ingenias.editor.entities.Plan">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Greeter" type="ingenias.editor.entities.Agent">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="start" type="ingenias.editor.entities.Goal">
+<mapproperties>
+<key id="MinAgents"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="count" type="ingenias.editor.entities.FrameFact">
+<objectproperty id="Slots" collection="true">
+<object id="count_value" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">value</key>
+<key id="Value">0</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="GreeterMentalState" type="ingenias.editor.entities.MentalState">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Counter_inc" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="Name">inc</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Counter_add" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+<object id="Counter_add_x" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">x</key>
+<key id="Type"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Counter_add_sum" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">sum</key>
+<key id="Type">out</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Name">add</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="mathlib_square" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+<object id="mathlib_square_x" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">x</key>
+<key id="Type"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="mathlib_square_result" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">result</key>
+<key id="Type">out</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Name">square</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Counter_add_x" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">x</key>
+<key id="Type"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Counter_add_sum" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">sum</key>
+<key id="Type">out</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="mathlib_square_x" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">x</key>
+<key id="Type"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="mathlib_square_result" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">result</key>
+<key id="Type">out</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="count_value" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">value</key>
+<key id="Value">0</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="counter_py_file" type="ingenias.editor.entities.FileSpecMapping">
+<objectproperty id="Entity">
+<object id="Counter" type="ingenias.editor.entities.EnvironmentApplication">
+<objectproperty id="Methods" collection="true">
+<object id="Counter_inc" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="Name">inc</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Counter_add" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+<object id="Counter_add_x" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">x</key>
+<key id="Type"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Counter_add_sum" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">sum</key>
+<key id="Type">out</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Name">add</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="File">counter.py</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="mathlib_py_file" type="ingenias.editor.entities.FileSpecMapping">
+<objectproperty id="Entity">
+<object id="mathlib" type="ingenias.editor.entities.InternalApplication">
+<objectproperty id="Methods" collection="true">
+<object id="mathlib_square" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+<object id="mathlib_square_x" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">x</key>
+<key id="Type"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="mathlib_square_result" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">result</key>
+<key id="Type">out</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Name">square</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="File">mathlib.py</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="greet_code" type="ingenias.editor.entities.AslCodeComponent">
+<mapproperties>
+<key id="Language">AgentSpeak</key>
+<key id="Code">+!start : true &lt;-
+    .print(&quot;Hello world!&quot;);
+    inc;
+    ?count(N);
+    .print(&quot;The counter is now &quot;, N);
+    add(5, S);
+    .print(&quot;After add(5) the counter is &quot;, S);
+    mathlib.square(S, Q);
+    .print(&quot;The square of &quot;, S, &quot; is &quot;, Q).</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="counter_py" type="ingenias.editor.entities.INGENIASComponent">
+<objectproperty id="Files" collection="true">
+<object id="counter_py_file" type="ingenias.editor.entities.FileSpecMapping">
+<objectproperty id="Entity">
+<object id="Counter" type="ingenias.editor.entities.EnvironmentApplication">
+<objectproperty id="Methods" collection="true">
+<object id="Counter_inc" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="Name">inc</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Counter_add" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+<object id="Counter_add_x" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">x</key>
+<key id="Type"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Counter_add_sum" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">sum</key>
+<key id="Type">out</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Name">add</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="File">counter.py</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Language">Python</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="mathlib_py" type="ingenias.editor.entities.INGENIASComponent">
+<objectproperty id="Files" collection="true">
+<object id="mathlib_py_file" type="ingenias.editor.entities.FileSpecMapping">
+<objectproperty id="Entity">
+<object id="mathlib" type="ingenias.editor.entities.InternalApplication">
+<objectproperty id="Methods" collection="true">
+<object id="mathlib_square" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+<object id="mathlib_square_x" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">x</key>
+<key id="Type"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="mathlib_square_result" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">result</key>
+<key id="Type">out</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Name">square</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="File">mathlib.py</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Language">Python</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objects>
+<relationships>
+<relationship id="1" type="ingenias.editor.entities.AContainsME">
+<object id="1" type="ingenias.editor.entities.AContainsME">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<role idEntity="GreeterMentalState" class="ingenias.editor.entities.MentalState" roleName="AContainsMEsource" type="ingenias.editor.entities.AContainsMEsourceRole" dgcid="1641672672">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="start" class="ingenias.editor.entities.Goal" roleName="AContainsMEtarget" type="ingenias.editor.entities.AContainsMEtargetRole" dgcid="762509150">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="2" type="ingenias.editor.entities.WFResponsable">
+<object id="2" type="ingenias.editor.entities.WFResponsable">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<role idEntity="greet" class="ingenias.editor.entities.Plan" roleName="WFResponsabletarget" type="ingenias.editor.entities.WFResponsabletargetRole" dgcid="528591360">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Greeter" class="ingenias.editor.entities.Agent" roleName="WFResponsablesource" type="ingenias.editor.entities.WFResponsablesourceRole" dgcid="1027569178">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="0" type="ingenias.editor.entities.AHasMS">
+<object id="0" type="ingenias.editor.entities.AHasMS">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<role idEntity="Greeter" class="ingenias.editor.entities.Agent" roleName="AHasMSsource" type="ingenias.editor.entities.AHasMSsourceRole" dgcid="1027569178">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="GreeterMentalState" class="ingenias.editor.entities.MentalState" roleName="AHasMStarget" type="ingenias.editor.entities.AHasMStargetRole" dgcid="1641672672">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="3" type="ingenias.editor.entities.EHasObservableProperty">
+<object id="3" type="ingenias.editor.entities.EHasObservableProperty">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<role idEntity="Counter" class="ingenias.editor.entities.EnvironmentApplication" roleName="EHasObservablePropertysource" type="ingenias.editor.entities.EHasObservablePropertysourceRole" dgcid="1539038539">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="count" class="ingenias.editor.entities.FrameFact" roleName="EHasObservablePropertytarget" type="ingenias.editor.entities.EHasObservablePropertytargetRole" dgcid="1727424614">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="5" type="ingenias.editor.entities.EPerceives">
+<object id="5" type="ingenias.editor.entities.EPerceives">
+<objectproperty id="Event">
+</objectproperty>
+<objectproperty id="Events" collection="true">
+</objectproperty>
+<objectproperty id="Operations" collection="true">
+<object id="Counter_inc" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="Name">inc</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<role idEntity="Counter" class="ingenias.editor.entities.EnvironmentApplication" roleName="EPerceivestarget" type="ingenias.editor.entities.EPerceivestargetRole" dgcid="1539038539">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Greeter" class="ingenias.editor.entities.Agent" roleName="EPerceivessource" type="ingenias.editor.entities.EPerceivessourceRole" dgcid="800497654">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="7" type="ingenias.editor.entities.CDUsesCode">
+<object id="7" type="ingenias.editor.entities.CDUsesCode">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<role idEntity="greet_code" class="ingenias.editor.entities.AslCodeComponent" roleName="CDUsesCodetarget" type="ingenias.editor.entities.CDUsesCodetargetRole" dgcid="1532800776">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="greet" class="ingenias.editor.entities.Plan" roleName="CDUsesCodesource" type="ingenias.editor.entities.CDUsesCodesourceRole" dgcid="1792381498">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="8" type="ingenias.editor.entities.UMLRealizes">
+<object id="8" type="ingenias.editor.entities.UMLRealizes">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<role idEntity="counter_py" class="ingenias.editor.entities.INGENIASComponent" roleName="UMLRealizessource" type="ingenias.editor.entities.UMLRealizessourceRole" dgcid="2122991287">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Counter" class="ingenias.editor.entities.EnvironmentApplication" roleName="UMLRealizestarget" type="ingenias.editor.entities.UMLRealizestargetRole" dgcid="2008907751">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="9" type="ingenias.editor.entities.UMLRealizes">
+<object id="9" type="ingenias.editor.entities.UMLRealizes">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<role idEntity="mathlib" class="ingenias.editor.entities.InternalApplication" roleName="UMLRealizestarget" type="ingenias.editor.entities.UMLRealizestargetRole" dgcid="1541232265">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="mathlib_py" class="ingenias.editor.entities.INGENIASComponent" roleName="UMLRealizessource" type="ingenias.editor.entities.UMLRealizessourceRole" dgcid="1442342557">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+</relationships>
+<models> 
+ <model id="Greeter agent" type="ingenias.editor.models.AgentModelModelJGraph">
+<object id="Greeter agent" type="ingenias.editor.entities.AgentModelDataEntity">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+  <path>
+    <package id="Project"/>
+   </path>
+<gxl>
+
+	<graph>
+			
+	<node id="0" nid="2077662850" type="AHasMS">
+
+	<connected id="1027569178">
+
+
+	</connected>
+	<connected id="1641672672">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="Greeter" nid="1027569178" type="Agent">
+
+	</node>
+			
+	<node id="start" nid="762509150" type="Goal">
+
+	</node>
+			
+	<node id="2" nid="936628786" type="WFResponsable">
+
+	<connected id="1027569178">
+
+
+	</connected>
+	<connected id="528591360">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="GreeterMentalState" nid="1641672672" type="MentalState">
+
+	</node>
+			
+	<node id="1" nid="1526305386" type="AContainsME">
+
+	<connected id="1641672672">
+
+
+	</connected>
+	<connected id="762509150">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="greet" nid="528591360" type="Plan">
+
+	</node>
+	</graph>
+
+
+	<layout>
+			
+	<node id="node6">
+		<attr name="bounds">
+			<rectangle x="178" y="104" width="60" height="20"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node2">
+		<attr name="bounds">
+			<rectangle x="40" y="150" width="40" height="56"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node3">
+		<attr name="bounds">
+			<rectangle x="640" y="30" width="34" height="49"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node5">
+		<attr name="bounds">
+			<rectangle x="139" y="214" width="112" height="20"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node1">
+		<attr name="bounds">
+			<rectangle x="300" y="30" width="114" height="40"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node4">
+		<attr name="bounds">
+			<rectangle x="458" y="42" width="97" height="20"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node0">
+		<attr name="bounds">
+			<rectangle x="300" y="230" width="64" height="82"></rectangle>		</attr>
+
+	</node>
+	</layout>
+</gxl> </model>
+ <model id="Environment" type="ingenias.editor.models.EnvironmentModelModelJGraph">
+<object id="Environment" type="ingenias.editor.entities.EnvironmentModelDataEntity">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+  <path>
+    <package id="Project"/>
+   </path>
+<gxl>
+
+	<graph>
+			
+	<node id="3" nid="1850646717" type="EHasObservableProperty">
+
+	<connected id="1539038539">
+
+
+	</connected>
+	<connected id="1727424614">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="Counter" nid="1539038539" type="EnvironmentApplication">
+
+	</node>
+			
+	<node id="mathlib" nid="810196347" type="InternalApplication">
+
+	</node>
+			
+	<node id="count" nid="1727424614" type="FrameFact">
+
+	</node>
+			
+	<node id="5" nid="1019348343" type="EPerceives">
+
+	<connected id="1539038539">
+
+
+
+	</connected>
+	<connected id="800497654">
+
+
+	</connected>
+	</node>
+			
+	<node id="Greeter" nid="800497654" type="Agent">
+
+	</node>
+	</graph>
+
+
+	<layout>
+			
+	<node id="node4">
+		<attr name="bounds">
+			<rectangle x="437" y="52" width="180" height="20"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node0">
+		<attr name="bounds">
+			<rectangle x="340" y="40" width="44" height="45"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node3">
+		<attr name="bounds">
+			<rectangle x="340" y="220" width="41" height="45"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node1">
+		<attr name="bounds">
+			<rectangle x="660" y="40" width="64" height="45"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node5">
+		<attr name="bounds">
+			<rectangle x="166" y="55" width="90" height="20"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node2">
+		<attr name="bounds">
+			<rectangle x="40" y="40" width="40" height="56"></rectangle>		</attr>
+
+	</node>
+	</layout>
+</gxl> </model>
+ <model id="AgentSpeak code" type="ingenias.editor.models.ComponentDiagramModelJGraph">
+<object id="AgentSpeak code" type="ingenias.editor.entities.ComponentDiagramDataEntity">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+  <path>
+    <package id="Project"/>
+   </path>
+<gxl>
+
+	<graph>
+			
+	<node id="greet" nid="1792381498" type="Plan">
+
+	</node>
+			
+	<node id="7" nid="456314134" type="CDUsesCode">
+
+	<connected id="1792381498">
+
+
+	</connected>
+	<connected id="1532800776">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="greet_code" nid="1532800776" type="AslCodeComponent">
+
+	</node>
+	</graph>
+
+
+	<layout>
+			
+	<node id="node1">
+		<attr name="bounds">
+			<rectangle x="40" y="40" width="64" height="82"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node2">
+		<attr name="bounds">
+			<rectangle x="184" y="68" width="90" height="20"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node0">
+		<attr name="bounds">
+			<rectangle x="340" y="40" width="95" height="70"></rectangle>		</attr>
+
+	</node>
+	</layout>
+</gxl> </model>
+ <model id="Python code" type="ingenias.editor.models.ComponentDiagramModelJGraph">
+<object id="Python code" type="ingenias.editor.entities.ComponentDiagramDataEntity">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+  <path>
+    <package id="Project"/>
+   </path>
+<gxl>
+
+	<graph>
+			
+	<node id="counter_py" nid="2122991287" type="INGENIASComponent">
+
+	</node>
+			
+	<node id="9" nid="1289834245" type="UMLRealizes">
+
+	<connected id="1442342557">
+
+
+	</connected>
+	<connected id="1541232265">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="mathlib_py" nid="1442342557" type="INGENIASComponent">
+
+	</node>
+			
+	<node id="8" nid="339186291" type="UMLRealizes">
+
+	<connected id="2122991287">
+
+
+	</connected>
+	<connected id="2008907751">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="Counter" nid="2008907751" type="EnvironmentApplication">
+
+	</node>
+			
+	<node id="mathlib" nid="1541232265" type="InternalApplication">
+
+	</node>
+	</graph>
+
+
+	<layout>
+			
+	<node id="node0">
+		<attr name="bounds">
+			<rectangle x="40" y="40" width="205" height="70"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node5">
+		<attr name="bounds">
+			<rectangle x="281" y="238" width="97" height="20"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node3">
+		<attr name="bounds">
+			<rectangle x="40" y="220" width="199" height="70"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node4">
+		<attr name="bounds">
+			<rectangle x="283" y="58" width="97" height="20"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node1">
+		<attr name="bounds">
+			<rectangle x="500" y="40" width="44" height="45"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node2">
+		<attr name="bounds">
+			<rectangle x="500" y="220" width="41" height="45"></rectangle>		</attr>
+
+	</node>
+	</layout>
+</gxl> </model>
+</models>
+</project>

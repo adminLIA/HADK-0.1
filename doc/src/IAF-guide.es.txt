@@ -1,0 +1,751 @@
+# Qué es el IAF {#what}
+
+IAF son las siglas de INGENIAS Agent Framework, un framework desarrollado a lo largo de varios años que permite un desarrollo completamente dirigido por modelos. El desarrollador puede centrar la mayor parte de su esfuerzo en especificar el sistema, y buena parte de la implementación se reduce a transformar automáticamente la especificación en código.
+
+El IAF combina la programación clásica de aplicaciones con técnicas de generación automática de código. El sistema resultante es casi completamente operativo, lo que reduce mucho el trabajo del desarrollador. Cada SMA producido funciona sobre la plataforma JADE, de modo que también se pueden usar las herramientas que existen para JADE. Lo más importante del IAF es su capacidad demostrada para resolver problemas: se ha aplicado en varios proyectos con resultados muy prometedores.
+
+## El IAF y el IADK
+
+El editor del IADK es el editor de especificaciones; aloja los módulos que procesan la especificación abierta. El IAF es uno de ellos: el *Ingenias Agent Framework generator*. El IAF tiene su propia carpeta en el IADK (iaf), con su generador de código, sus plantillas, su biblioteca de ejecución (modiaf.jar), su creador de proyectos y sus ejemplos, y se puede ejecutar desde el editor o desde la línea de órdenes.
+
+El perfil IAF del editor (Profiles > IAF) muestra solo las entidades, relaciones y atributos que usa el IAF, y en el menú Modules los módulos de los proyectos IAF:
+
+!table 5.5 11.1
+| Módulo (menú) | Para qué sirve |
+| Ingenias Agent Framework generator (Code Generator) | Genera el código del proyecto. |
+| IAFProjectCreator (Tools) | Crea un proyecto (vacío o con los ejemplos Hello world, agente con interfaz gráfica o interacción), genera su código y abre su especificación. |
+| CodeUploader (Tools) | Sube el código de las tareas a sus componentes de código. |
+| AppLinker (Tools) | Actualiza los métodos de las aplicaciones a partir de su código. |
+| Code synchronizer (Tools) | Actualiza el modelo con todo el código del proyecto ({sec:sync}). |
+| HTML Document generator (Code Generator) | Documentación HTML de la especificación. |
+
+El agente de IA predeterminado *Asistente IAF* de la distribución IAF habla siempre del IAF (Java/JADE, gensrc y permsrc), y el agente *Claude* sigue al perfil activo (capítulo {sec:ai}). Ambos pueden leer la especificación y el código del proyecto para responder preguntas sobre ellos.
+
+## Convenciones de ubicación
+
+Para seguir las instrucciones de desarrollo de un proyecto, se supone que el IADK está organizado así:
+
+- **Carpeta del IADK.** Contiene el IAg Development Kit.
+  - **Carpeta iaf.** Contiene el INGENIAS Agent Framework: binarios, fuentes, plantillas (iaf/src/templates) y ejemplos.
+  - **Carpeta workspace.** Contiene cero o más carpetas de proyectos (en la distribución IAF, los ejemplos carpark, gamsfire, hospital, cinema y crisis, cada uno con su proyecto IAF en iaf/).
+  - **Carpeta editor.** Contiene el editor visual. Las rutas relativas de las propiedades del proyecto son relativas a ella.
+  - **Carpeta scripts.** Los scripts que arrancan el editor y crean proyectos IAF.
+
+Un proyecto puede estar en cualquier otra carpeta: el IADK solo necesita saber dónde está ({sec:project}).
+
+# Un SMA según el IAF
+
+Un SMA del IAF se construye sobre la plataforma JADE y puede distribuirse en uno o varios contenedores, en uno o varios ordenadores. Para ello, el IAF permite declarar distintas configuraciones de despliegue.
+
+El SMA en ejecución se conecta a varias aplicaciones que no son agentes y que proporcionan los servicios básicos. Así, si el SMA tiene que interactuar con un usuario, habrá interfaces gráficas que producen eventos según las acciones del usuario y que hacen de actuadores de los agentes. Estas interfaces se especifican como aplicaciones (capítulo {sec:apps}).
+
+Una característica importante del IAF es el peso de las interacciones, que son elementos de primera clase en la especificación y en el código. Una interacción en ejecución se llama conversación. Las interacciones del IAF sirven sobre todo para transferir información de un agente a otro. Esta transferencia se rige por tiempos de espera y por condiciones de inicio y de colaboración. Las interacciones pueden abortarse por fallos de comunicación o porque un agente no responde a tiempo. También contemplan casos con varios actores del mismo tipo, es decir, admiten la difusión de información.
+
+Las tareas también son importantes. Se planifican porque el agente quiere alcanzar un objetivo que persigue. La especificación de las tareas les permite influir en el estado mental, añadiendo o quitando información, iniciar conversaciones con otros agentes o intervenir en conversaciones en curso. Las entradas de las tareas admiten cardinalidades.
+
+Por último, en la especificación se puede definir qué pruebas se harán y a qué configuración del SMA se aplicarán. El detalle de cada prueba hay que escribirlo a mano, aunque hay utilidades que facilitan el trabajo.
+
+## El ciclo de vida de un agente del IAF
+
+Un agente del IAF sigue un ciclo de deliberación sencillo:
+
+- **Identificar las tareas nuevas que planificar y las que hay que quitar de la planificación.** La planificación del agente es una cola: las tareas que se planifican primero se ejecutan primero. Se planifican las tareas cuya ejecución puede satisfacer los objetivos perseguidos y cuyas entradas están disponibles. Por la ejecución de otras tareas, una tarea planificada puede perder alguna de sus entradas; entonces ya no se puede ejecutar y se quita de la planificación.
+- **Ejecutar una tarea planificada.** Las tareas no se ejecutan concurrentemente. Esto permite detectar de forma segura los cambios del estado mental que afectan a las tareas planificadas.
+
+Este ciclo omite el paso clásico de percepción, que no es necesario: el agente puede recibir información nueva en cualquier momento sin conflictos internos. La información nueva no cambia las tareas ya planificadas, aunque puede añadir tareas nuevas. Por desgracia, esto impide abortar tareas planificadas si aparece información contradictoria. Si el desarrollador necesita abortar una tarea ya planificada, basta con quitar del estado mental las entidades mentales que la activaron.
+
+# Una filosofía de desarrollo con código generado automáticamente
+
+El IAF se basa en una filosofía de código generado automáticamente: la especificación es el núcleo del desarrollo, y a partir de ella se producen automáticamente los scripts y las fuentes.
+
+Sin embargo, el código producido es imperfecto. Le falta la funcionalidad de los procesos concretos que ejecutan los agentes, que hay que incorporar a mano. Además, el desarrollador puede necesitar modificar código ya generado. El IAF propone varias formas de atender estas necesidades:
+
+- El desarrollador puede modificar las plantillas si hace falta. El cambio afecta a todos los ficheros producidos con la misma plantilla. Las plantillas están en la carpeta iaf/src/templates.
+- Parte del código se guarda en la especificación, con una solución parecida a los componentes de UML que asocia código a los elementos principales de la especificación (componentes de código).
+- Distingue tres tipos de carpetas: la del código escrito a mano, la del código generado y la del código generado que se completa a mano.
+- El CodeUploader, el AppLinker y el Code synchronizer suben a la especificación los cambios hechos en el código ({sec:sync}).
+
+Desarrollar con generación de código exige cierta disciplina. Idealmente, sigue este ciclo simplificado:
+
+1. Crear la carpeta del proyecto (capítulo {sec:project}).
+2. Crear la especificación en la carpeta spec del proyecto.
+3. Comprobar que las propiedades del proyecto apuntan a los lugares correctos del disco.
+4. Completar la especificación con la definición del SMA que resuelve el problema.
+5. Generar el código a partir de la especificación. Este paso supone modificar la especificación para dar al generador la información que le falte.
+6. Probablemente, añadir código en la carpeta src del proyecto.
+7. Probablemente, completar ficheros generados de la carpeta permsrc. Estos cambios no deben borrar ni modificar las funciones generadas automáticamente, salvo en los casos que indica esta guía.
+8. Compilar y ejecutar el código.
+9. Probar el código.
+10. Subir a la especificación los cambios hechos en el código y, si hace falta, volver al paso 4.
+
+Esta pauta está simplificada en algunos puntos, sobre todo en los pasos cuatro a siete. No la tomes como un proceso de desarrollo: la metodología INGENIAS define uno.
+
+## Trabajar con el editor y con la línea de órdenes
+
+La especificación se produce con el editor del IADK, y la generación de código la hace el IAF, que se puede lanzar desde el editor o desde la línea de órdenes. Cada opción tiene sus ventajas:
+
+- **Desde el editor** (Modules > Code Generator > Ingenias Agent Framework generator > Generate). Es lo recomendable al principio, para comprobar el sistema resultante frente a la especificación y hacer los cambios necesarios. Es rápido, porque cada generación no vuelve a cargar la especificación, y sus errores y avisos enlazan con los elementos de la especificación.
+- **Desde la línea de órdenes**, en la carpeta del proyecto. Tiene sentido cuando no se está modificando la especificación y casi todo el trabajo es sobre el código escrito a mano. No necesita el editor, y la generación se puede integrar con otras utilidades del proyecto (integración continua, por ejemplo):
+
+```
+../../gradlew generate                          (spec/specification.xml)
+../../gradlew generate -Pspecfile=spec/otra.xml (otra especificación)
+```
+
+La generación desde la línea de órdenes termina con un código de error si la especificación tiene errores.
+
+La especificación contiene la carpeta del proyecto (propiedad *JADE main project folder*), y una ruta relativa es relativa a la carpeta editor del IADK. Los creadores de proyectos escriben el valor correcto. Si se mueven el proyecto y el IADK, mantenlos en la misma posición relativa (por ejemplo, el proyecto en workspace) o cambia la propiedad.
+
+# Un proyecto {#project}
+
+Lo primero es crear la carpeta del proyecto. Hay tres formas:
+
+1. Desde el editor, con Modules > Tools > IAFProjectCreator ({fig:creator}). Se elige la carpeta y la plantilla de la especificación: vacía, Hello world, un agente con interfaz gráfica o una interacción. El asistente crea el proyecto, genera su código y abre su especificación.
+2. Desde un terminal, en la carpeta del IADK: `scripts/create-iaf-project <carpeta>` (scripts\\create-iaf-project.bat en Windows), que crea un proyecto con una especificación vacía.
+3. Desde una copia de desarrollo del IADK: `./gradlew create -PmainP=<carpeta>`, igual que el script.
+
+!fig creator | iaf_creator.png | 12 | El asistente de creación de proyectos IAF
+
+Para tener todos los proyectos juntos, se recomienda crearlos en la carpeta workspace (por ejemplo workspace/miproyecto). Se crean estas carpetas y ficheros:
+
+!table 4 12.6
+| Carpeta o fichero | Contenido |
+| spec | La especificación, spec/specification.xml, preparada para generar el código con el IAF. |
+| gensrc | Carpeta de fuentes generadas: código que se regenera por completo desde la especificación en cada generación. |
+| permsrc | Carpeta de fuentes permanentes: código que se genera una sola vez y no se reescribe nunca, salvo que se borre. Lo completa el desarrollador. |
+| src | Fuentes del desarrollo principal escritas a mano, quizá con un entorno de desarrollo clásico. |
+| lib | Bibliotecas que necesita el proyecto (modiaf.jar, jade.jar...). |
+| config | Ficheros de configuración: Properties.prop, el fichero de configuración principal (capítulo {sec:setup}). |
+| jade | Ficheros que gestiona la plataforma JADE. |
+| logs | Logs del SMA, si están activados. |
+| build.gradle, gradlew | La construcción Gradle del proyecto y su wrapper: tareas generate, compile, run, runjade, runProdStandAlone, alljunit... (los proyectos de versiones antiguas basados en Ant tienen un build.xml con los mismos objetivos). |
+
+Cuando el generador genera el código de un proyecto al que le faltan lib/, config/Properties.prop o el wrapper de Gradle, los añade como lo hace el creador. Así un proyecto puede guardar solo su especificación y el código escrito a mano (permsrc/ y src/), como los ejemplos de workspace, y obtener el resto al generar su código.
+
+Las carpetas gensrc, permsrc y src se configuran con las propiedades del proyecto, en Project > Properties ({fig:props}). Las propiedades del generador del IAF son:
+
+- **JADE main project folder.** La carpeta del proyecto.
+- **JADE generated output folder.** Por defecto, gensrc.
+- **JADE generate only once folder.** Por defecto, permsrc.
+- **Main source folder for the project.** Por defecto, src.
+
+!fig props | iaf_props.png | 15 | Propiedades del generador de código del IAF (Project > Properties)
+
+Las especificaciones que crean los creadores de proyectos ya tienen bien estas propiedades. El generador de documentación HTML tiene la propiedad *HTML document folder*, donde escribe la documentación. El Code synchronizer tiene la propiedad *removeMissing* ({sec:sync}).
+
+# Construir la especificación
+
+Para que el IAF pueda procesar una especificación, el desarrollador debe determinar:
+
+- **Interacciones.** Describen cómo se coordinan los agentes. La coordinación se define en unidades de transferencia de información.
+- **Tareas.** Son la unidad básica de comportamiento de un agente. Modifican su estado mental y actúan sobre las aplicaciones.
+- **Agentes.** La pieza principal. Un agente queda completamente definido cuando se describen su percepción, sus tareas principales y sus medios de coordinación.
+- **Despliegues.** Expresan cómo se crean e inicializan los agentes en el sistema final.
+- **Pruebas.** Describen las unidades de prueba que debe superar el SMA.
+
+Si la especificación tiene errores, el generador escribe el código igualmente, pero incompleto: la pestaña Logs muestra los errores, con enlaces a los elementos a los que se refieren, y el editor avisa al terminar la generación. Los avisos no detienen la generación, pero dicen qué no ha podido traducir el generador.
+
+# Estado mental
+
+El estado mental se compone de objetivos, conversaciones, tareas, hechos y eventos. Estas entidades hacen posible la ejecución de las tareas, así que conviene mantener el estado mental del agente lo más limpio posible.
+
+## Estructura del estado mental
+
+Una entidad de información puede guardarse directamente en el estado mental o en el espacio de una conversación, como describe la {sec:storing}. Las conversaciones son entidades que representan las interacciones de los agentes en ejecución. Aíslan el alcance de los cambios que produce una comunicación y permiten a un agente atender varias conversaciones a la vez. Cada vez que cambia el estado mental, el agente revisa sus tareas planificadas.
+
+## Generación del estado mental
+
+El generador produce código Java específico para cada evento o frame fact que aparece en un diagrama. Los objetivos se representan de la misma forma, con una entidad StateGoal: no hay una clase Java por cada objetivo del sistema. Esta entidad añade el atributo state a un objetivo del metamodelo. Las conversaciones se traducen de forma parecida: para el agente solo hay RuntimeConversations, que amplían Conversation con información adicional, como el estado de la conversación y sus códigos de error.
+
+Para generar el código de eventos y frame facts, la entidad mental debe aparecer explícitamente en algún diagrama. Por cada frame fact, como el de la {fig:framefact}, se crea un fichero Java.
+
+!fig framefact | old_iaf_fig03.png | 5 | Representación de un frame fact
+
+Para definir un slot de un frame fact, edita el frame fact, ve a su campo Slots, pulsa el botón derecho sobre la lista y crea uno nuevo ({fig:slot}). Cada slot tiene Name, Type y, para los valores iniciales, Value. No olvides usar nombres completamente cualificados si el tipo del slot es una clase Java (java.lang.String, por ejemplo).
+
+!fig slot | iaf_slot.png | 7 | Diálogo de edición de un slot de un frame fact
+
+El fichero generado define una entidad que extiende RuntimeFact. Cada instancia recibe automáticamente un id, y algunos métodos útiles, como toString y getType. El fichero contiene también los métodos get y set de sus slots. Todas las clases generadas están en el paquete ingenias.jade.mental y se importan por defecto en todas las tareas.
+
+```
+package ingenias.jade.mental;
+
+public class MultipleAnswer extends ingenias.editor.entities.RuntimeFact {
+    java.lang.String testField;
+
+    public MultipleAnswer() {
+        super(ingenias.jade.MentalStateManager.generateMentalEntityID());
+        this.getPrefs().setView(ViewType.UML);
+    }
+    public String toString() { return this.getId() + ":" + this.getType(); }
+    public String getType() { return "MultipleAnswer"; }
+    public void settestField(java.lang.String value) { testField = value; }
+    public java.lang.String gettestField() { return testField; }
+}
+```
+
+Hay que conocer estas clases para modificar el estado mental del agente: se modifica con los métodos set y se lee con los métodos get. Los eventos siguen un esquema parecido, también con una definición basada en slots.
+
+## El estado mental durante la ejecución
+
+Durante la ejecución conviene vigilar el estado mental de cada agente para comprobar que evoluciona como se había previsto. Un error habitual es dejar que la basura crezca demasiado: si la vista del estado mental del depurador muestra un estado mental abarrotado, probablemente algo va mal.
+
+Al principio, el agente tiene un estado mental formado por:
+
+- Las entidades mentales asociadas a la entidad MentalState del agente. Son instancias vacías de esas entidades, lo que a veces basta.
+- Las entidades mentales definidas en una configuración de despliegue, con valores para sus slots (capítulo {sec:deploy}).
+
+Para ayudar a mantener el estado mental, el IAF incluye:
+
+- Un proceso que elimina las conversaciones terminadas o abortadas al cabo de diez segundos. Este tiempo se configura con la propiedad ingenias.jade.GarbageCollectionInterval (capítulo {sec:setup}).
+- Una tarea predeterminada que borra las entidades que no usa ninguna otra tarea del agente. En principio no entra en conflicto con una conversación que transmite la información a otro agente, si la conversación existía antes de que la tarea produjera la información: el IAF define bloqueos que solo se liberan cuando se transfiere la información. Pero si una tarea produce la información y después otra tarea produce la conversación que debe transferirla, la entidad puede borrarse, porque no hay bloqueos.
+
+## Estado mental y concurrencia
+
+El paralelismo y la concurrencia deben tenerse en cuenta en un desarrollo con agentes. El recurso compartido es el estado mental del agente, al que acceden las tareas, las interacciones y las aplicaciones.
+
+Las tareas planificadas se ejecutan siempre secuencialmente, pero el desarrollador no puede conocer el orden de ejecución: tiene que confiar en que se generen bien los estados mentales intermedios que espera cada tarea. La ejecución de unas tareas puede alterar esos estados, en una situación parecida a un conflicto de escritura entre dos procesos. Si dos tareas consumen las mismas entradas, se supone que solo debe ejecutarse una, que es lo que se ha implementado.
+
+Mientras una tarea está planificada, el estado mental puede cambiar lo suficiente como para invalidar su ejecución. El IAF comprueba que existen las entradas de la tarea justo antes de ejecutarla, así que siempre que se ejecuta una tarea encuentra sus entradas.
+
+Las interacciones y las aplicaciones añaden información al estado mental; su efecto principal es habilitar más tareas. Aunque las aplicaciones pueden borrar entidades mentales, se desaconseja hacerlo salvo que sea estrictamente necesario.
+
+# Definir interacciones {#interactions}
+
+Las interacciones se definen en dos pasos. Primero se define la propia interacción, con una entidad de interacción, roles, una referencia a la definición del protocolo y, opcionalmente, un objetivo:
+
+- **Un rol que inicia la interacción.** Es el iniciador, y solo puede haber uno. Se enlaza con una relación IInitiates.
+- **Uno o varios roles que colaboran en la interacción.** Se enlazan con relaciones IColaborates, que pueden llevar una cardinalidad: 1 (por defecto) o `1..*`. Indica cuántos agentes que desempeñan el rol se incluyen: con cardinalidad 1, solo uno; con `1..*`, al menos uno y como mucho todos los que desempeñan el rol. En la {fig:intdef}, Participant1 tiene cardinalidad 1 y Participant2 cardinalidad `1..*`. El desarrollador puede elegir los participantes en el código de la tarea que lanza la interacción; por defecto, con `1..*` se incluyen todos los agentes que desempeñan el rol.
+- **Una entidad de interacción**, que representa la interacción.
+- **Un protocolo GRASIA**, una referencia a otro diagrama de interacción que contiene la definición del protocolo.
+
+!fig intdef | old_iaf_fig05.png | 13 | Ejemplo de definición de una interacción
+
+La entidad de especificación de la interacción se asocia al diagrama de interacción donde se detalla el protocolo ({fig:protsel}): una lista muestra los diagramas de interacción conocidos, y *Select one model* asocia el elegido.
+
+!fig protsel | old_iaf_fig06.png | 6.5 | Selección de un protocolo
+
+## Describir un protocolo
+
+El protocolo de una interacción se define con unidades de interacción. Una unidad de interacción representa un intercambio de información entre dos agentes, con un iniciador, que entrega la información, y un colaborador, que acepta recibirla. La información que pasa del emisor al receptor se detalla en la unidad de interacción: una o varias entidades mentales.
+
+La performativa de una unidad de interacción (su SpeechAct) es un acto comunicativo de FIPA-ACL, el lenguaje de los mensajes de JADE: con los perfiles IAF e INGENIAS completo el diálogo de edición ofrece solo esos (inform, request, query-if, propose, cfp...). Una unidad modelada con el perfil AgentSpeak, cuyas performativas son las de Jason, muestra su equivalente FIPA-ACL (inform por tell, request por achieve, query-if por askOne); una sin equivalente (tellHow, untellHow, askHow) conserva su valor. El IAF envía el contenido de todas las unidades en un mensaje ACL INFORM: el SpeechAct documenta el acto, y lo usa el perfil AgentSpeak para elegir la performativa de Jason, pero no cambia el mensaje del IAF.
+
+Las unidades de interacción no están ordenadas por el hecho de asociarse a su iniciador y su colaborador. Su orden se define con UIPrecedes, que significa precedencia en el tiempo. No se pueden definir bucles ni condicionales, pero tampoco hacen falta. La {fig:protocol} determina que primero se transmite la pregunta inicial, después MultipleAnswer, luego SingleQuestion y, por último, SingleAnswer.
+
+!fig protocol | old_iaf_fig07.png | 12 | Ejemplo de especificación de un protocolo
+
+El protocolo de la {fig:protocol} asocia además tareas a las relaciones UIInitiates y UIColaborates. Estas asociaciones dan a las tareas acceso a la información intercambiada durante la interacción ({sec:storing}).
+
+Las unidades de interacción no tienen que formar una secuencia lineal. La {fig:arrangement} establece dos cursos de acción posibles: Multiple deliver, Multiple retrieval y Simple deliver; y Multiple deliver, Multiple retrieval y Simple answer. La interacción intenta avanzar por las dos líneas, y la que termine primero hace terminar la interacción. En este caso, la interacción termina con la entrega de SingleQuestion, porque la unidad Simple answer no puede ocurrir hasta que exista un hecho SingleAnswer, que solo existe después de haber recibido un SingleQuestion.
+
+!fig arrangement | old_iaf_fig08.png | 12 | Otra disposición en el tiempo de las unidades de interacción
+
+## Transferencia de información
+
+La transferencia de información es automática: en cuanto la información está disponible en el estado mental del emisor, se transfiere. Depende de la cardinalidad del receptor: si en la definición de la interacción el receptor se enlazó con cardinalidad `1..*`, la entrega es una difusión a todos los participantes que desempeñan ese rol. Del mismo modo, si el emisor aparece con cardinalidad `1..*`, el receptor recibe tantas transferencias como agentes desempeñan el rol emisor, y espera a todas. Si emisor y receptor tienen cardinalidad `1..*`, cada emisor envía la información a cada receptor: con 3 agentes en el rol emisor y 4 en el receptor, se envían 12 mensajes.
+
+Cada UIColaborates y UIInitiates puede definir condiciones adicionales para la transferencia. Cuando se cumplen en el lado del emisor, se entrega la información; cuando se cumplen en el del receptor, se actualiza su estado mental. Las condiciones de cada lado se refieren a información que conoce cada agente. Con un doble clic sobre la relación se abre el diálogo de la {fig:conddlg}, que pide una entidad que encapsule las condiciones. El generador reconoce GRASIAMentalStatePattern, que identifica la condición con un diagrama de agente.
+
+!fig conddlg | old_iaf_fig09.png | 9 | Diálogo para definir condiciones adicionales de una relación UIColaborates o UIInitiates
+
+La condición sigue el ejemplo de la {fig:condition}: el diagrama contiene un ConditionalMentalState, asociado a otras entidades mentales si hace falta. Cada asociación puede llevar una etiqueta ({fig:label}), que sirve para referirse luego a la entidad.
+
+!fig condition | old_iaf_fig10.png | 12 | Condición mental para enviar la información
+
+!fig label | old_iaf_fig11.png | 8.5 | Asignar una etiqueta al extremo de una relación
+
+Dentro del estado mental condicional, el desarrollador escribe una expresión booleana Java válida. La expresión puede referirse a las entidades mentales asociadas al estado mental condicional, mediante variables con el mismo nombre que las etiquetas, que contienen instancias de los tipos del diagrama.
+
+## Guardar la información transferida {#storing}
+
+Cada conversación se representa en el estado mental con una entidad de conversación en ejecución, que guarda información aparte del estado mental: cada conversación actúa como un almacén de información. Cuando hay una transferencia, la información se toma de este almacén o, si no está, del estado mental general. Cuando la información llega al receptor, se guarda en la representación que el receptor tiene de la conversación. Solo las tareas asociadas en el protocolo, o enlazadas con una relación IAccesses, pueden obtener o modificar la información guardada en una conversación.
+
+## Lanzar una interacción
+
+Una interacción se lanza con una tarea y una entidad de conversación. La conversación representa una instancia de la interacción en ejecución: se refiere a la interacción que representa y contiene información de ejecución, como el estado de la interacción o sus participantes. La tarea debe asociarse a la conversación con una relación GTCreates ({fig:launch}); si no, la interacción no se lanza. La tarea que lanza la conversación puede aparecer también en el protocolo, como UIExecutes de la UIInitiates de la primera unidad, que es lo que dice al perfil AgentSpeak quién envía ese mensaje. El IAF no la trata como una tarea de esa conversación: la planifica fuera de ella, y sus salidas van a la conversación nueva.
+
+!fig launch | old_iaf_fig12.png | 12 | Una tarea que lanza una conversación
+
+Los participantes de la interacción se pueden fijar en la tarea o usar la configuración por defecto. Por defecto, se usa el servicio de páginas amarillas de JADE para encontrar los agentes que desempeñan los roles necesarios: si hay varios y la cardinalidad del rol no es 1, se eligen todos; con cardinalidad 1, el primero. La tarea que lanza la interacción pertenece al iniciador. Para elegir los colaboradores, se asocia un componente de código a la tarea en un diagrama de componentes ({fig:collabs}), con código como este:
+
+!fig collabs | old_iaf_fig13.png | 13 | Asociar código para elegir los colaboradores de una interacción
+
+```
+// C_2 como Participant1 (cardinalidad 1), C_3 y B_1 como Participant2 (1..*)
+try {
+    outputsdefaultConversation.addCollaborators(new ingenias.jade.AgentExternalDescription(
+        yp.getAgentFromLocalID("C_2")[0].getName(), "Participant1"));
+    for (String c : new String[] {"C_3", "B_1"})
+        outputsdefaultConversation.addCollaborators(new ingenias.jade.AgentExternalDescription(
+            yp.getAgentFromLocalID(c)[0].getName(), "Participant2"));
+} catch (jade.domain.FIPAException e) {
+    e.printStackTrace();
+}
+```
+
+addCollaborators espera un ingenias.jade.AgentExternalDescription: el identificador (AID) del agente y el rol que desempeña en la interacción, uno de sus roles colaboradores. Las páginas amarillas de la tarea (yp, solo en las tareas que lanzan una interacción) dan el AID de un agente a partir de su id local (getAgentFromLocalID) o los de los agentes que desempeñan un rol (getAgents); los dos lanzan jade.domain.FIPAException, así que van dentro de un try. Cuando termina la tarea, el IAF comprueba que los agentes desempeñan los roles indicados: si no es así, la conversación se aborta (código NO_AGENTS). Un agente puede desempeñar más de un rol en la interacción, y el rol puede ser uno que extiende el rol que desempeña (ARoleInheritance). Un id local tal cual, un String, no es válido: detiene el agente con una ClassCastException.
+
+## Estados de una interacción
+
+Durante la ejecución se puede consultar el estado de la interacción:
+
+- **INITIATED.** Se ha creado la instancia de la interacción, pero solo localmente: los colaboradores aún no la conocen.
+- **RUNNING.** La interacción se está ejecutando. Si el agente es un colaborador, la conocen al menos ese colaborador y el iniciador; si es el iniciador, se puede suponer que la conocen todos los colaboradores.
+- **FINISHED.** La interacción ha terminado con éxito.
+- **ABORTED.** La interacción se ha abortado porque:
+  - la información que había que enviar o recibir no estuvo disponible a tiempo (código TIMEOUT; un tiempo de espera de 0 significa esperar indefinidamente, y si no se mide en milisegundos);
+  - no estaban disponibles los agentes que desempeñan los roles necesarios (código NO_AGENTS);
+  - hubo otro tipo de error (código INTERNAL_FAILURE).
+
+El método getAbortCode de la conversación devuelve el código, y getInitiator el nombre local del agente que inició la conversación, tanto en el iniciador como en los colaboradores. Los códigos válidos están definidos en ingenias.jade.comm.Conversation. El depurador muestra más estados intermedios, que gestiona automáticamente el IAF.
+
+Una tarea no tiene acceso a la información guardada en una conversación salvo que esté asociada a sus relaciones UIInitiates o UIColaborates, o enlazada con una relación IAccesses a la interacción. Con ese acceso, una tarea puede lanzar otra instancia de interacción: los datos de la conversación inicial pasan a la nueva, lo que facilita anidar protocolos.
+
+## Modificar conversaciones
+
+Una tarea puede asociarse a varias conversaciones del mismo tipo ({fig:access}): accede a todas las conversaciones existentes de la interacción IntExample, sea cual sea su estado, y puede añadir o quitar información de sus almacenes. Así se interconectan instancias separadas de la misma interacción o se guía la evolución de otras conversaciones. Por ejemplo, un agente que atiende varias conversaciones del mismo tipo y agota sus recursos puede cancelar las prescindibles insertando un hecho AbortConversation que, según el protocolo de IntExample, lleva la conversación a su fin.
+
+!fig access | old_iaf_fig14.png | 12 | Tarea que accede a conversaciones existentes
+
+## Definir tiempos de espera
+
+En cada definición de protocolo, el tiempo de espera se puede definir en el lado del emisor o en el del receptor de la unidad de interacción, eligiendo los extremos uiinitiatestarget o uicolaboratestarget ({fig:timeout}). El número se interpreta en milisegundos; si no se declara nada, la espera es indefinida.
+
+!fig timeout | old_iaf_fig15.png | 13 | Definición del tiempo de espera
+
+## Cuando se aborta una conversación
+
+Una parte importante del desarrollo es decidir qué hacer con las conversaciones abortadas: borrar la conversación y las entidades creadas durante el proceso, o volver a intentarlo. Como una tarea puede acceder a todas las conversaciones de un tipo, puede reunir las abortadas y decidir qué hacer con ellas.
+
+# Objetivos
+
+El IAF interpreta los objetivos como objetivos de servicio. Un objetivo de servicio nunca se destruye ni se satisface, y guía la ejecución de las tareas así:
+
+- Seleccionar todas las tareas que pueden satisfacer el objetivo.
+- Ejecutarlas todas, siempre que existan sus entradas.
+
+Estos pasos se repiten continuamente.
+
+# Tareas {#tasks}
+
+Una tarea es la abstracción de un conjunto de acciones sobre el entorno y/o el estado mental del agente. El entorno se modifica a través de las aplicaciones. La modificación del estado mental se controla en la especificación, como explica este capítulo. Un agente inicia una tarea cuando coinciden dos condiciones: existen instancias de la información que necesita la tarea y el agente persigue un objetivo que la tarea puede alcanzar.
+
+Las tareas se planifican en la fase de deliberación y se ejecutan de una en una, así que no hay que preocuparse por la concurrencia. Pero el orden de ejecución es arbitrario, porque depende del momento en que se planificaron. Antes de ejecutarlas se vuelven a comprobar sus entradas, por si otra tarea ejecutada antes las ha modificado. Tras la ejecución, la tarea habrá producido entidades mentales nuevas, o modificado o borrado otras.
+
+## Entradas
+
+Una tarea obtiene sus entradas de dos sitios:
+
+- **Solo del estado mental.** Son las tareas no conversacionales.
+- **Primero de una conversación y después del estado mental.** Cada conversación tiene un espacio donde se guarda la información recibida de otros agentes ({sec:storing}). Las tareas conversacionales se vinculan a conversaciones de dos formas: la tarea se asocia a una unidad de interacción y a un rol o agente con una relación ternaria (UIInitiates o UIColaborates) en la definición de un protocolo; o la tarea se asocia a una conversación con una relación IAccesses.
+
+Una tarea no vinculada a una interacción no puede acceder a la información guardada en conversaciones. Una tarea puede tener como entradas frame facts (información detallada con slots), objetivos, eventos (que producen las aplicaciones) y conversaciones (interacciones en ejecución). Las entradas se asocian a la tarea con estas relaciones:
+
+- **WFConsumes.** La tarea toma la entrada de la conversación a la que está vinculada; si no está allí, la toma del estado mental. La información se borra de su lugar original cuando termina la tarea.
+- **Consumes.** La tarea toma la información solo del estado mental. Al terminar la tarea, la información se borra.
+- **GTModifies.** La información se lee del estado mental o de la conversación a la que está vinculada la tarea. No se borra, pero la tarea puede modificarla.
+
+Las entradas pueden tener cardinalidad: 1, `1..*` o `0..*`. La cardinalidad 1 significa que hace falta al menos una instancia. `1..*` recoge todas las instancias y exige al menos una. `0..*` recoge todas las instancias sin exigir ninguna. La cardinalidad es un atributo del extremo de la relación, que se edita desde su menú contextual.
+
+## Salidas
+
+La tarea genera como salidas las entidades conectadas con estas relaciones:
+
+- **WFProduces.** Se produce una instancia de la entidad y se guarda en la conversación a la que está vinculada la tarea, si la hay; si no, en el estado mental. Si la tarea produce conversaciones nuevas, la información también se guarda en ellas. Con esta relación no se pueden crear conversaciones.
+- **GTCreates.** Se produce una instancia de la entidad y se guarda en el estado mental. Las conversaciones solo se pueden crear con esta relación.
+
+A diferencia de las entradas, las salidas no tienen cardinalidad. Una tarea puede producir conversaciones o frame facts; no puede producir objetivos, y los eventos solo los producen las aplicaciones. Una GTCreates de una tarea a un objetivo, que en el perfil AgentSpeak es !objetivo en la regla de la tarea, no genera nada en el IAF, cuyos objetivos son de servicio.
+
+## Generar el código de una tarea
+
+Para generar bien una tarea hace falta:
+
+- Enlazar la tarea con un rol o un agente (WFResponsable).
+- Enlazar la tarea con un objetivo mediante una relación GTSatisfies.
+- Que tenga al menos una entrada: una entidad mental conectada con WFConsumes, Consumes o GTModifies.
+- Opcionalmente, que tenga salidas: entidades mentales conectadas con WFProduces o GTCreates.
+- Opcionalmente, asociar la tarea a aplicaciones (WFUses). El generador produce una referencia a cada aplicación, para que el programador pueda usar su API.
+
+## Referirse a otras conversaciones
+
+Una tarea puede referirse a otras conversaciones conectándose a ellas con GTModifies. Con cardinalidad, se obtienen todas las conversaciones de ese tipo; sin ella, se elige una. Sirve para tomar decisiones sobre otras conversaciones en curso, porque la tarea puede quitarles o añadirles información: addCurrentContent añade información a una conversación, removeCurrentContentElement quita una entidad de id conocido y getCurrentContentElements devuelve una enumeración de sus elementos.
+
+## Tareas y gestión de la memoria
+
+Las tareas pueden llenar el estado mental del agente de entidades que ya no se usan. Una tarea especial borra la información producida por tareas que ya no se usa, y las conversaciones terminadas o abortadas hace más de 10 segundos se borran automáticamente.
+
+Aun así, las tareas deben definirse con cuidado. Una situación peligrosa es la de una tarea que solo tiene relaciones GTModifies: se planifica una y otra vez mientras existan esas entidades. Puede ser lo que se busca, pero se recomienda usar al menos un Consumes o un WFConsumes para que la tarea se planifique una sola vez: estas relaciones eliminan la entidad, así que para volver a activar la tarea hay que producirla de nuevo.
+
+## Conocerse a sí mismo
+
+A veces una tarea necesita saber a qué agente pertenece; por ejemplo, para registrar sus actividades con el id del agente. Para estos casos, crea un frame fact llamado exactamente Agent_data. El generador reconoce este nombre: un Agent_data contiene el id del agente actual. No debe consumirse, porque otras tareas pueden usarlo: conéctalo con GTModifies.
+
+## Código generado de una tarea {#taskcode}
+
+!fig taskspec | old_iaf_fig16.png | 12 | Ejemplo de especificación de una tarea
+
+El código producido para una tarea como la de la {fig:taskspec} es parecido a este:
+
+```
+package ingenias.jade.components;
+
+public class GeneratingForSingleReceiverTask extends Task {
+    public GeneratingForSingleReceiverTask(String id) {
+        super(id, "GeneratingForSingleReceiver");
+    }
+    public void execute() throws TaskException {
+        Collection<MultipleAnswer> eiMultipleAnswer =
+            new Vector(this.getAllInputsOfType("MultipleAnswer"));
+        TimeOut_generatorApp eaTimeOut_generator =
+            (TimeOut_generatorApp) this.getApplication("TimeOut_generator");
+        // This means that the task participates in the interaction IntExample
+        RuntimeConversation conversationContextIntExample = this.getConversationContext();
+        Vector<TaskOutput> outputs = this.getOutputs();
+        TaskOutput defaultOutput = outputs.firstElement();
+        TaskOutput outputsdefault = findOutputAlternative("default", outputs);
+        SingleQuestion outputsdefaultSingleQuestion =
+            (SingleQuestion) outputsdefault.getEntityByType("SingleQuestion");
+        YellowPages yp = null; // only available for initiators of interactions
+        //#start_node:INGENIASCodeComponent0 <--- DO NOT REMOVE THIS
+        // HERE YOUR CODE GOES
+        //#end_node:INGENIASCodeComponent0 <--- DO NOT REMOVE THIS
+    }
+}
+```
+
+Como el hecho MultipleAnswer tiene cardinalidad múltiple, la variable eiMultipleAnswer contiene una colección de las instancias de MultipleAnswer que existían cuando se planificó la tarea. La tarea tiene acceso a una aplicación de tipo TimeOut_generator (los espacios se sustituyen por guiones bajos), en la variable eaTimeOut_generator; la tarea puede usar los métodos de la clase TimeOut_generatorApp (capítulo {sec:apps}).
+
+Esta tarea está vinculada a una interacción, porque se usa en un protocolo ({fig:protocol}). Puede acceder a otra información de la conversación, como el rol que desempeña el agente o los demás participantes, aunque no se recomienda modificar la conversación vinculada, porque contradice la declaración de la tarea. Una de las ventajas de declarar las tareas es la definición explícita de sus entradas y salidas, que determinan su alcance. La variable de páginas amarillas solo está disponible en las tareas que inician interacciones.
+
+Las salidas de la tarea están en la salida por defecto. El generador produce referencias a los objetos que se producirán cuando termine la tarea; su creación y su inserción en el estado mental son automáticas. La tarea tiene acceso a ellos para inicializarlos (con sus métodos set) y para decidir si finalmente se producen: puede cancelar la producción de un objeto quitándolo. Por ejemplo, en una petición de propuestas, si las propuestas no son satisfactorias, la tarea puede producir otra conversación para conseguir más; si lo son, cancela el lanzamiento de la conversación quitando su salida:
+
+```
+outputsdefault.removeEntity(outputsdefaultSingleQuestion);
+```
+
+## Guardar en la especificación el código modificado {#sync}
+
+Durante la implementación el código se genera muchas veces, lo que borraría los cambios hechos en las tareas. Para evitarlo, el código de cada tarea se guarda en la especificación: en un diagrama de componentes, la tarea se asocia a un componente de código INGENIAS con CDUsesCode ({fig:taskcomp}). El código del componente, cuyo Language debe ser Java, es el que sustituye a la región entre //#start_node y //#end_node de la clase de la tarea. El resto del código modificado, como métodos nuevos, cambios en los nombres de las clases, atributos o imports nuevos, se ignora: usa siempre nombres completamente cualificados en el código de un componente. Una tarea solo puede asociarse a un componente de código Java. Puede tener además componentes en otros lenguajes, como el AslCodeComponent de un modelo que también se genera para JaCaMo, y el IAF los ignora.
+
+!fig taskcomp | old_iaf_fig17.png | 12 | Código asociado a una tarea
+
+No hace falta copiar el código a mano en la especificación. Después de editar el código del proyecto, estos módulos actualizan la especificación (guárdala después). Primero muestran los cambios, y solo se aplican los seleccionados:
+
+- **CodeUploader** (Modules > Tools): el código de las regiones de las clases de tareas de gensrc pasa a los componentes de código de las tareas.
+- **AppLinker** (Modules > Tools): los métodos públicos de las aplicaciones (permsrc/.../<App>AppImp.java) pasan a ser los métodos de las aplicaciones en la especificación, con sus resultados y parámetros.
+- **Code synchronizer** (Modules > Tools): ambas cosas y, además, los slots de los hechos (a partir de sus clases de gensrc/ingenias/jade/mental) y las entradas y salidas de las tareas (lo que una tarea lee con getFirstInputOfType o getAllInputsOfType, o produce en su salida por defecto, se le conecta con WFConsumes o WFProduces). También reescribe los métodos abstractos de <App>App.java, que el IAF solo genera una vez, y crea las aplicaciones y los hechos que solo existen en el código en los diagramas "Applications from code" y "Facts from code". Lo que está en el modelo pero ya no en el código se avisa, y solo se elimina si la propiedad removeMissing del módulo vale yes.
+
+El Code synchronizer también se ejecuta desde la línea de órdenes, en la carpeta editor del IADK:
+
+```
+java -cp "ext/modcodesync.jar:lib/ingeniaseditor.jar:lib/*" \
+     ingenias.module.codesync.CodeSynchronizer <spec.xml> [--save]
+```
+
+En Windows, el classpath se separa con ; en lugar de :, y la orden se escribe en una sola línea.
+
+# Integración con componentes externos {#apps}
+
+El software que no son agentes se integra en el IAF mediante aplicaciones. Las aplicaciones pueden ser externas o internas: externas si existen antes de crear el sistema, e internas si se hacen a medida para el desarrollo. En cualquier caso, una aplicación es un envoltorio que incluye software que no son agentes en la especificación. Se declara asociándola al agente, como en la {fig:appassoc}.
+
+!fig appassoc | old_iaf_fig18.png | 13 | Asociación de una aplicación a un agente (diagrama de entorno)
+
+Las aplicaciones se enlazan con el fichero de su interfaz Java en un diagrama de componentes: un INGENIASComponent realiza la aplicación (UMLRealizes, del componente a la aplicación, {fig:appcomp}). Las especificaciones de versiones anteriores, donde UMLRealizes iba al revés, se convierten al cargarlas.
+
+!fig appcomp | old_iaf_fig19.png | 13 | Descripción de un componente que realiza una aplicación
+
+Dentro del componente INGENIAS se crea, en su campo Files, un elemento FileSpecPatternMapping (o FileSpecMapping) que apunta a la aplicación ({fig:filespec}). Después se escriben el fichero del componente y el patrón de la implementación: singleton o instancias múltiples. Con el patrón singleton hay una sola instancia de la aplicación en el sistema, y todos los que tienen acceso a ella acceden a la misma; con instancias múltiples, cada agente con acceso tiene una instancia distinta. Usa un singleton si otros agentes o clases necesitan acceder a la aplicación, e instancias múltiples si maneja datos que deben mantenerse privados. Sin patrón (con un FileSpecMapping), la aplicación se genera como singleton, con un aviso.
+
+!fig filespec | old_iaf_fig20.png | 7 | Selección de la entidad que representa el FileSpecPatternMapping
+
+El campo del fichero apunta a la interfaz de la aplicación, permsrc/ingenias/jade/components/<Aplicación>App.java; si está vacío, el generador usa la ubicación por defecto. Una aplicación produce tres ficheros en la misma carpeta:
+
+- **<Aplicación>App.java.** La interfaz que la aplicación ofrece al sistema. Se genera una vez (no se sobrescribe).
+- **<Aplicación>AppImp.java.** La implementación de la interfaz. Se genera una vez.
+- **<Aplicación>AppInit.java.** El código de inicialización de la aplicación. Se invoca una vez con el patrón singleton, o por cada instancia con instancias múltiples. Se sobrescribe en cada generación.
+
+## Inicializar y terminar las aplicaciones
+
+Algunas aplicaciones, como las que representan interfaces gráficas o fuentes de información, necesitan inicializarse y terminarse. Esto se define en un diagrama de componentes, con una relación CDUsesCode entre un componente de código INGENIAS y la aplicación ({fig:appinit}); los paquetes "system init" y "system shutdown" del proyecto distinguen el código de inicialización del de terminación (un componente fuera de ellos se usa como código de inicialización, con un aviso). Con instancias múltiples, el código de inicialización se ejecuta cada vez que se crea una aplicación (una por agente); con un singleton, la primera vez que un agente accede a la aplicación.
+
+!fig appinit | old_iaf_fig21.png | 13 | Definición del código de inicialización
+
+## Código dentro de las aplicaciones
+
+Lo habitual es que una aplicación produzca información e informe al agente, lo que se modela con las relaciones de percepción (capítulo {sec:perception}). Para crear información nueva y añadirla al propietario de la aplicación se puede usar este código:
+
+```
+SensorInformationUpdated nevent = new SensorInformationUpdated();
+try {
+    this.getOwner().getMSM().addMentalEntity(nevent);
+} catch (InvalidEntity e) {
+    e.printStackTrace();
+}
+```
+
+Esto funciona bien cuando hay un único propietario. Con el patrón Singleton, getOwner devuelve el propietario si solo hay uno, y getMultipleOwners los devuelve todos. Una aplicación que produce eventos puede asociarse a varios agentes como singleton, pero no se recomienda, porque no se sabe bien quién es el propietario: una aplicación singleton que usan varios agentes no debería producir eventos. Usa siempre el constructor vacío de la entidad mental nueva, porque elige un id que no entra en conflicto.
+
+Cuando se añaden métodos nuevos a la implementación de una aplicación, el AppLinker o el Code synchronizer los añaden a la especificación ({sec:sync}).
+
+# Percepción de los agentes {#perception}
+
+La percepción de los agentes se define mediante asociaciones con las aplicaciones. Percibir es insertar una información en el estado mental del agente, normalmente un evento de tipo ApplicationEventSlots, que define los atributos del evento.
+
+## Definir la relación de percepción
+
+Una percepción requiere que el agente tenga una asociación con la aplicación y una relación EPerceivesNotification ({fig:perc}). El desarrollador crea un tipo de evento nuevo o elige uno existente: el IAF reconoce el tipo ApplicationEventSlots. El evento se elige en el atributo Event de la relación o en Events, que admite varios y es el que usa el perfil AgentSpeak: el IAF genera todos. El ejemplo define un ExampleEvent de tipo ApplicationEventSlots ({fig:percevent}). Se pueden definir tantas relaciones EPerceivesNotification como haga falta ({fig:percevent2}).
+
+!fig perc | old_iaf_fig22.png | 10 | Definir una relación de percepción
+
+!fig percevent | old_iaf_fig23.png | 12 | Se ha asociado un tipo de evento a la percepción
+
+!fig percevent2 | old_iaf_fig24.png | 12 | Se define otro evento
+
+## Implementar la percepción
+
+El desarrollador solo implementa la creación del evento y su inserción en el estado mental, como se describe en el capítulo {sec:apps}.
+
+## La percepción en ejecución
+
+En ejecución, la interfaz gráfica del IAF realiza las relaciones de percepción ({fig:percgui}). El IAF genera componentes ficticios que producen los eventos de las relaciones ({fig:appview}); el capítulo {sec:debug} explica para qué sirve esta vista.
+
+!fig percgui | old_iaf_fig25.png | 12 | Relación de percepción entre un agente y una interfaz gráfica
+
+!fig appview | old_iaf_fig26.png | 12 | Vista de aplicaciones del sistema generado
+
+# Crear despliegues {#deploy}
+
+Las configuraciones de despliegue se crean con la entidad DeploymentPackage, que se transforma en tareas de la construcción del proyecto que lanzan el conjunto de agentes indicado ({fig:deploydiag}). El despliegue se cambia fácilmente añadiendo o quitando unidades de despliegue.
+
+!fig deploydiag | old_iaf_fig27.png | 12 | Ejemplo de configuración de despliegue (diagrama de despliegue)
+
+Hay dos formas de configurar un despliegue. La primera usa un DeploymentUnitByType, que indica el tipo de agente y el número de instancias de ese tipo. En el ejemplo, el sistema tiene 3 instancias del agente A, con el estado mental inicial de los diagramas de agente que asocian A con una entidad MentalState.
+
+Un paquete de despliegue puede definir parámetros adicionales. El IAF reconoce dos: **port**, el puerto de la plataforma JADE y al que se conecta el contenedor JADE (60000 por defecto), útil para lanzar varios SMA en la misma máquina o cuando otra aplicación usa el puerto; y **memory**, la memoria que puede usar el SMA (128m por defecto; m significa megabytes).
+
+Por defecto, el agente se crea con instancias vacías (con los slots sin inicializar) de las entidades mentales asociadas mediante un MentalState ({fig:deployms}): el agente A tiene una instancia de aGoal y otra de anotherFrameFact, cuyo atributo myAttribute es null. Para dar valores a los atributos de las instancias se usa el segundo tipo de unidad de despliegue: DeploymentUnitByTypeEnumInitMS.
+
+!fig deployms | old_iaf_fig28.png | 12 | Ejemplo de configuración de despliegue (diagrama de agente)
+
+El DeploymentUnitByTypeEnumInitMS indica no solo cuántas instancias de un agente se crean, sino también sus entidades mentales iniciales y los valores de sus slots. Es más preciso, pero también más laborioso. Por ejemplo, supón que el estado inicial de un agente de tipo ATimeOut necesita una instancia de FailAllParticipant2 cuyo campo aField valga "hello". Primero se crea un DeploymentUnitByTypeEnumInitMS y se editan sus propiedades ({fig:enum1}).
+
+!fig enum1 | old_iaf_fig29.png | 8.5 | Creación de una unidad de despliegue por tipo con estado mental inicial
+
+Tras elegir el tipo de agente, ATimeOut, se añaden las instancias de entidades mentales en el cuadro del estado inicial ({fig:enum2}). En el cuadro de valores de slots se crea un valor ({fig:enum3}), eligiendo el slot de la entidad que se inicializa (aField), y se escribe su valor ({fig:enum4}). El valor se asigna con un método set, como object.setAField("hello"). La {fig:enum5} muestra el resultado final.
+
+!fig enum2 | old_iaf_fig30.png | 11 | Instancia de una entidad mental definida en una unidad de despliegue
+
+!fig enum3 | old_iaf_fig31.png | 11 | Selección del slot de una instancia para asignarle un valor
+
+!fig enum4 | old_iaf_fig32.png | 8 | Se ha elegido el slot y se ha escrito un valor
+
+!fig enum5 | old_iaf_fig33.png | 12.5 | Unidad de despliegue por tipo con inicialización completamente definida
+
+## Tareas de construcción de los despliegues
+
+Cada generación de código reescribe el build.gradle del proyecto (y su build.xml, en los proyectos basados en Ant) con las tareas de sus despliegues. Un DeploymentPackage llamado <nodo> produce las tareas:
+
+!table 5.6 11
+| Tarea | Para qué sirve |
+| run<nodo> | Lanza los agentes del despliegue contra una plataforma JADE en marcha, con el depurador del IAF. |
+| run<nodo>ProdStandAlone | Lanza la plataforma JADE y los agentes en un solo proceso, sin la interfaz de JADE (producción). |
+| runjade<nodo> | Arranca la plataforma JADE con el puerto del despliegue. |
+| runfederatedjade<nodo> | Arranca una plataforma JADE federada (DFFederatorAgent). |
+| debug<nodo> | Lanza los agentes con el depurador de Java (JDWP, puerto 60005). |
+
+Las tareas sin nombre de despliegue (run, runProdStandAlone, runjade, debug, rundebug) lanzan la configuración por defecto. Si se definieron pruebas, hay tareas para ejecutarlas de una en una (junit<TestingPackage>) o todas a la vez (alljunit). `./gradlew tasks --all` las lista todas. La tarea compile compila juntas las carpetas gensrc, permsrc y src.
+
+# El sistema por defecto
+
+Una vez generado el código, el desarrollador tiene un sistema que funciona a medias:
+
+- La construcción del proyecto lanza el SMA, con tantas opciones como configuraciones de despliegue.
+- Las tareas producen automáticamente sus salidas cuando existen sus entradas, pero no hay ningún proceso que transforme las entradas en las salidas esperadas: las salidas generadas están vacías. Por ejemplo, una tarea que consume aFrameFact y produce anotherFrameFact, que tiene un slot mySlot, produce una instancia de anotherFrameFact con mySlot vacío cada vez que encuentra una instancia de aFrameFact.
+- El estado mental inicial es el que determina la configuración de despliegue.
+- Las aplicaciones no hacen nada. Los eventos que producen se pueden reproducir con la interfaz gráfica por defecto, y su código tiene los métodos declarados en la especificación.
+
+## Escribir el código final
+
+El desarrollador escribe el código siguiente:
+
+- **En una tarea**, el código que transforma sus entradas en sus salidas. Se guarda en la especificación como componentes de código INGENIAS, para que se vuelva a insertar al regenerar el código.
+- **En una aplicación**, el código de sus métodos y el que la inicializa y la termina. Si hacen falta métodos nuevos, el AppLinker o el Code synchronizer mantienen actualizada la especificación.
+- **Clases adicionales.** Las demás clases que necesite el desarrollador se crean como en cualquier desarrollo Java. Se recomienda crearlas en una carpeta aparte, como src, para separar completamente el código generado del resto.
+
+# Depuración {#debug}
+
+En los logs del IAF se puede buscar, y los identificadores de los elementos son los de la especificación, con los espacios sustituidos por guiones bajos (tenlo en cuenta al buscar).
+
+## Ventanas del depurador
+
+Al lanzar un despliegue con run o run<nodo> arranca el entorno gráfico de depuración del IAF, que permite inspeccionar el comportamiento del SMA (los proyectos pueden desactivarlo, capítulo {sec:setup}).
+
+La vista de interacciones ({fig:dbgint}) muestra los estados de los protocolos de las interacciones en curso. La definición del protocolo se transforma en un conjunto de máquinas de estados independientes, que pueden estar en varios estados a la vez. Los estados actuales se muestran en rojo; cuando la etiqueta de más a la derecha está en rojo, se ha alcanzado el estado final. El borde de cada protocolo tiene una etiqueta con el id de la conversación y el nombre de la interacción; sobre cada máquina de estados, una etiqueta identifica a su propietario.
+
+!fig dbgint | old_iaf_fig34.png | 13 | Interacciones en ejecución
+
+La ventana de logs ({fig:dbglogs}) da acceso a una historia legible de todas las acciones realizadas. La lista superior contiene los identificadores de los eventos observados, etiquetados con el nombre del agente que los generó y seguidos de MSP-TaskIdentifier:TaskType (ejecución de tareas), MSM (cambios del estado mental) o el identificador de una conversación (transferencias de información y estados). Al elegir un elemento se ve su contenido abajo. Cada entrada guarda 100 eventos: al llegar al límite se borran los más antiguos. El campo de filtro busca el texto en los ids y el contenido de todo el log.
+
+!fig dbglogs | old_iaf_fig35.png | 12 | Ventana de logs
+
+La vista de aplicaciones ({fig:dbgapp}) simula los eventos que se perciben de las aplicaciones: por cada relación de percepción hay un botón que inserta el evento en el agente propietario de la aplicación, cuyo nombre aparece en el borde de la aplicación. Solo funciona con el patrón de instancias múltiples.
+
+!fig dbgapp | old_iaf_fig36.png | 12 | Vista de aplicaciones
+
+La vista del estado mental ({fig:dbgms}) muestra el estado mental de cada agente, y la vista de tareas ({fig:dbgtasks}) permite analizar paso a paso el comportamiento del agente.
+
+!fig dbgms | old_iaf_fig37.png | 10.5 | Vista del estado mental
+
+!fig dbgtasks | old_iaf_fig38.png | 13 | Vista de tareas
+
+## Paso a paso
+
+Primero se pulsa el botón de ejecución manual: el procesador del estado mental de los agentes deja de tomar decisiones y el usuario elige la tarea que se ejecuta a continuación. Cada agente tiene un panel donde aparecen sus tareas planificables; el botón de opción a la derecha de una tarea muestra sus entradas y salidas. Mientras no se ejecuta nada, se puede inspeccionar el estado mental de los agentes para decidir si las tareas planificadas son las esperadas. Después:
+
+- al pulsar una tarea se ejecuta, consumiendo o accediendo a sus entradas y produciendo sus salidas;
+- al pulsar el botón go se ejecutan todas las tareas planificadas y se reanuda la actividad de los procesadores del estado mental.
+
+Para llegar a una tarea hay un equivalente a un punto de ruptura: cada agente tiene una lista de sus tareas conocidas, y al elegir una y marcar la casilla de punto de ruptura, la ejecución se detiene cuando esa tarea va a ejecutarse.
+
+## Logs
+
+Además de la información del depurador, los logs se pueden guardar en ficheros (propiedad ingenias.jade.LogFileOn), en la carpeta logs del proyecto, con el nombre log seguido de la hora de su creación en milisegundos (los números mayores son los más recientes). Los ficheros de log no tienen límite y pueden llegar a gigabytes: solo se aconsejan durante el desarrollo.
+
+## Trazas de las entidades mentales
+
+Cada hecho recuerda las operaciones de creación y transferencia que se le han aplicado, lo que permite rastrear la información hasta su origen. Una tarea puede imprimir esta traza de una de sus entradas:
+
+```
+DebugUtils.printStackTrace(eiDemoFact);
+```
+
+que imprime algo como:
+
+```
+Stack print for fact ME11:DemoFact
+17:28:17 Creation by DemoAgent in ME10:HelloWorldTask
+```
+
+## Marcas de tiempo de las entidades mentales
+
+Cada operación de la pila de una entidad mental tiene una marca de tiempo en milisegundos. Dada una colección de instancias de una entidad, indica cuál existía antes.
+
+# Configuración {#setup}
+
+El SMA se configura con el fichero config/Properties.prop del proyecto:
+
+```
+ingenias.jade.LogFileOn=true
+ingenias.jade.GUIOn=true
+ingenias.jade.GarbageCollectionInterval=10
+```
+
+- **ingenias.jade.LogFileOn.** Guarda en ficheros de log toda la información sobre el comportamiento interno. Los ficheros pueden crecer hasta llenar el disco y, al ser operaciones de E/S, ralentizan la ejecución.
+- **ingenias.jade.GUIOn.** Activa el depurador, que da mucha información útil y la ejecución paso a paso, pero ralentiza el SMA y aumenta la memoria que necesita.
+- **ingenias.jade.GarbageCollectionInterval.** El tiempo, en segundos, entre dos revisiones del estado mental.
+
+Según sea un entorno de desarrollo o de producción, conviene una configuración u otra. La memoria del SMA es el parámetro memory del despliegue (capítulo {sec:deploy}).
+
+# Pruebas
+
+El IAF admite pruebas de caja negra basadas en JUnit 4: a partir de un estado inicial, comprueban cuál es el estado final, siendo el estado la unión de los estados mentales de todos los agentes. Los desarrolladores definen sus pruebas, y el IAF ayuda con:
+
+- esqueletos de ficheros de prueba con ejemplos de aserciones;
+- la configuración inicial del sistema, como en un despliegue;
+- clases que lanzan colecciones de pruebas, para llevar el sistema a unas condiciones dadas.
+
+Todas las pruebas desactivan por defecto el depurador gráfico, lo que las hace más rápidas. Para activarlo, cambia en las clases del paquete ingenias.testing
+
+```
+IAFProperties.setGraphicsOn(false);
+```
+
+por IAFProperties.setGraphicsOn(true).
+
+## Definir pruebas en la especificación
+
+Una prueba se declara en un diagrama de componentes, con un componente INGENIAS que apunta a la clase Java de la prueba ({fig:testdecl}). Después, un diagrama de despliegue define el paquete de pruebas: qué unidades de prueba se aplican y con qué configuración de despliegue ({fig:testpkg}, {fig:testprops}). Varios paquetes de pruebas pueden reutilizar la misma configuración, y se pueden añadir parámetros propios.
+
+!fig testdecl | old_iaf_fig39.png | 12 | Declaración de una prueba
+
+!fig testpkg | old_iaf_fig40.png | 9 | Declaración de una colección de pruebas
+
+!fig testprops | old_iaf_fig41.png | 11 | Definición de una colección de pruebas, vista de propiedades
+
+## Incluir código en la prueba
+
+Una prueba accede al estado mental de cada agente, identificado por su id local:
+
+```
+MentalStateManager msm = MSMRepository.getInstance().get("MY_AGENT_ID");
+MentalStateManager msm = MSMRepository.getInstance().waitFor("MY_AGENT_ID");
+```
+
+El MSMRepository tiene los gestores del estado mental de todos los agentes lanzados en la misma JVM. get devuelve null si el agente aún no se ha registrado; waitFor lo espera hasta 10 segundos y después lanza una excepción. Con el gestor del estado mental, la prueba inserta, elimina o consulta el estado mental del agente. El procesador del estado mental de cada agente se obtiene de la misma forma, y la prueba espera a que el agente esté inicializado:
+
+```
+MentalStateProcessor msp1 = MSPRepository.getInstance().waitFor("MY_AGENT_ID1");
+TestUtils.waitForAgentInitialised(msp1);
+```
+
+Estas instrucciones se repiten para cada agente de la prueba. Después, las aserciones de JUnit comprueban los estados mentales; por ejemplo, que hay exactamente una instancia de FailAllParticipant2:
+
+```
+assertTrue("There should be one instance of FailAllParticipant2",
+           msmA.getMentalEntityByType("FailAllParticipant2").size() == 1);
+```
+
+Con TestUtils.snapShot(msm, "NOMBRE") se toma una instantánea de un estado mental, que después se compara con el estado actual, lo que enumera las entidades nuevas o distintas (no las borradas):
+
+```
+TestUtils.snapShot(msm, "initial");
+MainInteractionManager.goAutomatic();   // todos los agentes empiezan a ejecutar tareas
+TestUtils.doNothing(5000);              // milisegundos que espera la prueba
+Vector<MentalEntity> differences =
+    TestUtils.compareCurrentStateAgainstSnapshot(msm, "initial");
+assertTrue("Agent should remain the same: " + differences, differences.size() == 0);
+```
+
+Al principio, cada agente está inicializado pero no arrancado, lo que permite tomar instantáneas de los estados mentales iniciales; MainInteractionManager.goAutomatic() los arranca y goManual() detiene la ejecución de tareas. El tiempo de espera depende del tiempo de respuesta previsto del SMA.
+
+Las conversaciones se obtienen con getMentalEntityByType o con TestUtils.checkFirstConversation(msm, "LOCAL_AGENT_ID", "STATE"), que comprueba el estado de la primera conversación (aborted, initiated o running) y la devuelve. Como una tarea obtiene la información del estado mental o de una conversación, la existencia de una entidad se comprueba en los dos sitios:
+
+```
+TestUtils.checkNOExistenceMEWithinConv(conv, "MENTAL_ENTITY_TYPE", "LOCAL_AGENT_ID");
+TestUtils.checkNOExistenceMEWithinMS(msm, "MENTAL_ENTITY_TYPE", "LOCAL_AGENT_ID");
+TestUtils.checkExistenceMEWithinMS(msm, "MENTAL_ENTITY_TYPE", "LOCAL_AGENT_ID", 1);
+TestUtils.checkExistenceMEWithinConv(conv, "MENTAL_ENTITY_TYPE", "LOCAL_AGENT_ID", 1);
+```
+
+## Lanzar las pruebas
+
+Cada prueba o colección de pruebas se puede lanzar desde un entorno de desarrollo que admita JUnit: ejecuta las pruebas de la carpeta de código generado, cuyos nombres empiezan por Testing y están en el paquete ingenias.testing (las de la carpeta permanente, con el nombre de las entidades de prueba, no incluyen la inicialización). Desde la línea de órdenes, la construcción del proyecto tiene una tarea por cada paquete de pruebas (junit<TestingPackage>, {fig:testdeploy}) y alljunit, que las ejecuta todas:
+
+```
+./gradlew alljunit
+./gradlew junitTestingTasks
+```
+
+!fig testdeploy | old_iaf_fig42.png | 7 | Despliegue de pruebas
+
+!include ai-agents.txt
+
+# Problemas frecuentes
+
+!table 5 11.6
+| Problema | Qué comprobar |
+| El proyecto no compila: "UnsupportedClassVersionError" o "no Java runtime" | Hace falta un JDK 17 o posterior; JAVA_HOME debe apuntar a él. |
+| La primera compilación es lenta | Gradle descarga su distribución y sus dependencias la primera vez; las siguientes son más rápidas. |
+| El generador no escribe nada, o escribe en otra carpeta | La propiedad JADE main project folder apunta a una carpeta antigua (proyecto movido o creado en otro ordenador). Corrígela en Project > Properties. |
+| El generador informa de errores | El código está incompleto. Sigue los enlaces de la pestaña Logs hasta los elementos. Causas típicas: una tarea sin entradas, un elemento con un atributo vacío, una aplicación sin fichero. |
+| La interacción no avanza | Aún no existen las entidades que hay que enviar: compara el estado mental de los agentes con la definición de la interacción. |
+| La tarea no se ejecuta | Faltan sus entradas en el estado mental. Los logs dicen cuáles; el modo de ejecución manual del depurador facilita comprobarlo. |
+| El agente no arranca | Mira la consola: normalmente una excepción, o el mismo despliegue lanzado dos veces sin terminar el anterior (puerto en uso). |
+| Falta memoria | Bucles infinitos, demasiada salida o poca memoria: aumenta el parámetro memory del despliegue y vuelve a generar. Define conversaciones que terminen siempre, para que se eliminen. |
+| Los mensajes no llegan al receptor esperado | La transferencia solo ocurre cuando el emisor tiene la información en su estado mental o en la conversación. |
+| La tarea no termina | Revisa su código: un bucle infinito o una llamada bloqueante. |
+| Necesito métodos dentro de la tarea | No es posible: el código fuera de la región de la tarea se borra. Define una aplicación conectada a la tarea con WFUses, o métodos estáticos en una clase de src. |
+| Un hecho no contiene la información esperada | Rastrea su historia con DebugUtils.printStackTrace. |
+| El estado mental se llena de entidades | Comprueba que alguna tarea consume las entidades añadidas (capítulo "Estado mental"). |
+| Los cambios hechos en el código desaparecen al generar | Súbelos antes con el CodeUploader o el Code synchronizer, y guarda la especificación. |

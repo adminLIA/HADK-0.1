@@ -1,0 +1,5 @@
+Este documento desarrolla un ejemplo, un aparcamiento, con una sola especificación INGENIAS. La especificación se abre con los tres perfiles del IAg Development Kit (Full INGENIAS, IAF y AgentSpeak), y de ella se generan dos sistemas que hacen lo mismo: uno JADE, con el INGENIAS Agent Framework (IAF), y otro JaCaMo, con Jason, CArtAgO y Moise.
+
+La guía recorre el modelo diagrama a diagrama. Explica qué muestra cada perfil y qué código genera cada elemento en cada plataforma. Después hace el camino inverso: cómo las diferencias entre Java/JADE y AgentSpeak condicionan la forma de escribir un modelo que sirva a las dos, y qué hace cada generador con lo que solo usa la otra plataforma.
+
+Se supone que el lector conoce el editor del IADK (manual del IADK) y las guías de desarrollo del IAF y del perfil AgentSpeak. El ejemplo está en workspace/carpark. El último capítulo presenta otros cuatro ejemplos comunes a las dos plataformas, también en workspace: gamsfire, hospital, cinema y crisis.

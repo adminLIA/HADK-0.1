@@ -1,0 +1,100 @@
+
+@@@program xmlns:xsi="http://www.w3.org/2000/10/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../plantilla.xsd"@@@
+ @@@repeat id="deploynode"@@@
+ @@@saveto@@@
+  @@@file overwrite="yes"@@@@@@v@@@jadeproject@@@/v@@@/@@@v@@@jadeout@@@/v@@@/ingenias/jade/Main@@@v@@@node@@@/v@@@.java@@@/file@@@
+  @@@text@@@
+
+/*
+    Copyright (C) 2005 Jorge Gomez Sanz
+
+    This file is part of INGENIAS Agent Framework, an agent infrastructure linked
+    to the DTA Development Kit, and availabe at http://grasia.fdi.ucm.es/ingenias or
+    http://ingenias.sourceforge.net. 
+
+    INGENIAS Agent Framework is free software; you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation; either version 2 of the License, or
+    (at your option) any later version.
+
+    INGENIAS Agent Framework is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with INGENIAS Agent Framework; if not, write to the Free Software
+    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+
+*/
+
+
+package ingenias.jade;
+
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+
+import jade.core.*;
+import ingenias.jade.mental.*;
+
+import ingenias.jade.graphics.MainInteractionManager;
+
+
+public class Main@@@v@@@node@@@/v@@@ {
+
+
+  public static void main(String args[]) throws Exception{
+
+
+        // Get a hold on JADE runtime
+        jade.core.Runtime rt = jade.core.Runtime.instance();
+
+        // Exit the JVM when there are no more containers around
+        rt.setCloseVM(true);
+
+        // Create a default profile
+        Profile p = new ProfileImpl();
+        p.setParameter("preload","a*");
+        p.setParameter(Profile.MAIN_PORT, "@@@v@@@port@@@/v@@@");
+        p.setParameter(Profile.FILE_DIR, "jade/");
+
+        // Create a new non-main container, connecting to the default
+        // main container (i.e. on this host, port 1099)
+        final jade.wrapper.AgentContainer ac = rt.createAgentContainer(p);
+
+{@@@repeat id="agents"@@@
+        // Create a new agent
+        final jade.wrapper.AgentController agc@@@v@@@agentid@@@/v@@@ = ac.createNewAgent("@@@v@@@agentid@@@/v@@@",
+            "ingenias.jade.agents.@@@v@@@agenttype@@@/v@@@JADEAgent", new Object[0]);	
+	@@@repeat id="initialentities"@@@
+	{ @@@v@@@mentalentityname@@@/v@@@ ment=new @@@v@@@mentalentityname@@@/v@@@();
+	   @@@repeat id="slotvalue"@@@
+	     ment.set@@@v@@@slotname@@@/v@@@(@@@v@@@slotvalue@@@/v@@@);
+	   @@@/repeat@@@	   
+	   agc@@@v@@@agentid@@@/v@@@.putO2AObject(ment, false);
+	}
+	@@@/repeat@@@
+	
+        new Thread(){
+          public void run(){
+            try {
+               System.out.println("Starting up @@@v@@@agentid@@@/v@@@...");
+              agc@@@v@@@agentid@@@/v@@@.start();
+            } catch (Exception e){
+              e.printStackTrace();
+            }
+          }
+        }.start();
+@@@/repeat@@@
+}
+	      MainInteractionManager.getInstance().setTitle("node @@@v@@@node@@@/v@@@");
+     }
+}
+
+ @@@/text@@@
+ @@@/saveto@@@
+  @@@/repeat@@@
+@@@/program@@@

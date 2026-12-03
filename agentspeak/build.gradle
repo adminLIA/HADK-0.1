@@ -1,0 +1,89 @@
+// agentspeak/build.gradle
+// Builds the Jason/JaCaMo AgentSpeak code generator module JAR.
+// Depends on ingeniaseditor.jar from :editor.  Deploys to editor/ext/.
+
+description = 'AgentSpeak / JaCaMo code generator module for IDK'
+
+configurations {
+    editorLib
+}
+
+dependencies {
+    editorLib project(path: ':editor', configuration: 'editorJar')
+}
+
+def editorDir = rootProject.project(':editor').projectDir
+
+// Project.copy cannot be used at execution time from Gradle 10.
+interface InjectedFsOps {
+    @javax.inject.Inject
+    FileSystemOperations getFsOps()
+}
+def fsOps = objects.newInstance(InjectedFsOps).fsOps
+
+// ── Copy ingeniaseditor.jar into agentspeak/lib ──────────────────────────────
+
+task copyEditorJar(type: Copy) {
+    description = 'Copies ingeniaseditor.jar from editor/lib into agentspeak/lib'
+    from configurations.editorLib
+    into file('lib')
+    doFirst { file('lib').mkdirs() }
+}
+
+// ── Compile agentspeak/src ───────────────────────────────────────────────────
+
+def asClassesDir = file("${buildDir}/as-classes")
+
+task compileAgentSpeakSrc(type: JavaCompile, dependsOn: copyEditorJar) {
+    description = 'Compiles AgentSpeak generator sources'
+    // src/examples and src/runtime hold resources (code copied to the JaCaMo
+    // projects: the examples and the runtime of the Python gateways), not module code
+    source               = fileTree('src').include('**/*.java').exclude('examples/**', 'runtime/**')
+    destinationDirectory = asClassesDir
+    // ingeniaseditor.jar and the libraries of the editor (JGraph...)
+    classpath            = fileTree(dir: 'lib', include: '**/*.jar') +
+                           fileTree(dir: new File(editorDir, 'lib'), include: '*.jar', exclude: 'ingeniaseditor.jar')
+    sourceCompatibility = rootProject.javaRelease.toString()
+    targetCompatibility = rootProject.javaRelease.toString()
+    options.release      = rootProject.javaRelease
+    options.debug        = true
+    options.fork         = true
+    options.incremental  = false
+    doFirst { delete asClassesDir; asClassesDir.mkdirs() }
+}
+
+// ── Assemble modagentspeak.jar ───────────────────────────────────────────────
+
+task buildAgentSpeakJar(type: Jar, dependsOn: compileAgentSpeakSrc) {
+    description = 'Assembles modagentspeak.jar'
+    archiveFileName      = 'modagentspeak.jar'
+    destinationDirectory = projectDir
+    from asClassesDir
+    from(fileTree(dir: 'src/templates', include: '**/*')) { into 'templates' }
+    // Gradle wrapper and example specifications for the JaCaMo projects
+    from(rootProject.files('gradlew', 'gradlew.bat')) { into 'wrapper'; filePermissions { unix('rwxr-xr-x') } }
+    from(rootProject.file('gradle/wrapper')) { into 'wrapper/gradle/wrapper' }
+    from(fileTree(dir: 'src/examples', include: '**/*')) { into 'examples' }
+    from(fileTree(dir: 'src/runtime', include: '**/*')) { into 'runtime' }
+}
+
+// ── Deploy to editor/ext ─────────────────────────────────────────────────────
+
+task deployAgentSpeakJar(dependsOn: buildAgentSpeakJar) {
+    description = 'Copies modagentspeak.jar to editor/ext/'
+    doLast {
+        fsOps.copy {
+            from file('modagentspeak.jar')
+            into file("${editorDir}/ext")
+        }
+    }
+}
+
+task compileAll {
+    description = 'Builds and deploys the AgentSpeak generator module'
+    dependsOn deployAgentSpeakJar
+}
+
+task clean(type: Delete) {
+    delete buildDir
+}

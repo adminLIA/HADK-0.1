@@ -1,0 +1,265 @@
+// Root build: orchestrates editor → modules → iaf. Each subproject manages its
+// own compilation details.
+
+allprojects {
+    group   = 'ingenias'
+    version = '3.0.0-devel'
+}
+
+// ── Java version ─────────────────────────────────────────────────────────────
+// Everything is compiled with --release 17, so the resulting JARs run on
+// JDK 17 or later whichever JDK (17, 21, 23, 25...) runs the build.
+ext.javaRelease = 17
+
+if (!JavaVersion.current().isCompatibleWith(JavaVersion.toVersion(javaRelease))) {
+    throw new GradleException("This build needs JDK ${javaRelease} or later, " +
+        "but Gradle is running on Java ${JavaVersion.current()}. " +
+        "Set JAVA_HOME to a JDK ${javaRelease}+ installation.")
+}
+
+// ── compile ──────────────────────────────────────────────────────────────────
+// Ordering is enforced transitively: iaf:compileAll depends on copyEditorJar
+// which depends on :editor:buildEditorJar.
+task compile {
+    description = 'Builds editor, all modules, iaf and the AgentSpeak module in dependency order'
+    dependsOn ':editor:buildEditorJar', ':editor:buildModules'
+    // the distribution of a profile has only its subproject (see settings.gradle)
+    ['iaf', 'agentspeak'].each { if (findProject(":${it}")) dependsOn ":${it}:compileAll" }
+    // Ordering is enforced inside each subproject:
+    //  - editor: module compile tasks depend on buildEditorJar
+    //  - iaf: copyEditorJar depends on :editor:buildEditorJar via artifact config
+}
+
+// ── runide ────────────────────────────────────────────────────────────────────
+task runide {
+    description = 'Launches the INGENIAS editor IDE'
+    dependsOn ':editor:runide'
+}
+
+// ── create ────────────────────────────────────────────────────────────────────
+if (findProject(':iaf')) {
+    task create {
+        description = 'Creates a new empty INGENIAS agent project (set -PmainP=<dir>)'
+        dependsOn ':iaf:createProject'
+    }
+}
+
+// ── clean ─────────────────────────────────────────────────────────────────────
+task clean {
+    description = 'Removes all Gradle build directories'
+    dependsOn subprojects.collect { ":${it.name}:clean" }
+}
+
+// ── dist ──────────────────────────────────────────────────────────────────────
+// Zips of the installation, to deploy it on other machines by unzipping it:
+// one for each profile, that keeps the base profile (Full INGENIAS) and the
+// modules that do not depend on a profile (HTML documentation...), and one with
+// everything.
+//
+//   distAgentSpeak  Full INGENIAS + AgentSpeak  build/distributions/<folder>-AgentSpeak-<date>.zip
+//   distIAF         Full INGENIAS + IAF         build/distributions/<folder>-IAF-<date>.zip
+//   dist            every profile               build/distributions/<folder>-<date>.zip
+//
+// distProfiles says, for each profile, what only it uses (paths relative to
+// the root folder, files or folders), which projects of workspace/ go in its
+// distribution and the context of its AI agents: the distribution of a
+// profile leaves out what the other profiles use, and the agents of
+// editor/config/agents-default.json whose context is that of another profile
+// (the agents with no context follow the active profile and go in all of
+// them). A new profile is added with its entry here, and its
+// subproject, if it has one, in settings.gradle.
+//
+// Every zip leaves out what belongs to whoever uses this copy: the AI agents
+// of each user (editor/config/users/<user>/, which may hold API keys), IDE
+// settings, build output, and the compiled classes, test results, logs and
+// JADE runtime files of the workspace projects. Empty folders such as
+// editor/config/users/ and the jade/ folders of the projects are kept.
+ext.distProfiles = [
+    AgentSpeak: [
+        paths   : ['editor/configs/agentspeakFilter.xml',     // the profile
+                   'agentspeak',                              // the JaCaMo generator and its examples
+                   'editor/ext/modagentspeak.jar',
+                   'doc/AgentSpeakDevelopmentGuide.pdf', 'doc/AgentSpeakDevelopmentGuide-es.pdf',
+                   'doc/presentaciones/AgentSpeak-presentacion.pptx', 'doc/presentaciones/AgentSpeak-presentacion.pdf',
+                   // the JaCaMo projects of the examples common to the profiles
+                   'workspace/carpark/jacamo', 'workspace/gamsfire/jacamo', 'workspace/cinema/jacamo',
+                   'workspace/crisis/jacamo', 'workspace/hospital/jacamo'],
+        // the examples, each with its JaCaMo project (the JaCaMo project creator has more)
+        projects: ['carpark', 'cinema', 'crisis', 'gamsfire', 'hospital'],
+        agentContext: 'agentspeak'
+    ],
+    IAF: [
+        paths   : ['editor/configs/iafFilter.xml',            // the profile
+                   'iaf',                                     // the IAF generator, runtime and project creator
+                   'editor/ext/modiaf.jar', 'editor/ext/modpcreator.jar',
+                   // code synchronizer, code uploader and AppLinker of IAF projects
+                   'editor/ext/modcodesync.jar', 'editor/ext/modcodeuploader.jar', 'editor/ext/modapplinker.jar',
+                   'editor/modules/srccodesync', 'editor/modules/srccodeuploader', 'editor/modules/srcapplinker',
+                   // JADE, which the IAF modules use in the editor
+                   'editor/lib/jade.jar', 'editor/lib/jadeTools.jar', 'licenses/JADE-LGPL.txt',
+                   'scripts/create-iaf-project', 'scripts/create-iaf-project.bat',
+                   'doc/IAFDevelopmentGuide.pdf', 'doc/IAFDevelopmentGuide-es.pdf',
+                   'doc/presentaciones/IAF-presentacion.pptx', 'doc/presentaciones/IAF-presentacion.pdf',
+                   // the IAF projects of the examples common to the profiles
+                   'workspace/carpark/iaf', 'workspace/cinema/iaf', 'workspace/crisis/iaf',
+                   'workspace/gamsfire/iaf', 'workspace/hospital/iaf'],
+        projects: ['carpark', 'cinema', 'crisis', 'gamsfire', 'hospital'],
+        agentContext: 'iaf'
+    ]
+]
+
+// The distribution of a profile, or of every profile (profile null).
+def distribution(String profile) {
+    def topDir = profile ? "${rootDir.name}-${profile}" : rootDir.name
+    def others = distProfiles.findAll { name, uses -> profile && name != profile }
+    def leftOut = others.values().collectMany { it.paths }
+    def projects = profile ? distProfiles[profile].projects : distProfiles.values().collectMany { it.projects }.unique()
+    def date = java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.BASIC_ISO_DATE)
+    def guide = layout.buildDirectory.file("distributions/${profile ?: 'all'}/INSTALAR.txt")
+    def agents = layout.buildDirectory.file("distributions/${profile ?: 'all'}/agents-default.json")
+
+    // the installation guide of the distribution: INSTALAR.txt without the blocks
+    // of the other distributions; a block goes in the distributions it names:
+    // [[IAF, All]] ... [[/IAF, All]]
+    def guideTask = tasks.register("installationGuide${profile ?: ''}") {
+        description = "Writes the installation guide of the distribution ${profile ? 'of the ' + profile + ' profile' : 'with every profile'}"
+        def source = file('INSTALAR.txt')
+        def name = profile ?: 'All'
+        inputs.file source
+        inputs.property 'profile', name
+        outputs.file guide
+        doLast {
+            def keep = true
+            def text = source.readLines('UTF-8').findAll { line ->
+                def marker = line.trim() =~ /^\[\[(\/?)([\w, ]+)\]\]$/
+                if (!marker.matches())
+                    return keep
+                keep = marker.group(1) || name in marker.group(2).split(',')*.trim()
+                return false
+            }
+            guide.get().asFile.parentFile.mkdirs()
+            guide.get().asFile.setText(text.join(System.lineSeparator()) + System.lineSeparator(), 'UTF-8')
+        }
+    }
+
+    // the AI agents a new user starts with: those of agents-default.json but
+    // the ones with the context of another profile
+    def agentsTask = tasks.register("defaultAgents${profile ?: ''}") {
+        description = "Writes the default AI agents of the distribution ${profile ? 'of the ' + profile + ' profile' : 'with every profile'}"
+        def source = file('editor/config/agents-default.json')
+        def leftOutContexts = others.values()*.agentContext.findAll { it }
+        inputs.file source
+        inputs.property 'leftOut', leftOutContexts.join(',')
+        outputs.file agents
+        doLast {
+            def json = new groovy.json.JsonSlurper().parse(source, 'UTF-8')
+            json.agents = json.agents.findAll { !((it.context ?: '').toLowerCase() in leftOutContexts) }
+            agents.get().asFile.parentFile.mkdirs()
+            agents.get().asFile.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json)) + '\n', 'UTF-8')
+        }
+    }
+
+    return tasks.register("dist${profile ?: ''}", Zip) {
+        description = profile ? "Creates build/distributions/<folder>-${profile}-<date>.zip: the IDK with the Full INGENIAS and ${profile} profiles, without user data"
+                              : 'Creates build/distributions/<folder>-<date>.zip: the IDK with every profile, without user data'
+        dependsOn compile, guideTask, agentsTask
+        archiveFileName = "${topDir}-${date}.zip"
+        destinationDirectory = layout.buildDirectory.dir('distributions')
+        into(topDir) {
+            from(rootDir) {
+                // AI agents of each user, also those of the projects
+                exclude 'editor/config/users/*', 'editor/config/users/*/**'
+                exclude 'workspace/*/config/users/**', 'workspace/*/*/config/users/**'
+                // what only the other profiles use
+                exclude { e ->
+                    def path = e.relativePath.pathString
+                    leftOut.any { path == it || path.startsWith(it + '/') }
+                }
+                // of the workspace only the example projects of the profile
+                exclude { e ->
+                    def segments = e.relativePath.segments
+                    segments.length >= 2 && segments[0] == 'workspace' && !(segments[1] in projects)
+                }
+                // build output and Gradle state
+                exclude 'build/**', '*/build/**', 'workspace/*/build/**', 'workspace/*/*/build/**'
+                exclude '**/.gradle/**'
+                // compiled classes, test results, logs and JADE runtime files of the projects
+                exclude 'workspace/*/tmp/**', 'workspace/*/*/tmp/**', 'workspace/**/output/**', '**/*.log'
+                exclude '**/jade/APDescription.txt', '**/jade/MTPs-*.txt'
+                // the history of the projects (conversations with the AI agents, see ProjectHistory)
+                exclude 'workspace/**/history/**'
+                // IDE and operating system files, settings of Claude Code
+                exclude '.vscode/**', '.idea/**', '**/*.iml', '**/.DS_Store', '.claude/**', '**/.classpath', '**/.project'
+                // the sources of the PDF guides and the presentations (doc/src/build_docs.py and build_slides.py)
+                exclude 'doc/src/**'
+                // the distributions already made, and the guide, which goes as written for the profile
+                exclude 'Distribucion/**', 'INSTALAR.txt', 'editor/config/agents-default.json'
+            }
+            from(guide)
+            from(agents) { into 'editor/config' }
+        }
+        // the zip does not keep the execute permission: gradlew, scripts/...
+        eachFile { details ->
+            if (details.file.canExecute())
+                details.permissions { unix('rwxr-xr-x') }
+        }
+        doLast {
+            logger.lifecycle("Distribution: ${archiveFile.get().asFile}")
+        }
+    }
+}
+
+def dist = distribution(null)
+def profileDists = distProfiles.keySet().collectEntries { [(it): distribution(it)] }
+
+// Project.copy cannot be used at execution time from Gradle 10.
+interface InjectedFsOps {
+    @javax.inject.Inject
+    FileSystemOperations getFsOps()
+}
+def fsOps = objects.newInstance(InjectedFsOps).fsOps
+
+// ── distribucion ──────────────────────────────────────────────────────────────
+// The distributions to give away: the zip of each profile and its installation
+// guide (INSTALAR.txt) in Distribucion/<profile>/ of this installation; the
+// one with every profile in Distribucion/. By default, one for each profile
+// and, when there are several, the one with every profile;
+// -Pperfiles=AgentSpeak,IAF,All chooses them (All: every profile). In the
+// distribution of a profile, only that profile is there to distribute.
+def present = distProfiles.findAll { name, uses -> file(uses.paths[0]).exists() }.keySet()
+def byDefault = present.size() > 1 ? present + 'All' : present
+def chosen = (findProperty('perfiles') ?: byDefault.join(','))
+    .split(',')*.trim().findAll { it }.collect { name ->
+        def known = distProfiles.keySet() + 'All'
+        def profile = known.find { it.equalsIgnoreCase(name) }
+        if (!profile)
+            throw new GradleException("Unknown distribution profile '${name}' in -Pperfiles: use ${known.join(', ')}")
+        profile
+    }.unique()
+
+task distribucion {
+    description = 'Puts the distribution zip of each profile and its INSTALAR.txt in Distribucion/<profile> (-Pperfiles=AgentSpeak,IAF,All)'
+    def zips = chosen.collect { it == 'All' ? dist : profileDists[it] }
+    dependsOn zips
+    def targets = chosen.collect { file(it == 'All' ? 'Distribucion' : "Distribucion/${it}") }
+    def guides = chosen.collect { layout.buildDirectory.file("distributions/${it == 'All' ? 'all' : it}/INSTALAR.txt") }
+    doLast {
+        [zips, targets, guides].transpose().each { zip, target, guide ->
+            target.mkdirs()
+            fsOps.copy {
+                from zip.get().archiveFile
+                from guide
+                into target
+            }
+            logger.lifecycle("Distribution: ${new File(target, zip.get().archiveFileName.get())}")
+        }
+    }
+}
+
+// ── test targets ─────────────────────────────────────────────────────────────
+if (findProject(':iaf')) {
+    task 'test-iaf-all' {
+        description = 'Generates and compiles the IAF examples (iaf/examples/*.idk)'
+        dependsOn compile, ':iaf:testExamples'
+    }
+}

@@ -1,0 +1,33 @@
+## Artistic Style configuration for IDK Java files
+## Style: Java, 4 spaces, no tabs
+
+# Java brace style (braces on same line for methods/classes, Java convention)
+--style=java
+
+# 4 spaces indentation, no tabs
+--indent=spaces=4
+--convert-tabs
+
+# Indent switch/case body
+--indent-switches
+
+# Pad operators with spaces (a=b -> a = b)
+--pad-oper
+
+# Pad header keywords (if, for, while, etc.)
+--pad-header
+
+# Remove extra spaces inside parentheses
+--unpad-paren
+
+# Keep single-line blocks on one line (don't break them)
+--keep-one-line-blocks
+
+# Keep one-line statements (don't break them)
+--keep-one-line-statements
+
+# Remove extra blank lines (max 1 consecutive blank line)
+--squeeze-lines=1
+
+# No backup files
+--suffix=none

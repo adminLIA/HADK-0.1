@@ -1,0 +1,52 @@
+{
+  "agents": [
+    {
+      "name": "Claude",
+      "type": "claude-code",
+      "command": "",
+      "args": "",
+      "workingDir": "",
+      "model": "sonnet",
+      "effort": "low",
+      "tools": "Read,Glob,Grep",
+      "strictMcp": true,
+      "includeSpec": true,
+      "keepHistory": true,
+      "gitHistory": false,
+      "context": "",
+      "instructions": ""
+    },
+    {
+      "name": "Asistente JaCaMo",
+      "type": "claude-code",
+      "command": "",
+      "args": "",
+      "workingDir": "",
+      "model": "sonnet",
+      "effort": "low",
+      "tools": "Read,Glob,Grep",
+      "strictMcp": true,
+      "includeSpec": true,
+      "keepHistory": true,
+      "gitHistory": false,
+      "context": "agentspeak",
+      "instructions": ""
+    },
+    {
+      "name": "Asistente IAF",
+      "type": "claude-code",
+      "command": "",
+      "args": "",
+      "workingDir": "",
+      "model": "sonnet",
+      "effort": "low",
+      "tools": "Read,Glob,Grep",
+      "strictMcp": true,
+      "includeSpec": true,
+      "keepHistory": true,
+      "gitHistory": false,
+      "context": "iaf",
+      "instructions": ""
+    }
+  ]
+}

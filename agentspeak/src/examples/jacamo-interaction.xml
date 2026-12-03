@@ -1,0 +1,2151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project cid="31" version="1.2">
+<projectproperties>
+<projectproperty id="extfolder" module="IDK"  name="Extension Module Folder" value="ext"  tooltip="Folder where the IDE will find its new modules" />
+</projectproperties>
+<leafpackages>
+   <path>
+    <package id="Project"/>
+    <package id="Shop organisation"/>
+   </path>
+   <path>
+    <package id="Project"/>
+    <package id="Buyer tasks"/>
+   </path>
+   <path>
+    <package id="Project"/>
+    <package id="Seller tasks"/>
+   </path>
+   <path>
+    <package id="Project"/>
+    <package id="Purchase protocol"/>
+   </path>
+   <path>
+    <package id="Project"/>
+    <package id="AgentSpeak code"/>
+   </path>
+</leafpackages>
+<objects>
+<object id="ask_prices" type="ingenias.editor.entities.Task">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="collect_offer" type="ingenias.editor.entities.Task">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="wrap_gift" type="ingenias.editor.entities.Task">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="quote" type="ingenias.editor.entities.Task">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="deliver_item" type="ingenias.editor.entities.Task">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="bob" type="ingenias.editor.entities.Agent">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="sam" type="ingenias.editor.entities.Agent">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="sue" type="ingenias.editor.entities.Agent">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="shop" type="ingenias.editor.entities.Organization">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="purchase" type="ingenias.editor.entities.Interaction">
+<objectproperty id="TransferredInfo" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="teach_wrapping" type="ingenias.editor.entities.InteractionUnit">
+<objectproperty id="TransferredInfo" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="PlanLabel">wrap_gift</key>
+<key id="SpeechAct">tellHow</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="ask_price" type="ingenias.editor.entities.InteractionUnit">
+<objectproperty id="TransferredInfo" collection="true">
+<object id="price" type="ingenias.editor.entities.FrameFact">
+<objectproperty id="Slots" collection="true">
+<object id="price_value" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">value</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="SpeechAct">askOne</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="offer" type="ingenias.editor.entities.InteractionUnit">
+<objectproperty id="TransferredInfo" collection="true">
+<object id="price" type="ingenias.editor.entities.FrameFact">
+<objectproperty id="Slots" collection="true">
+<object id="price_value" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">value</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="SpeechAct">tell</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="order" type="ingenias.editor.entities.InteractionUnit">
+<objectproperty id="TransferredInfo" collection="true">
+<object id="deliver" type="ingenias.editor.entities.Goal">
+<mapproperties>
+<key id="MinAgents"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="SpeechAct">achieve</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="buy" type="ingenias.editor.entities.Goal">
+<mapproperties>
+<key id="MinAgents"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="wrap" type="ingenias.editor.entities.Goal">
+<mapproperties>
+<key id="MinAgents"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="deliver" type="ingenias.editor.entities.Goal">
+<mapproperties>
+<key id="MinAgents"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="price" type="ingenias.editor.entities.FrameFact">
+<objectproperty id="Slots" collection="true">
+<object id="price_value" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">value</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="market" type="ingenias.editor.entities.OrganizationGroup">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="buyer" type="ingenias.editor.entities.Role">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="seller" type="ingenias.editor.entities.Role">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="price_value" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">value</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="ask_prices_code" type="ingenias.editor.entities.AslCodeComponent">
+<mapproperties>
+<key id="Language">AgentSpeak</key>
+<key id="Code">.print(&quot;Waiting for the sellers to join the market&quot;);
+.wait(1000);
+.print(&quot;Teaching the sellers to wrap gifts and asking them for their prices&quot;);
+!teach_wrapping;
+!ask_price;
+.wait(1000);
+.findall(V, price(V)[source(_)], Prices);
+.print(&quot;Offers &quot;, Prices, &quot;: ordering a gift from each seller&quot;);
+!order</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="quote_code" type="ingenias.editor.entities.AslCodeComponent">
+<mapproperties>
+<key id="Language">AgentSpeak</key>
+<key id="Code">.random(R);
+Value = math.round(10 + R * 40);
+.print(&quot;My price is &quot;, Value)</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="collect_offer_code" type="ingenias.editor.entities.AslCodeComponent">
+<mapproperties>
+<key id="Language">AgentSpeak</key>
+<key id="Code">.print(&quot;Offer of &quot;, Sender, &quot;: &quot;, Value)</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="deliver_item_code" type="ingenias.editor.entities.AslCodeComponent">
+<mapproperties>
+<key id="Language">AgentSpeak</key>
+<key id="Code">.print(&quot;Delivering the gift to &quot;, Sender);
+!wrap</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="wrap_gift_code" type="ingenias.editor.entities.AslCodeComponent">
+<mapproperties>
+<key id="Language">AgentSpeak</key>
+<key id="Code">.my_name(Me);
+.print(Me, &quot; wraps the gift as the buyer taught&quot;)</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objects>
+<relationships>
+<relationship id="0" type="ingenias.editor.entities.OHasGroup">
+<object id="0" type="ingenias.editor.entities.OHasGroup">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="shop" class="ingenias.editor.entities.Organization" roleName="OHasGroupsource" type="ingenias.editor.entities.OHasGroupsourceRole" dgcid="503595296">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="market" class="ingenias.editor.entities.OrganizationGroup" roleName="OHasGrouptarget" type="ingenias.editor.entities.OHasGrouptargetRole" dgcid="145066402">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="1" type="ingenias.editor.entities.OHasMember">
+<object id="1" type="ingenias.editor.entities.OHasMember">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="buyer" class="ingenias.editor.entities.Role" roleName="OHasMembertarget" type="ingenias.editor.entities.OHasMembertargetRole" dgcid="1856093404">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="market" class="ingenias.editor.entities.OrganizationGroup" roleName="OHasMembersource" type="ingenias.editor.entities.OHasMembersourceRole" dgcid="145066402">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="2" type="ingenias.editor.entities.OHasMember">
+<object id="2" type="ingenias.editor.entities.OHasMember">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="seller" class="ingenias.editor.entities.Role" roleName="OHasMembertarget" type="ingenias.editor.entities.OHasMembertargetRole" dgcid="813131188">
+<mapproperties>
+<key id="Cardinality">1..*</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="market" class="ingenias.editor.entities.OrganizationGroup" roleName="OHasMembersource" type="ingenias.editor.entities.OHasMembersourceRole" dgcid="145066402">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="3" type="ingenias.editor.entities.WFPlays">
+<object id="3" type="ingenias.editor.entities.WFPlays">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="buyer" class="ingenias.editor.entities.Role" roleName="WFPlaystarget" type="ingenias.editor.entities.WFPlaystargetRole" dgcid="1856093404">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="bob" class="ingenias.editor.entities.Agent" roleName="WFPlayssource" type="ingenias.editor.entities.WFPlayssourceRole" dgcid="461516748">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="4" type="ingenias.editor.entities.WFPlays">
+<object id="4" type="ingenias.editor.entities.WFPlays">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="seller" class="ingenias.editor.entities.Role" roleName="WFPlaystarget" type="ingenias.editor.entities.WFPlaystargetRole" dgcid="813131188">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="sam" class="ingenias.editor.entities.Agent" roleName="WFPlayssource" type="ingenias.editor.entities.WFPlayssourceRole" dgcid="936219350">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="5" type="ingenias.editor.entities.WFPlays">
+<object id="5" type="ingenias.editor.entities.WFPlays">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="seller" class="ingenias.editor.entities.Role" roleName="WFPlaystarget" type="ingenias.editor.entities.WFPlaystargetRole" dgcid="813131188">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="sue" class="ingenias.editor.entities.Agent" roleName="WFPlayssource" type="ingenias.editor.entities.WFPlayssourceRole" dgcid="583015088">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="6" type="ingenias.editor.entities.IInitiates">
+<object id="6" type="ingenias.editor.entities.IInitiates">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="buyer" class="ingenias.editor.entities.Role" roleName="IInitiatestarget" type="ingenias.editor.entities.IInitiatestargetRole" dgcid="1856093404">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="purchase" class="ingenias.editor.entities.Interaction" roleName="IInitiatessource" type="ingenias.editor.entities.IInitiatessourceRole" dgcid="1773008684">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="7" type="ingenias.editor.entities.IColaborates">
+<object id="7" type="ingenias.editor.entities.IColaborates">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="seller" class="ingenias.editor.entities.Role" roleName="IColaboratestarget" type="ingenias.editor.entities.IColaboratestargetRole" dgcid="813131188">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="purchase" class="ingenias.editor.entities.Interaction" roleName="IColaboratessource" type="ingenias.editor.entities.IColaboratessourceRole" dgcid="1773008684">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="8" type="ingenias.editor.entities.GTPursues">
+<object id="8" type="ingenias.editor.entities.GTPursues">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="buyer" class="ingenias.editor.entities.Role" roleName="GTPursuessource" type="ingenias.editor.entities.GTPursuessourceRole" dgcid="628610760">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="buy" class="ingenias.editor.entities.Goal" roleName="GTPursuestarget" type="ingenias.editor.entities.GTPursuestargetRole" dgcid="1647402786">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="9" type="ingenias.editor.entities.WFResponsable">
+<object id="9" type="ingenias.editor.entities.WFResponsable">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="buyer" class="ingenias.editor.entities.Role" roleName="WFResponsablesource" type="ingenias.editor.entities.WFResponsablesourceRole" dgcid="628610760">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="ask_prices" class="ingenias.editor.entities.Task" roleName="WFResponsabletarget" type="ingenias.editor.entities.WFResponsabletargetRole" dgcid="1306085976">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="10" type="ingenias.editor.entities.WFResponsable">
+<object id="10" type="ingenias.editor.entities.WFResponsable">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="collect_offer" class="ingenias.editor.entities.Task" roleName="WFResponsabletarget" type="ingenias.editor.entities.WFResponsabletargetRole" dgcid="438228197">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="buyer" class="ingenias.editor.entities.Role" roleName="WFResponsablesource" type="ingenias.editor.entities.WFResponsablesourceRole" dgcid="628610760">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="11" type="ingenias.editor.entities.WFResponsable">
+<object id="11" type="ingenias.editor.entities.WFResponsable">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="wrap_gift" class="ingenias.editor.entities.Task" roleName="WFResponsabletarget" type="ingenias.editor.entities.WFResponsabletargetRole" dgcid="1537912396">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="buyer" class="ingenias.editor.entities.Role" roleName="WFResponsablesource" type="ingenias.editor.entities.WFResponsablesourceRole" dgcid="628610760">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="12" type="ingenias.editor.entities.GTSatisfies">
+<object id="12" type="ingenias.editor.entities.GTSatisfies">
+<objectproperty id="SatisfactionCondition">
+</objectproperty>
+<objectproperty id="SatisfactionBeliefs" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="buy" class="ingenias.editor.entities.Goal" roleName="GTSatisfiestarget" type="ingenias.editor.entities.GTSatisfiestargetRole" dgcid="1647402786">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="ask_prices" class="ingenias.editor.entities.Task" roleName="GTSatisfiessource" type="ingenias.editor.entities.GTSatisfiessourceRole" dgcid="1306085976">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="13" type="ingenias.editor.entities.GTSatisfies">
+<object id="13" type="ingenias.editor.entities.GTSatisfies">
+<objectproperty id="SatisfactionCondition">
+</objectproperty>
+<objectproperty id="SatisfactionBeliefs" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="wrap_gift" class="ingenias.editor.entities.Task" roleName="GTSatisfiessource" type="ingenias.editor.entities.GTSatisfiessourceRole" dgcid="1537912396">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="wrap" class="ingenias.editor.entities.Goal" roleName="GTSatisfiestarget" type="ingenias.editor.entities.GTSatisfiestargetRole" dgcid="1821010113">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="14" type="ingenias.editor.entities.WFResponsable">
+<object id="14" type="ingenias.editor.entities.WFResponsable">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="seller" class="ingenias.editor.entities.Role" roleName="WFResponsablesource" type="ingenias.editor.entities.WFResponsablesourceRole" dgcid="884604029">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="quote" class="ingenias.editor.entities.Task" roleName="WFResponsabletarget" type="ingenias.editor.entities.WFResponsabletargetRole" dgcid="1275011461">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="15" type="ingenias.editor.entities.WFResponsable">
+<object id="15" type="ingenias.editor.entities.WFResponsable">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="seller" class="ingenias.editor.entities.Role" roleName="WFResponsablesource" type="ingenias.editor.entities.WFResponsablesourceRole" dgcid="884604029">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="deliver_item" class="ingenias.editor.entities.Task" roleName="WFResponsabletarget" type="ingenias.editor.entities.WFResponsabletargetRole" dgcid="1859928417">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="16" type="ingenias.editor.entities.UIInitiates">
+<object id="16" type="ingenias.editor.entities.UIInitiates">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="teach_wrapping" class="ingenias.editor.entities.InteractionUnit" roleName="UIInitiatessource" type="ingenias.editor.entities.UIInitiatessourceRole" dgcid="806738808">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="ask_prices" class="ingenias.editor.entities.Task" roleName="UIExecutestarget" type="ingenias.editor.entities.UIExecutestargetRole" dgcid="426070939">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="buyer" class="ingenias.editor.entities.Role" roleName="UIInitiatestarget" type="ingenias.editor.entities.UIInitiatestargetRole" dgcid="1199833406">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="17" type="ingenias.editor.entities.UIColaborates">
+<object id="17" type="ingenias.editor.entities.UIColaborates">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="teach_wrapping" class="ingenias.editor.entities.InteractionUnit" roleName="UIColaboratessource" type="ingenias.editor.entities.UIColaboratessourceRole" dgcid="806738808">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="seller" class="ingenias.editor.entities.Role" roleName="UIColaboratestarget" type="ingenias.editor.entities.UIColaboratestargetRole" dgcid="356691811">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="18" type="ingenias.editor.entities.UIInitiates">
+<object id="18" type="ingenias.editor.entities.UIInitiates">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="ask_price" class="ingenias.editor.entities.InteractionUnit" roleName="UIInitiatessource" type="ingenias.editor.entities.UIInitiatessourceRole" dgcid="1579584742">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="ask_prices" class="ingenias.editor.entities.Task" roleName="UIExecutestarget" type="ingenias.editor.entities.UIExecutestargetRole" dgcid="426070939">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="buyer" class="ingenias.editor.entities.Role" roleName="UIInitiatestarget" type="ingenias.editor.entities.UIInitiatestargetRole" dgcid="1199833406">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="19" type="ingenias.editor.entities.UIColaborates">
+<object id="19" type="ingenias.editor.entities.UIColaborates">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="ask_price" class="ingenias.editor.entities.InteractionUnit" roleName="UIColaboratessource" type="ingenias.editor.entities.UIColaboratessourceRole" dgcid="1579584742">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="quote" class="ingenias.editor.entities.Task" roleName="UIExecutestarget" type="ingenias.editor.entities.UIExecutestargetRole" dgcid="2027837674">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="seller" class="ingenias.editor.entities.Role" roleName="UIColaboratestarget" type="ingenias.editor.entities.UIColaboratestargetRole" dgcid="356691811">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="20" type="ingenias.editor.entities.UIInitiates">
+<object id="20" type="ingenias.editor.entities.UIInitiates">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="offer" class="ingenias.editor.entities.InteractionUnit" roleName="UIInitiatessource" type="ingenias.editor.entities.UIInitiatessourceRole" dgcid="1646234040">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="seller" class="ingenias.editor.entities.Role" roleName="UIInitiatestarget" type="ingenias.editor.entities.UIInitiatestargetRole" dgcid="356691811">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="21" type="ingenias.editor.entities.UIColaborates">
+<object id="21" type="ingenias.editor.entities.UIColaborates">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="offer" class="ingenias.editor.entities.InteractionUnit" roleName="UIColaboratessource" type="ingenias.editor.entities.UIColaboratessourceRole" dgcid="1646234040">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="collect_offer" class="ingenias.editor.entities.Task" roleName="UIExecutestarget" type="ingenias.editor.entities.UIExecutestargetRole" dgcid="1929284175">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="buyer" class="ingenias.editor.entities.Role" roleName="UIColaboratestarget" type="ingenias.editor.entities.UIColaboratestargetRole" dgcid="1199833406">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="22" type="ingenias.editor.entities.UIInitiates">
+<object id="22" type="ingenias.editor.entities.UIInitiates">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="order" class="ingenias.editor.entities.InteractionUnit" roleName="UIInitiatessource" type="ingenias.editor.entities.UIInitiatessourceRole" dgcid="582819897">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="ask_prices" class="ingenias.editor.entities.Task" roleName="UIExecutestarget" type="ingenias.editor.entities.UIExecutestargetRole" dgcid="426070939">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="buyer" class="ingenias.editor.entities.Role" roleName="UIInitiatestarget" type="ingenias.editor.entities.UIInitiatestargetRole" dgcid="1199833406">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="23" type="ingenias.editor.entities.UIColaborates">
+<object id="23" type="ingenias.editor.entities.UIColaborates">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="deliver_item" class="ingenias.editor.entities.Task" roleName="UIExecutestarget" type="ingenias.editor.entities.UIExecutestargetRole" dgcid="1997224928">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="order" class="ingenias.editor.entities.InteractionUnit" roleName="UIColaboratessource" type="ingenias.editor.entities.UIColaboratessourceRole" dgcid="582819897">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="seller" class="ingenias.editor.entities.Role" roleName="UIColaboratestarget" type="ingenias.editor.entities.UIColaboratestargetRole" dgcid="356691811">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="24" type="ingenias.editor.entities.UIPrecedes">
+<object id="24" type="ingenias.editor.entities.UIPrecedes">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="ask_price" class="ingenias.editor.entities.InteractionUnit" roleName="UIPrecedestarget" type="ingenias.editor.entities.UIPrecedestargetRole" dgcid="1579584742">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="teach_wrapping" class="ingenias.editor.entities.InteractionUnit" roleName="UIPrecedessource" type="ingenias.editor.entities.UIPrecedessourceRole" dgcid="806738808">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="25" type="ingenias.editor.entities.UIPrecedes">
+<object id="25" type="ingenias.editor.entities.UIPrecedes">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="offer" class="ingenias.editor.entities.InteractionUnit" roleName="UIPrecedestarget" type="ingenias.editor.entities.UIPrecedestargetRole" dgcid="1646234040">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="ask_price" class="ingenias.editor.entities.InteractionUnit" roleName="UIPrecedessource" type="ingenias.editor.entities.UIPrecedessourceRole" dgcid="1579584742">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="26" type="ingenias.editor.entities.UIPrecedes">
+<object id="26" type="ingenias.editor.entities.UIPrecedes">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="offer" class="ingenias.editor.entities.InteractionUnit" roleName="UIPrecedessource" type="ingenias.editor.entities.UIPrecedessourceRole" dgcid="1646234040">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="order" class="ingenias.editor.entities.InteractionUnit" roleName="UIPrecedestarget" type="ingenias.editor.entities.UIPrecedestargetRole" dgcid="582819897">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="27" type="ingenias.editor.entities.CDUsesCode">
+<object id="27" type="ingenias.editor.entities.CDUsesCode">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="ask_prices" class="ingenias.editor.entities.Task" roleName="CDUsesCodesource" type="ingenias.editor.entities.CDUsesCodesourceRole" dgcid="1872417052">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="ask_prices_code" class="ingenias.editor.entities.AslCodeComponent" roleName="CDUsesCodetarget" type="ingenias.editor.entities.CDUsesCodetargetRole" dgcid="1061998933">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="28" type="ingenias.editor.entities.CDUsesCode">
+<object id="28" type="ingenias.editor.entities.CDUsesCode">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="quote_code" class="ingenias.editor.entities.AslCodeComponent" roleName="CDUsesCodetarget" type="ingenias.editor.entities.CDUsesCodetargetRole" dgcid="1159234226">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="quote" class="ingenias.editor.entities.Task" roleName="CDUsesCodesource" type="ingenias.editor.entities.CDUsesCodesourceRole" dgcid="1525241607">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="29" type="ingenias.editor.entities.CDUsesCode">
+<object id="29" type="ingenias.editor.entities.CDUsesCode">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="collect_offer_code" class="ingenias.editor.entities.AslCodeComponent" roleName="CDUsesCodetarget" type="ingenias.editor.entities.CDUsesCodetargetRole" dgcid="1006398046">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="collect_offer" class="ingenias.editor.entities.Task" roleName="CDUsesCodesource" type="ingenias.editor.entities.CDUsesCodesourceRole" dgcid="2050291306">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="30" type="ingenias.editor.entities.CDUsesCode">
+<object id="30" type="ingenias.editor.entities.CDUsesCode">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="deliver_item" class="ingenias.editor.entities.Task" roleName="CDUsesCodesource" type="ingenias.editor.entities.CDUsesCodesourceRole" dgcid="1760020675">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="deliver_item_code" class="ingenias.editor.entities.AslCodeComponent" roleName="CDUsesCodetarget" type="ingenias.editor.entities.CDUsesCodetargetRole" dgcid="69670055">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="31" type="ingenias.editor.entities.CDUsesCode">
+<object id="31" type="ingenias.editor.entities.CDUsesCode">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="wrap_gift_code" class="ingenias.editor.entities.AslCodeComponent" roleName="CDUsesCodetarget" type="ingenias.editor.entities.CDUsesCodetargetRole" dgcid="1369885738">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="wrap_gift" class="ingenias.editor.entities.Task" roleName="CDUsesCodesource" type="ingenias.editor.entities.CDUsesCodesourceRole" dgcid="1064315206">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+</relationships>
+<models> 
+ <model id="Shop organisation" type="ingenias.editor.models.OrganizationModelModelJGraph">
+<object id="Shop organisation" type="ingenias.editor.entities.OrganizationModelDataEntity">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+  <path>
+    <package id="Project"/>
+   </path>
+<gxl>
+
+	<graph>
+			
+	<node id="2" nid="417875774" type="OHasMember">
+
+	<connected id="813131188"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+
+	</connected>
+	<connected id="145066402">
+
+
+	</connected>
+	</node>
+			
+	<node id="seller" nid="813131188" type="Role">
+
+	</node>
+			
+	<node id="market" nid="145066402" type="OrganizationGroup">
+
+	</node>
+			
+	<node id="1" nid="1130598644" type="OHasMember">
+
+	<connected id="1856093404"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+
+	</connected>
+	<connected id="145066402">
+
+
+	</connected>
+	</node>
+			
+	<node id="shop" nid="503595296" type="Organization">
+
+	</node>
+			
+	<node id="bob" nid="461516748" type="Agent">
+
+	</node>
+			
+	<node id="4" nid="980533504" type="WFPlays">
+
+	<connected id="936219350"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="813131188">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="6" nid="779018428" type="IInitiates">
+
+	<connected id="1773008684"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="1856093404">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="7" nid="1237264838" type="IColaborates">
+
+	<connected id="813131188"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+
+	</connected>
+	<connected id="1773008684">
+
+
+	</connected>
+	</node>
+			
+	<node id="0" nid="1144897090" type="OHasGroup">
+
+	<connected id="145066402"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+
+	</connected>
+	<connected id="503595296">
+
+
+	</connected>
+	</node>
+			
+	<node id="3" nid="1987354705" type="WFPlays">
+
+	<connected id="461516748"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="1856093404">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="5" nid="1671816300" type="WFPlays">
+
+	<connected id="583015088"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="813131188">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="buyer" nid="1856093404" type="Role">
+
+	</node>
+			
+	<node id="sam" nid="936219350" type="Agent">
+
+	</node>
+			
+	<node id="sue" nid="583015088" type="Agent">
+
+	</node>
+			
+	<node id="purchase" nid="1773008684" type="Interaction">
+
+	</node>
+	</graph>
+
+
+	<layout>
+			
+	<node id="node10">
+		<attr name="bounds">
+			<rectangle x="215" y="314" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node3">
+		<attr name="bounds">
+			<rectangle x="330" y="330" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node1">
+		<attr name="bounds">
+			<rectangle x="40" y="230" width="60" height="74"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node9">
+		<attr name="bounds">
+			<rectangle x="215" y="218" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node0">
+		<attr name="bounds">
+			<rectangle x="40" y="40" width="60" height="74"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node4">
+		<attr name="bounds">
+			<rectangle x="760" y="140" width="35" height="49"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node12">
+		<attr name="bounds">
+			<rectangle x="570" y="357" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node14">
+		<attr name="bounds">
+			<rectangle x="430" y="215" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node15">
+		<attr name="bounds">
+			<rectangle x="430" y="309" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node8">
+		<attr name="bounds">
+			<rectangle x="70" y="172" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node11">
+		<attr name="bounds">
+			<rectangle x="570" y="167" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node13">
+		<attr name="bounds">
+			<rectangle x="570" y="418" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node2">
+		<attr name="bounds">
+			<rectangle x="330" y="140" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node5">
+		<attr name="bounds">
+			<rectangle x="760" y="330" width="35" height="49"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node6">
+		<attr name="bounds">
+			<rectangle x="760" y="450" width="35" height="49"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node7">
+		<attr name="bounds">
+			<rectangle x="480" y="222" width="50" height="73"></rectangle>		</attr>
+
+	</node>
+	</layout>
+</gxl> </model>
+ <model id="Buyer tasks" type="ingenias.editor.models.TasksAndGoalsModelModelJGraph">
+<object id="Buyer tasks" type="ingenias.editor.entities.TasksAndGoalsModelDataEntity">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+  <path>
+    <package id="Project"/>
+   </path>
+<gxl>
+
+	<graph>
+			
+	<node id="9" nid="812168041" type="WFResponsable">
+
+	<connected id="628610760"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="1306085976">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="collect_offer" nid="438228197" type="Task">
+
+	</node>
+			
+	<node id="8" nid="167175174" type="GTPursues">
+
+	<connected id="628610760"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="1647402786">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="13" nid="463215441" type="GTSatisfies">
+
+	<connected id="1537912396"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="1821010113">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="ask_prices" nid="1306085976" type="Task">
+
+	</node>
+			
+	<node id="wrap" nid="1821010113" type="Goal">
+
+	</node>
+			
+	<node id="11" nid="13643661" type="WFResponsable">
+
+	<connected id="628610760"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="1537912396">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="buyer" nid="628610760" type="Role">
+
+	</node>
+			
+	<node id="12" nid="824900551" type="GTSatisfies">
+
+	<connected id="1306085976"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="1647402786">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="wrap_gift" nid="1537912396" type="Task">
+
+	</node>
+			
+	<node id="10" nid="1665308978" type="WFResponsable">
+
+	<connected id="628610760"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="438228197">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="buy" nid="1647402786" type="Goal">
+
+	</node>
+	</graph>
+
+
+	<layout>
+			
+	<node id="node7">
+		<attr name="bounds">
+			<rectangle x="205" y="147" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node4">
+		<attr name="bounds">
+			<rectangle x="320" y="190" width="67" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node6">
+		<attr name="bounds">
+			<rectangle x="345" y="146" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node11">
+		<attr name="bounds">
+			<rectangle x="485" y="372" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node3">
+		<attr name="bounds">
+			<rectangle x="320" y="40" width="57" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node2">
+		<attr name="bounds">
+			<rectangle x="600" y="340" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node9">
+		<attr name="bounds">
+			<rectangle x="205" y="296" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node0">
+		<attr name="bounds">
+			<rectangle x="40" y="190" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node10">
+		<attr name="bounds">
+			<rectangle x="488" y="72" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node5">
+		<attr name="bounds">
+			<rectangle x="320" y="340" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node8">
+		<attr name="bounds">
+			<rectangle x="205" y="222" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node1">
+		<attr name="bounds">
+			<rectangle x="600" y="40" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+	</layout>
+</gxl> </model>
+ <model id="Seller tasks" type="ingenias.editor.models.TasksAndGoalsModelModelJGraph">
+<object id="Seller tasks" type="ingenias.editor.entities.TasksAndGoalsModelDataEntity">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+  <path>
+    <package id="Project"/>
+   </path>
+<gxl>
+
+	<graph>
+			
+	<node id="quote" nid="1275011461" type="Task">
+
+	</node>
+			
+	<node id="15" nid="1179689991" type="WFResponsable">
+
+	<connected id="884604029"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="1859928417">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="14" nid="731368479" type="WFResponsable">
+
+	<connected id="884604029"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="1275011461">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="deliver_item" nid="1859928417" type="Task">
+
+	</node>
+			
+	<node id="seller" nid="884604029" type="Role">
+
+	</node>
+	</graph>
+
+
+	<layout>
+			
+	<node id="node1">
+		<attr name="bounds">
+			<rectangle x="320" y="40" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node4">
+		<attr name="bounds">
+			<rectangle x="205" y="190" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node3">
+		<attr name="bounds">
+			<rectangle x="205" y="111" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node2">
+		<attr name="bounds">
+			<rectangle x="320" y="200" width="65" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node0">
+		<attr name="bounds">
+			<rectangle x="40" y="120" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+	</layout>
+</gxl> </model>
+ <model id="Purchase protocol" type="ingenias.editor.models.InteractionModelModelJGraph">
+<object id="Purchase protocol" type="ingenias.editor.entities.InteractionModelDataEntity">
+<objectproperty id="InteractionConsidered">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+  <path>
+    <package id="Project"/>
+   </path>
+<gxl>
+
+	<graph>
+			
+	<node id="18" nid="714850447" type="UIInitiates">
+
+	<connected id="426070939"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+
+	</connected>
+	<connected id="1579584742">
+
+
+	</connected>
+	<connected id="1199833406">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="19" nid="2009832657" type="UIColaborates">
+
+	<connected id="2027837674"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+
+	</connected>
+	<connected id="1579584742">
+
+
+	</connected>
+	<connected id="356691811">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="26" nid="1992630936" type="UIPrecedes">
+
+	<connected id="1646234040"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="582819897">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="20" nid="380494131" type="UIInitiates">
+
+	<connected id="1646234040"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="356691811">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="25" nid="1497983329" type="UIPrecedes">
+
+	<connected id="1579584742"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="1646234040">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="24" nid="1213419524" type="UIPrecedes">
+
+	<connected id="806738808"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="1579584742">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="teach_wrapping" nid="806738808" type="InteractionUnit">
+
+	</node>
+			
+	<node id="seller" nid="356691811" type="Role">
+
+	</node>
+			
+	<node id="collect_offer" nid="1929284175" type="Task">
+
+	</node>
+			
+	<node id="quote" nid="2027837674" type="Task">
+
+	</node>
+			
+	<node id="deliver_item" nid="1997224928" type="Task">
+
+	</node>
+			
+	<node id="order" nid="582819897" type="InteractionUnit">
+
+	</node>
+			
+	<node id="buyer" nid="1199833406" type="Role">
+
+	</node>
+			
+	<node id="21" nid="438873841" type="UIColaborates">
+
+	<connected id="1929284175"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+
+	</connected>
+	<connected id="1646234040">
+
+
+	</connected>
+	<connected id="1199833406">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="17" nid="1498621286" type="UIColaborates">
+
+	<connected id="806738808"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="356691811">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="22" nid="2009591182" type="UIInitiates">
+
+	<connected id="426070939"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+
+	</connected>
+	<connected id="582819897">
+
+
+	</connected>
+	<connected id="1199833406">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="offer" nid="1646234040" type="InteractionUnit">
+
+	</node>
+			
+	<node id="ask_prices" nid="426070939" type="Task">
+
+	</node>
+			
+	<node id="23" nid="540811471" type="UIColaborates">
+
+	<connected id="1997224928"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+
+	</connected>
+	<connected id="582819897">
+
+
+	</connected>
+	<connected id="356691811">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="16" nid="753162875" type="UIInitiates">
+
+	<connected id="426070939"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+
+	</connected>
+	<connected id="806738808">
+
+
+	</connected>
+	<connected id="1199833406">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="ask_price" nid="1579584742" type="InteractionUnit">
+
+	</node>
+	</graph>
+
+
+	<layout>
+			
+	<node id="node12">
+		<attr name="bounds">
+			<rectangle x="420" y="250" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node13">
+		<attr name="bounds">
+			<rectangle x="880" y="250" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node20">
+		<attr name="bounds">
+			<rectangle x="700" y="550" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node14">
+		<attr name="bounds">
+			<rectangle x="880" y="450" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node19">
+		<attr name="bounds">
+			<rectangle x="700" y="350" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node18">
+		<attr name="bounds">
+			<rectangle x="700" y="150" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node6">
+		<attr name="bounds">
+			<rectangle x="640" y="40" width="85" height="58"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node1">
+		<attr name="bounds">
+			<rectangle x="1240" y="330" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node3">
+		<attr name="bounds">
+			<rectangle x="210" y="530" width="67" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node4">
+		<attr name="bounds">
+			<rectangle x="1060" y="250" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node5">
+		<attr name="bounds">
+			<rectangle x="1060" y="640" width="65" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node9">
+		<attr name="bounds">
+			<rectangle x="640" y="640" width="50" height="58"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node0">
+		<attr name="bounds">
+			<rectangle x="40" y="330" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node15">
+		<attr name="bounds">
+			<rectangle x="420" y="450" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node11">
+		<attr name="bounds">
+			<rectangle x="880" y="60" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node16">
+		<attr name="bounds">
+			<rectangle x="420" y="650" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node8">
+		<attr name="bounds">
+			<rectangle x="640" y="440" width="50" height="58"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node2">
+		<attr name="bounds">
+			<rectangle x="210" y="150" width="57" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node17">
+		<attr name="bounds">
+			<rectangle x="880" y="650" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node10">
+		<attr name="bounds">
+			<rectangle x="420" y="60" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node7">
+		<attr name="bounds">
+			<rectangle x="640" y="240" width="51" height="58"></rectangle>		</attr>
+
+	</node>
+	</layout>
+</gxl> </model>
+ <model id="AgentSpeak code" type="ingenias.editor.models.ComponentDiagramModelJGraph">
+<object id="AgentSpeak code" type="ingenias.editor.entities.ComponentDiagramDataEntity">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+  <path>
+    <package id="Project"/>
+   </path>
+<gxl>
+
+	<graph>
+			
+	<node id="31" nid="891715540" type="CDUsesCode">
+
+	<connected id="1064315206"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="1369885738">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="deliver_item_code" nid="69670055" type="AslCodeComponent">
+
+	</node>
+			
+	<node id="collect_offer_code" nid="1006398046" type="AslCodeComponent">
+
+	</node>
+			
+	<node id="30" nid="1921143808" type="CDUsesCode">
+
+	<connected id="1760020675"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="69670055">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="ask_prices_code" nid="1061998933" type="AslCodeComponent">
+
+	</node>
+			
+	<node id="wrap_gift_code" nid="1369885738" type="AslCodeComponent">
+
+	</node>
+			
+	<node id="quote" nid="1525241607" type="Task">
+
+	</node>
+			
+	<node id="28" nid="1069350529" type="CDUsesCode">
+
+	<connected id="1525241607"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="1159234226">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="collect_offer" nid="2050291306" type="Task">
+
+	</node>
+			
+	<node id="wrap_gift" nid="1064315206" type="Task">
+
+	</node>
+			
+	<node id="29" nid="1051453514" type="CDUsesCode">
+
+	<connected id="2050291306"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="1006398046">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="quote_code" nid="1159234226" type="AslCodeComponent">
+
+	</node>
+			
+	<node id="deliver_item" nid="1760020675" type="Task">
+
+	</node>
+			
+	<node id="ask_prices" nid="1872417052" type="Task">
+
+	</node>
+			
+	<node id="27" nid="1406851189" type="CDUsesCode">
+
+	<connected id="1872417052"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="1061998933">
+
+
+
+	</connected>
+	</node>
+	</graph>
+
+
+	<layout>
+			
+	<node id="node14">
+		<attr name="bounds">
+			<rectangle x="195" y="713" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node10">
+		<attr name="bounds">
+			<rectangle x="300" y="540" width="148" height="70"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node7">
+		<attr name="bounds">
+			<rectangle x="300" y="360" width="148" height="70"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node11">
+		<attr name="bounds">
+			<rectangle x="202" y="573" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node1">
+		<attr name="bounds">
+			<rectangle x="300" y="40" width="148" height="70"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node13">
+		<attr name="bounds">
+			<rectangle x="300" y="680" width="148" height="70"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node3">
+		<attr name="bounds">
+			<rectangle x="40" y="200" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node5">
+		<attr name="bounds">
+			<rectangle x="195" y="233" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node6">
+		<attr name="bounds">
+			<rectangle x="40" y="360" width="67" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node12">
+		<attr name="bounds">
+			<rectangle x="40" y="680" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node8">
+		<attr name="bounds">
+			<rectangle x="203" y="393" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node4">
+		<attr name="bounds">
+			<rectangle x="300" y="200" width="148" height="70"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node9">
+		<attr name="bounds">
+			<rectangle x="40" y="540" width="65" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node0">
+		<attr name="bounds">
+			<rectangle x="40" y="40" width="57" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node2">
+		<attr name="bounds">
+			<rectangle x="198" y="73" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+	</layout>
+</gxl> </model>
+</models>
+</project>

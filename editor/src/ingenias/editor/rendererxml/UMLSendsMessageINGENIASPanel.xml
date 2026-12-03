@@ -1,0 +1,9 @@
+
+
+##panel layout="BorderLayout"  Background="white"#
+##vbox Background="white" constraints="BorderLayout.CENTER"#
+##stereotype text="UMLSendsMessage" HorizontalAlignment="CENTER" /#
+##label id="Order"  /#
+##textarea id="Message"/#
+##/vbox#
+##/panel#

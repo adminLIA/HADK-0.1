@@ -1,0 +1,44 @@
+#!/bin/sh
+# Launches the INGENIAS editor (IDE).
+# Usage: scripts/run-editor
+# Uses $JAVA_HOME/bin/java if JAVA_HOME is set, otherwise 'java' from PATH.
+# Requires a previous build: ./gradlew compile
+
+ROOT_DIR=$(cd "$(dirname "$0")/.." && pwd)
+EDITOR_DIR="$ROOT_DIR/editor"
+EDITOR_JAR="$EDITOR_DIR/lib/ingeniaseditor.jar"
+
+if [ -n "$JAVA_HOME" ]; then
+    JAVA="$JAVA_HOME/bin/java"
+else
+    JAVA=java
+fi
+
+if [ ! -f "$EDITOR_JAR" ]; then
+    echo "Error: $EDITOR_JAR not found. Build it first with: ./gradlew compile" >&2
+    exit 1
+fi
+
+if ! "$JAVA" -version >/dev/null 2>&1; then
+    echo "Error: no Java runtime found. Install a JDK or set JAVA_HOME." >&2
+    exit 1
+fi
+
+# The Java version required is the one the editor was compiled for
+# (class file major version - 44), read from IDE.class.
+REQUIRED=$(unzip -p "$EDITOR_JAR" ingenias/editor/IDE.class 2>/dev/null |
+           od -An -j6 -N2 -tu1 | awk 'NF {print $1 * 256 + $2 - 44; exit}')
+CURRENT=$("$JAVA" -version 2>&1 | awk -F'"' '/version/ {split($2, v, "."); print (v[1] == 1 ? v[2] : v[1]); exit}')
+if [ -n "$REQUIRED" ] && [ -n "$CURRENT" ] && [ "$CURRENT" -lt "$REQUIRED" ]; then
+    echo "Error: the editor needs Java $REQUIRED or later, but '$JAVA' is Java $CURRENT." >&2
+    echo "Set JAVA_HOME to a newer JDK." >&2
+    exit 1
+fi
+
+# The editor loads modules from ext/ and configuration relative to editor/.
+# ingeniaseditor.jar goes first: it overrides some org.jgraph classes of jgraph.jar.
+cd "$EDITOR_DIR" || exit 1
+# The look and feel (FlatLaf, lib/flatlaf-*.jar) loads a native library for the
+# window decorations; --enable-native-access avoids the warning of Java 24+.
+# With java -Didk.theme=classic the editor keeps the previous Metal look.
+exec "$JAVA" -Xmx300m --enable-native-access=ALL-UNNAMED -cp "lib/ingeniaseditor.jar:lib/*:lib/commons-codec/*" ingenias.editor.IDE "$@"

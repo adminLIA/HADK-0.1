@@ -1,0 +1,20 @@
+##panel layout="BorderLayout" Background="white"#
+##panel constraints="BorderLayout.NORTH" Background="white" layout="GridBagLayout"#
+##htmllabel id="Id"#
+##gridbagconstraints id="gbc_1" insets="0,0,0,0" gridx="0" gridy="0" fill="GridBagLayout.BOTH" anchor="GridBagLayout.CENTER"/#
+##/htmllabel #
+##/panel#
+##figure Foreground="blue" icon="images/aslcomponent.png" constraints="BorderLayout.CENTER" HorizontalAlignment="CENTER" /#
+##vbox Background="white" constraints="BorderLayout.SOUTH" #
+##panel Background="white" layout="FlowLayout(FlowLayout.CENTER,3,0)" #
+##iconlabel icon="images/attribute.png" /#
+##label text="aslFile:"/#
+##label id="aslFile"/#
+##/panel #
+##panel Background="white" layout="FlowLayout(FlowLayout.CENTER,3,0)" #
+##iconlabel icon="images/attribute.png" /#
+##label text="Language:"/#
+##label id="Language"/#
+##/panel #
+##/vbox#
+##/panel#

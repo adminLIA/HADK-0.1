@@ -1,0 +1,490 @@
+# The example {#example}
+
+This document develops an example, a car park, with a single INGENIAS specification. The specification opens with the three profiles of the IADK (Full INGENIAS, IAF and AgentSpeak), and two systems that do the same are generated from it:
+
+- a JADE system, with the INGENIAS Agent Framework (IAF);
+- a JaCaMo system, with Jason, CArtAgO and Moise.
+
+Chapter {sec:profiles} shows what each profile sees of the specification. Chapter {sec:models} goes through the model diagram by diagram and explains the code each element generates on each platform. Chapter {sec:language} goes the other way: how the differences between Java/JADE and AgentSpeak condition the way a model that serves both platforms has to be written. Chapter {sec:others} presents four more examples common to both platforms, gamsfire, hospital, cinema and crisis, and what each one adds to the car park.
+
+## What the system does
+
+Three drivers want to park in a car park with two spots, run by an attendant:
+
+1. Each driver asks the attendant for a spot.
+2. The attendant reserves a spot in the car park and answers with its number, or with 0 when it is full.
+3. A driver with a spot parks. After a while it leaves and tells the attendant.
+4. The attendant frees the spot. The car park tells it that the spot is free again.
+5. A driver without a spot tries again a little later.
+
+So the example uses almost every element the two generators translate:
+
+- agents with several instances and their initial mental state;
+- roles and an organisation;
+- goals and tasks that consume and produce facts;
+- an interaction protocol with a reply;
+- an application of the environment with operations and an event;
+- a deployment.
+
+!table 4 12.6
+| Element | In the example |
+| Agents | Driver (three instances) and ParkingManager (one). |
+| Roles | Customer (the drivers) and Attendant (the attendant), in the group Lot of the organisation CarParkOrg. |
+| Goals | Park, of Customer, and ManageParking, of Attendant (GTPursues). |
+| Facts | WantToPark (the driver wants to park), SpotRequest (the request), Spot(driver, number) (the spot assigned), Parked(number) (parked) and Departure(number) (it leaves). |
+| Event | SpotFreed(number): the spot is free again. |
+| Tasks of Customer | AskSpot (asks for a spot), ParkCar (parks or tries again) and LeaveSpot (leaves). |
+| Tasks of Attendant | AssignSpot (reserves and answers), FreeSpot (frees the spot) and NoteFreeSpot (notes the free spot). |
+| Interaction | Parking: RequestSpot (request), SpotAssigned (inform, the reply) and CarLeft (inform). |
+| Environment | CarPark, with the operations reserve() → int and release(number). |
+| Deployment | CarParkDeployment: three Driver and one ParkingManager. |
+
+## The files of the example {#files}
+
+The example is in workspace/carpark:
+
+!table 5.2 11.4
+| Folder or file | Content |
+| spec/specification.xml | The common specification. |
+| iaf/ | The IAF project. It only has the code written by hand; generating it adds build.gradle, lib/, config/, gensrc/ and the rest of permsrc/. |
+| iaf/permsrc/ingenias/jade/components/CarParkAppImp.java | The car park for the IAF, written by hand. |
+| jacamo/ | The JaCaMo project. It only has the code written by hand; generating it adds carpark.jcm, src/agt (the .asl files), src/org and the Gradle files. |
+| jacamo/src/env/tools/CarPark.java | The car park for JaCaMo (a CArtAgO artifact), written by hand. |
+| README.txt | Summary of the example and of how to generate and run it. |
+
+The complete distribution of the IADK has both projects. Those of the IAF and AgentSpeak profiles have the specification and the project of their platform. The projects only have what cannot be generated: the rest comes from the specification, so the code is generated before running the example.
+
+## Generating and running
+
+Open spec/specification.xml in the editor with any profile and generate the code, before the first run and after each change of the model:
+
+- Modules > Code Generator > Ingenias Agent Framework generator > Generate, for iaf/;
+- Modules > Code Generator > Jason/JaCaMo AgentSpeak generator > Generate, for jacamo/.
+
+The folders of the two projects are properties of the specification (Project > Properties):
+
+- *jadeproject*, of the IAF generator, is ../workspace/carpark/iaf. It is relative to the editor folder, from which the editor runs, as in the other IAF projects of workspace.
+- *asproject*, of the AgentSpeak generator, is ../jacamo, relative to the folder of the specification. Its *projectname* is carpark, the name of the .jcm.
+
+The IAF generator also adds to iaf/ what an IAF project needs and does not depend on the model, if it is missing: the libraries (lib/), config/ and the Gradle wrapper. The AgentSpeak generator makes the whole JaCaMo project. Once iaf/ has been generated, the code is also generated there with `./gradlew generate`, which uses ../spec/specification.xml.
+
+```
+cd workspace/carpark/iaf    && ./gradlew runCarParkDeploymentProdStandAlone
+cd workspace/carpark/jacamo && ./gradlew run
+```
+
+Neither system stops by itself: stop them with Ctrl+C when the three drivers have left. Both give the same trace, except for the names of the agents and the order, which depends on the scheduling of each platform:
+
+```
+Driver_0Drivers: I want to park, I ask the attendant for a spot          (IAF)
+ParkingManager_0Manager: spot 1 for Driver_0Drivers
+ParkingManager_0Manager: spot 2 for Driver_1Drivers
+ParkingManager_0Manager: no spot for Driver_2Drivers
+Driver_0Drivers: I park in spot 1
+Driver_2Drivers: the car park is full, I try again in a while
+Driver_1Drivers: I leave spot 2
+ParkingManager_0Manager: Driver_1Drivers left spot 2
+ParkingManager_0Manager: spot 2 is free again
+Driver_2Drivers: I want to park, I ask the attendant for a spot
+ParkingManager_0Manager: spot 1 for Driver_2Drivers
+```
+
+```
+[driver3] I want to park, I ask the attendant for a spot                 (JaCaMo)
+[parkingManager] spot 1 for driver3
+[parkingManager] spot 2 for driver1
+[parkingManager] no spot for driver2
+[driver3] I park in spot 1
+[driver2] the car park is full, I try again in a while
+[driver3] I leave spot 1
+[parkingManager] spot 1 is free again
+[parkingManager] driver3 left spot 1
+[driver2] I want to park, I ask the attendant for a spot
+[parkingManager] spot 1 for driver2
+```
+
+The IAF names each agent after its type, its number and its deployment unit (Driver_0Drivers). JaCaMo numbers the instances of each agent of the .jcm (driver1, driver2, driver3). When the conversations end, JADE may print "Warning: No mapping found for expired timer": it is a timer of a conversation that has already ended, and it does not affect the run.
+
+# One specification, three profiles {#profiles}
+
+A profile is a filter of the editor: it shows the elements and relationships its generator uses and hides the others. The Full INGENIAS profile shows everything. The IAF and AgentSpeak profiles each show their own, so the same specification is seen in three ways. What a profile hides is still in the specification: the generator of the other platform uses it, and that of its own ignores it without warnings.
+
+!table 4.2 4.2 4.2 4.2
+| Diagram | Full INGENIAS | IAF | AgentSpeak |
+| Agents (Agent Model) | Everything | Everything | Everything |
+| Car park organisation (Organization Model) | Everything | Hides the Moise organisation: only roles, agents and WFPlays ({fig:orgiaf}) | Everything |
+| Roles and goals, Customer tasks, Attendant tasks (Tasks and Goals Model) | Everything | Everything | Everything |
+| Car park (Environment Model) | Everything | Everything | Everything |
+| Parking interaction, Parking protocol (Interaction Model) | Everything | Everything; the dialogs offer the FIPA-ACL acts | Everything; the dialogs show the Jason equivalent of each act |
+| Java code (Component Diagram) | Everything | Everything | Hides the Java code components ({fig:javaas}) |
+| AgentSpeak code (Component Diagram) | Everything | Hides the AslCodeComponents | Everything |
+| Deployment (Deploy Diagram) | Everything | Everything | Everything |
+
+!fig orgiaf | cm_org_iaf.png | 7 | The organisation seen with the IAF profile: the IAF only uses the roles the agents play
+
+!fig javaas | cm_java_as.png | 10 | The Java code of the tasks seen with the AgentSpeak profile: only the Java component that realizes the application is left, and the AgentSpeak generator ignores it
+
+That the specification can be edited with any profile has a consequence: each element must be in a diagram where the profiles that use it show it. For instance, the AgentSpeak profile only shows the tasks, and their WFResponsable from a role, in the Tasks and Goals Model. That is why the responsibilities of the roles are in the diagram Roles and goals and not in the Agent Model, where the IAF also admits them. Likewise, WFPlays is in the Organization Model, the only diagram where the AgentSpeak profile admits it.
+
+# From the model to the code {#models}
+
+This chapter goes through the diagrams of the specification. For each element it explains what the IAF generates (Java/JADE) and what the AgentSpeak generator generates (Jason, CArtAgO and Moise).
+
+## Agents and mental state (Agent Model)
+
+!fig agents | cm_agents.png | 9 | Agent Model: the two agent types and the initial mental state of the driver
+
+!table 3.6 6.6 6.6
+| Element | IAF | AgentSpeak |
+| Agent Driver | The class DriverJADEAgent (gensrc/ingenias/jade/agents), a JADE agent with its managers of mental state, conversations and tasks. | The program src/agt/driver.asl and its entry `agent driver : driver.asl` in carpark.jcm. |
+| MentalState with the FrameFact WantToPark | An instance of WantToPark in the initial mental state: `ff= new WantToPark(); this.getMSM().addMentalEntity(ff);` | The initial belief `wantToPark.` |
+| Agent ParkingManager | ParkingManagerJADEAgent. | src/agt/parkingManager.asl. |
+
+## Roles, goals and responsibilities (Tasks and Goals Model)
+
+!fig roles | cm_roles.png | 15 | Roles and goals: the goal each role pursues and the tasks it is responsible for
+
+Each agent pursues the goals of the roles it plays (GTPursues) and performs the tasks of those roles (WFResponsable).
+
+!table 3.6 6.6 6.6
+| Element | IAF | AgentSpeak |
+| GTPursues Customer → Park | A StateGoal Park in the mental state of each Driver. The IAF only takes the goals of the GTPursues of the agent or of its roles, not those of the MentalState. | The initial goal `!park.` in driver.asl. |
+| GTPursues Attendant → ManageParking | A StateGoal ManageParking: a service goal, which the agent pursues all the time. | No rule is triggered by +!manageParking, because its tasks react to messages and perceptions. It is a service goal, and the .asl says so with a comment instead of `!manageParking.` ({sec:goals}). |
+| WFResponsable Customer → AskSpot... | The method tasksThatSatisfyGoal of the agent creates the tasks that satisfy each goal when their inputs exist. | The rules of the tasks in the .asl of each agent that plays the role. |
+
+## Organisation (Organization Model)
+
+!fig org | cm_org.png | 9 | The organisation CarParkOrg: the group Lot, its roles and the agents that play them
+
+!table 3.6 6.6 6.6
+| Element | IAF | AgentSpeak |
+| WFPlays Driver → Customer | The agent registers the role in the JADE yellow pages, where the interactions find it. | In the .jcm: `roles: customer in carParkOrg.lot`. The .asl files mention it in a comment. |
+| Organization CarParkOrg, OrganizationGroup Lot, OHasGroup, OHasMember | Not used: the profile hides them. | The Moise specification src/org/carParkOrg.xml: the group lot with customer (1..*) and attendant (1..1), and the organisation of the .jcm. |
+
+```
+<group-specification id="lot" min="1" max="1">
+    <roles>
+        <role id="customer" min="1"/>
+        <role id="attendant" min="1" max="1"/>
+    </roles>
+</group-specification>
+```
+
+## Tasks, facts and events (Tasks and Goals Model)
+
+!fig customer | cm_customer.png | 15 | Customer tasks: what the tasks of the driver consume and produce
+
+!fig attendant | cm_attendant.png | 15 | Attendant tasks: the tasks of the attendant, the application they use and the event they receive
+
+Each task is a Java class in the IAF and a rule in AgentSpeak. Both platforms read the relationships of a task with a fact in the same way: what it consumes disappears and what it produces appears. They differ in when the task runs and in where the information goes.
+
+!table 3.6 6.6 6.6
+| Relationship | IAF | AgentSpeak |
+| GTSatisfies Task → Goal | The task is scheduled when the agent pursues the goal and its inputs exist. | The rule is for the goal: `+!park : context <- body.` |
+| SatisfactionBeliefs of the GTSatisfies | Ignored: the condition of the task is its inputs. | The context of the rule: `+!park : wantToPark`. |
+| WFConsumes Task → FrameFact | An input (eiWantToPark), deleted when the task ends; it is looked for in the conversation of the task and, if not there, in the mental state. | `-wantToPark` in the body; `-spot(_, _)[source(Sender)]` if the fact came in a message. |
+| WFProduces Task → FrameFact | An output (outputsdefaultParked), stored in the conversation of the task or, if it has none, in the mental state. | `+parked(Number)` in the body, unless the fact is the content of a message the task sends ({sec:messages}). |
+| GTCreates Task → FrameFact | An output that always goes to the mental state. | `+wantToPark`, as WFProduces. |
+| GTCreates Task → Goal | Nothing: the goals of the IAF are service goals and the agent already pursues Park. | `!park` in the body. |
+| GTCreates Task → Conversation | The task starts a conversation of the interaction Parking. | Nothing: a message is sent by the task that sends it in the protocol. |
+| WFConsumes Task → ApplicationEventSlots | An input: the task is scheduled when the event SpotFreed arrives. | The trigger of the rule: `+spotFreed(Number)`, the signal of the artifact. |
+| WFUses Task → EnvironmentApplication | A reference to the application: eaCarPark. | The call to the operations checked in its Operations: `reserve(Number)`. |
+
+The rule of AskSpot comes from the model and from the code of its component:
+
+```
+@askSpot
++!park : wantToPark <-
+    .print("I want to park, I ask the attendant for a spot");
+    -wantToPark;
+    !requestSpot.
+```
+
+The class of AssignSpot has the variables the IAF derives from the relationships of the task and, between the marks, the code of its Java component:
+
+```
+public void execute() throws TaskException {
+    SpotRequest eiSpotRequest = (SpotRequest) this.getFirstInputOfType("SpotRequest");
+    CarParkApp eaCarPark = (CarParkApp) this.getApplication("CarPark");
+    RuntimeConversation conversationContextParking = this.getConversationContext();
+    ...
+    Spot outputsdefaultSpot = (Spot) outputsdefault.getEntityByType("Spot");
+    //#start_node:AssignSpotJava <--- DO NOT REMOVE THIS
+    int number = eaCarPark.reserve();
+    String driver = conversationContextParking.getInitiator();
+    outputsdefaultSpot.setdriver(driver);
+    outputsdefaultSpot.setnumber(number);
+    ...
+    //#end_node:AssignSpotJava <--- DO NOT REMOVE THIS
+}
+```
+
+Its AgentSpeak rule is:
+
+```
+@assignSpot
++!spotRequest[source(Sender)] : true <-
+    reserve(Number);
+    if (Number > 0) { .print("spot ", Number, " for ", Sender) } else { .print("no spot for ", Sender) };
+    !spotAssigned(Sender, spot(Sender, Number)).
+```
+
+ParkCar shows how each language decides what is produced. In Java, the task removes from its output what must not be produced. In AgentSpeak, the body of the rule chooses with an if:
+
+```
+int number = eiSpot.getnumber();                        // IAF
+if (number > 0) {
+    outputsdefaultParked.setnumber(number);
+    outputsdefault.removeEntity(outputsdefaultWantToPark);
+} else {
+    outputsdefault.removeEntity(outputsdefaultParked);
+    try { Thread.sleep(1500); } catch (InterruptedException e) { }
+}
+```
+
+```
+@parkCar                                                 // AgentSpeak
++spot(Driver, Number)[source(Sender)] : true <-
+    -spot(_, _)[source(Sender)];
+    if (Number > 0) {
+        .print("I park in spot ", Number);
+        +parked(Number)
+    } else {
+        .print("the car park is full, I try again in a while");
+        .wait(1500);
+        +wantToPark
+    };
+    !park.
+```
+
+## Interaction (Interaction Model) {#interaction}
+
+!fig interaction | cm_interaction.png | 11 | The interaction Parking: Customer starts it, Attendant collaborates and its protocol is ParkingSpec
+
+!fig protocol | cm_protocol.png | 15 | The protocol of Parking: each interaction unit with who sends it (UIInitiates), who receives it (UIColaborates) and the task that does it on each side
+
+!table 3.6 6.6 6.6
+| Element | IAF | AgentSpeak |
+| Interaction Parking with its GRASIASpecification | The state machines of the protocol (gensrc/ingenias/jade/smachines), one per role. | Comments in the .asl of the agents that take part in it. |
+| InteractionUnit RequestSpot (request, SpotRequest) | An ACL message with the fact SpotRequest, sent when the fact is in the conversation of the initiator. The IAF sends every message as an INFORM: the SpeechAct documents the act but does not change the message. | The rule +!requestSpot of the driver, with `.send(ToAttendant, achieve, spotRequest)` to those who play attendant; AskSpot calls it with `!requestSpot`. |
+| SpotAssigned (inform, Spot) | A message with Spot, inside the conversation: it reaches the driver that started it. | A reply to RequestSpot: `+!spotAssigned(To, Content) <- .send(To, tell, Content).`, which AssignSpot calls with the sender of the request. |
+| CarLeft (inform, Departure) | A message with Departure. | +!carLeft sends the beliefs departure(N) to the attendant. |
+| UIExecutes of UIColaborates | The task takes its inputs from the conversation. | The trigger of the rule when the message arrives: `+!spotRequest[source(Sender)]`, `+spot(Driver, Number)[source(Sender)]`, `+departure(Number)[source(Sender)]`. |
+| UIPrecedes | The order of the units in the state machine. | Which unit is the reply: SpotAssigned is sent by the task that received RequestSpot, to whoever sent RequestSpot. |
+| Conversation ParkingConv (GTCreates of AskSpot) | AskSpot starts the conversation; the IAF looks for its participants in the yellow pages. | Nothing. |
+
+```
+@requestSpot_wait
++!requestSpot : not play(_, attendant, _) <-
+    .wait({+play(_, attendant, _)});
+    !requestSpot.
+@requestSpot
++!requestSpot : true <-
+    .my_name(Me);
+    .findall(Ag, play(Ag, attendant, _) & Ag \== Me, ToAttendant);
+    .send(ToAttendant, achieve, spotRequest).
+```
+
+## Environment (Environment Model)
+
+!fig env | cm_env.png | 8 | The car park: the attendant owns it (ApplicationBelongsTo) and perceives it (EPerceivesNotification)
+
+CarPark is an EnvironmentApplication with two Methods: reserve, with Result int, and release, with the parameter number. Each platform implements it with its own mechanism, and both implementations are written by hand.
+
+!table 3.6 6.6 6.6
+| Element | IAF | AgentSpeak |
+| EnvironmentApplication CarPark | The interface CarParkApp (permsrc, generated once) with `int reserve()` and `void release(int number)`, and its implementation CarParkAppImp, written by hand. | The CArtAgO artifact tools.CarPark (src/env, generated once) with `@OPERATION void reserve(OpFeedbackParam<Integer> result)` and `@OPERATION void release(int number)`, completed by hand. |
+| INGENIASComponent CarParkComponent (Java, FileSpecPatternMapping Singleton) | A single instance of the application, shared by the agents that own it. | Ignored: an artifact is a Java class of src/env. |
+| ApplicationBelongsTo ParkingManager → CarPark | The attendant owns the application and its tasks can use it. | Nothing. |
+| EPerceivesNotification with Events SpotFreed and Operations reserve, release | The attendant receives the event SpotFreed. | The attendant focuses on the artifact (`focus: env.carPark` in the .jcm), uses those operations, and the signal spotFreed triggers NoteFreeSpot. |
+
+The application produces the event in the mental state of its owners, and the artifact emits a signal to the agents that observe it:
+
+```
+public synchronized void release(int number) {           // IAF: CarParkAppImp
+    taken[number - 1] = false;
+    for (ingenias.jade.JADEAgent owner : getMultipleOwners()) {
+        SpotFreed event = new SpotFreed();
+        event.setnumber(number);
+        owner.getMSM().addMentalEntity(event);
+    }
+}
+```
+
+```
+@OPERATION                                              // CArtAgO: CarPark
+void release(int number) {
+    taken[number - 1] = false;
+    signal("spotFreed", number);
+}
+```
+
+## Code of the tasks (Component Diagram)
+
+!fig java | cm_java.png | 13 | Java code: the Java code of each task and the component that realizes the application
+
+!fig asl | cm_asl.png | 8 | AgentSpeak code: the AgentSpeak code of each task
+
+Each task has two code components: an INGENIASCodeComponent with Language Java and an AslCodeComponent. Each generator takes the one in its language and ignores the other.
+
+- The Java code goes between the marks //#start_node and //#end_node of the class of the task.
+- The AgentSpeak code is the body of the rule, between the same marks of the .asl, unless it is written as complete rules.
+
+On both platforms, the code edited in the project goes back to the specification:
+
+- in the IAF, with the CodeUploader or the Code synchronizer;
+- in JaCaMo, with the CodeUploader (AgentSpeak) or the Code synchronizer (AgentSpeak).
+
+With the example just generated, both synchronizers find no differences.
+
+## Deployment (Deploy Diagram)
+
+The DeploymentPackage CarParkDeployment has two DeploymentUnitByType:
+
+- Drivers: AgentTypeDeployed Driver, NumberInstances 3;
+- Manager: ParkingManager, 1.
+
+!table 4 6.4 6.4
+| Element | IAF | AgentSpeak |
+| DeploymentPackage CarParkDeployment | The classes MainCarParkDeployment and MainCarParkDeploymentProdStandAlone, and the Gradle tasks runCarParkDeployment, runCarParkDeploymentProdStandAlone... | The agents of the .jcm. |
+| DeploymentUnitByType Drivers (3) | Three agents Driver_0Drivers, Driver_1Drivers, Driver_2Drivers. | `agent driver : driver.asl { instances: 3 ... }`: driver1, driver2, driver3. |
+
+# From the code to the model: how the language conditions it {#language}
+
+A model for a single platform can use its means freely. The common model has to respect at the same time what the IAF needs and what Jason can express. This chapter gathers those constraints, which explain the decisions of the example, and what each generator does when the model uses something that is not of its platform.
+
+## Service goals and goals that are achieved {#goals}
+
+In the IAF a goal is a service goal: the agent pursues it all the time, and any task that satisfies it is scheduled every time its inputs exist. In Jason a goal is an event, +!g: a rule is triggered and, when it ends, the goal has been achieved. Several decisions of the example come from this.
+
+- **Tasks that react are not rules of the goal.** The tasks of the attendant run when a message or an event arrives. In the IAF they satisfy ManageParking, because the IAF requires every task to satisfy a goal. In AgentSpeak they are triggered by the message or the signal, and their GTSatisfies does not add another rule. A goal that only such tasks satisfy, like ManageParking, is a service goal: it is not an initial goal of the .asl, because no rule would handle it.
+- **Pursuing a goal again.** In Jason, for the driver to keep acting, ParkCar pursues Park again with `!park` (GTCreates Task → Goal). The IAF has nothing to do, because the goal is still pursued, so it ignores that relationship.
+- **Conditions.** In the IAF, the condition of a task is its inputs. In AgentSpeak it is the context of its rule, which comes from the SatisfactionBeliefs of its GTSatisfies. That is why AskSpot and LeaveSpot have the same fact twice:
+  - as an input (WFConsumes WantToPark, WFConsumes Parked), which the IAF needs;
+  - as a condition (SatisfactionBeliefs), which Jason needs to choose between the two rules of +!park.
+- **Goals, in GTPursues.** The IAF only pursues the goals of the GTPursues of the agent or of its roles. The AgentSpeak generator also accepts those of the MentalState, but the common model uses GTPursues.
+
+## Where the information goes
+
+The IAF keeps the information of a conversation in the conversation itself. Jason has a single belief base, and it annotates each belief with who sent it.
+
+- **WFProduces or GTCreates.** A task of a conversation, like ParkCar, produces in the conversation what goes with WFProduces. What goes with GTCreates it produces in the mental state. If ParkCar produced WantToPark with WFProduces, AskSpot, which is not of the conversation and looks for it in the mental state, would not find it and the driver would never try again. In AgentSpeak both relationships add the belief.
+- **Beliefs received.** A belief that arrives in a tell is annotated with its sender: spot(D, N)[source(parkingManager)]. That is why, when ParkCar consumes it, the generator writes `-spot(_, _)[source(Sender)]`; a `-spot(_, _)` without annotation would only remove a belief of its own.
+- **Not consuming and producing the same type.** The IAF does not let a task consume and produce the same type of fact, because its output would trigger it again. That is why the request (SpotRequest) and the reply (Spot) are different facts.
+
+## Messages {#messages}
+
+- **Performatives.** In the IAF, the SpeechAct of a unit documents the act but does not change the message: every message is sent as an ACL INFORM with the facts of its TransferredInfo, and whoever receives them takes them from its conversation. In Jason, the performative decides what happens at the receiver: an achieve triggers a rule +!g, a tell adds a belief and an askOne waits for an answer.
+- **The act of each unit.** The common model keeps FIPA-ACL acts, the ones the IAF and Full INGENIAS profiles offer: request and inform. The AgentSpeak generator sends their Jason equivalent, achieve and tell, without warnings. It only warns about a FIPA act without equivalent, which it sends inside a tell. Choosing the act is therefore a design decision for JaCaMo: RequestSpot is a request because the attendant must do something (+!spotRequest), and SpotAssigned is an inform because the driver must believe something (+spot).
+- **Content.** In the IAF, a unit transfers facts from one conversation to another. In Jason:
+  - the content of an achieve is a goal of the receiver, not a belief of the sender. That is why AskSpot produces SpotRequest and AssignSpot consumes it, but in AgentSpeak there is no `+spotRequest` nor `-spotRequest`.
+  - a tell sends beliefs. CarLeft sends the beliefs departure(N) of the driver, so LeaveSpot adds `+departure(Number)` before calling `!carLeft`.
+- **Replies.** A conversation of the IAF takes the reply to whoever started it. For JaCaMo, the generator recognizes replies: a unit sent by the task that received the previous one (UIPrecedes), to whoever sent it. The reply goes to the sender of the request, which the task gives as an argument. Its content is an argument too, `!spotAssigned(Sender, spot(Sender, Number))`, and not the beliefs of the attendant. If it were its beliefs, two requests handled at the same time would get mixed.
+- **Receivers.** The IAF looks for the participants in the JADE yellow pages. In JaCaMo, those who play a role are looked for in the Moise group with play/3. On start-up, an agent can send a message before the other has adopted its role, and the message would reach nobody. That is why the send rule waits until somebody plays the role: `.wait({+play(_, attendant, _)})`.
+- **Starting the conversation.** In the IAF, the task that creates the conversation (GTCreates Conversation) sends its first unit from outside it. That is why AskSpot is scheduled like any other task, although in the protocol it is in the UIInitiates of RequestSpot. In JaCaMo, that UIExecutes is what says that AskSpot sends RequestSpot (`!requestSpot`).
+
+## Environment
+
+- **An application or an artifact.** An application of the IAF belongs to its agents (ApplicationBelongsTo) and is implemented with an interface and its class. A CArtAgO artifact is shared: the agents focus on it and call its operations. The common model has both:
+  - the IAF uses ApplicationBelongsTo and the Java INGENIASComponent (with its Singleton pattern);
+  - JaCaMo uses the Operations and the Events of EPerceivesNotification.
+- **Results.** The Result of a Method is the value the Java method returns in the IAF (`int reserve()`). In CArtAgO it is an output parameter, `OpFeedbackParam<Integer> result`, written `reserve(Number)` in AgentSpeak.
+- **Events.** The IAF creates the event SpotFreed in the mental state of the owners of the application. In CArtAgO it is the signal spotFreed of the artifact, which the agents that observe it receive. In the model, the event goes in the Events of the perception; the IAF also reads its former attribute Event.
+
+## Code
+
+- **A component per language.** Each task has a code component in Java and another in AgentSpeak. Each generator uses the one in its language.
+- **The variables.** The Java code uses the variables the IAF generates from the relationships of the task: ei<Fact> for the inputs, outputsdefault<Fact> for the outputs, ea<Application> for the applications and conversationContext<Interaction>. The AgentSpeak code uses the variables of the trigger: those of the slots (Driver, Number) and Sender.
+- **The checks.** The AgentSpeak generator checks that the code of a task does what the model says: `+parked`, `-wantToPark`, `!requestSpot`, `reserve(`... If something is missing, it warns.
+- **What is not in the model.** The code of the applications and artifacts is not in the model: each generator generates it once and it is completed by hand in the project.
+
+## What only one platform uses
+
+!table 6 10.6
+| Only the IAF | The AgentSpeak generator ignores it without warnings |
+| Conversation and GTCreates Task → Conversation | The IAF manages the conversation; in JaCaMo, the message is sent by the task. |
+| ApplicationBelongsTo | In JaCaMo, the agent uses the artifact if it focuses on it (EPerceives*). |
+| INGENIASCodeComponent with Language Java (of the tasks and of the application) | The AgentSpeak code is in the AslCodeComponents and that of the artifact in its class. |
+| Mandatory inputs, and not being able to consume and produce the same type | They are not constraints of Jason. |
+| addCollaborators in the code of the task that creates the conversation | In JaCaMo the message reaches every agent of the role, and the receivers filter by name. |
+
+!table 6 10.6
+| Only AgentSpeak | The IAF ignores it without warnings |
+| Organization, OrganizationGroup, OHasGroup, OHasMember (Moise) | The IAF uses the roles and the yellow pages; the IAF profile hides them. |
+| AslCodeComponent | The IAF takes the code of the Java component. |
+| SatisfactionBeliefs of the GTSatisfies | The condition of an IAF task is its inputs. |
+| GTCreates Task → Goal | The goals of the IAF are service goals. |
+| Operations and Events of EPerceivesNotification and Operations of WFUses | The IAF uses every method of the application and reads the Events of the perception. |
+| EPerceivesNotification with Operations and no Events | It is only the focus on the artifact; the IAF uses ApplicationBelongsTo. |
+| Property asdeployment of the AgentSpeak generator | The IAF generates a Gradle task for each DeploymentPackage. |
+
+# Other examples common to both platforms {#others}
+
+The car park shows the conventions of the common model with a small system. Four more examples of workspace follow them: each comes from a different origin and runs on both platforms from a single specification. Every distribution of the IADK includes them. The complete one has both projects of each example; those of the IAF and AgentSpeak profiles have the specification and the project of their platform.
+
+!table 2.4 4.6 9.6
+| Example | Projects | Running it |
+| carpark | iaf/ and jacamo/ | `./gradlew runCarParkDeploymentProdStandAlone` in iaf/; `./gradlew run` in jacamo/ |
+| gamsfire | iaf/ and jacamo/ | `./gradlew runGamsFireSmallProdStandAlone` in iaf/; `./gradlew run` in jacamo/ |
+| hospital | iaf/ and jacamo/ | `./gradlew runTurnoProdStandAlone` in iaf/; `./gradlew run` in jacamo/ |
+| cinema | iaf/ and jacamo/ | `./gradlew runSimpleConfigurationProdStandAlone` in iaf/; `./gradlew run` in jacamo/ |
+| crisis | iaf/ and jacamo/ | `./gradlew runSimpleProdStandAlone` in iaf/; `./gradlew run` in jacamo/ |
+
+The code is generated as in the car park ({sec:example}), and the README.txt of each example describes the run. In all of them the world is a Java class written by hand and shared by both projects (World and Knowledge in gamsfire, Planta in hospital, Cines in cinema). The IAF applications and the CArtAgO artifacts only call it, so both systems print the same trace; only the order of some steps changes, with the scheduling of each platform. The sections below explain what each example adds to the car park.
+
+## GAMS-Fire: role inheritance and a shared knowledge space
+
+The GAMS-Fire case study (HAC-ER, Ramchurn et al. 2016) is the night response to a wildfire, built from its INGENIAS model. Its nine agents form two groups:
+
+- Command: Silver, Planner (role Coordinator), Analyst, Uavc and Provmon;
+- Field: the Bronze units Fire, Medical, Police and Logistics.
+
+They share five applications (SimClock, McpHarness, LlmAdvisor, KnowledgeSpace and AuditLog) and take part in three protocols (TaskAllocation, PlanApproval and ProvenanceAlert). In 12 ticks the analyst adopts the reports, the UAV scans the fire, the coordinator delegates the incidents and evacuates the villages, Silver approves the large evacuations and a false report is invalidated.
+
+!fig gfroles | ex_gamsfire_roles.png | 11 | GAMS-Fire: the four Bronze roles extend Responder, the role that takes part in TaskAllocation
+
+- **Role inheritance.** The four Bronze roles extend Responder (ARoleInheritance, {fig:gfroles}). TaskAllocation names Responder as its collaborator, and the tasks are those of Responder. The IAF registers in the yellow pages the roles an agent's role extends. The AgentSpeak generator sends a message for Responder to the agents that play Responder or any of its sub-roles. The sender focuses on the groups of those roles (Field), where play/3 tells it who plays them, although its own role is in Command.
+- **Choosing the collaborator.** The coordinator delegates each incident to one particular unit. In the IAF, the task that creates the conversation chooses it: `addCollaborators(new ingenias.jade.AgentExternalDescription(aid, "Responder"))`, with the AID of the unit and the role it takes in the conversation. In Jason the tell reaches every Responder, and each unit only handles the assignments that name it.
+- **Events of a shared application.** KnowledgeSpace tells the agents what changes, such as a confirmed incident or a shift handoff. An IAF task locks the mental state of its agent while it runs. If the application delivered an event from inside the task that changed it, the agent would block, so its implementation delivers the events from a thread of its own. In CArtAgO they are signals of the artifact.
+- **Using an application without events.** Some agents only call operations of an application. In JaCaMo they need its EPerceivesNotification, with Operations and no Events, so that they focus on the artifact. The IAF only uses ApplicationBelongsTo and ignores that perception.
+- **What is not generated.** The Moise norms and missions, the authority matrix, the risk register and the MCP policies of the case study are in notes of the diagrams. The harness checks the policies in Java (McpHarness), the same for both platforms.
+
+## Hospital: a contract net among robots
+
+The hospital follows the JaCaMo project hospital_iadk. A nurse (EnfermeroAgente) publishes the orders of material of the shift on a board (application Pedidos). The manager (GestorAgente) awards each one to a robot (RobotAgente, two instances) with a contract net (interaction Adjudicacion). The robot takes the order with interaction Reparto: it goes to the origin, picks the order up when it is prepared and takes it to the destination, with the lift (Ascensor) when it changes floor. Each robot moves with its body (Cuerpo).
+
+!fig hosprot | ex_hospital_protocol.png | 10 | Hospital: the protocol of Adjudicacion. The manager calls for offers (Llamada), and each robot answers with its offer (Oferta), a reply
+
+- **One call, many answers.** Llamada goes to every robot, and each one answers with Oferta, a reply ({fig:hosprot}): Ofertar receives Llamada and sends Oferta to whoever sent it. In the IAF the robots are the collaborators of the conversation. In JaCaMo the tell reaches every agent that plays Robot, and the reply goes back to the sender.
+- **The state of the auction in the environment.** The manager does not count the offers. The board counts them (registrarOferta) and, when the last one arrives, returns the winner. The decision is therefore the same on both platforms, whatever the order of arrival.
+- **An order for one robot.** In the IAF, the task that creates Reparto adds the winner as its only collaborator. In JaCaMo the order reaches every robot, and only the one it names delivers it (`if (Robot == Yo)`).
+- **A shared resource.** The lift takes one robot at a time (reservar and liberar). A robot that does not get it waits and tries again.
+- **Organisations created at run time.** hospital_iadk created a Moise group (cuadrilla) and a scheme (entrega) for each order. The IAF cannot create organisations at run time, so the common model coordinates the same with messages and the board. A note of the diagram "Organizacion del hospital" keeps the original design.
+
+## Cinema: a sequential search with accept and reject
+
+The cinema example of the IDK 2.8 is rebuilt as a common model. The user wants to watch Rambo at 19:00 for 9 euros at most. Its interface agent (InterfaceAgent) asks the buyer (BuyerAgent) for a ticket. The buyer asks the cinemas, SellerAgent1 (Plaza) and SellerAgent2 (Sol), one after the other (interaction BuyTicket). Plaza offers a seat for 12 euros, which the buyer rejects; Sol offers one for 8, which it accepts and pays with its virtual terminal (VirtualTerminal). The buyer then gives the ticket to the interface agent (DeliverTicket). The previous specification could not run, since its user interface was empty and it had no initial data. It is kept in spec/specification.idk28.xml.
+
+!fig cinbuyer | ex_cinema_buyer.png | 10 | Cinema: the tasks of the buyer. LookForAnother and PayTicket are triggered by events of the virtual terminal (TryAnotherCinema and PayTheMoney)
+
+- **A protocol with branches.** After the offer (TicketExists), the buyer answers IWantIt or IDoNotWantIt. Only IWantIt is followed by SellTicket.
+- **Deciding through events.** ProcessOffer compares the offer with the price the user accepts. When it rejects it, it answers IDoNotWantIt, and the virtual terminal raises the event TryAnotherCinema. When it accepts, the terminal raises PayTheMoney. Each branch starts thus from an event ({fig:cinbuyer}): in the IAF, a task that consumes it; in JaCaMo, a rule of the signal (`+tryAnotherCinema(...)`, `+payTheMoney(...)`).
+- **A conversation per cinema.** ChooseCinema and LookForAnother create a new BuyTicket conversation with the next cinema, which the shared class gives them (nextAttempt). In the IAF, addCollaborators adds the chosen cinema. In JaCaMo the request reaches every Seller, and only the named cinema answers.
+
+## Crisis: extending an IAF model for JaCaMo
+
+The crisis example of the IDK 2.8 was an IAF model. Each user has a window and a coordinator agent (CoordA). The network agent (NetworkA) asks for help for a poisoned user, and the information agent (InfA) shows the infected place on the city map. This model was extended so that it also generates JaCaMo, without changing what the IAF generates. The original specification is kept in spec/specification.idk28.xml.
+
+What was added:
+
+- the organisation (diagram "Crisis organisation", group City, roles CoordinatorR, NetworkR and InformationR);
+- the AgentSpeak code of the tasks (diagram "TasksAgentSpeakCode");
+- the windows as EnvironmentApplications instead of InternalApplications, so that they are also artifacts: UserApp and InfApp, with the operations and events each agent uses.
+
+!fig crtasks | ex_crisis_tasks.png | 15 | Crisis: tasks that follow one another in an agent. Each satisfies CoordG, and CNNHelpT pursues it again (GTCreates)
+
+- **Tasks that follow one another.** In the IAF a task runs when its inputs exist, so one task can produce what the next consumes. In Jason the tasks that satisfy CoordG are rules of +!coordG ({fig:crtasks}). Each needs the fact it consumes as SatisfactionBeliefs, so that Jason picks the right rule. The task whose output another one consumes pursues CoordG again (GTCreates Task → Goal). The code component of the agent adds `+!coordG : true <- true.`, so that the goal ends when there is nothing to do.
+- **Concurrent answers.** The answers of the coordinators arrive at the same time and change the same state of the network agent. Its rule is atomic (`@nCNRespT[atomic]`), so Jason runs it for one answer at a time.
+- **Messages that are not replies.** NCRespIU and NCComeIU have no task that does them (UIExecutes), so the generator cannot recognize them as replies: they go to every agent of the role, and the receivers keep only those that name them.
+- **Windows as artifacts.** The Swing windows are still the same. In CArtAgO 3 an artifact cannot take events from another thread, so the artifact queues those of the window and an internal operation signals them (await_time).
+- **Several deployments.** The model has four (Simple, Serious, SeveralDoctors and Complex). The IAF generates a Gradle task for each. The .jcm starts only one: the one named by the property *asdeployment* of the AgentSpeak generator (Project > Properties, JaCaMo deployment), here Simple.

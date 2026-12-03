@@ -1,0 +1,252 @@
+// iaf/build.gradle
+// Compiles the INGENIAS Agent Framework module.
+// Produces modiaf.jar (IAF runtime) and modpcreator.jar (project creator).
+// Depends on ingeniaseditor.jar from the :editor subproject.
+
+description = 'INGENIAS Agent Framework (IAF)'
+
+configurations {
+    editorLib   // Receives ingeniaseditor.jar from :editor
+}
+
+dependencies {
+    // Resolves the editorJar artifact exposed by editor/build.gradle.
+    // This automatically wires the buildEditorJar task dependency.
+    editorLib project(path: ':editor', configuration: 'editorJar')
+}
+
+// ── Shared paths ──────────────────────────────────────────────────────────────
+
+def iafLibs     = fileTree(dir: 'lib', include: '**/*.jar')
+def editorDir   = rootProject.project(':editor').projectDir
+
+// Jars copied from iaf/lib into every new project (same list as IAFProjectCreator)
+def projectLibs = ['commons-codec-1.3.jar', 'ingeniaseditor.jar', 'jdom.jar',
+                   'swixml.jar', 'xercesImpl.jar', 'http.jar', 'jade.jar',
+                   'junit.jar', 'jadeTools.jar', 'jgraph.jar', 'xstream-1.4.21.jar',
+                   'jcommon-1.0.16.jar', 'jfreechart-1.0.13.jar', 'jadeMisc.jar']
+
+// Project.javaexec was removed in Gradle 9 and Project.copy cannot be used at
+// execution time from Gradle 10; the injected services work in Gradle 8 and 9.
+interface InjectedOps {
+    @javax.inject.Inject
+    ExecOperations getExecOps()
+    @javax.inject.Inject
+    FileSystemOperations getFsOps()
+}
+def execOps = objects.newInstance(InjectedOps).execOps
+def fsOps   = objects.newInstance(InjectedOps).fsOps
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  STEP 0 — copy ingeniaseditor.jar into iaf/lib
+// ─────────────────────────────────────────────────────────────────────────────
+
+task copyEditorJar(type: Copy) {
+    description = 'Copies ingeniaseditor.jar from editor/lib into iaf/lib'
+    from configurations.editorLib
+    into file('lib')
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  STEP 1 — compile iaf/src  →  modiaf.jar
+// ─────────────────────────────────────────────────────────────────────────────
+
+def iafClassesDir = file("${buildDir}/iaf-classes")
+
+task compileIafSrc(type: JavaCompile, dependsOn: copyEditorJar) {
+    description = 'Compiles IAF sources from iaf/src/'
+    source               = fileTree('src').include('**/*.java')
+    destinationDirectory = iafClassesDir
+    classpath            = iafLibs
+    sourceCompatibility = rootProject.javaRelease.toString()
+    targetCompatibility = rootProject.javaRelease.toString()
+    options.release      = rootProject.javaRelease
+    options.debug       = true
+    options.fork        = true
+    options.incremental = false
+    doFirst { delete iafClassesDir; iafClassesDir.mkdirs() }
+}
+
+task buildModiafJar(type: Jar, dependsOn: compileIafSrc) {
+    description = 'Assembles modiaf.jar'
+    archiveFileName      = 'modiaf.jar'
+    destinationDirectory = projectDir   // → iaf/modiaf.jar
+    from iafClassesDir
+    from(fileTree(dir: 'src/templates', include: '**/*')) { into 'templates' }
+    // Gradle wrapper that IAFGenerator adds to projects without one (Ant-based projects)
+    from(rootProject.files('gradlew', 'gradlew.bat')) { into 'wrapper'; filePermissions { unix('rwxr-xr-x') } }
+    from(rootProject.file('gradle/wrapper')) { into 'wrapper/gradle/wrapper' }
+}
+
+task deployModiaf(dependsOn: buildModiafJar) {
+    description = 'Copies modiaf.jar to editor/ext'
+    doLast {
+        fsOps.copy { from file('modiaf.jar'); into file("${editorDir}/ext") }
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  STEP 2 — compile iaf/srcpcreator  →  modpcreator.jar
+// ─────────────────────────────────────────────────────────────────────────────
+
+def pcreatorClassesDir = file("${buildDir}/pcreator-classes")
+
+task compilePCreatorSrc(type: JavaCompile, dependsOn: deployModiaf) {
+    description = 'Compiles IAF project-creator sources from iaf/srcpcreator/'
+    source               = fileTree('srcpcreator').include('**/*.java')
+    destinationDirectory = pcreatorClassesDir
+    classpath            = iafLibs
+    sourceCompatibility = rootProject.javaRelease.toString()
+    targetCompatibility = rootProject.javaRelease.toString()
+    options.release      = rootProject.javaRelease
+    options.debug       = true
+    options.fork        = true
+    options.incremental = false
+    doFirst { delete pcreatorClassesDir; pcreatorClassesDir.mkdirs() }
+}
+
+task buildPCreatorJar(type: Jar, dependsOn: compilePCreatorSrc) {
+    description = 'Assembles modpcreator.jar (includes examples, config, modiaf, and libs)'
+    archiveFileName      = 'modpcreator.jar'
+    destinationDirectory = projectDir   // → iaf/modpcreator.jar
+    from pcreatorClassesDir
+    from('examples')                    { into 'examples' }
+    from(file('modiaf.jar'))            { into 'lib' }
+    from(file('build-project.gradle'))
+    from(file('config/Properties.prop')) { into 'config' }
+    from('lib')                         { into 'lib' }
+    // Gradle wrapper — copied into generated projects so users can run ./gradlew generate
+    from(rootProject.file('gradlew'))     { filePermissions { unix('rwxr-xr-x') } }
+    from(rootProject.file('gradlew.bat'))
+    from(rootProject.fileTree(dir: 'gradle/wrapper')) { into 'gradle/wrapper' }
+}
+
+task deployPCreator(dependsOn: buildPCreatorJar) {
+    description = 'Copies modpcreator.jar to editor/ext'
+    doLast {
+        fsOps.copy {
+            from file('modpcreator.jar')
+            into file("${editorDir}/ext")
+        }
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  AGGREGATE COMPILE
+// ─────────────────────────────────────────────────────────────────────────────
+
+task compileAll {
+    description = 'Builds modiaf.jar and modpcreator.jar and deploys both'
+    dependsOn deployModiaf, deployPCreator
+}
+
+// :editor:buildModules empties ext/ of the JARs it rebuilds; deploy after it.
+[deployModiaf, deployPCreator].each { it.mustRunAfter(':editor:cleanModules') }
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  CREATE PROJECT
+//  Usage: gradle :iaf:createProject -PmainP=<path>
+//  Same layout as the editor wizard (IAFProjectCreator): Gradle build with the
+//  generate/compile/run tasks, wrapper, config and runtime libraries.
+// ─────────────────────────────────────────────────────────────────────────────
+
+task createProject(dependsOn: compileAll) {
+    description = 'Creates a new empty INGENIAS agent project skeleton'
+    def mainP = file(project.findProperty('mainP') ?: 'project')
+    def wrapperFiles = rootProject.files('gradlew', 'gradlew.bat')
+    def wrapperDir = rootProject.file('gradle/wrapper')
+    doLast {
+        ['lib', 'spec', 'src', 'gensrc', 'permsrc', 'bin', 'jade', 'config'].each {
+            new File(mainP, it).mkdirs()
+        }
+        // Empty specification, unless the folder already has one
+        if (!new File(mainP, 'spec/specification.xml').exists()) {
+            execOps.javaexec {
+                classpath   = fileTree(dir: projectDir, include: '*.jar') + iafLibs
+                mainClass   = 'ingenias.genproject.ProjectGenerator'
+                args        mainP.absolutePath
+                maxHeapSize = '300m'
+            }
+        }
+        fsOps.copy { from file('build-project.gradle'); into mainP; rename { 'build.gradle' } }
+        new File(mainP, 'settings.gradle').text =
+            "rootProject.name = settings.settingsDir.canonicalFile.name\n"
+        new File(mainP, 'gradle.properties').text =
+            "# Gradle uses the JDK from JAVA_HOME (JDK 17 or later). To force a specific\n" +
+            "# JDK, uncomment and set its path:\n" +
+            "# org.gradle.java.home=/Library/Java/JavaVirtualMachines/jdk-17.jdk/Contents/Home\n" +
+            "org.gradle.jvmargs=-Xmx512m\n"
+        fsOps.copy { from wrapperFiles; into mainP; filePermissions { unix('rwxr-xr-x') } }
+        fsOps.copy { from wrapperDir; into new File(mainP, 'gradle/wrapper') }
+        fsOps.copy { from file('config/Properties.prop'); into new File(mainP, 'config') }
+        fsOps.copy { from file('modiaf.jar'); into new File(mainP, 'lib') }
+        fsOps.copy {
+            from 'lib'
+            include projectLibs
+            into new File(mainP, 'lib')
+        }
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  TEST TARGETS
+//  Generates code for every example in iaf/examples and compiles it: checks the
+//  whole IAF pipeline (model loading, templates, runtime API) end to end.
+// ─────────────────────────────────────────────────────────────────────────────
+
+def examplesDir = file("${buildDir}/examples")
+def exampleNames = fileTree(dir: 'examples', include: '*.idk').files*.name.collect { it - '.idk' }.sort()
+
+def exampleCompileTasks = exampleNames.collect { name ->
+    def dir = new File(examplesDir, name)
+    def generate = tasks.register("generateExample_${name}") {
+        description = "Generates the IAF code of examples/${name}.idk"
+        dependsOn compileAll
+        doLast {
+            fsOps.delete { delete dir }
+            ['spec', 'gensrc', 'permsrc', 'src', 'config', 'jade'].each { new File(dir, it).mkdirs() }
+            fsOps.copy { from file('config/Properties.prop'); into new File(dir, 'config') }
+            execOps.javaexec {
+                classpath   = files('modiaf.jar') + iafLibs
+                mainClass   = 'ingenias.codeproc.IAFGenerator'
+                args        file("examples/${name}.idk").absolutePath, dir.absolutePath
+                maxHeapSize = '300m'
+            }
+        }
+    }
+    tasks.register("compileExample_${name}", JavaCompile) {
+        description = "Compiles the IAF code generated from examples/${name}.idk"
+        dependsOn generate
+        source               = fileTree(new File(dir, 'gensrc')).include('**/*.java') +
+                               fileTree(new File(dir, 'permsrc')).include('**/*.java') +
+                               fileTree(new File(dir, 'src')).include('**/*.java')
+        destinationDirectory = new File(dir, 'classes')
+        classpath            = files('modiaf.jar') + iafLibs
+        sourceCompatibility  = rootProject.javaRelease.toString()
+        targetCompatibility  = rootProject.javaRelease.toString()
+        options.release      = rootProject.javaRelease
+        options.fork         = true
+    }
+}
+
+task testExamples {
+    description = 'Generates and compiles every IAF example (iaf/examples/*.idk)'
+    dependsOn exampleCompileTasks
+    doLast {
+        exampleNames.each { name ->
+            def classes = fileTree(new File(examplesDir, "${name}/classes")).include('**/*.class').files
+            if (classes.isEmpty()) {
+                throw new GradleException("Example ${name}: no classes were generated")
+            }
+            println "Example ${name}: ${classes.size()} classes"
+        }
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  CLEAN
+// ─────────────────────────────────────────────────────────────────────────────
+
+task clean(type: Delete) {
+    delete buildDir
+}

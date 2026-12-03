@@ -1,0 +1,5 @@
+This document introduces the basics needed to produce specifications with the editor of the IAg Development Kit (IADK) that can be processed by the INGENIAS Agent Framework (IAF). The IAF produces native Java code over the JADE platform. It has its own agent architecture, separated from the behaviour framework of JADE.
+
+Readers of this document should be familiar with the IADK: reading the IADK manual (doc/IADKmanual-1.0.pdf) is a must. It is recommended to be familiar with JADE (https://jade-project.gitlab.io) and with agent theory, in particular with the concepts of organization, the Belief Desire Intention model, agent coordination, and mental state. This document should be read by anyone interested in covering the implementation stage of an agent oriented development with INGENIAS.
+
+This revision updates the guide to IADK 1.0: projects built with Gradle on JDK 17 or later, the IAF profile of the editor, and the modules that keep the specification synchronized with the code.

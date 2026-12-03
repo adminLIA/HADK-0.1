@@ -1,0 +1,9 @@
+
+
+						
+						##panel layout="BorderLayout" Background="white"#
+						##label id="Id"/#
+						##figure Foreground="blue" icon="images/iusecase.png" constraints="BorderLayout.CENTER" HorizontalAlignment="CENTER" /#
+						##/panel#
+					
+		

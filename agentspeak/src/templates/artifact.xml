@@ -1,0 +1,66 @@
+@@@program xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"@@@
+
+@@@repeat id="artifacts"@@@
+
+	@@@saveto@@@
+		@@@file overwrite="no"@@@@@@v@@@projectfolder@@@/v@@@/src/env/@@@v@@@artifactpath@@@/v@@@@@@/file@@@
+		@@@text@@@// CArtAgO artifact of @@@v@@@artifactid@@@/v@@@ (EnvironmentApplication). Generated once by the IDK:
+// write here the code of its operations. The "AppLinker (AgentSpeak)" and
+// "Code synchronizer (AgentSpeak)" modules update the model from this class
+// (its @OPERATION methods and the properties it defines with defineObsProperty).
+package @@@v@@@artifactpackage@@@/v@@@;
+
+import cartago.*;
+
+public class @@@v@@@artifactsimple@@@/v@@@ extends Artifact {
+@@@repeat id="artifactsignals"@@@    // signal of the agents that perceive it (EPerceivesNotification): @@@v@@@signalcall@@@/v@@@;
+@@@/repeat@@@
+    void init() {
+@@@repeat id="obsproperties"@@@
+        defineObsProperty("@@@v@@@propertyid@@@/v@@@"@@@v@@@propertyinit@@@/v@@@);
+@@@/repeat@@@
+    }
+@@@repeat id="operations"@@@
+
+    @OPERATION
+    void @@@v@@@operationid@@@/v@@@(@@@v@@@operationsignature@@@/v@@@) {
+        // TODO: code of the operation @@@v@@@operationid@@@/v@@@
+    }
+@@@/repeat@@@
+}
+@@@/text@@@
+	@@@/saveto@@@
+
+@@@/repeat@@@
+
+@@@repeat id="internalactions"@@@
+@@@repeat id="operations"@@@
+
+	@@@saveto@@@
+		@@@file overwrite="no"@@@@@@v@@@projectfolder@@@/v@@@/src/agt/@@@v@@@packagepath@@@/v@@@/@@@v@@@operationid@@@/v@@@.java@@@/file@@@
+		@@@text@@@// Internal action @@@v@@@package@@@/v@@@.@@@v@@@operationid@@@/v@@@(@@@v@@@operationparams@@@/v@@@) of @@@v@@@libraryid@@@/v@@@ (InternalApplication).
+// Generated once by the IDK: write here its code. The "AppLinker (AgentSpeak)"
+// and "Code synchronizer (AgentSpeak)" modules update the model from the
+// internal actions of this package.
+package @@@v@@@package@@@/v@@@;
+
+import jason.asSemantics.DefaultInternalAction;
+import jason.asSemantics.TransitionSystem;
+import jason.asSemantics.Unifier;
+import jason.asSyntax.Term;
+
+public class @@@v@@@operationid@@@/v@@@ extends DefaultInternalAction {
+
+    @Override
+    public Object execute(TransitionSystem ts, Unifier un, Term[] args) throws Exception {
+        // TODO: code of the internal action (arguments:@@@v@@@operationargsdoc@@@/v@@@)
+        return true;
+    }
+}
+@@@/text@@@
+	@@@/saveto@@@
+
+@@@/repeat@@@
+@@@/repeat@@@
+
+@@@/program@@@

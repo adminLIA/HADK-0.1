@@ -1,0 +1,8 @@
+
+
+##panel layout="BorderLayout"  Background="white"#
+##vbox Background="white" constraints="BorderLayout.CENTER"#
+##label id="Label"  /#
+##stereotype text="WFFollows" HorizontalAlignment="CENTER" /#
+##/vbox#
+##/panel#

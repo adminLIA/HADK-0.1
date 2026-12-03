@@ -1,0 +1,241 @@
+IAg Development Kit (IADK) - Instalación
+========================================
+
+El IAg Development Kit es un entorno para modelar sistemas multiagente con la
+metodología INGENIAS y generar su código para el INGENIAS Agent Framework
+(IAF, sobre JADE) o para Jason/JaCaMo (perfil AgentSpeak).
+
+[[AgentSpeak]]
+Esta es la distribución del perfil AgentSpeak (Jason/JaCaMo): un zip con la
+instalación ya compilada, con el editor, el perfil base Full INGENIAS y el
+perfil AgentSpeak, el generador de código JaCaMo con su creador de proyectos
+y ejemplos, y el generador de documentación HTML. No incluye el IAF; está en
+la distribución del perfil IAF.
+[[/AgentSpeak]]
+[[IAF]]
+Esta es la distribución del perfil IAF (agentes JADE): un zip con la
+instalación ya compilada, con el editor, el perfil base Full INGENIAS y el
+perfil IAF, el IAF con su generador de código, su creador de proyectos y sus
+herramientas de sincronización, el generador de documentación HTML y
+proyectos de ejemplo. No incluye el generador para Jason/JaCaMo; está en la
+distribución del perfil AgentSpeak.
+[[/IAF]]
+[[All]]
+La distribución es un zip con la instalación completa ya compilada: el
+editor, sus módulos (generadores de código y de documentación, herramientas
+de sincronización), el IAF y proyectos de ejemplo.
+[[/All]]
+
+
+1. Requisitos
+-------------
+
+  - JDK 17 o posterior (probado con 17, 21, 23 y 25). Hace falta el JDK
+    completo, no solo el JRE: los proyectos generados se compilan.
+    Por ejemplo, Eclipse Temurin: https://adoptium.net
+  - Conexión a Internet la primera vez que se compila un proyecto: Gradle
+[[IAF]]
+    se descarga automáticamente.
+[[/IAF]]
+[[AgentSpeak, All]]
+    y las bibliotecas de JaCaMo se descargan automáticamente.
+  - Opcional: Python 3, para los artefactos y acciones internas de JaCaMo
+    escritos en Python.
+[[/AgentSpeak, All]]
+
+Para comprobar el JDK, en un terminal:
+
+        java -version          (debe indicar 17 o posterior)
+
+Si hay varios JDK instalados, la variable de entorno JAVA_HOME indica cuál se
+usa.
+
+
+2. Instalación
+--------------
+
+Descomprimir el zip en cualquier carpeta, preferiblemente con una ruta sin
+espacios ni acentos (por ejemplo C:\IADK o ~/IADK). No hace falta ningún otro
+paso: la instalación es la carpeta descomprimida.
+
+
+3. Arrancar el editor
+---------------------
+
+  Windows   doble clic en IADK.bat
+            (o en un terminal: scripts\run-editor.bat)
+
+  macOS     doble clic en IADK.command. La primera vez macOS puede no
+            permitirlo por venir de Internet: botón derecho > Abrir > Abrir.
+            (o en un terminal: scripts/run-editor)
+
+  Linux     en un terminal:  scripts/run-editor
+
+[[AgentSpeak]]
+El editor arranca con el perfil Full INGENIAS, que ofrece todos los elementos
+de INGENIAS. El menú Profiles cambia al perfil AgentSpeak (Jason/JaCaMo), que
+muestra en los diagramas solo los elementos que utiliza y da acceso a los
+módulos de JaCaMo.
+[[/AgentSpeak]]
+[[IAF]]
+El editor arranca con el perfil Full INGENIAS, que ofrece todos los elementos
+de INGENIAS. El menú Profiles cambia al perfil IAF (agentes JADE), que
+muestra en los diagramas solo los elementos que utiliza.
+[[/IAF]]
+[[All]]
+El editor arranca con el perfil Full INGENIAS. El menú Profiles cambia al
+perfil IAF (agentes JADE) o AgentSpeak (Jason/JaCaMo); cada perfil muestra en
+los diagramas solo los elementos que utiliza.
+[[/All]]
+
+
+4. Primeros pasos
+-----------------
+
+[[AgentSpeak, All]]
+Jason/JaCaMo (perfil AgentSpeak):
+  Modules > Tools > JaCaMo project creator crea un proyecto (Hello world,
+  Hello world with Python, Interaction protocol o vacío), genera su código
+  y lo abre. Los ejemplos comunes a los perfiles están en workspace/
+  (carpark, gamsfire, hospital, cinema y crisis), cada uno con su proyecto
+  JaCaMo en jacamo/. Solo traen el código escrito a mano: antes de ejecutar uno,
+  abre su spec/specification.xml en el editor y genera el código (Modules >
+  Code Generator > Jason/JaCaMo AgentSpeak generator). Para ejecutarlo, en la
+  carpeta del proyecto:
+
+        ./gradlew run          (Windows: gradlew.bat run)
+[[/AgentSpeak, All]]
+[[All]]
+
+[[/All]]
+[[IAF, All]]
+INGENIAS Agent Framework (perfil IAF):
+  Un proyecto nuevo se crea con
+
+        scripts/create-iaf-project <carpeta>      (Windows: scripts\create-iaf-project.bat <carpeta>)
+
+  o desde el editor con Modules > Tools > IAFProjectCreator. Los ejemplos
+  están en workspace/ (carpark, gamsfire, hospital, cinema y crisis), cada uno
+  con su proyecto IAF en iaf/. Solo traen el código escrito a mano: antes de
+  ejecutar uno, abre su spec/specification.xml en el editor y genera el código
+  (Modules > Code Generator > Ingenias Agent Framework generator), que añade
+  también las bibliotecas y el wrapper de Gradle. En la carpeta de un proyecto:
+
+        ./gradlew compile
+        ./gradlew runjade      (arranca la plataforma JADE)
+        ./gradlew run          (arranca la aplicación)
+[[/IAF, All]]
+
+Documentación HTML de una especificación:
+  Modules > Code Generator > HTML Document generator.
+
+Agentes de IA del editor (pestañas junto a Logs):
+[[AgentSpeak]]
+  "Claude" habla del perfil activo y "Asistente JaCaMo" siempre de
+  Jason/JaCaMo (.asl, artefactos CArtAgO, organización Moise); se usa la
+  pestaña que se prefiera.
+[[/AgentSpeak]]
+[[IAF]]
+  "Claude" habla del perfil activo y "Asistente IAF" siempre del IAF
+  (Java/JADE); se usa la pestaña que se prefiera.
+[[/IAF]]
+[[All]]
+  "Claude" habla del perfil activo, y "Asistente JaCaMo" y "Asistente IAF"
+  siempre de su perfil; se usa la pestaña que se prefiera.
+[[/All]]
+  Usan Claude Code (https://claude.com/claude-code) o, sin él, la API de
+  Anthropic con la variable ANTHROPIC_API_KEY. Preferences > "Agentes de
+  IA..." los edita (su Contexto: Automático, INGENIAS, IAF o AgentSpeak),
+  añade otros (Codex, Ollama, APIs...) y, con "Predeterminados...", recupera
+  los de la instalación.
+
+Manuales (carpeta doc; en español los terminados en -es.pdf, en inglés los
+demás; Help > Tool manual los abre desde el editor):
+  IADKmanual-1.0-es.pdf     el IADK y su editor.
+[[AgentSpeak, All]]
+  AgentSpeakDevelopmentGuide-es.pdf
+                            desarrollo de aplicaciones Jason/JaCaMo con el
+                            perfil AgentSpeak, con un ejemplo paso a paso.
+[[/AgentSpeak, All]]
+[[IAF, All]]
+  IAFDevelopmentGuide-es.pdf
+                            desarrollo de agentes JADE con el perfil IAF.
+[[/IAF, All]]
+  CommonExampleGuide-es.pdf
+                            el ejemplo común a los perfiles (workspace/carpark):
+                            una especificación generada para el IAF y para
+                            JaCaMo, y cómo condiciona el modelo cada lenguaje.
+  Todos tienen un capítulo con la configuración paso a paso de los agentes
+  de IA del editor (Claude Code, Codex, Gemini, Ollama, APIs de Anthropic y
+  OpenAI).
+
+Presentaciones (carpeta doc/presentaciones, en PowerPoint con notas para el
+presentador y en PDF), para explicar la herramienta en clase:
+  IADK-presentacion         el IADK, su editor y la metodología INGENIAS.
+[[AgentSpeak, All]]
+  AgentSpeak-presentacion   el perfil AgentSpeak (Jason/JaCaMo).
+[[/AgentSpeak, All]]
+[[IAF, All]]
+  IAF-presentacion          el INGENIAS Agent Framework.
+[[/IAF, All]]
+  AgentesIA-presentacion    los agentes de IA del editor.
+
+En README.txt está la descripción completa de los perfiles, los generadores y
+los módulos; en ReleaseNotes.txt, los cambios de cada versión.
+
+
+5. Actualizar y desinstalar
+---------------------------
+
+Para desinstalar basta con borrar la carpeta. Para actualizar, descomprimir
+la versión nueva en otra carpeta y copiar a ella los proyectos propios
+(normalmente de workspace/) y, si se configuraron agentes de IA en el editor,
+la carpeta editor/config/users/.
+
+
+6. Problemas frecuentes
+-----------------------
+
+  - "no Java runtime found" o UnsupportedClassVersionError: falta el JDK o es
+    anterior al 17. Instalar un JDK 17 o posterior, o hacer que JAVA_HOME
+    apunte a él.
+  - En macOS no se abre IADK.command: botón derecho > Abrir, o en un terminal
+    ejecutar   xattr -dr com.apple.quarantine <carpeta del IADK>
+  - La primera compilación de un proyecto tarda: Gradle descarga sus
+    dependencias. Las siguientes son mucho más rápidas.
+
+
+[[All]]
+7. Generar la distribución (para quien mantiene el IADK)
+--------------------------------------------------------
+
+Desde la carpeta raíz de una copia de desarrollo:
+
+        ./gradlew distribucion
+
+recompila todo (editor, módulos, IAF y módulo AgentSpeak) y deja una
+distribución por perfil, cada una con el perfil base Full INGENIAS, y la
+que tiene todos los perfiles:
+
+        Distribucion/AgentSpeak/IADK-1.0-AgentSpeak-<aaaammdd>.zip
+        Distribucion/IAF/IADK-1.0-IAF-<aaaammdd>.zip
+        Distribucion/IADK-1.0-<aaaammdd>.zip          (todos los perfiles)
+
+y junto a cada zip esta guía, escrita para su distribución. Con -Pperfiles
+se eligen las distribuciones: -Pperfiles=AgentSpeak hace solo la de
+AgentSpeak, y All es la que tiene todos los perfiles:
+
+        ./gradlew distribucion -Pperfiles=AgentSpeak,IAF,All
+
+La distribución de un perfil no incluye lo que solo usa el otro: su perfil,
+su subproyecto (iaf/ o agentspeak/), sus módulos, sus scripts y guías, ni sus
+proyectos de ejemplo (lista distProfiles de build.gradle). En este fichero,
+las líneas entre [[AgentSpeak]] y [[/AgentSpeak]] solo van en la guía de esa
+distribución, y las de [[IAF, All]] ... [[/IAF, All]] en las de IAF y All.
+
+Ningún zip incluye los datos de quien usa esa copia: los agentes de IA de cada
+usuario (editor/config/users/, que pueden tener claves de API), la
+configuración de entornos de desarrollo y de Claude Code, la salida de
+compilación ni, de workspace/, otros proyectos que los ejemplos de su
+perfil.
+[[/All]]

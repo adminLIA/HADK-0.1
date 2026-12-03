@@ -1,0 +1,109 @@
+@@@program @@@
+	@@@repeat id="graph1"@@@
+		@@@saveto@@@
+			@@@file overwrite="yes"@@@
+				@@@v@@@output@@@/v@@@/@@@v@@@fname@@@/v@@@.html@@@/file@@@
+			@@@text@@@
+<!DOCTYPE html>
+<HTML>
+<HEAD>
+<meta charset="UTF-8">
+<title>@@@v@@@name@@@/v@@@</title>
+<style>
+  /* Colours of the IAg Development Kit theme: blue #1464C8, deep blue #0050B4,
+     amber #DC8C28, pale gold #F5DFA0, warm off-white #FFF8F0, navy #1A2236 */
+  body { margin: 0; font-family: "Segoe UI", Helvetica, Arial, sans-serif; color: #1A2236; background: #FFFFFF; }
+  .top { background: #1464C8; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .top .brand { color: #DC8C28; font-weight: bold; font-size: 18px; }
+  .top a { color: #FFFFFF; font-weight: bold; text-decoration: none; }
+  .top a:hover { text-decoration: underline; }
+  .content { padding: 8px 24px 32px 24px; }
+  h1 { font-size: 24px; margin: 18px 0 4px 0; color: #1A2236; }
+  h1 .value { color: #1464C8; }
+  h2 { font-size: 19px; color: #1464C8; border-bottom: 3px solid #DC8C28; padding-bottom: 3px; margin-top: 28px; }
+  h3 { font-size: 16px; margin: 18px 0 4px 0; }
+  h3 .info { font-size: 13px; font-weight: normal; color: #1A2236; }
+  a { color: #1464C8; }
+  a:visited { color: #0050B4; }
+  .diagram { text-align: center; margin: 16px 0; }
+  .diagram img { border: 1px solid #F5DFA0; }
+  table { border-collapse: collapse; width: 100%; }
+  th { background: #DC8C28; color: #FFFFFF; padding: 6px 10px; text-align: center; }
+  td { border: 1px solid #F5DFA0; padding: 6px 10px; vertical-align: top; }
+  tr:nth-child(even) td { background: #FFF8F0; }
+  .related { margin: 2px 0; font-size: 13px; }
+  pre { background: #F4F7FC; border: 1px solid #C5D9F5; border-left: 4px solid #1464C8; padding: 8px 12px; overflow: auto; }
+  .footer { margin-top: 32px; font-size: 12px; color: #1A2236; }
+  .footer .brand { color: #DC8C28; font-weight: bold; }
+</style>
+</HEAD>
+<BODY>
+<div class="top"><span class="brand">IAg Development Kit</span><A href="index.html">Main Index</A></div>
+<div class="content">
+<H1>Diagram name : <span class="value">@@@v@@@name@@@/v@@@</span></H1>
+<H1>Diagram type : <span class="value">@@@v@@@tipo@@@/v@@@</span></H1>
+<H2>Description</H2>
+@@@v@@@description@@@/v@@@
+<div class="diagram"><img src="@@@v@@@image@@@/v@@@" usemap="#mymap">
+<map name="mymap">
+  @@@repeat id="mapentities"@@@
+   <AREA SHAPE=rect COORDS="@@@v@@@coordrect@@@/v@@@" HREF="#@@@v@@@link@@@/v@@@">
+  @@@/repeat@@@
+</map></div>
+@@@repeat id="codesection"@@@
+<H2>Code of the components</H2>
+@@@repeat id="codecomponent"@@@
+<a name="code_@@@v@@@name@@@/v@@@"></a>
+<H3><a href="#@@@v@@@name@@@/v@@@">@@@v@@@name@@@/v@@@</a> <span class="info">(@@@v@@@tipo@@@/v@@@, language: @@@v@@@language@@@/v@@@)</span></H3>
+@@@repeat id="usedby"@@@<p class="related">Related to <a href="#@@@v@@@name@@@/v@@@">@@@v@@@name@@@/v@@@</a> through @@@v@@@relationship@@@/v@@@</p>
+@@@/repeat@@@
+<pre>@@@v@@@code@@@/v@@@</pre>
+@@@/repeat@@@
+@@@/repeat@@@
+<H2>Entities appearing in this diagram</H2>
+	<TABLE>
+	<tr><th>NAME</th><th>TYPE</th><th>DESCRIPTION</th></tr>
+	 @@@repeat id="entities"@@@
+	<TR><TD>
+	<a name="@@@v@@@name@@@/v@@@"></a>
+	  <strong>@@@v@@@name@@@/v@@@</strong>
+	</TD><TD>
+	<strong>@@@v@@@tipo@@@/v@@@</strong>
+	</TD><TD>
+	@@@v@@@description@@@/v@@@
+	@@@repeat id="codelink"@@@<p><a href="#code_@@@v@@@name@@@/v@@@">See its code</a></p>@@@/repeat@@@
+		<p>It appears in diagrams:
+		<ul>
+		@@@repeat id="relateddiagrams"@@@
+		 <li><a href="@@@v@@@diagramname@@@/v@@@.html">@@@v@@@diagramname@@@/v@@@</a>: @@@v@@@diagramtype@@@/v@@@ </li>
+		@@@/repeat@@@
+		</ul>
+		</p>
+	</TD></TR>
+	 @@@/repeat@@@
+	</TABLE>
+
+<H2>Relationships appearing in this diagram</H2>
+	<TABLE>
+	<tr><th>TYPE</th><th>SOURCE</th><th>TARGET</th></tr>
+	 @@@repeat id="entities"@@@
+	 @@@repeat id="relationship"@@@
+	<TR><TD>
+	             @@@v@@@name@@@/v@@@
+	             @@@repeat id="roles"@@@
+	                 </TD><TD>
+	                 @@@v@@@player@@@/v@@@
+	              @@@/repeat@@@
+	</TD></TR>
+	 @@@/repeat@@@
+	 @@@/repeat@@@
+	</TABLE>
+
+<p class="footer">Document generated automatically with the <span class="brand">IAg Development Kit</span></p>
+</div>
+</BODY>
+</HTML>
+@@@/text@@@
+		@@@/saveto@@@
+	@@@/repeat@@@
+@@@/program@@@

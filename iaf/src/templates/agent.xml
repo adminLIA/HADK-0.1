@@ -1,0 +1,696 @@
+
+@@@program xmlns:xsi="http://www.w3.org/2000/10/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../plantilla.xsd"@@@
+
+@@@repeat id="agents"@@@
+
+		@@@saveto@@@
+			@@@file overwrite="yes"@@@@@@v@@@jadeproject@@@/v@@@/@@@v@@@jadeout@@@/v@@@/ingenias/jade/agents/@@@v@@@agentid@@@/v@@@JADEAgent.java@@@/file@@@
+			@@@text@@@
+/*
+    Copyright (C) 2005 Jorge Gomez Sanz
+
+    This file is part of INGENIAS Agent Framework, an agent infrastructure linked
+    to the DTA Development Kit, and availabe at http://grasia.fdi.ucm.es/ingenias or
+    http://ingenias.sourceforge.net. 
+
+    INGENIAS Agent Framework is free software; you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation; either version 2 of the License, or
+    (at your option) any later version.
+
+    INGENIAS Agent Framework is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with INGENIAS Agent Framework; if not, write to the Free Software
+    Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+
+*/
+
+
+package ingenias.jade.agents;
+
+
+import jade.core.Agent;
+import jade.lang.acl.ACLMessage;
+import jade.lang.acl.MessageTemplate;
+import jade.core.behaviours.*;
+import ingenias.jade.*;
+import ingenias.jade.smachines.*;
+
+import java.io.IOException;
+import java.io.InterruptedIOException;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.lang.reflect.InvocationTargetException;
+import java.net.InetAddress;
+
+import jade.core.*;
+import jade.core.behaviours.*;
+
+import jade.domain.FIPAAgentManagement.*;
+import jade.domain.FIPAException;
+import jade.domain.DFService;
+import jade.domain.FIPANames;
+import jade.lang.acl.ACLMessage;
+import ingenias.jade.*;
+import java.util.*;
+import ingenias.jade.exception.*;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import ingenias.editor.entities.RuntimeFact;
+import ingenias.jade.components.*;
+import ingenias.jade.mental.*;
+import ingenias.editor.entities.ApplicationEventSlots;
+import ingenias.editor.entities.Interaction;
+import ingenias.editor.entities.MentalEntity;
+import ingenias.editor.entities.ObjectSlot;
+import ingenias.editor.entities.RuntimeEvent;
+import ingenias.editor.entities.RuntimeFact;
+import ingenias.editor.entities.RuntimeConversation;
+import ingenias.editor.entities.Slot;
+
+import ingenias.jade.components.Task;
+import ingenias.jade.graphics.*;
+import ingenias.jade.MentalStateManager;
+import ingenias.exception.InvalidEntity;
+
+public class @@@v@@@agentid@@@/v@@@JADEAgent
+		 extends JADEAgent {         
+ 
+		 public @@@v@@@agentid@@@/v@@@JADEAgent(){
+		 super(new @@@v@@@agentid@@@/v@@@Protocol(),new @@@v@@@agentid@@@/v@@@InteractionLocks());
+		 }
+
+	private boolean initialiseNonConversationalTask(Task tobject) {
+	   boolean initialised=false;
+	   Vector<String> repeatedOutputs=new Vector<String>();
+	    Vector<String> nonExistingInputs=new Vector<String>();
+	    
+	    if (tobject.getType().equals("DeleteNonUsedEntitiesTask")){
+            Vector<MentalEntity> expectedInput=null;
+            RuntimeFact expectedOutput=null;
+            RuntimeEvent expectedOutputEvent=null;
+			RuntimeConversation expectedInt=null;
+            ingenias.jade.components.Resource expectedResource=null;
+			ingenias.jade.components.Application expectedApp=null;        
+			boolean allEntitiesExist=false;		
+			TaskOutput to=null;
+			to=new TaskOutput("default");
+  
+		@@@repeat id="deleteentity"@@@
+		expectedInput=this.getMSM().getMentalEntityByType("@@@v@@@entityidtodelete@@@/v@@@");
+		if (this.getLM().canBeDeleted(expectedInput)){             
+             if (expectedInput.size()==0){
+				nonExistingInputs.add("@@@v@@@entityidtodelete@@@/v@@@");
+			 } else {
+			    addExpectedInputs(tobject, "@@@v@@@entityidtodelete@@@/v@@@","1",expectedInput);
+             	addConsumedInput(to,"@@@v@@@entityidtodelete@@@/v@@@",expectedInput);
+			 }
+             allEntitiesExist=allEntitiesExist || expectedInput.size()!=0;
+		} 
+	      @@@/repeat@@@
+		 tobject.addOutput(to);
+     		   	
+	      initialised= allEntitiesExist;
+
+		  if (!allEntitiesExist){
+			StringBuffer nonexisting=new StringBuffer();
+			for (int j=0;j<nonExistingInputs.size();j++){
+				nonexisting.append(nonExistingInputs.elementAt(j).toString()+",");
+			}
+   		  }
+		  return initialised;
+	    }
+	
+   	    
+    	@@@repeat id="satgoal"@@@         
+         @@@repeat id="agentTasks"@@@         
+         nonExistingInputs.clear();
+  		 repeatedOutputs.clear();
+         if (tobject.getType().equals("@@@v@@@tname@@@/v@@@") ){
+            Vector<MentalEntity> expectedInput=null;
+            RuntimeFact expectedOutput=null;
+            RuntimeEvent expectedOutputEvent=null;
+			RuntimeConversation expectedInt=null;
+            ingenias.jade.components.Resource expectedResource=null;
+			ingenias.jade.components.Application expectedApp=null;        
+			boolean allEntitiesExist=true;		
+			TaskOutput to=null;
+			to=new TaskOutput("default");
+		@@@repeat id="expectedInput"@@@
+             expectedInput=this.getMSM().getMentalEntityByType("@@@v@@@mentalenttype@@@/v@@@");
+             if (expectedInput.size()==0 && !("@@@v@@@mentalentitycardinality@@@/v@@@".equals("0..n"))){
+				nonExistingInputs.add("@@@v@@@mentalenttype@@@/v@@@");
+			 } else {
+			  addExpectedInputs(tobject, "@@@v@@@mentalenttype@@@/v@@@","@@@v@@@mentalentitycardinality@@@/v@@@",expectedInput);
+			 }
+             allEntitiesExist=allEntitiesExist&& expectedInput.size()!=0;             
+             
+	      @@@/repeat@@@
+	      
+		@@@repeat id="consumedInput"@@@
+		
+             expectedInput=this.getMSM().getMentalEntityByType("@@@v@@@mentalenttype@@@/v@@@");
+             if (expectedInput.size()==0 && !("@@@v@@@mentalentitycardinality@@@/v@@@".equals("0..n"))){
+				nonExistingInputs.add("@@@v@@@mentalenttype@@@/v@@@");
+			 } else {
+			    addExpectedInputs(tobject, "@@@v@@@mentalenttype@@@/v@@@","@@@v@@@mentalentitycardinality@@@/v@@@",expectedInput);
+             	addConsumedInput(to,"@@@v@@@mentalentitycardinality@@@/v@@@",expectedInput);
+			 }
+             allEntitiesExist=allEntitiesExist&& expectedInput.size()!=0;
+
+	      @@@/repeat@@@
+	      
+	     @@@repeat id="expectedApplication"@@@
+	     expectedApp=(ingenias.jade.components.Application)getAM().getApplication("@@@v@@@appName@@@/v@@@");
+             tobject.addApplication("@@@v@@@appName@@@/v@@@",expectedApp);
+	      @@@/repeat@@@
+	      
+	     // Default application for all tasks executed within a conversation
+	     expectedApp=(ingenias.jade.components.Application)getAM().getApplication("YellowPages");
+             tobject.addApplication("YellowPages",expectedApp);
+	 /*    
+	     @@@repeat id="interactions"@@@
+			 expectedInt=new RuntimeConversation(MentalStateManager.generateMentalEntityID());
+			 expectedInt.setInteraction(new Interaction("@@@v@@@interid@@@/v@@@"));
+             to.add(new OutputEntity(expectedInt,TaskOperations.CreateMS));
+	      @@@/repeat@@@
+	      */	  
+	      
+	      /*@@@repeat id="cancelconversation"@@@
+             expectedInt=new RuntimeConversation("");
+			 expectedInt.setInteraction(new Interaction("@@@v@@@interid@@@/v@@@"));
+             //tobject.addCancelledConversation(new ExpectedItem("@@@v@@@interid@@@/v@@@",expectedInt));
+	      @@@/repeat@@@*/	      
+	      
+@@@repeat altname="0" id="expectedoutputalternatives"@@@ 
+	     @@@repeat id="expectedOutputMS"@@@
+ 			{
+ 			@@@v@@@outputtype@@@/v@@@ expectedOutput@@@v@@@outputtype@@@/v@@@=
+ 				new @@@v@@@outputtype@@@/v@@@(MentalStateManager.generateMentalEntityID());
+ 			if (RuntimeConversation.class.isAssignableFrom(expectedOutput@@@v@@@outputtype@@@/v@@@.getClass())){
+ 			    java.lang.reflect.Method m;
+				try {
+					m = expectedOutput@@@v@@@outputtype@@@/v@@@.getClass().getMethod("setInteraction", new Class[]{Interaction.class});
+					m.invoke(expectedOutput@@@v@@@outputtype@@@/v@@@, new Interaction("@@@v@@@interid@@@/v@@@")) ;	  
+				} catch (SecurityException e) {
+					
+					e.printStackTrace();
+				} catch (NoSuchMethodException e) {
+					
+					e.printStackTrace();
+				} catch (IllegalArgumentException e) {
+					
+					e.printStackTrace();
+				} catch (IllegalAccessException e) {
+					
+					e.printStackTrace();
+				} catch (InvocationTargetException e) {
+					
+					e.printStackTrace();
+				}
+ 			}	 			
+            to.add(new OutputEntity(expectedOutput@@@v@@@outputtype@@@/v@@@,TaskOperations.CreateMS));
+            }
+	     @@@/repeat@@@
+	     @@@repeat id="expectedOutputWF"@@@
+		    {@@@v@@@outputtype@@@/v@@@ expectedOutput@@@v@@@outputtype@@@/v@@@=		    
+		     new @@@v@@@outputtype@@@/v@@@(MentalStateManager.generateMentalEntityID());			
+             to.add(new OutputEntity(expectedOutput@@@v@@@outputtype@@@/v@@@,TaskOperations.CreateWF));
+            }
+	     @@@/repeat@@@
+     @@@/repeat@@@
+     		      
+	      tobject.addOutput(to);
+	      initialised= allEntitiesExist;
+
+		if (!allEntitiesExist){
+		   String[] nonexisting=new String[nonExistingInputs.size()];
+		   for (int j=0;j<nonExistingInputs.size();j++){
+				nonexisting[j]=nonExistingInputs.elementAt(j).toString();
+			}
+			EventManager.getInstance().conversationalInitializationOfTaskFailed(getLocalName(), 
+												"@@@v@@@agentid@@@/v@@@", 
+												tobject, nonexisting);
+		}
+		return initialised;	       
+	      }
+         @@@/repeat@@@        
+         @@@/repeat@@@
+	      return false;
+	}
+
+	private boolean initialiseConversationalTask(RuntimeConversation conversation, Task tobject) {
+	   boolean initialised=false;
+	   Vector<String> nonExistingInputs=new Vector<String>();
+	   Vector<String> repeatedOutputs=new Vector<String>();
+	   boolean validConversationType=false;
+	   
+	   if (tobject.getType().equals("DeleteNonUsedEntitiesTask")){
+            Vector<MentalEntity> expectedInput=null;
+            RuntimeFact expectedOutput=null;
+            RuntimeEvent expectedOutputEvent=null;
+			RuntimeConversation expectedInt=null;
+            ingenias.jade.components.Resource expectedResource=null;
+			ingenias.jade.components.Application expectedApp=null;        
+			boolean allEntitiesExist=false;		
+			TaskOutput to=null;
+			to=new TaskOutput("default");
+			tobject.setConversationContext(conversation);
+  
+		@@@repeat id="deleteentity"@@@
+		expectedInput=this.getMSM().obtainConversationalMentalEntityByType(conversation,"@@@v@@@entityidtodelete@@@/v@@@");
+		if (this.getLM().canBeDeleted(expectedInput)){                          
+             if (expectedInput.size()==0){
+				nonExistingInputs.add("@@@v@@@entityidtodelete@@@/v@@@");
+			 } else {
+			    addExpectedInputs(tobject, "@@@v@@@entityidtodelete@@@/v@@@","1",expectedInput);
+             	addConsumedInput(to,"@@@v@@@entityidtodelete@@@/v@@@",expectedInput);
+			 }
+             allEntitiesExist=allEntitiesExist|| expectedInput.size()!=0;
+		} 
+	      @@@/repeat@@@
+		 tobject.addOutput(to);
+     		   	
+	      initialised= allEntitiesExist;
+
+		  if (!allEntitiesExist){
+			StringBuffer nonexisting=new StringBuffer();
+			for (int j=0;j<nonExistingInputs.size();j++){
+				nonexisting.append(nonExistingInputs.elementAt(j).toString()+",");
+			}
+   		  }
+		  return initialised;
+	    }
+	    
+		@@@repeat id="convtask"@@@    
+
+		@@@repeat id="conversations"@@@    
+		validConversationType=validConversationType||
+				conversation.getInteraction().getId().equalsIgnoreCase("@@@v@@@arrangedconversations@@@/v@@@");
+	 	@@@/repeat@@@
+				
+		if (validConversationType){
+    	@@@repeat id="satgoal"@@@         
+         @@@repeat id="agentTasks"@@@
+	   	nonExistingInputs.clear();
+  	   	repeatedOutputs.clear();
+  	   	boolean correctRole=conversation.getPlayedRole().equals ("@@@v@@@roleconvtask@@@/v@@@");
+  	   	// Now all ascendant roles are verified, to enable tasks belonging to roles specializing a more
+  	   	// generic one involved in an interaction
+  	   	@@@repeat id="ascendantroles"@@@
+  	   	correctRole=correctRole|| 
+  	   	 conversation.getPlayedRole().equals ("@@@v@@@ascendant@@@/v@@@");
+  	   	@@@/repeat@@@
+       	if (tobject.getType().equals("@@@v@@@tname@@@/v@@@") && (@@@v@@@directtask@@@/v@@@ ||
+       		correctRole)){
+	        Vector<MentalEntity> expectedInput=null;
+            
+       	RuntimeFact expectedOutput=null;
+	   	RuntimeConversation expectedInt=null;
+       	ingenias.jade.components.Resource expectedResource=null;
+	   	ingenias.jade.components.Application expectedApp=null;        	
+	   	TaskOutput to=null;
+	   	to=new TaskOutput("default");
+
+		tobject.setConversationContext(conversation);
+		boolean allEntitiesExist=true;
+	     @@@repeat id="expectedInput"@@@
+	     	expectedInput=this.getMSM().obtainConversationalMentalEntityByType(conversation,"@@@v@@@mentalenttype@@@/v@@@");
+			if (expectedInput.size()==0 && !("@@@v@@@mentalentitycardinality@@@/v@@@".equals("0..n")))
+				nonExistingInputs.add("@@@v@@@mentalenttype@@@/v@@@");
+			else
+				addExpectedInputs(tobject, "@@@v@@@mentalenmentalenttypetname@@@/v@@@", 
+				"@@@v@@@mentalentitycardinality@@@/v@@@", expectedInput);
+		    allEntitiesExist=allEntitiesExist&& expectedInput.size()!=0;
+	     @@@/repeat@@@
+            
+		@@@repeat id="consumedInput"@@@
+            expectedInput=this.getMSM().obtainConversationalMentalEntityByType(conversation,"@@@v@@@mentalenttype@@@/v@@@");
+			if (expectedInput.size()==0 && !("@@@v@@@mentalentitycardinality@@@/v@@@".equals("0..n")))
+				nonExistingInputs.add("@@@v@@@mentalenttype@@@/v@@@");
+			else {
+			    addExpectedInputs(tobject, "@@@v@@@mentalenttype@@@/v@@@","@@@v@@@mentalentitycardinality@@@/v@@@",expectedInput);
+			    addConsumedInput(to, "@@@v@@@mentalentitycardinality@@@/v@@@", expectedInput);
+			}
+	      allEntitiesExist=allEntitiesExist&& expectedInput.size()!=0;
+	      @@@/repeat@@@
+		@@@repeat id="expectedApplication"@@@
+             expectedApp=(ingenias.jade.components.Application)getAM().getApplication("@@@v@@@appName@@@/v@@@");
+             tobject.addApplication("@@@v@@@appName@@@/v@@@",expectedApp);
+	      @@@/repeat@@@
+	      expectedApp=(ingenias.jade.components.Application)getAM().getApplication("YellowPages");
+             tobject.addApplication("YellowPages",expectedApp);
+        /*     
+		@@@repeat id="interactions"@@@
+             expectedInt=new RuntimeConversation(MentalStateManager.generateMentalEntityID());
+			 expectedInt.setInteraction(new Interaction("@@@v@@@interid@@@/v@@@"));
+             to.add(new OutputEntity(expectedInt,TaskOperations.CreateMS));
+	      @@@/repeat@@@
+	      */	      
+	     boolean alreadyExists=true;
+	@@@repeat altname="0" id="expectedoutputalternatives"@@@ 
+	     @@@repeat id="expectedOutputMS"@@@
+ 			{
+ 			@@@v@@@outputtype@@@/v@@@ expectedOutput@@@v@@@outputtype@@@/v@@@=
+ 				new @@@v@@@outputtype@@@/v@@@(MentalStateManager.generateMentalEntityID());
+ 			if (RuntimeConversation.class.isAssignableFrom(expectedOutput@@@v@@@outputtype@@@/v@@@.getClass())){
+ 			    java.lang.reflect.Method m;
+				try {
+					m = expectedOutput@@@v@@@outputtype@@@/v@@@.getClass().getMethod("setInteraction", new Class[]{Interaction.class});
+					m.invoke(expectedOutput@@@v@@@outputtype@@@/v@@@, new Interaction("@@@v@@@interid@@@/v@@@")) ;	  
+				} catch (SecurityException e) {
+					
+					e.printStackTrace();
+				} catch (NoSuchMethodException e) {
+					
+					e.printStackTrace();
+				} catch (IllegalArgumentException e) {
+					
+					e.printStackTrace();
+				} catch (IllegalAccessException e) {
+					
+					e.printStackTrace();
+				} catch (InvocationTargetException e) {
+					
+					e.printStackTrace();
+				}
+ 			}	 			
+            to.add(new OutputEntity(expectedOutput@@@v@@@outputtype@@@/v@@@,TaskOperations.CreateMS));
+            }
+	     @@@/repeat@@@
+	     @@@repeat id="expectedOutputWF"@@@
+		    {@@@v@@@outputtype@@@/v@@@ expectedOutput@@@v@@@outputtype@@@/v@@@=		    
+		     new @@@v@@@outputtype@@@/v@@@(MentalStateManager.generateMentalEntityID());			
+             to.add(new OutputEntity(expectedOutput@@@v@@@outputtype@@@/v@@@,TaskOperations.CreateWF));
+            }
+	     @@@/repeat@@@
+     @@@/repeat@@@
+	     tobject.addOutput(to);
+	     
+	     
+     	      if (!allEntitiesExist){
+     	         String[] nonexisting=new String[nonExistingInputs.size()];
+		   		 for (int j=0;j<nonExistingInputs.size();j++){
+					nonexisting[j]=nonExistingInputs.elementAt(j).toString();
+				 }
+				 EventManager.getInstance().conversationalInitializationOfTaskFailed(
+				 			getLocalName(), "@@@v@@@agentid@@@/v@@@", 
+												tobject, nonexisting);
+     	     			
+			   }
+	        	       
+ 	      initialised= allEntitiesExist;
+ 	       return initialised;
+	      }
+         @@@/repeat@@@
+         @@@/repeat@@@
+         }
+         validConversationType=false;
+         @@@/repeat@@@
+		return false;
+	}       
+
+		
+ 	// This method returns the tasks this agent can perform in
+	// order to satisfy the goal
+	public Vector tasksThatSatisfyGoal(String goalname){
+         Vector tasks=new Vector();
+         Vector<String> typesOfConversation=null;
+         //************************************
+         // Conversational tasks evaluation
+         //************************************
+         @@@repeat id="convtask"@@@
+         typesOfConversation=new Vector<String>();
+	     @@@repeat id="conversations"@@@
+	     typesOfConversation.add("@@@v@@@arrangedconversations@@@/v@@@");
+		 @@@/repeat@@@
+         @@@repeat id="satgoal"@@@
+         if (goalname.equals("@@@v@@@tgoal@@@/v@@@")){
+         @@@repeat id="agentTasks"@@@
+          {
+		    Task tobject=null;
+			Vector<RuntimeConversation>  conversations=getCM().getCurrentActiveConversations(typesOfConversation);
+				boolean canbescheduled=false;
+				for (int k=0;k<conversations.size();k++){
+					tobject=new @@@v@@@tname@@@/v@@@Task(ingenias.jade.MentalStateManager.generateMentalEntityID());
+					canbescheduled=initialiseConversationalTask(conversations.elementAt(k),tobject);
+					if (canbescheduled){
+					//	MainInteractionManager.log("Scheduled task "+tobject.getType()+" to achieve goal @@@v@@@tgoal@@@/v@@@",getLocalName()+"-"+tobject.getType());
+						tasks.add(tobject);
+					}
+					tobject=new DeleteNonUsedEntitiesTask("DeleteNonUsedEntitiesTask","DeleteNonUsedEntitiesTask");
+					canbescheduled=initialiseConversationalTask(conversations.elementAt(k),tobject);
+					 if (canbescheduled && IAFProperties.getGarbageCollectionEnabled()){			
+							tasks.add(tobject);
+					 }
+				}
+				// If a conversational initialization fails, a conventional one is tried
+	      }
+         @@@/repeat@@@
+          }        
+         @@@/repeat@@@
+         @@@/repeat@@@
+         //************************************
+         // Non conversational tasks evaluation
+         //************************************
+         @@@repeat id="satgoal"@@@
+         if (goalname.equals("@@@v@@@tgoal@@@/v@@@")){
+         @@@repeat id="agentTasks"@@@
+         {
+         boolean canbescheduled=false;
+		 Task tobject=null;		 
+				// If a conversational initialization fails, a conventional one is tried
+				 tobject=new @@@v@@@tname@@@/v@@@Task(ingenias.jade.MentalStateManager.generateMentalEntityID());
+				 canbescheduled=initialiseNonConversationalTask(tobject);
+			 	 if (canbescheduled){
+					//MainInteractionManager.log("Scheduled task "+tobject.getType()+" to achieve goal @@@v@@@tgoal@@@/v@@@",getLocalName()+"-"+tobject.getType());
+					tasks.add(tobject);
+				 } 			
+	     }
+         @@@/repeat@@@
+          }
+                  
+         @@@/repeat@@@
+         Task tobject=new DeleteNonUsedEntitiesTask("DeleteNonUsedEntitiesTask","DeleteNonUsedEntitiesTask");
+         boolean canbescheduled=initialiseNonConversationalTask(tobject);
+		 if (canbescheduled && IAFProperties.getGarbageCollectionEnabled()){			
+				tasks.add(tobject);
+		 }
+        return tasks;
+	}
+
+
+	/**
+	 *  Initializes the agent
+	 */
+	public void setup() {
+		super.setup();
+		Vector<String> ttypes=new Vector<String>(); 
+		 @@@repeat id="convtask"@@@         
+         @@@repeat id="satgoal"@@@
+         @@@repeat id="agentTasks"@@@          
+         ttypes.add("@@@v@@@tname@@@/v@@@");					
+         @@@/repeat@@@
+         @@@/repeat@@@
+         @@@/repeat@@@
+         @@@repeat id="satgoal"@@@
+         @@@repeat id="agentTasks"@@@
+         ttypes.add("@@@v@@@tname@@@/v@@@");		         
+         @@@/repeat@@@       
+         @@@/repeat@@@
+         if (IAFProperties.getGraphicsOn())
+          this.getGraphics().setKnownTasks(ttypes);
+
+   // Interactions started by this agent		
+   @@@repeat id="interactions"@@@
+   getCM().addKnownProtocol("@@@v@@@interactionid@@@/v@@@");
+   @@@/repeat@@@
+   boolean continueInit=false;
+   // Interactions where this agent acts as collaborator
+   @@@repeat id="interactionsColaborated"@@@
+   getCM().addKnownProtocol("@@@v@@@interactionid@@@/v@@@");
+   @@@/repeat@@@
+
+   // These are the initial goals of the agent. Goals determine
+   // which task to execute first    
+   ingenias.editor.entities.StateGoal sg=null;
+   ingenias.editor.entities.RuntimeFact ff=null;
+   Slot slot=null;	  
+   ObjectSlot oslot=null;
+   ingenias.jade.components.Application app=null;	  
+   @@@repeat id="initialGoals"@@@
+   sg= new ingenias.editor.entities.StateGoal("@@@v@@@igoal@@@/v@@@");
+   sg.setState("pending");
+      try {
+	   this.getMSM().addMentalEntity(sg);
+   } catch (InvalidEntity e1) {
+
+	   e1.printStackTrace();
+   }
+   @@@/repeat@@@
+   
+   @@@repeat id="initialFacts"@@@
+   ff= new @@@v@@@ifact@@@/v@@@();      
+   
+   /*@@@repeat id="objectslot"@@@
+   oslot=new ObjectSlot("@@@v@@@slotid@@@/v@@@");
+   oslot.setName("@@@v@@@slotname@@@/v@@@");
+   oslot.setType("@@@v@@@slottype@@@/v@@@");
+   oslot.setValue("@@@v@@@slotvalue@@@/v@@@");
+   ff.addSlots(oslot);
+   @@@/repeat@@@ */
+   		try {
+			this.getMSM().addMentalEntity(ff);
+		} catch (InvalidEntity e) {
+
+			e.printStackTrace();
+		}
+   @@@/repeat@@@  
+
+		//Initializing the applications panel in the manager
+			
+		Vector events=null;		
+		RuntimeEvent event=null;
+		
+	//Initial applications assigned to the agent	  
+	Vector actions=null;
+	Vector evetns=null;
+@@@repeat id="initialApplications"@@@
+     //Initial applications assigned to the agent	  
+   @@@repeat id="initialApplicationsSingleton"@@@
+     app=@@@v@@@idapp@@@/v@@@Init.getInstance(this);
+     //app.registerOwner(this);
+	@@@/repeat@@@
+     @@@repeat id="initialApplicationsIndividual"@@@
+     app=@@@v@@@idapp@@@/v@@@Init.createInstance(this);
+	 //app.registerOwner(this);
+	 @@@/repeat@@@	    
+     this.getAM().addApplication("@@@v@@@idapp@@@/v@@@",app);        
+	 events=new Vector();
+	 actions=new Vector();
+@@@repeat id="appevent"@@@		
+	 event= new @@@v@@@eventid@@@/v@@@();
+	 /*@@@repeat id="slot"@@@
+	 slot=new Slot("@@@v@@@slotid@@@/v@@@");
+	 slot.setName("@@@v@@@slotname@@@/v@@@");
+	 slot.setType("@@@v@@@slottype@@@/v@@@");
+	 slot.setValue("@@@v@@@slotvalue@@@/v@@@");
+	 event.addSlots(slot);
+	 @@@/repeat@@@ 
+	 @@@repeat id="objectslot"@@@
+	 oslot=new ObjectSlot("@@@v@@@slotid@@@/v@@@");
+	 oslot.setName("@@@v@@@slotname@@@/v@@@");
+	 oslot.setType("@@@v@@@slottype@@@/v@@@");
+	 oslot.setValue("@@@v@@@slotvalue@@@/v@@@");
+	 event.addSlots(oslot);
+	 @@@/repeat@@@*/ 
+	 events.add(event);
+	 actions.add(generateActionListener(@@@v@@@eventid@@@/v@@@.class));		
+@@@/repeat@@@
+	 if (getGraphics()!=null)
+	  getGraphics().addApplication("@@@v@@@idapp@@@/v@@@", events,actions);    
+@@@/repeat@@@
+
+   
+
+
+
+   // Panel creation for interaction control
+   // This panel shows a button for each interaction it starts.
+   // If this agent does not start any interaction, a label showin
+   // a message "DOES NOT START ANY INTERACTION" will appear
+   java.awt.event.ActionListener ifPressed=null;
+   @@@repeat id="interactions"@@@
+     final JADEAgent _ja@@@v@@@roleid@@@/v@@@@@@v@@@interactionid@@@/v@@@=this;
+     ifPressed=new java.awt.event.ActionListener() {
+       public void actionPerformed(ActionEvent e) {
+         _ja@@@v@@@roleid@@@/v@@@@@@v@@@interactionid@@@/v@@@.addBehaviour(
+             new jade.core.behaviours.OneShotBehaviour() {
+           public void action() {
+			 // If mental conditions are meet then the protocol is started
+			 Vector<MentalEntity> expectedInput=null;
+			 boolean allexist=true;
+			 @@@repeat id="hastoexist"@@@
+			  expectedInput=getMSM().getMentalEntityByType("@@@v@@@mentity@@@/v@@@");
+			  allexist=allexist&(expectedInput!=null && !expectedInput.isEmpty());
+			 @@@/repeat@@@
+			 if (allexist){
+			  try {
+			  getCM().launchProtocolAsInitiator("@@@v@@@interactionid@@@/v@@@",getAM().getYellowPages());
+              } catch (NoAgentsFound naf){
+              } catch (WrongInteraction wi){
+              	wi.printStackTrace();
+              }
+             } else {
+              if (getGraphics()!=null)
+                getGraphics().runtimeWarning(" Mental conditions required for starting @@@v@@@roleid@@@/v@@@@@@v@@@interactionid@@@/v@@@ "+
+        				 " are not satisfied yet ");
+             }
+
+           }
+         });
+       } };
+     if (getGraphics()!=null)
+      getGraphics().addInteraction(this.getName(), "Role: @@@v@@@roleid@@@/v@@@ - Int: @@@v@@@interactionid@@@/v@@@", ifPressed);
+     getCM().addInitiatorRoles("@@@v@@@interactionid@@@/v@@@","@@@v@@@roleid@@@/v@@@");
+     @@@/repeat@@@   
+
+    
+    // Final Graphics initialization
+    if (getGraphics()!=null)
+     getGraphics().startAgentDebug();
+    
+    getMSM().setModified(); // to trigger a first planning round
+    // To indicate that the MSP can start
+    this.agentInitialised();
+
+	}
+
+
+
+
+	/**
+	 *  Obtains a DFAgentDescription array that describes the different roles an
+       *  agent can play
+	 *
+	 *@return    Roles played
+	 */
+	public DFAgentDescription[ ] getDescription() {
+               DFAgentDescription[] result=null;
+	       Vector playedRoles=new Vector();
+	        DFAgentDescription dfd=null;
+                dfd = new DFAgentDescription();
+                ServiceDescription sd=null;
+                @@@repeat id="roles"@@@
+		dfd.setName(getAID());
+		sd = new ServiceDescription();
+		sd.setName(getLocalName() + "-sub-df");
+		sd.setType("@@@v@@@roleid@@@/v@@@");
+		sd.setOwnership("JADE");
+		dfd.addServices(sd);
+                playedRoles.add(dfd);
+                @@@/repeat@@@
+                
+                result=new  DFAgentDescription[playedRoles.size()];
+                playedRoles.toArray(result);
+		return result;
+
+	}
+
+
+}
+
+@@@/text@@@
+		@@@/saveto@@@
+
+
+@@@/repeat@@@
+
+
+
+@@@/program@@@

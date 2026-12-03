@@ -1,0 +1,5 @@
+Este documento explica cómo desarrollar aplicaciones Jason/JaCaMo con el perfil AgentSpeak del IAg Development Kit (IADK). El perfil adapta el editor de INGENIAS a JaCaMo: los agentes y sus planes se modelan con diagramas INGENIAS, y el generador AgentSpeak produce un proyecto JaCaMo 1.3 completo, con los programas AgentSpeak (Jason) de los agentes, los artefactos CArtAgO de su entorno (en Java o en Python), las organizaciones Moise y la aplicación .jcm que lo une todo.
+
+La guía sigue un ejemplo, desde el proyecto Hello world del creador de proyectos JaCaMo hasta un agente que cuenta con un artefacto, alcanza un objetivo definido por una condición sobre sus creencias y desempeña un rol en una organización Moise. También describe cómo se traduce cada elemento del modelo, cómo se mantiene el modelo sincronizado con el código y cómo usar con los proyectos JaCaMo los agentes de IA del editor.
+
+Se supone que el lector conoce el editor del IADK (manual del IADK, doc/IADKmanual-1.0-es.pdf) y los fundamentos de Jason, CArtAgO y Moise (https://jacamo-lang.github.io).

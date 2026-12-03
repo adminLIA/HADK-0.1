@@ -1,0 +1,183 @@
+// editor/build.gradle
+// Compiles the INGENIAS editor and all its plug-in modules, then exposes
+// ingeniaseditor.jar as an inter-project artifact so the 'iaf' subproject can
+// depend on it.
+
+description = 'INGENIAS Editor'
+
+// Configuration used by :iaf to depend on ingeniaseditor.jar
+configurations {
+    editorJar
+}
+
+// ── Shared file trees ─────────────────────────────────────────────────────────
+
+def runtimeLibs = fileTree(dir: 'lib', include: '**/*.jar', exclude: 'ingeniaseditor.jar')
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  EDITOR COMPILATION
+//  Sources: src/ + srccodegen/  →  lib/ingeniaseditor.jar
+// ─────────────────────────────────────────────────────────────────────────────
+
+def editorClassesDir = file("${buildDir}/editor-classes")
+
+task compileEditorSrc(type: JavaCompile) {
+    description = 'Compiles editor Java sources from src/ and srccodegen/'
+    source = fileTree('src').include('**/*.java') +
+             fileTree('srccodegen').include('**/*.java')
+    destinationDirectory = editorClassesDir
+    classpath = runtimeLibs
+    sourceCompatibility = rootProject.javaRelease.toString()
+    targetCompatibility = rootProject.javaRelease.toString()
+    options.release     = rootProject.javaRelease
+    options.debug       = true
+    options.fork        = true
+    options.incremental = false
+    options.forkOptions.memoryInitialSize = '128m'
+    options.forkOptions.memoryMaximumSize = '256m'
+    doFirst {
+        delete editorClassesDir
+        editorClassesDir.mkdirs()
+    }
+}
+
+task buildEditorJar(type: Jar, dependsOn: compileEditorSrc) {
+    description = 'Assembles lib/ingeniaseditor.jar with Class-Path manifest'
+    archiveFileName      = 'ingeniaseditor.jar'
+    destinationDirectory = file('lib')
+
+    from editorClassesDir
+    from('images')  { into 'images' }
+    from('configs') { into 'configs' }
+    from(fileTree(dir: 'src/ingenias/editor/rendererxml', include: '**/*')) {
+        into 'ingenias/editor/rendererxml'
+    }
+
+    manifest {
+        attributes(
+            'Main-Class': 'ingenias.editor.IDE',
+            // java -jar: FlatLaf loads a native library (Java 22+ reads this attribute)
+            'Enable-Native-Access': 'ALL-UNNAMED',
+            'Class-Path': provider { runtimeLibs.collect { f -> 'lib/' + f.name }.join(' ') }
+        )
+    }
+}
+
+// Expose the JAR so :iaf can depend on it without hardcoding paths
+artifacts {
+    editorJar(file('lib/ingeniaseditor.jar')) { builtBy buildEditorJar }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  MODULE COMPILATION
+//  Each module: compile sources → optional template copy → jar → ext/<name>.jar
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Creates a JavaCompile + Jar task pair for one plug-in module.
+// templateSrcPaths: list of directories to include as 'templates/' inside the jar.
+// Returns the Jar task (used to build the buildModules aggregate).
+// Uses project.* explicitly to avoid Groovy method-scope issues with def variables.
+def addModule(String modName, String srcRelPath, List<String> templateSrcPaths = []) {
+    def srcDir = project.file(srcRelPath)
+    def tmpDir = project.file("${project.buildDir}/modules/${modName}")
+
+    def compileTask = tasks.create("compile_${modName}", JavaCompile) {
+        dependsOn 'buildEditorJar'  // modules need ingeniaseditor.jar on classpath
+        onlyIf { srcDir.exists() }
+        source               = project.fileTree(srcDir).include('**/*.java')
+        destinationDirectory = tmpDir
+        classpath            = project.fileTree(dir: 'lib', include: '**/*.jar')
+        sourceCompatibility = rootProject.javaRelease.toString()
+        targetCompatibility = rootProject.javaRelease.toString()
+        options.release      = rootProject.javaRelease
+        options.debug = true
+        options.fork  = true
+    }
+
+    return tasks.create("build_${modName}", Jar) {
+        dependsOn compileTask
+        onlyIf { srcDir.exists() }
+        archiveFileName      = "${modName}.jar"
+        destinationDirectory = project.file('ext')
+        from tmpDir
+        templateSrcPaths.each { tplPath ->
+            from(project.fileTree(dir: tplPath, include: '**/*')) { into 'templates' }
+        }
+    }
+}
+
+// ── Module definitions ────────────────────────────────────────────────────────
+// modiaf.jar and modpcreator.jar are built and deployed to ext/ by :iaf, and
+// modagentspeak.jar by :agentspeak.
+
+def moduleJarTasks = []
+
+// modhtmldoc: HTML documentation generator
+moduleJarTasks << addModule('modhtmldoc', 'modules/srchtmldoc',
+                             ['modules/srchtmldoc/templates'])
+
+// modexample: example module — reuses modhtmldoc templates
+moduleJarTasks << addModule('modexample', 'modules/srcexample',
+                             ['modules/srchtmldoc/templates'])
+
+// modrefdemo: reflection demo module
+moduleJarTasks << addModule('modrefdemo', 'modules/srcreflectiontest')
+
+// modapplinker: application linker module
+moduleJarTasks << addModule('modapplinker', 'modules/srcapplinker')
+
+// modcodeuploader: code uploader module
+moduleJarTasks << addModule('modcodeuploader', 'modules/srccodeuploader')
+
+// modcodesync: updates the model from the code of an IAF project
+moduleJarTasks << addModule('modcodesync', 'modules/srccodesync')
+
+// ── Aggregate task ─────────────────────────────────────────────────────────────
+
+// Only removes the JARs rebuilt by buildModules; the ones deployed by :iaf
+// (modiaf.jar, modpcreator.jar) must survive a module rebuild.
+task cleanModules(type: Delete) {
+    description = 'Removes the editor module JARs and modagentspeak.jar from ext/'
+    delete moduleJarTasks.collect { it.archiveFile }, file('ext/modagentspeak.jar')
+}
+
+task buildModules {
+    description = 'Rebuilds all standard editor modules (including AgentSpeak) into ext/'
+    dependsOn cleanModules
+    dependsOn moduleJarTasks
+    // the distribution of the IAF profile has no agentspeak/ (see settings.gradle)
+    if (findProject(':agentspeak'))
+        dependsOn ':agentspeak:deployAgentSpeakJar'
+}
+moduleJarTasks.each { t -> t.mustRunAfter(cleanModules) }
+if (findProject(':agentspeak'))
+    project(':agentspeak').tasks.named('deployAgentSpeakJar').configure { mustRunAfter(cleanModules) }
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  RUN TARGETS
+// ─────────────────────────────────────────────────────────────────────────────
+
+task runide(type: JavaExec) {
+    description = 'Runs the INGENIAS editor'
+    classpath   = files('lib/ingeniaseditor.jar') + fileTree(dir: 'lib', include: '**/*.jar')
+    mainClass   = 'ingenias.editor.IDE'
+    maxHeapSize = '300m'
+    // FlatLaf loads a native library; this avoids the warning of Java 24+
+    jvmArgs '--enable-native-access=ALL-UNNAMED'
+}
+
+task debugide(type: JavaExec) {
+    description = 'Runs the editor in debug mode (JDWP port 60005)'
+    classpath   = files('lib/ingeniaseditor.jar') + fileTree(dir: 'lib', include: '**/*.jar')
+    mainClass   = 'ingenias.editor.IDE'
+    maxHeapSize = '128m'
+    jvmArgs '--enable-native-access=ALL-UNNAMED', '-Xdebug', '-Xrunjdwp:transport=dt_socket,address=60005,server=y,suspend=n'
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  CLEAN
+// ─────────────────────────────────────────────────────────────────────────────
+
+task clean(type: Delete) {
+    delete buildDir
+}

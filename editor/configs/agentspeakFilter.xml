@@ -1,0 +1,616 @@
+<filter>
+	<name>AgentSpeak</name>
+	<author>Juan Carlos González Moreno</author>
+	<date>2026</date>
+	<diagrams>
+
+		<!-- Agent architecture: one Agent per Jason agent. Beliefs (FrameFacts) and
+		     individual goals belong to the agent: they are modelled here, inside a
+		     MentalState (AHasMS + AContainsME) or, for goals, with GTPursues; not
+		     in the organization.
+		     Plan = AgentSpeak plan of the agent (WFResponsable), declared to
+		            satisfy a goal (GTSatisfies); its rules are the Tasks it
+		            contains in the Tasks and Goals Model. A plan that
+		            satisfies no goal is an initial intention of the agent,
+		     MentalState = agent/role mental state snapshot at a given instant
+		                   (the one of a Role is given to the agents that play it),
+		     ApplicationEventSlots = trigger of AgentSpeak rules of the agent: a
+		                   perception (the observable property of an artifact
+		                   it perceives with EPerceivesPolling, +count(V)) or a
+		                   signal (the one it perceives with
+		                   EPerceivesNotification, +tick(N)). It is only used
+		                   in the Agent, Tasks and Goals and Component diagrams;
+		                   the operations of the artifacts are their Methods -->
+		<diagram name="AgentModel">
+
+			<entity>Agent</entity>
+
+			<!-- Role: its MentalState and goals are inherited by the agents playing it -->
+			<entity>Role</entity>
+
+			<entity>Goal</entity>
+
+			<!-- Plan: the plan of the agent for a goal (GTSatisfies); its rules
+			     (Tasks) are modelled in the Tasks and Goals Model -->
+			<entity>Plan</entity>
+
+			<entity>FrameFact</entity>
+
+			<!-- MentalState: content of the agent's or role's mental state at a given instant -->
+			<entity>MentalState</entity>
+
+			<!-- ApplicationEventSlots: trigger (perception or signal) the agent reacts to -->
+			<entity>ApplicationEventSlots</entity>
+
+			<entity>TextNote</entity>
+
+			<entity>UMLComment</entity>
+
+			<!-- Agent/Role → MentalState -->
+			<relationship>AHasMS</relationship>
+
+			<!-- MentalState → mental entities (FrameFact, Goal, ApplicationEventSlots) -->
+			<relationship>AContainsME</relationship>
+
+			<!-- Agent/Role → ApplicationEventSlots: composition, the trigger and its
+			     rules are part of the code of the agent (its rules are the tasks that
+			     consume it, WFConsumes, and its own code component) -->
+			<relationship>AExecutes</relationship>
+
+			<relationship>WFResponsable</relationship>
+
+			<!-- Agent/Role → Goal (the goals of an agent can also be in its
+			     MentalState) -->
+			<relationship>GTPursues</relationship>
+
+			<relationship>GTSatisfies</relationship>
+
+			<relationship>UMLAnnotatedElement</relationship>
+
+		</diagram>
+
+		<!-- Goals and plans: task/goal decomposition view.
+		     A Plan is declared to satisfy a Goal (GTSatisfies : Plan → Goal, without
+		     conditions) and its rules are Tasks (WFContainsTask : Plan → Task) and
+		     its own code. A Task is a rule +!goal : context <- body.  (the goal of
+		     its plan, or the one it satisfies itself) that is refined with:
+		       GTSatisfies   : Task → Goal          goal the rule is defined for (+!goal);
+		                                            its SatisfactionBeliefs (FrameFacts of the
+		                                            agent) are the condition of the task, the
+		                                            context of its rule: +!goal : b1 & b2 <- body.
+		                                            (the rules with a condition go first)
+		       GTCreates     : Task → Goal          goal created in the body (!goal), pursued
+		                                            by the rules of the agent for it
+		       WFProduces    : Task → FrameFact     belief added in the body (+b), with the
+		                                            values of its slots or else their variables
+		       GTCreates     : Task → FrameFact     belief added too (+b): in the IAF it goes to the
+		                                            mental state and not to the conversation of the task
+		       WFConsumes    : Task → FrameFact     belief removed in the body (-b); with
+		                                            WFProduces too, the belief is updated
+		       WFConsumes    : Task → ApplicationEventSlots
+		                                            trigger of the rule: the perception of
+		                                            an observable property (+count(V), see
+		                                            EPerceivesPolling) or the signal of an
+		                                            artifact (+tick(N), see EPerceivesNotification)
+		       WFDecomposes  : Task → Task          subtask of the body (!subtask)
+		       GTCreates     : Task → Conversation  message sent to other agents
+		                                            (conversation of an Interaction)
+		       WFCancels     : Task → Conversation  conversation ended by the rule
+		     Environment and organisation actions of a rule (generated in its body
+		     when it has no code component, and checked in its code otherwise):
+		       GTCreates     : Task → Workspace     the rule creates the workspace
+		                                            (createWorkspace), joins it and makes
+		                                            its artifacts (EContainsArtifact); it
+		                                            is not created by the .jcm
+		       WFUses        : Task → EnvironmentApplication / InternalApplication
+		                                            the rule calls its Operations (several
+		                                            Methods): operations of an artifact the
+		                                            agent focuses on, internal actions
+		       WFUses        : Task → Role          adopts the role (adoptRole) in the group
+		                                            the rule also uses, or the one that has it
+		       WFUses        : Task → OrganizationGroup
+		                                            the group where it adopts its roles
+		       WFUses        : Task → Mission       commits to the mission (commitMission) in
+		                                            the scheme the rule uses, or its own one
+		       WFUses        : Task → Scheme        focuses on the scheme (its goals and
+		                                            obligations)
+		       WFCancels     : Task → Role          leaves the role (leaveRole)
+		       WFCancels     : Task → OrganizationGroup
+		                                            leaves the group (all its roles there)
+		       WFCancels     : Task → Mission       leaves the mission (leaveMission)
+		       GTDestroys    : Task → OrganizationGroup
+		                                            removes the group (destroy)
+		     A Plan without Tasks is a single rule and is refined in the same way. -->
+		<diagram name="TasksAndGoalsModel">
+
+			<entity>Agent</entity>
+
+			<entity>Goal</entity>
+
+			<!-- Plan: the plan for a goal; its rules are its Tasks -->
+			<entity>Plan</entity>
+
+			<!-- Task: one rule of a plan; also usable as a standalone intention -->
+			<entity>Task</entity>
+
+			<!-- FrameFact: belief added (WFProduces, GTCreates) or removed (WFConsumes) by a rule;
+			     the condition of a rule is in the SatisfactionBeliefs of its GTSatisfies -->
+			<entity>FrameFact</entity>
+
+			<!-- ApplicationEventSlots: perception or signal that triggers a rule (WFConsumes) -->
+			<entity>ApplicationEventSlots</entity>
+
+			<!-- Workspace: created by a rule (GTCreates) -->
+			<entity>Workspace</entity>
+
+			<!-- artifacts and libraries of internal actions whose operations a rule calls (WFUses) -->
+			<entity>EnvironmentApplication</entity>
+
+			<entity>InternalApplication</entity>
+
+			<!-- organisation (Moise): roles and groups the agent adopts, leaves or removes,
+			     missions it commits to or leaves, schemes it works in -->
+			<entity>Role</entity>
+
+			<entity>OrganizationGroup</entity>
+
+			<entity>Mission</entity>
+
+			<entity>Scheme</entity>
+
+			<!-- Conversation: messages exchanged with other agents in an
+			     Interaction (its Interaction attribute) -->
+			<entity>Conversation</entity>
+
+			<entity>TextNote</entity>
+
+			<entity>UMLComment</entity>
+
+			<relationship>GTPursues</relationship>
+
+			<!-- Task → Goal: the goal the rule is for (+!goal) -->
+			<relationship>GTSatisfies</relationship>
+			<connection relationship="GTSatisfies" source="Task, Plan" target="Goal"/>
+
+			<relationship>WFResponsable</relationship>
+
+			<!-- Plan → Task: the rules of the plan -->
+			<relationship>WFContainsTask</relationship>
+			<!-- not a Scheme or Mission (Workflows) with a task -->
+			<connection relationship="WFContainsTask" source="Plan" target="Task"/>
+
+			<!-- Task → FrameFact: belief added (+b) -->
+			<relationship>WFProduces</relationship>
+			<connection relationship="WFProduces" source="Task, Plan" target="FrameFact"/>
+
+			<!-- Task → FrameFact: belief removed (-b);
+			     Task → ApplicationEventSlots: trigger of the rule (perception or signal) -->
+			<relationship>WFConsumes</relationship>
+			<connection relationship="WFConsumes" source="Task, Plan" target="FrameFact, ApplicationEventSlots"/>
+
+			<!-- Task → Goal: goal created (!goal); Task → FrameFact: belief added (+b);
+			     Task → Conversation: conversation it starts (IAF); Task → Workspace: workspace created -->
+			<relationship>GTCreates</relationship>
+			<connection relationship="GTCreates" source="Task, Plan" target="Goal, FrameFact, Conversation, Workspace"/>
+
+			<!-- Task → OrganizationGroup: group removed -->
+			<relationship>GTDestroys</relationship>
+			<connection relationship="GTDestroys" source="Task, Plan" target="OrganizationGroup"/>
+
+			<!-- Task → EnvironmentApplication / InternalApplication: operations it calls;
+			     Task → Role, OrganizationGroup, Mission, Scheme: adopts, commits to, focuses on -->
+			<relationship>WFUses</relationship>
+
+			<!-- Task → Task: subtask (!subtask) -->
+			<relationship>WFDecomposes</relationship>
+
+			<!-- Task → Conversation: conversation ended by the rule;
+			     Task → Role, OrganizationGroup, Mission: role, group or mission it leaves -->
+			<relationship>WFCancels</relationship>
+
+			<relationship>UMLAnnotatedElement</relationship>
+
+		</diagram>
+
+		<!-- Interactions: the messages between agents (Jason's .send). A message is an
+		     InteractionUnit (or a UMLSendsMessage between two agents) with a performative
+		     of Jason (SpeechAct) and what it transfers (TransferredInfo: FrameFacts, Goals):
+		       UIInitiates  : InteractionUnit → Agent/Role that sends it (UIExecutes: the task
+		                      that sends it, !unit in its body)
+		       UIColaborates: InteractionUnit → Agent/Role that receives it (UIExecutes: the
+		                      task triggered when it arrives)
+		       UIPrecedes   : the order of the units of a protocol (an askOne followed by its
+		                      tell is the answer, sent by Jason)
+		     The units of an Interaction are those of its protocol diagram (GRASIASpecification,
+		     IHasSpec), as in the IAF. -->
+		<diagram name="InteractionModel">
+
+			<entity>Agent</entity>
+
+			<entity>Role</entity>
+
+			<entity>Task</entity>
+
+			<entity>Plan</entity>
+
+			<entity>Goal</entity>
+
+			<entity>Interaction</entity>
+
+			<entity>InteractionUnit</entity>
+
+			<entity>GRASIASpecification</entity>
+
+			<entity>TextNote</entity>
+
+			<entity>UMLComment</entity>
+
+			<relationship>IInitiates</relationship>
+
+			<relationship>IColaborates</relationship>
+
+			<relationship>IHasSpec</relationship>
+
+			<relationship>UIInitiates</relationship>
+
+			<relationship>UIColaborates</relationship>
+
+			<relationship>UIPrecedes</relationship>
+
+			<relationship>UMLSendsMessage</relationship>
+
+			<relationship>UMLAnnotatedElement</relationship>
+
+		</diagram>
+
+		<!-- MAS structure (Moise dimension): agents, roles, groups, organisations,
+		     interactions and organisational goals. Beliefs and individual goals
+		     belong to the Agent Model (MentalState); artifacts, their observable
+		     properties and operations to the Environment Model.
+		     The organisation is generated as a Moise specification (src/org):
+		       structural  : Role (ARoleInheritance = extends; ORoleDependency
+		                     = link of the groups that have the roles),
+		                     Organization = root group (OHasMember: its roles,
+		                     with their cardinality, and agents; OHasGroup:
+		                     its groups), OrganizationGroup (OHasMember with
+		                     the cardinality of the role)
+		       functional  : Scheme of the Organization (OHasWF); its Missions
+		                     (WFDecomposesWF : Scheme → Mission, with the
+		                     cardinality of the mission); the goals of a scheme
+		                     or mission are the ones it satisfies (GTSatisfies),
+		                     and their plans the decompositions of the goals
+		                     (GTDecomposesAND, in sequence or in parallel;
+		                     GTDecomposesOR, choice)
+		       normative   : WFParticipates Role → Mission = norm (obligation or
+		                     permission, condition and time constraint)
+		     Scheme and Mission are Workflows; a plain Workflow is not used. -->
+		<diagram name="OrganizationModel">
+
+			<!-- Agent = Jason agent in the MAS -->
+			<entity>Agent</entity>
+
+			<!-- Role = functional role played by agents in the MAS
+			     WFPlays  : Agent → Role  (agent plays a role)
+			     GTPursues : Role → Goal  (role pursues a goal) -->
+			<entity>Role</entity>
+
+			<!-- OrganizationGroup = group that aggregates agents/roles
+			     OHasMember : OrganizationGroup → Agent/Role  (group has members) -->
+			<entity>OrganizationGroup</entity>
+
+			<!-- Organization = top-level organizational unit (Moise: the root group)
+			     OHasGroup  : Organization → OrganizationGroup  (org has groups)
+			     OHasMember : Organization → Role/Agent  (roles of the root group, its agents) -->
+			<entity>Organization</entity>
+
+			<!-- Interaction = communication protocol between agents
+			     IInitiates  : Interaction → Agent/Role  (initiates the interaction)
+			     IColaborates : Interaction → Agent/Role  (collaborates in the interaction)
+			     IPursues     : Interaction → Goal  (interaction pursues a goal) -->
+			<entity>Interaction</entity>
+
+			<!-- Goal = organisational goal, pursued by roles (GTPursues Role → Goal);
+			     the agents that play the role get it as an initial goal. The goals
+			     of an agent go in the Agent Model. -->
+			<entity>Goal</entity>
+
+			<!-- Scheme = Moise scheme of the Organization (OHasWF);
+			     Mission = Moise mission of a Scheme (WFDecomposesWF) -->
+			<entity>Scheme</entity>
+
+			<entity>Mission</entity>
+
+			<entity>TextNote</entity>
+
+			<entity>UMLComment</entity>
+
+			<!-- ── Agent/Role ↔ Role assignment ──────────────────────────────── -->
+			<relationship>WFPlays</relationship>
+
+			<!-- ── Group membership ──────────────────────────────────────────── -->
+			<relationship>OHasMember</relationship>
+			<connection relationship="OHasMember" source="Organization, OrganizationGroup" target="Role, Agent"/>
+			<relationship>OHasGroup</relationship>
+
+			<!-- ── Role → Role: the source role extends the target role ─────────
+			     ARoleInheritance : Role → Role  (the agents that play the source
+			     role also get the MentalState and the goals of the target role).
+			     The AGO relationships of the social structure are not used. -->
+			<relationship>ARoleInheritance</relationship>
+
+			<!-- ── Role → Role: the source role depends on the target role ──────
+			     ORoleDependency : Role → Role  (Moise link of the groups: its
+			     LinkType acquaintance, communication or authority, Scope,
+			     ExtendsSubgroups and BiDirectional) -->
+			<relationship>ORoleDependency</relationship>
+			<connection relationship="ORoleDependency" source="Role" target="Role"/>
+
+			<!-- ── Role → Goal ───────────────────────────────────────────────── -->
+			<relationship>GTPursues</relationship>
+
+			<!-- ── Moise functional specification: schemes and missions ─────── -->
+			<relationship>OHasWF</relationship>
+			<connection relationship="OHasWF" source="Organization" target="Scheme"/>
+			<relationship>WFDecomposesWF</relationship>
+			<connection relationship="WFDecomposesWF" source="Scheme" target="Mission"/>
+			<relationship>GTSatisfies</relationship>
+			<connection relationship="GTSatisfies" source="Scheme, Mission" target="Goal"/>
+			<relationship>GTDecomposesAND</relationship>
+			<relationship>GTDecomposesOR</relationship>
+
+			<!-- ── Moise normative specification: Role → mission ────────────── -->
+			<relationship>WFParticipates</relationship>
+			<connection relationship="WFParticipates" source="Role" target="Mission"/>
+
+			<!-- ── Agent/Role ↔ Interaction participation ────────────────────── -->
+			<relationship>IInitiates</relationship>
+			<relationship>IColaborates</relationship>
+			<!-- Interaction → Goal -->
+			<relationship>IPursues</relationship>
+
+			<relationship>UMLAnnotatedElement</relationship>
+
+		</diagram>
+
+		<!-- Environment (CArtAgO dimension): artifacts, their observable
+		     properties and operations, and the agents that use them.
+		     EnvironmentApplication = CArtAgO artifact.
+		     InternalApplication    = Jason internal actions.
+		     Methods            = operations of an artifact or internal actions
+		                          of a library (attribute of the
+		                          EnvironmentApplication / InternalApplication:
+		                          Name, Parameter and Result).
+		     FrameFact          = observable property of an artifact (its Slots
+		                          are the values).
+		     EHasObservableProperty : EnvironmentApplication → FrameFact.
+		     EPerceives*        : Agent → EnvironmentApplication / InternalApplication
+		                          (the agent focuses on the artifact and perceives
+		                          its observable properties as beliefs). Its
+		                          Operations are the Methods of the application
+		                          the agent uses, and its Events the
+		                          ApplicationEventSlots (of the Agent or Tasks and
+		                          Goals Model) that trigger rules of the agent;
+		                          several of each can be checked, as an operation
+		                          of CArtAgO may change several observable
+		                          properties and emit several signals.
+		     EPerceivesPolling  : its Events are perceptions of observable
+		                          properties (the one whose name begins the id of
+		                          the event, count_changed for count, or the only
+		                          one of the artifact): the task that consumes one
+		                          (WFConsumes) is triggered by +count(V), the values
+		                          of the property.
+		     EPerceivesNotification: its Events are signals of the artifact, whose
+		                          slots are the arguments (signal("tick", n)): the
+		                          task that consumes one is triggered by +tick(N).
+		     EPerceives         : its Events are perceptions (an event whose id
+		                          begins with the name of an observable property)
+		                          or else signals.
+		     Workspace          = CArtAgO workspace (workspace block of the .jcm).
+		     EContainsArtifact  : Workspace → EnvironmentApplication (artifacts
+		                          created in the workspace; an artifact in no
+		                          workspace goes to the default one, env).
+		     EJoinsWorkspace    : Agent → Workspace (join of the agent; it also
+		                          joins the workspaces of the artifacts it
+		                          perceives or uses).
+		     ApplicationBelongsTo = structural containment. -->
+		<diagram name="EnvironmentModel">
+
+			<entity>Agent</entity>
+
+			<entity>Application</entity>
+
+			<entity>InternalApplication</entity>
+
+			<entity>EnvironmentApplication</entity>
+
+			<!-- observable property of an artifact -->
+			<entity>FrameFact</entity>
+
+			<!-- CArtAgO workspace that contains artifacts -->
+			<entity>Workspace</entity>
+
+			<entity>TextNote</entity>
+
+			<entity>UMLComment</entity>
+
+			<!-- Agent perceives artifact observable properties -->
+			<relationship>EPerceives</relationship>
+
+			<relationship>EPerceivesNotification</relationship>
+
+			<relationship>EPerceivesPolling</relationship>
+
+			<relationship>ApplicationBelongsTo</relationship>
+
+			<!-- EnvironmentApplication → FrameFact (observable property) -->
+			<relationship>EHasObservableProperty</relationship>
+
+			<!-- Workspace → EnvironmentApplication (artifact of the workspace) -->
+			<relationship>EContainsArtifact</relationship>
+
+			<!-- Agent → Workspace (the agent joins it) -->
+			<relationship>EJoinsWorkspace</relationship>
+
+			<relationship>UMLAnnotatedElement</relationship>
+
+		</diagram>
+
+		<!-- Component mapping: links model elements to their code.
+		     AgentSpeak code (in the .asl files of the agents):
+		       AslCodeComponent       = AgentSpeak rules of a task, plan or agent.
+		       CDUsesCode             : Task / Plan / Agent → AslCodeComponent.
+		       CDUsesCode             : ApplicationEventSlots → AslCodeComponent
+		                                (the rules triggered by the perception or
+		                                signal, in the agents that perceive it).
+		       CDUsesCode             : FrameFact → AslCodeComponent (a belief defined
+		                                by a rule, head :- code: in the agents that
+		                                have it in their MentalState, or else that
+		                                use it in the condition of a task).
+		     Code of the applications (artifacts and internal actions):
+		       INGENIASComponent      = component that implements an application
+		                                (Language Python: a Python module).
+		       INGENIASCodeComponent  = code of an application.
+		       UMLRealizes            : INGENIASComponent → Application /
+		                                EnvironmentApplication / InternalApplication.
+		       CDUsesCode             : Application / EnvironmentApplication /
+		                                InternalApplication → INGENIASCodeComponent.
+		     The connection rules (connection elements) make the editor offer
+		     each relationship only between those elements. -->
+		<diagram name="ComponentDiagram">
+
+			<entity>INGENIASComponent</entity>
+
+			<entity>INGENIASCodeComponent</entity>
+
+			<!-- AslCodeComponent: .asl file generated for a Jason agent or role.
+			     Link Tasks and Plans to this element via CDUsesCode to record
+			     which plan rules are realized in which .asl file. -->
+			<entity>AslCodeComponent</entity>
+
+			<entity>Application</entity>
+
+			<entity>EnvironmentApplication</entity>
+
+			<entity>InternalApplication</entity>
+
+			<!-- Task = plan rule realized by a code component -->
+			<entity>Task</entity>
+
+			<!-- Plan without tasks and Agent: their rules are code components too -->
+			<entity>Plan</entity>
+
+			<entity>Agent</entity>
+
+			<!-- ApplicationEventSlots: trigger (perception or signal) whose rules are code -->
+			<entity>ApplicationEventSlots</entity>
+
+			<entity>FrameFact</entity>
+
+			<entity>UMLComment</entity>
+
+			<!-- component → code realization (the actual .asl / .jcm file) -->
+			<relationship>UMLRealizes</relationship>
+
+			<relationship>CDUsesCode</relationship>
+
+			<relationship>UMLAnnotatedElement</relationship>
+
+			<!-- tasks, plans and agents: AgentSpeak code (AslCodeComponent) -->
+			<connection relationship="CDUsesCode" source="Task, Plan, Agent, ApplicationEventSlots, FrameFact"
+			            target="AslCodeComponent"/>
+
+			<!-- applications: INGENIASComponent and INGENIASCodeComponent -->
+			<connection relationship="CDUsesCode"
+			            source="Application, EnvironmentApplication, InternalApplication"
+			            target="INGENIASCodeComponent"/>
+			<connection relationship="UMLRealizes" source="INGENIASComponent"
+			            target="Application, EnvironmentApplication, InternalApplication"/>
+
+		</diagram>
+
+		<!-- Deployment: how Jason agents and JaCaMo projects are packaged
+		     and deployed onto nodes / containers.
+		     DeploymentPackage            = deployable unit (JaCaMo project, JAR).
+		     TestingPackage               = unit under test.
+		     INGENIASComponent            = component placed on a deployment node.
+		     DeploymentUnitByType*        = typed deployment slot (maps to a JaCaMo
+		                                   agent/artifact/organisation declaration).
+		     DefinesDeployment            = package → deployment-unit assignment. -->
+		<diagram name="DeployDiagram">
+
+			<entity>TestingPackage</entity>
+
+			<entity>DeploymentPackage</entity>
+
+			<entity>INGENIASComponent</entity>
+
+			<entity>Application</entity>
+
+			<entity>EnvironmentApplication</entity>
+
+			<entity>InternalApplication</entity>
+
+			<entity>DeploymentUnitByType</entity>
+
+			<entity>DeploymentUnitByTypeEnumInitMS</entity>
+
+			<entity>DeploymentUnitByTypeMSEntity</entity>
+
+			<entity>UMLComment</entity>
+
+			<relationship>DefinesDeployment</relationship>
+
+			<relationship>UMLAnnotatedElement</relationship>
+
+		</diagram>
+
+	</diagrams>
+
+	<!-- Attributes the edition dialog does not show with this profile: neither the
+	     AgentSpeak generator nor the JaCaMo modules use them (they are IAF or
+	     INGENIAS ones). A type also hides them in its subtypes (Application:
+	     EnvironmentApplication and InternalApplication), and the values they had
+	     are kept; the Full INGENIAS profile shows them. -->
+	<hiddenAttributes>
+		<!-- the origin of a trigger is the perception (EPerceivesPolling or
+		     EPerceivesNotification) whose Event it is -->
+		<hiddenAttribute type="ApplicationEventSlots" attribute="Source"/>
+		<!-- IAF runtime: search of participants, initiator and collaborators of a conversation -->
+		<hiddenAttribute type="Conversation" attribute="ParticipantsSearch, Initiator, Collaborators"/>
+		<hiddenAttribute type="Interaction" attribute="Nature"/>
+		<hiddenAttribute type="DeploymentPackage" attribute="Parameters"/>
+		<!-- the IAF tests (JUnit over JADE) -->
+		<hiddenAttribute type="TestingPackage" attribute="TestingDeployment, Tests, Parameters"/>
+		<!-- the conditions of the relationships of the tasks: the context of a rule
+		     is in the SatisfactionBeliefs of its GTSatisfies -->
+		<hiddenAttribute type="GTCreates, GTDestroys, GTModifies, WFConsumes, WFProduces, WFCancels"
+		                 attribute="Condition"/>
+		<!-- the condition of a task for the goal it satisfies is a conjunction of
+		     beliefs of the agent (SatisfactionBeliefs, FrameFacts), not a
+		     MentalStatePattern; a plan satisfies its goals without conditions -->
+		<hiddenAttribute type="GTSatisfies" attribute="SatisfactionCondition"/>
+		<!-- perceptions: the triggers (Events, several ApplicationEventSlots) of an
+		     EPerceivesPolling (observable properties), EPerceivesNotification
+		     (signals) or EPerceives (both), and the operations the agent uses
+		     (Operations, several), instead of a single Event and ApplicationMethod -->
+		<hiddenAttribute type="EPerceives, EPerceivesNotification, EPerceivesPolling" attribute="Event"/>
+		<hiddenAttribute type="EPerceivesNotification, EPerceivesPolling" attribute="ApplicationMethod"/>
+		<!-- interaction units of the IAF protocols -->
+		<hiddenAttribute type="UIInitiates, UIColaborates" attribute="Condition"/>
+		<hiddenAttribute type="UIInitiatessourceRole, UIColaboratessourceRole" attribute="Timeout"/>
+		<!-- a message is its performative (SpeechAct) and content (Message, TransferredInfo):
+		     Jason's messages are asynchronous (an answer is a belief that arrives) -->
+		<hiddenAttribute type="UMLSendsMessage" attribute="Order"/>
+		<hiddenAttribute type="InteractionUnit" attribute="Timeout"/>
+		<!-- cardinalities that Jason and Moise do not have: only those of the roles
+		     and groups of a group or organization and of the missions of a scheme -->
+		<hiddenAttribute type="IColaboratestargetRole, WFConsumestargetRole"
+		                 attribute="Cardinality"/>
+		<hiddenAttribute type="OHasGroupsourceRole, OHasMembersourceRole, OHasWFsourceRole, OHasWFtargetRole"
+		                 attribute="Cardinality"/>
+	</hiddenAttributes>
+	<!-- The values the edition dialog offers for an attribute with this profile: the
+	     performatives of the messages are those of Jason (.send) -->
+	<attributeValues type="InteractionUnit, UMLSendsMessage" attribute="SpeechAct"
+	                 values="tell, untell, achieve, unachieve, askOne, askAll, tellHow, untellHow, askHow"/>
+</filter>

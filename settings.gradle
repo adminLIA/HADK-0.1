@@ -1,0 +1,5 @@
+rootProject.name = 'ingenias'
+include 'editor'
+// the distribution of a profile (see dist in build.gradle) leaves out the
+// subproject of the other one: iaf/ (IAF profile) or agentspeak/ (AgentSpeak profile)
+['iaf', 'agentspeak'].each { if (file(it).isDirectory()) include it }

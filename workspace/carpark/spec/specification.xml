@@ -1,0 +1,4329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project cid="63" version="1.2">
+<projectproperties>
+<projectproperty id="htmldoc" module="HTML Document generator"  name="HTML document folder" value="../workspace/carpark/report/html"  tooltip="The document folder that will contain HTML version of this specification" />
+<projectproperty id="jadeperm" module="Ingenias Agent Framework generator"  name="JADE generate only once folder" value="permsrc"  tooltip="JADE generate only once folder" />
+<projectproperty id="asproject" module="Jason/JaCaMo AgentSpeak generator"  name="JaCaMo project folder" value="../jacamo"  tooltip="JaCaMo project folder" />
+<projectproperty id="projectname" module="Jason/JaCaMo AgentSpeak generator"  name="JaCaMo application name" value="carpark"  tooltip="JaCaMo application name" />
+<projectproperty id="extfolder" module="IDK"  name="Extension Module Folder" value="ext"  tooltip="Folder where the IDE will find its new modules" />
+<projectproperty id="jadeproject" module="Ingenias Agent Framework generator"  name="JADE main project folder" value="../workspace/carpark/iaf"  tooltip="JADE main project folder" />
+<projectproperty id="removeMissing" module="Code synchronizer"  name="Remove from the model what is no longer in the code" value="no"  tooltip="yes: methods and slots that are no longer in the code are removed from the model; no: they are only reported" />
+<projectproperty id="proysrc" module="Ingenias Agent Framework generator"  name="Main source folder for the project" value="src"  tooltip="Main source folder for the project" />
+<projectproperty id="jadeout" module="Ingenias Agent Framework generator"  name="JADE generated output folder" value="gensrc"  tooltip="JADE generated output folder" />
+ <openeddiagram>Parking protocol</openeddiagram> <openeddiagram>Parking interaction</openeddiagram> <openeddiagram>Agents</openeddiagram> <openeddiagram>Roles and goals</openeddiagram> <openeddiagram>Car park organisation</openeddiagram> <openeddiagram>Car park</openeddiagram> <openeddiagram>Customer tasks</openeddiagram> <openeddiagram>Attendant tasks</openeddiagram> <openeddiagram>AgentSpeak code</openeddiagram> <openeddiagram>Java code</openeddiagram> <openeddiagram>Deployment</openeddiagram></projectproperties>
+<leafpackages>
+   <path>
+    <package id="Project"/>
+    <package id="Agents"/>
+   </path>
+   <path>
+    <package id="Project"/>
+    <package id="Roles and goals"/>
+   </path>
+   <path>
+    <package id="Project"/>
+    <package id="Car park organisation"/>
+   </path>
+   <path>
+    <package id="Project"/>
+    <package id="Car park"/>
+   </path>
+   <path>
+    <package id="Project"/>
+    <package id="Parking protocol"/>
+   </path>
+   <path>
+    <package id="Project"/>
+    <package id="Parking interaction"/>
+   </path>
+   <path>
+    <package id="Project"/>
+    <package id="TasksDiagrams"/>
+    <package id="Customer tasks"/>
+   </path>
+   <path>
+    <package id="Project"/>
+    <package id="TasksDiagrams"/>
+    <package id="Attendant tasks"/>
+   </path>
+   <path>
+    <package id="Project"/>
+    <package id="CodeComponents"/>
+    <package id="Deployment"/>
+   </path>
+   <path>
+    <package id="Project"/>
+    <package id="CodeComponents"/>
+    <package id="Java code"/>
+   </path>
+   <path>
+    <package id="Project"/>
+    <package id="CodeComponents"/>
+    <package id="AgentSpeak code"/>
+   </path>
+</leafpackages>
+<objects>
+<object id="CarPark" type="ingenias.editor.entities.EnvironmentApplication">
+<objectproperty id="Methods" collection="true">
+<object id="CarPark_reserve" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="Name">reserve</key>
+<key id="_view_type">INGENIAS</key>
+<key id="Result">int</key>
+</mapproperties>
+</object>
+<object id="CarPark_release" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+<object id="CarPark_release_number" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">number</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Name">release</key>
+<key id="_view_type">INGENIAS</key>
+<key id="Result">void</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="AskSpot" type="ingenias.editor.entities.Task">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="LeaveSpot" type="ingenias.editor.entities.Task">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="AssignSpot" type="ingenias.editor.entities.Task">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="FreeSpot" type="ingenias.editor.entities.Task">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="NoteFreeSpot" type="ingenias.editor.entities.Task">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="ParkCar" type="ingenias.editor.entities.Task">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Driver" type="ingenias.editor.entities.Agent">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="ParkingManager" type="ingenias.editor.entities.Agent">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="CarParkOrg" type="ingenias.editor.entities.Organization">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="CarParkDeployment" type="ingenias.editor.entities.DeploymentPackage">
+<objectproperty id="Parameters" collection="true">
+</objectproperty>
+<objectproperty id="AgentsDeployed" collection="true">
+<object id="Drivers" type="ingenias.editor.entities.DeploymentUnitByType">
+<objectproperty id="AgentTypeDeployed">
+<object id="Driver" type="ingenias.editor.entities.Agent">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="NumberInstances">3</key>
+<key id="Description"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Manager" type="ingenias.editor.entities.DeploymentUnitByType">
+<objectproperty id="AgentTypeDeployed">
+<object id="ParkingManager" type="ingenias.editor.entities.Agent">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="NumberInstances">1</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Drivers" type="ingenias.editor.entities.DeploymentUnitByType">
+<objectproperty id="AgentTypeDeployed">
+<object id="Driver" type="ingenias.editor.entities.Agent">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="NumberInstances">3</key>
+<key id="Description"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Manager" type="ingenias.editor.entities.DeploymentUnitByType">
+<objectproperty id="AgentTypeDeployed">
+<object id="ParkingManager" type="ingenias.editor.entities.Agent">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="NumberInstances">1</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="AskSpotJava" type="ingenias.editor.entities.INGENIASCodeComponent">
+<mapproperties>
+<key id="Language">Java</key>
+<key id="Code">// the request (SpotRequest) and the conversation of Parking are produced when the task ends
+System.out.println(getAgentID() + &quot;: I want to park, I ask the attendant for a spot&quot;);</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="ParkCarJava" type="ingenias.editor.entities.INGENIASCodeComponent">
+<mapproperties>
+<key id="Language">Java</key>
+<key id="Code">int number = eiSpot.getnumber();
+if (number &gt; 0) {
+    System.out.println(getAgentID() + &quot;: I park in spot &quot; + number);
+    outputsdefaultParked.setnumber(number);
+    outputsdefault.removeEntity(outputsdefaultWantToPark);
+} else {
+    System.out.println(getAgentID() + &quot;: the car park is full, I try again in a while&quot;);
+    outputsdefault.removeEntity(outputsdefaultParked);
+    try { Thread.sleep(1500); } catch (InterruptedException e) { }
+}</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="LeaveSpotJava" type="ingenias.editor.entities.INGENIASCodeComponent">
+<mapproperties>
+<key id="Language">Java</key>
+<key id="Code">try { Thread.sleep(3000); } catch (InterruptedException e) { }
+System.out.println(getAgentID() + &quot;: I leave spot &quot; + eiParked.getnumber());
+outputsdefaultDeparture.setnumber(eiParked.getnumber());</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="AssignSpotJava" type="ingenias.editor.entities.INGENIASCodeComponent">
+<mapproperties>
+<key id="Language">Java</key>
+<key id="Code">int number = eaCarPark.reserve();
+String driver = conversationContextParking.getInitiator();
+outputsdefaultSpot.setdriver(driver);
+outputsdefaultSpot.setnumber(number);
+System.out.println(getAgentID() + &quot;: &quot; + (number &gt; 0 ? &quot;spot &quot; + number : &quot;no spot&quot;) + &quot; for &quot; + driver);</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="FreeSpotJava" type="ingenias.editor.entities.INGENIASCodeComponent">
+<mapproperties>
+<key id="Language">Java</key>
+<key id="Code">eaCarPark.release(eiDeparture.getnumber());
+System.out.println(getAgentID() + &quot;: &quot; + conversationContextParking.getInitiator() + &quot; left spot &quot; + eiDeparture.getnumber());</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="NoteFreeSpotJava" type="ingenias.editor.entities.INGENIASCodeComponent">
+<mapproperties>
+<key id="Language">Java</key>
+<key id="Code">System.out.println(getAgentID() + &quot;: spot &quot; + eiSpotFreed.getnumber() + &quot; is free again&quot;);</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Parking" type="ingenias.editor.entities.Interaction">
+<objectproperty id="TransferredInfo" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="RequestSpot" type="ingenias.editor.entities.InteractionUnit">
+<objectproperty id="TransferredInfo" collection="true">
+<object id="SpotRequest" type="ingenias.editor.entities.FrameFact">
+<objectproperty id="Slots" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="SpeechAct">request</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="SpotAssigned" type="ingenias.editor.entities.InteractionUnit">
+<objectproperty id="TransferredInfo" collection="true">
+<object id="Spot" type="ingenias.editor.entities.FrameFact">
+<objectproperty id="Slots" collection="true">
+<object id="Spot_driver" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">driver</key>
+<key id="Type">java.lang.String</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Spot_number" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">number</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="SpeechAct">inform</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="CarLeft" type="ingenias.editor.entities.InteractionUnit">
+<objectproperty id="TransferredInfo" collection="true">
+<object id="Departure" type="ingenias.editor.entities.FrameFact">
+<objectproperty id="Slots" collection="true">
+<object id="Departure_number" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">number</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="SpeechAct">inform</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Park" type="ingenias.editor.entities.Goal">
+<mapproperties>
+<key id="MinAgents"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="ManageParking" type="ingenias.editor.entities.Goal">
+<mapproperties>
+<key id="MinAgents"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="ParkingConv" type="ingenias.editor.entities.Conversation">
+<objectproperty id="Interaction">
+<object id="Parking" type="ingenias.editor.entities.Interaction">
+<objectproperty id="TransferredInfo" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<objectproperty id="CurrentContent" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="SpotRequest" type="ingenias.editor.entities.FrameFact">
+<objectproperty id="Slots" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Spot" type="ingenias.editor.entities.FrameFact">
+<objectproperty id="Slots" collection="true">
+<object id="Spot_driver" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">driver</key>
+<key id="Type">java.lang.String</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Spot_number" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">number</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Departure" type="ingenias.editor.entities.FrameFact">
+<objectproperty id="Slots" collection="true">
+<object id="Departure_number" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">number</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="WantToPark" type="ingenias.editor.entities.FrameFact">
+<objectproperty id="Slots" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Parked" type="ingenias.editor.entities.FrameFact">
+<objectproperty id="Slots" collection="true">
+<object id="Parked_number" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">number</key>
+<key id="Value">Number</key>
+<key id="Type">int</key>
+<key id="Description"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Description"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="SpotFreed" type="ingenias.editor.entities.ApplicationEventSlots">
+<objectproperty id="Slots" collection="true">
+<object id="SpotFreed_number" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">number</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<objectproperty id="Source">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="DriverState" type="ingenias.editor.entities.MentalState">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="CarPark_reserve" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="Name">reserve</key>
+<key id="_view_type">INGENIAS</key>
+<key id="Result">int</key>
+</mapproperties>
+</object>
+<object id="CarPark_release" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+<object id="CarPark_release_number" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">number</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Name">release</key>
+<key id="_view_type">INGENIAS</key>
+<key id="Result">void</key>
+</mapproperties>
+</object>
+<object id="CarPark_release_number" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">number</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Lot" type="ingenias.editor.entities.OrganizationGroup">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Customer" type="ingenias.editor.entities.Role">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Attendant" type="ingenias.editor.entities.Role">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Spot_driver" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">driver</key>
+<key id="Type">java.lang.String</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Spot_number" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">number</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Departure_number" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">number</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="Parked_number" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">number</key>
+<key id="Value">Number</key>
+<key id="Type">int</key>
+<key id="Description"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="SpotFreed_number" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">number</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="ParkingSpec" type="ingenias.editor.entities.GRASIASpecification">
+<objectproperty id="ModelThatContainsSpecification">
+<object id="0" type="ingenias.editor.entities.InteractionModelModelEntity">
+<mapproperties>
+<key id="ModelType">InteractionModel</key>
+<key id="ModelID">Parking protocol</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="CarParkFile" type="ingenias.editor.entities.FileSpecPatternMapping">
+<objectproperty id="Entity">
+<object id="CarPark" type="ingenias.editor.entities.EnvironmentApplication">
+<objectproperty id="Methods" collection="true">
+<object id="CarPark_reserve" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="Name">reserve</key>
+<key id="_view_type">INGENIAS</key>
+<key id="Result">int</key>
+</mapproperties>
+</object>
+<object id="CarPark_release" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+<object id="CarPark_release_number" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">number</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Name">release</key>
+<key id="_view_type">INGENIAS</key>
+<key id="Result">void</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Pattern">Singleton</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="AskSpotAsl" type="ingenias.editor.entities.AslCodeComponent">
+<property id="aslFile"></property>
+<mapproperties>
+<key id="Language">AgentSpeak</key>
+<key id="Code">.print(&quot;I want to park, I ask the attendant for a spot&quot;);
+-wantToPark;
+!requestSpot</key>
+<key id="aslFile"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="ParkCarAsl" type="ingenias.editor.entities.AslCodeComponent">
+<mapproperties>
+<key id="Language">AgentSpeak</key>
+<key id="Code">-spot(_, _)[source(Sender)];
+if (Number &gt; 0) {
+    .print(&quot;I park in spot &quot;, Number);
+    +parked(Number)
+} else {
+    .print(&quot;the car park is full, I try again in a while&quot;);
+    .wait(1500);
+    +wantToPark
+};
+!park</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="LeaveSpotAsl" type="ingenias.editor.entities.AslCodeComponent">
+<property id="aslFile"></property>
+<mapproperties>
+<key id="Language">AgentSpeak</key>
+<key id="Code">    .wait(3000);
+    .print(&quot;I leave spot &quot;, Number);
+    -parked(Number);
+    +departure(Number);
+    !carLeft.</key>
+<key id="aslFile"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="AssignSpotAsl" type="ingenias.editor.entities.AslCodeComponent">
+<mapproperties>
+<key id="Language">AgentSpeak</key>
+<key id="Code">reserve(Number);
+if (Number &gt; 0) { .print(&quot;spot &quot;, Number, &quot; for &quot;, Sender) } else { .print(&quot;no spot for &quot;, Sender) };
+!spotAssigned(Sender, spot(Sender, Number))</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="FreeSpotAsl" type="ingenias.editor.entities.AslCodeComponent">
+<mapproperties>
+<key id="Language">AgentSpeak</key>
+<key id="Code">-departure(_)[source(Sender)];
+release(Number);
+.print(Sender, &quot; left spot &quot;, Number)</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="NoteFreeSpotAsl" type="ingenias.editor.entities.AslCodeComponent">
+<mapproperties>
+<key id="Language">AgentSpeak</key>
+<key id="Code">.print(&quot;spot &quot;, Number, &quot; is free again&quot;)</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+<object id="CarParkComponent" type="ingenias.editor.entities.INGENIASComponent">
+<objectproperty id="Files" collection="true">
+<object id="CarParkFile" type="ingenias.editor.entities.FileSpecPatternMapping">
+<objectproperty id="Entity">
+<object id="CarPark" type="ingenias.editor.entities.EnvironmentApplication">
+<objectproperty id="Methods" collection="true">
+<object id="CarPark_reserve" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="Name">reserve</key>
+<key id="_view_type">INGENIAS</key>
+<key id="Result">int</key>
+</mapproperties>
+</object>
+<object id="CarPark_release" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+<object id="CarPark_release_number" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">number</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Name">release</key>
+<key id="_view_type">INGENIAS</key>
+<key id="Result">void</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Pattern">Singleton</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Language">Java</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objects>
+<relationships>
+<relationship id="0" type="ingenias.editor.entities.AHasMS">
+<object id="0" type="ingenias.editor.entities.AHasMS">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="Driver" class="ingenias.editor.entities.Agent" roleName="AHasMSsource" type="ingenias.editor.entities.AHasMSsourceRole" dgcid="220165304">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="DriverState" class="ingenias.editor.entities.MentalState" roleName="AHasMStarget" type="ingenias.editor.entities.AHasMStargetRole" dgcid="1045985568">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="1" type="ingenias.editor.entities.AContainsME">
+<object id="1" type="ingenias.editor.entities.AContainsME">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="WantToPark" class="ingenias.editor.entities.FrameFact" roleName="AContainsMEtarget" type="ingenias.editor.entities.AContainsMEtargetRole" dgcid="67749199">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="DriverState" class="ingenias.editor.entities.MentalState" roleName="AContainsMEsource" type="ingenias.editor.entities.AContainsMEsourceRole" dgcid="1045985568">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="8" type="ingenias.editor.entities.WFResponsable">
+<object id="8" type="ingenias.editor.entities.WFResponsable">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="FreeSpot" class="ingenias.editor.entities.Task" roleName="WFResponsabletarget" type="ingenias.editor.entities.WFResponsabletargetRole" dgcid="906448455">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Attendant" class="ingenias.editor.entities.Role" roleName="WFResponsablesource" type="ingenias.editor.entities.WFResponsablesourceRole" dgcid="2097361633">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="4" type="ingenias.editor.entities.WFResponsable">
+<object id="4" type="ingenias.editor.entities.WFResponsable">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="AskSpot" class="ingenias.editor.entities.Task" roleName="WFResponsabletarget" type="ingenias.editor.entities.WFResponsabletargetRole" dgcid="715289224">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Customer" class="ingenias.editor.entities.Role" roleName="WFResponsablesource" type="ingenias.editor.entities.WFResponsablesourceRole" dgcid="1373861264">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="7" type="ingenias.editor.entities.WFResponsable">
+<object id="7" type="ingenias.editor.entities.WFResponsable">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="Attendant" class="ingenias.editor.entities.Role" roleName="WFResponsablesource" type="ingenias.editor.entities.WFResponsablesourceRole" dgcid="2097361633">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="AssignSpot" class="ingenias.editor.entities.Task" roleName="WFResponsabletarget" type="ingenias.editor.entities.WFResponsabletargetRole" dgcid="795594631">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="9" type="ingenias.editor.entities.WFResponsable">
+<object id="9" type="ingenias.editor.entities.WFResponsable">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="NoteFreeSpot" class="ingenias.editor.entities.Task" roleName="WFResponsabletarget" type="ingenias.editor.entities.WFResponsabletargetRole" dgcid="540923243">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Attendant" class="ingenias.editor.entities.Role" roleName="WFResponsablesource" type="ingenias.editor.entities.WFResponsablesourceRole" dgcid="2097361633">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="6" type="ingenias.editor.entities.WFResponsable">
+<object id="6" type="ingenias.editor.entities.WFResponsable">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="LeaveSpot" class="ingenias.editor.entities.Task" roleName="WFResponsabletarget" type="ingenias.editor.entities.WFResponsabletargetRole" dgcid="1418245573">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Customer" class="ingenias.editor.entities.Role" roleName="WFResponsablesource" type="ingenias.editor.entities.WFResponsablesourceRole" dgcid="1373861264">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="2" type="ingenias.editor.entities.GTPursues">
+<object id="2" type="ingenias.editor.entities.GTPursues">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="Park" class="ingenias.editor.entities.Goal" roleName="GTPursuestarget" type="ingenias.editor.entities.GTPursuestargetRole" dgcid="1101451553">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Customer" class="ingenias.editor.entities.Role" roleName="GTPursuessource" type="ingenias.editor.entities.GTPursuessourceRole" dgcid="1373861264">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="5" type="ingenias.editor.entities.WFResponsable">
+<object id="5" type="ingenias.editor.entities.WFResponsable">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="ParkCar" class="ingenias.editor.entities.Task" roleName="WFResponsabletarget" type="ingenias.editor.entities.WFResponsabletargetRole" dgcid="1074630954">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Customer" class="ingenias.editor.entities.Role" roleName="WFResponsablesource" type="ingenias.editor.entities.WFResponsablesourceRole" dgcid="1373861264">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="3" type="ingenias.editor.entities.GTPursues">
+<object id="3" type="ingenias.editor.entities.GTPursues">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="Attendant" class="ingenias.editor.entities.Role" roleName="GTPursuessource" type="ingenias.editor.entities.GTPursuessourceRole" dgcid="2097361633">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="ManageParking" class="ingenias.editor.entities.Goal" roleName="GTPursuestarget" type="ingenias.editor.entities.GTPursuestargetRole" dgcid="1273879638">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="10" type="ingenias.editor.entities.OHasGroup">
+<object id="10" type="ingenias.editor.entities.OHasGroup">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="CarParkOrg" class="ingenias.editor.entities.Organization" roleName="OHasGroupsource" type="ingenias.editor.entities.OHasGroupsourceRole" dgcid="1441577726">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Lot" class="ingenias.editor.entities.OrganizationGroup" roleName="OHasGrouptarget" type="ingenias.editor.entities.OHasGrouptargetRole" dgcid="1676428380">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="13" type="ingenias.editor.entities.WFPlays">
+<object id="13" type="ingenias.editor.entities.WFPlays">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="Customer" class="ingenias.editor.entities.Role" roleName="WFPlaystarget" type="ingenias.editor.entities.WFPlaystargetRole" dgcid="1245439653">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Driver" class="ingenias.editor.entities.Agent" roleName="WFPlayssource" type="ingenias.editor.entities.WFPlayssourceRole" dgcid="1248598189">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="12" type="ingenias.editor.entities.OHasMember">
+<object id="12" type="ingenias.editor.entities.OHasMember">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="Attendant" class="ingenias.editor.entities.Role" roleName="OHasMembertarget" type="ingenias.editor.entities.OHasMembertargetRole" dgcid="1732261462">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Lot" class="ingenias.editor.entities.OrganizationGroup" roleName="OHasMembersource" type="ingenias.editor.entities.OHasMembersourceRole" dgcid="1676428380">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="14" type="ingenias.editor.entities.WFPlays">
+<object id="14" type="ingenias.editor.entities.WFPlays">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="Attendant" class="ingenias.editor.entities.Role" roleName="WFPlaystarget" type="ingenias.editor.entities.WFPlaystargetRole" dgcid="1732261462">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="ParkingManager" class="ingenias.editor.entities.Agent" roleName="WFPlayssource" type="ingenias.editor.entities.WFPlayssourceRole" dgcid="1802896480">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="11" type="ingenias.editor.entities.OHasMember">
+<object id="11" type="ingenias.editor.entities.OHasMember">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="Customer" class="ingenias.editor.entities.Role" roleName="OHasMembertarget" type="ingenias.editor.entities.OHasMembertargetRole" dgcid="1245439653">
+<mapproperties>
+<key id="Cardinality">1..*</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Lot" class="ingenias.editor.entities.OrganizationGroup" roleName="OHasMembersource" type="ingenias.editor.entities.OHasMembersourceRole" dgcid="1676428380">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="35" type="ingenias.editor.entities.EPerceivesNotification">
+<object id="35" type="ingenias.editor.entities.EPerceivesNotification">
+<objectproperty id="Event">
+</objectproperty>
+<objectproperty id="ApplicationMethod">
+</objectproperty>
+<objectproperty id="Events" collection="true">
+<object id="SpotFreed" type="ingenias.editor.entities.ApplicationEventSlots">
+<objectproperty id="Slots" collection="true">
+<object id="SpotFreed_number" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">number</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<objectproperty id="Source">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<objectproperty id="Operations" collection="true">
+<object id="CarPark_reserve" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="Name">reserve</key>
+<key id="_view_type">INGENIAS</key>
+<key id="Result">int</key>
+</mapproperties>
+</object>
+<object id="CarPark_release" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+<object id="CarPark_release_number" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">number</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Name">release</key>
+<key id="_view_type">INGENIAS</key>
+<key id="Result">void</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="CarPark" class="ingenias.editor.entities.EnvironmentApplication" roleName="EPerceivestarget" type="ingenias.editor.entities.EPerceivestargetRole" dgcid="253380088">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="ParkingManager" class="ingenias.editor.entities.Agent" roleName="EPerceivessource" type="ingenias.editor.entities.EPerceivessourceRole" dgcid="1560406561">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="34" type="ingenias.editor.entities.ApplicationBelongsTo">
+<object id="34" type="ingenias.editor.entities.ApplicationBelongsTo">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="CarPark" class="ingenias.editor.entities.EnvironmentApplication" roleName="ApplicationBelongsTotarget" type="ingenias.editor.entities.ApplicationBelongsTotargetRole" dgcid="253380088">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="ParkingManager" class="ingenias.editor.entities.Agent" roleName="ApplicationBelongsTosource" type="ingenias.editor.entities.ApplicationBelongsTosourceRole" dgcid="1560406561">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="45" type="ingenias.editor.entities.UIInitiates">
+<object id="45" type="ingenias.editor.entities.UIInitiates">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="LeaveSpot" class="ingenias.editor.entities.Task" roleName="UIExecutestarget" type="ingenias.editor.entities.UIExecutestargetRole" dgcid="129924629">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Customer" class="ingenias.editor.entities.Role" roleName="UIInitiatestarget" type="ingenias.editor.entities.UIInitiatestargetRole" dgcid="296974277">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="CarLeft" class="ingenias.editor.entities.InteractionUnit" roleName="UIInitiatessource" type="ingenias.editor.entities.UIInitiatessourceRole" dgcid="377957453">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="44" type="ingenias.editor.entities.UIColaborates">
+<object id="44" type="ingenias.editor.entities.UIColaborates">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="Customer" class="ingenias.editor.entities.Role" roleName="UIColaboratestarget" type="ingenias.editor.entities.UIColaboratestargetRole" dgcid="296974277">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="SpotAssigned" class="ingenias.editor.entities.InteractionUnit" roleName="UIColaboratessource" type="ingenias.editor.entities.UIColaboratessourceRole" dgcid="1878677242">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="ParkCar" class="ingenias.editor.entities.Task" roleName="UIExecutestarget" type="ingenias.editor.entities.UIExecutestargetRole" dgcid="1983706553">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="42" type="ingenias.editor.entities.UIColaborates">
+<object id="42" type="ingenias.editor.entities.UIColaborates">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="RequestSpot" class="ingenias.editor.entities.InteractionUnit" roleName="UIColaboratessource" type="ingenias.editor.entities.UIColaboratessourceRole" dgcid="1836887461">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="AssignSpot" class="ingenias.editor.entities.Task" roleName="UIExecutestarget" type="ingenias.editor.entities.UIExecutestargetRole" dgcid="487219656">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Attendant" class="ingenias.editor.entities.Role" roleName="UIColaboratestarget" type="ingenias.editor.entities.UIColaboratestargetRole" dgcid="384752294">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="48" type="ingenias.editor.entities.UIPrecedes">
+<object id="48" type="ingenias.editor.entities.UIPrecedes">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="SpotAssigned" class="ingenias.editor.entities.InteractionUnit" roleName="UIPrecedessource" type="ingenias.editor.entities.UIPrecedessourceRole" dgcid="1878677242">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="CarLeft" class="ingenias.editor.entities.InteractionUnit" roleName="UIPrecedestarget" type="ingenias.editor.entities.UIPrecedestargetRole" dgcid="377957453">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="43" type="ingenias.editor.entities.UIInitiates">
+<object id="43" type="ingenias.editor.entities.UIInitiates">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="SpotAssigned" class="ingenias.editor.entities.InteractionUnit" roleName="UIInitiatessource" type="ingenias.editor.entities.UIInitiatessourceRole" dgcid="1878677242">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="AssignSpot" class="ingenias.editor.entities.Task" roleName="UIExecutestarget" type="ingenias.editor.entities.UIExecutestargetRole" dgcid="487219656">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Attendant" class="ingenias.editor.entities.Role" roleName="UIInitiatestarget" type="ingenias.editor.entities.UIInitiatestargetRole" dgcid="384752294">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="41" type="ingenias.editor.entities.UIInitiates">
+<object id="41" type="ingenias.editor.entities.UIInitiates">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="AskSpot" class="ingenias.editor.entities.Task" roleName="UIExecutestarget" type="ingenias.editor.entities.UIExecutestargetRole" dgcid="564944564">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="RequestSpot" class="ingenias.editor.entities.InteractionUnit" roleName="UIInitiatessource" type="ingenias.editor.entities.UIInitiatessourceRole" dgcid="1836887461">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Customer" class="ingenias.editor.entities.Role" roleName="UIInitiatestarget" type="ingenias.editor.entities.UIInitiatestargetRole" dgcid="296974277">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="46" type="ingenias.editor.entities.UIColaborates">
+<object id="46" type="ingenias.editor.entities.UIColaborates">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="FreeSpot" class="ingenias.editor.entities.Task" roleName="UIExecutestarget" type="ingenias.editor.entities.UIExecutestargetRole" dgcid="705062537">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Attendant" class="ingenias.editor.entities.Role" roleName="UIColaboratestarget" type="ingenias.editor.entities.UIColaboratestargetRole" dgcid="384752294">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="CarLeft" class="ingenias.editor.entities.InteractionUnit" roleName="UIColaboratessource" type="ingenias.editor.entities.UIColaboratessourceRole" dgcid="377957453">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="47" type="ingenias.editor.entities.UIPrecedes">
+<object id="47" type="ingenias.editor.entities.UIPrecedes">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="RequestSpot" class="ingenias.editor.entities.InteractionUnit" roleName="UIPrecedessource" type="ingenias.editor.entities.UIPrecedessourceRole" dgcid="1836887461">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="SpotAssigned" class="ingenias.editor.entities.InteractionUnit" roleName="UIPrecedestarget" type="ingenias.editor.entities.UIPrecedestargetRole" dgcid="1878677242">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="40" type="ingenias.editor.entities.IHasSpec">
+<object id="40" type="ingenias.editor.entities.IHasSpec">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="Parking" class="ingenias.editor.entities.Interaction" roleName="IHasSpecsource" type="ingenias.editor.entities.IHasSpecsourceRole" dgcid="566042862">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="ParkingSpec" class="ingenias.editor.entities.GRASIASpecification" roleName="IHasSpectarget" type="ingenias.editor.entities.IHasSpectargetRole" dgcid="1846307450">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="38" type="ingenias.editor.entities.IInitiates">
+<object id="38" type="ingenias.editor.entities.IInitiates">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="Parking" class="ingenias.editor.entities.Interaction" roleName="IInitiatessource" type="ingenias.editor.entities.IInitiatessourceRole" dgcid="566042862">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Customer" class="ingenias.editor.entities.Role" roleName="IInitiatestarget" type="ingenias.editor.entities.IInitiatestargetRole" dgcid="131353113">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="39" type="ingenias.editor.entities.IColaborates">
+<object id="39" type="ingenias.editor.entities.IColaborates">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="Parking" class="ingenias.editor.entities.Interaction" roleName="IColaboratessource" type="ingenias.editor.entities.IColaboratessourceRole" dgcid="566042862">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Attendant" class="ingenias.editor.entities.Role" roleName="IColaboratestarget" type="ingenias.editor.entities.IColaboratestargetRole" dgcid="1928983164">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="20" type="ingenias.editor.entities.WFConsumes">
+<object id="20" type="ingenias.editor.entities.WFConsumes">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="Spot" class="ingenias.editor.entities.FrameFact" roleName="WFConsumestarget" type="ingenias.editor.entities.WFConsumestargetRole" dgcid="884599555">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="ParkCar" class="ingenias.editor.entities.Task" roleName="WFConsumessource" type="ingenias.editor.entities.WFConsumessourceRole" dgcid="1818090701">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="21" type="ingenias.editor.entities.WFProduces">
+<object id="21" type="ingenias.editor.entities.WFProduces">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="Parked" class="ingenias.editor.entities.FrameFact" roleName="WFProducestarget" type="ingenias.editor.entities.WFProducestargetRole" dgcid="1078834804">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="ParkCar" class="ingenias.editor.entities.Task" roleName="WFProducessource" type="ingenias.editor.entities.WFProducessourceRole" dgcid="1818090701">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="22" type="ingenias.editor.entities.GTCreates">
+<object id="22" type="ingenias.editor.entities.GTCreates">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="ParkCar" class="ingenias.editor.entities.Task" roleName="GTCreatessource" type="ingenias.editor.entities.GTCreatessourceRole" dgcid="1818090701">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="WantToPark" class="ingenias.editor.entities.FrameFact" roleName="GTCreatestarget" type="ingenias.editor.entities.GTCreatestargetRole" dgcid="763008902">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="16" type="ingenias.editor.entities.WFConsumes">
+<object id="16" type="ingenias.editor.entities.WFConsumes">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="WantToPark" class="ingenias.editor.entities.FrameFact" roleName="WFConsumestarget" type="ingenias.editor.entities.WFConsumestargetRole" dgcid="763008902">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="AskSpot" class="ingenias.editor.entities.Task" roleName="WFConsumessource" type="ingenias.editor.entities.WFConsumessourceRole" dgcid="400385823">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="24" type="ingenias.editor.entities.GTSatisfies">
+<object id="24" type="ingenias.editor.entities.GTSatisfies">
+<objectproperty id="SatisfactionCondition">
+</objectproperty>
+<objectproperty id="SatisfactionBeliefs" collection="true">
+<object id="Parked" type="ingenias.editor.entities.FrameFact">
+<objectproperty id="Slots" collection="true">
+<object id="Parked_number" type="ingenias.editor.entities.Slot">
+<mapproperties>
+<key id="Name">number</key>
+<key id="Value">Number</key>
+<key id="Type">int</key>
+<key id="Description"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Description"></key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+<key id="Label"></key>
+</mapproperties>
+</object>
+<role idEntity="LeaveSpot" class="ingenias.editor.entities.Task" roleName="GTSatisfiessource" type="ingenias.editor.entities.GTSatisfiessourceRole" dgcid="1534888240">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Park" class="ingenias.editor.entities.Goal" roleName="GTSatisfiestarget" type="ingenias.editor.entities.GTSatisfiestargetRole" dgcid="629016615">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="26" type="ingenias.editor.entities.WFProduces">
+<object id="26" type="ingenias.editor.entities.WFProduces">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="LeaveSpot" class="ingenias.editor.entities.Task" roleName="WFProducessource" type="ingenias.editor.entities.WFProducessourceRole" dgcid="1534888240">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Departure" class="ingenias.editor.entities.FrameFact" roleName="WFProducestarget" type="ingenias.editor.entities.WFProducestargetRole" dgcid="1579015748">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="18" type="ingenias.editor.entities.GTCreates">
+<object id="18" type="ingenias.editor.entities.GTCreates">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="ParkingConv" class="ingenias.editor.entities.Conversation" roleName="GTCreatestarget" type="ingenias.editor.entities.GTCreatestargetRole" dgcid="79121205">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="AskSpot" class="ingenias.editor.entities.Task" roleName="GTCreatessource" type="ingenias.editor.entities.GTCreatessourceRole" dgcid="400385823">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="23" type="ingenias.editor.entities.GTCreates">
+<object id="23" type="ingenias.editor.entities.GTCreates">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="Park" class="ingenias.editor.entities.Goal" roleName="GTCreatestarget" type="ingenias.editor.entities.GTCreatestargetRole" dgcid="629016615">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="ParkCar" class="ingenias.editor.entities.Task" roleName="GTCreatessource" type="ingenias.editor.entities.GTCreatessourceRole" dgcid="1818090701">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="17" type="ingenias.editor.entities.WFProduces">
+<object id="17" type="ingenias.editor.entities.WFProduces">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="SpotRequest" class="ingenias.editor.entities.FrameFact" roleName="WFProducestarget" type="ingenias.editor.entities.WFProducestargetRole" dgcid="1403780103">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="AskSpot" class="ingenias.editor.entities.Task" roleName="WFProducessource" type="ingenias.editor.entities.WFProducessourceRole" dgcid="400385823">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="25" type="ingenias.editor.entities.WFConsumes">
+<object id="25" type="ingenias.editor.entities.WFConsumes">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="LeaveSpot" class="ingenias.editor.entities.Task" roleName="WFConsumessource" type="ingenias.editor.entities.WFConsumessourceRole" dgcid="1534888240">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Parked" class="ingenias.editor.entities.FrameFact" roleName="WFConsumestarget" type="ingenias.editor.entities.WFConsumestargetRole" dgcid="1078834804">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="15" type="ingenias.editor.entities.GTSatisfies">
+<object id="15" type="ingenias.editor.entities.GTSatisfies">
+<objectproperty id="SatisfactionCondition">
+</objectproperty>
+<objectproperty id="SatisfactionBeliefs" collection="true">
+<object id="WantToPark" type="ingenias.editor.entities.FrameFact">
+<objectproperty id="Slots" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+<key id="Label"></key>
+</mapproperties>
+</object>
+<role idEntity="Park" class="ingenias.editor.entities.Goal" roleName="GTSatisfiestarget" type="ingenias.editor.entities.GTSatisfiestargetRole" dgcid="629016615">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="AskSpot" class="ingenias.editor.entities.Task" roleName="GTSatisfiessource" type="ingenias.editor.entities.GTSatisfiessourceRole" dgcid="400385823">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="63" type="ingenias.editor.entities.GTSatisfies">
+<object id="63" type="ingenias.editor.entities.GTSatisfies">
+<objectproperty id="SatisfactionCondition">
+</objectproperty>
+<objectproperty id="SatisfactionBeliefs" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="Park" class="ingenias.editor.entities.Goal" roleName="GTSatisfiestarget" type="ingenias.editor.entities.GTSatisfiestargetRole" dgcid="629016615">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="ParkCar" class="ingenias.editor.entities.Task" roleName="GTSatisfiessource" type="ingenias.editor.entities.GTSatisfiessourceRole" dgcid="1818090701">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="33" type="ingenias.editor.entities.WFConsumes">
+<object id="33" type="ingenias.editor.entities.WFConsumes">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="NoteFreeSpot" class="ingenias.editor.entities.Task" roleName="WFConsumessource" type="ingenias.editor.entities.WFConsumessourceRole" dgcid="1000556746">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="SpotFreed" class="ingenias.editor.entities.ApplicationEventSlots" roleName="WFConsumestarget" type="ingenias.editor.entities.WFConsumestargetRole" dgcid="281312377">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="32" type="ingenias.editor.entities.GTSatisfies">
+<object id="32" type="ingenias.editor.entities.GTSatisfies">
+<objectproperty id="SatisfactionCondition">
+</objectproperty>
+<objectproperty id="SatisfactionBeliefs" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="ManageParking" class="ingenias.editor.entities.Goal" roleName="GTSatisfiestarget" type="ingenias.editor.entities.GTSatisfiestargetRole" dgcid="1628848368">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="NoteFreeSpot" class="ingenias.editor.entities.Task" roleName="GTSatisfiessource" type="ingenias.editor.entities.GTSatisfiessourceRole" dgcid="1000556746">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="31" type="ingenias.editor.entities.WFConsumes">
+<object id="31" type="ingenias.editor.entities.WFConsumes">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="Departure" class="ingenias.editor.entities.FrameFact" roleName="WFConsumestarget" type="ingenias.editor.entities.WFConsumestargetRole" dgcid="1572557043">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="FreeSpot" class="ingenias.editor.entities.Task" roleName="WFConsumessource" type="ingenias.editor.entities.WFConsumessourceRole" dgcid="431097582">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="29" type="ingenias.editor.entities.WFProduces">
+<object id="29" type="ingenias.editor.entities.WFProduces">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="Spot" class="ingenias.editor.entities.FrameFact" roleName="WFProducestarget" type="ingenias.editor.entities.WFProducestargetRole" dgcid="2140617236">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="AssignSpot" class="ingenias.editor.entities.Task" roleName="WFProducessource" type="ingenias.editor.entities.WFProducessourceRole" dgcid="2125594830">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="36" type="ingenias.editor.entities.WFUses">
+<object id="36" type="ingenias.editor.entities.WFUses">
+<objectproperty id="Operations" collection="true">
+<object id="CarPark_reserve" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="Name">reserve</key>
+<key id="_view_type">INGENIAS</key>
+<key id="Result">int</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="AssignSpot" class="ingenias.editor.entities.Task" roleName="WFUsessource" type="ingenias.editor.entities.WFUsessourceRole" dgcid="2125594830">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="CarPark" class="ingenias.editor.entities.EnvironmentApplication" roleName="WFUsestarget" type="ingenias.editor.entities.WFUsestargetRole" dgcid="1322057909">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="27" type="ingenias.editor.entities.GTSatisfies">
+<object id="27" type="ingenias.editor.entities.GTSatisfies">
+<objectproperty id="SatisfactionCondition">
+</objectproperty>
+<objectproperty id="SatisfactionBeliefs" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="ManageParking" class="ingenias.editor.entities.Goal" roleName="GTSatisfiestarget" type="ingenias.editor.entities.GTSatisfiestargetRole" dgcid="1628848368">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="AssignSpot" class="ingenias.editor.entities.Task" roleName="GTSatisfiessource" type="ingenias.editor.entities.GTSatisfiessourceRole" dgcid="2125594830">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="37" type="ingenias.editor.entities.WFUses">
+<object id="37" type="ingenias.editor.entities.WFUses">
+<objectproperty id="Operations" collection="true">
+<object id="CarPark_release" type="ingenias.editor.entities.Method">
+<objectproperty id="Parameter" collection="true">
+<object id="CarPark_release_number" type="ingenias.editor.entities.MethodParameter">
+<mapproperties>
+<key id="Name">number</key>
+<key id="Type">int</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="Name">release</key>
+<key id="_view_type">INGENIAS</key>
+<key id="Result">void</key>
+</mapproperties>
+</object>
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="FreeSpot" class="ingenias.editor.entities.Task" roleName="WFUsessource" type="ingenias.editor.entities.WFUsessourceRole" dgcid="431097582">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="CarPark" class="ingenias.editor.entities.EnvironmentApplication" roleName="WFUsestarget" type="ingenias.editor.entities.WFUsestargetRole" dgcid="1322057909">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="30" type="ingenias.editor.entities.GTSatisfies">
+<object id="30" type="ingenias.editor.entities.GTSatisfies">
+<objectproperty id="SatisfactionCondition">
+</objectproperty>
+<objectproperty id="SatisfactionBeliefs" collection="true">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="ManageParking" class="ingenias.editor.entities.Goal" roleName="GTSatisfiestarget" type="ingenias.editor.entities.GTSatisfiestargetRole" dgcid="1628848368">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="FreeSpot" class="ingenias.editor.entities.Task" roleName="GTSatisfiessource" type="ingenias.editor.entities.GTSatisfiessourceRole" dgcid="431097582">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="28" type="ingenias.editor.entities.WFConsumes">
+<object id="28" type="ingenias.editor.entities.WFConsumes">
+<objectproperty id="Condition">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="AssignSpot" class="ingenias.editor.entities.Task" roleName="WFConsumessource" type="ingenias.editor.entities.WFConsumessourceRole" dgcid="2125594830">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="SpotRequest" class="ingenias.editor.entities.FrameFact" roleName="WFConsumestarget" type="ingenias.editor.entities.WFConsumestargetRole" dgcid="1402606475">
+<mapproperties>
+<key id="Cardinality">1</key>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="62" type="ingenias.editor.entities.DefinesDeployment">
+<object id="62" type="ingenias.editor.entities.DefinesDeployment">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="CarParkDeployment" class="ingenias.editor.entities.DeploymentPackage" roleName="DefinesDeploymenttarget" type="ingenias.editor.entities.DefinesDeploymenttargetRole" dgcid="146605930">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Manager" class="ingenias.editor.entities.DeploymentUnitByType" roleName="DefinesDeploymentsource" type="ingenias.editor.entities.DefinesDeploymentsourceRole" dgcid="473163048">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="19" type="ingenias.editor.entities.DefinesDeployment">
+<object id="19" type="ingenias.editor.entities.DefinesDeployment">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="CarParkDeployment" class="ingenias.editor.entities.DeploymentPackage" roleName="DefinesDeploymenttarget" type="ingenias.editor.entities.DefinesDeploymenttargetRole" dgcid="146605930">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="Drivers" class="ingenias.editor.entities.DeploymentUnitByType" roleName="DefinesDeploymentsource" type="ingenias.editor.entities.DefinesDeploymentsourceRole" dgcid="1602154134">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="59" type="ingenias.editor.entities.CDUsesCode">
+<object id="59" type="ingenias.editor.entities.CDUsesCode">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="NoteFreeSpot" class="ingenias.editor.entities.Task" roleName="CDUsesCodesource" type="ingenias.editor.entities.CDUsesCodesourceRole" dgcid="690070378">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="NoteFreeSpotJava" class="ingenias.editor.entities.INGENIASCodeComponent" roleName="CDUsesCodetarget" type="ingenias.editor.entities.CDUsesCodetargetRole" dgcid="1303868418">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="49" type="ingenias.editor.entities.CDUsesCode">
+<object id="49" type="ingenias.editor.entities.CDUsesCode">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="AskSpotJava" class="ingenias.editor.entities.INGENIASCodeComponent" roleName="CDUsesCodetarget" type="ingenias.editor.entities.CDUsesCodetargetRole" dgcid="1146626470">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="AskSpot" class="ingenias.editor.entities.Task" roleName="CDUsesCodesource" type="ingenias.editor.entities.CDUsesCodesourceRole" dgcid="1841967595">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="57" type="ingenias.editor.entities.CDUsesCode">
+<object id="57" type="ingenias.editor.entities.CDUsesCode">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="FreeSpot" class="ingenias.editor.entities.Task" roleName="CDUsesCodesource" type="ingenias.editor.entities.CDUsesCodesourceRole" dgcid="78227576">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="FreeSpotJava" class="ingenias.editor.entities.INGENIASCodeComponent" roleName="CDUsesCodetarget" type="ingenias.editor.entities.CDUsesCodetargetRole" dgcid="628402659">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="51" type="ingenias.editor.entities.CDUsesCode">
+<object id="51" type="ingenias.editor.entities.CDUsesCode">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="ParkCar" class="ingenias.editor.entities.Task" roleName="CDUsesCodesource" type="ingenias.editor.entities.CDUsesCodesourceRole" dgcid="1655939830">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="ParkCarJava" class="ingenias.editor.entities.INGENIASCodeComponent" roleName="CDUsesCodetarget" type="ingenias.editor.entities.CDUsesCodetargetRole" dgcid="1342725532">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="61" type="ingenias.editor.entities.UMLRealizes">
+<object id="61" type="ingenias.editor.entities.UMLRealizes">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="CarPark" class="ingenias.editor.entities.EnvironmentApplication" roleName="UMLRealizestarget" type="ingenias.editor.entities.UMLRealizestargetRole" dgcid="527658240">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="CarParkComponent" class="ingenias.editor.entities.INGENIASComponent" roleName="UMLRealizessource" type="ingenias.editor.entities.UMLRealizessourceRole" dgcid="1947060963">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="53" type="ingenias.editor.entities.CDUsesCode">
+<object id="53" type="ingenias.editor.entities.CDUsesCode">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="LeaveSpot" class="ingenias.editor.entities.Task" roleName="CDUsesCodesource" type="ingenias.editor.entities.CDUsesCodesourceRole" dgcid="390537668">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="LeaveSpotJava" class="ingenias.editor.entities.INGENIASCodeComponent" roleName="CDUsesCodetarget" type="ingenias.editor.entities.CDUsesCodetargetRole" dgcid="2145001473">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="55" type="ingenias.editor.entities.CDUsesCode">
+<object id="55" type="ingenias.editor.entities.CDUsesCode">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="AssignSpot" class="ingenias.editor.entities.Task" roleName="CDUsesCodesource" type="ingenias.editor.entities.CDUsesCodesourceRole" dgcid="2040008077">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="AssignSpotJava" class="ingenias.editor.entities.INGENIASCodeComponent" roleName="CDUsesCodetarget" type="ingenias.editor.entities.CDUsesCodetargetRole" dgcid="445976541">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="50" type="ingenias.editor.entities.CDUsesCode">
+<object id="50" type="ingenias.editor.entities.CDUsesCode">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="AskSpot" class="ingenias.editor.entities.Task" roleName="CDUsesCodesource" type="ingenias.editor.entities.CDUsesCodesourceRole" dgcid="1852333676">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="AskSpotAsl" class="ingenias.editor.entities.AslCodeComponent" roleName="CDUsesCodetarget" type="ingenias.editor.entities.CDUsesCodetargetRole" dgcid="700791887">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="56" type="ingenias.editor.entities.CDUsesCode">
+<object id="56" type="ingenias.editor.entities.CDUsesCode">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="AssignSpot" class="ingenias.editor.entities.Task" roleName="CDUsesCodesource" type="ingenias.editor.entities.CDUsesCodesourceRole" dgcid="350703813">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="AssignSpotAsl" class="ingenias.editor.entities.AslCodeComponent" roleName="CDUsesCodetarget" type="ingenias.editor.entities.CDUsesCodetargetRole" dgcid="93560356">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="58" type="ingenias.editor.entities.CDUsesCode">
+<object id="58" type="ingenias.editor.entities.CDUsesCode">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="FreeSpotAsl" class="ingenias.editor.entities.AslCodeComponent" roleName="CDUsesCodetarget" type="ingenias.editor.entities.CDUsesCodetargetRole" dgcid="432914967">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="FreeSpot" class="ingenias.editor.entities.Task" roleName="CDUsesCodesource" type="ingenias.editor.entities.CDUsesCodesourceRole" dgcid="736951628">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="60" type="ingenias.editor.entities.CDUsesCode">
+<object id="60" type="ingenias.editor.entities.CDUsesCode">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="NoteFreeSpot" class="ingenias.editor.entities.Task" roleName="CDUsesCodesource" type="ingenias.editor.entities.CDUsesCodesourceRole" dgcid="860148067">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="NoteFreeSpotAsl" class="ingenias.editor.entities.AslCodeComponent" roleName="CDUsesCodetarget" type="ingenias.editor.entities.CDUsesCodetargetRole" dgcid="93974967">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="52" type="ingenias.editor.entities.CDUsesCode">
+<object id="52" type="ingenias.editor.entities.CDUsesCode">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="ParkCar" class="ingenias.editor.entities.Task" roleName="CDUsesCodesource" type="ingenias.editor.entities.CDUsesCodesourceRole" dgcid="946448101">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="ParkCarAsl" class="ingenias.editor.entities.AslCodeComponent" roleName="CDUsesCodetarget" type="ingenias.editor.entities.CDUsesCodetargetRole" dgcid="977320786">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+<relationship id="54" type="ingenias.editor.entities.CDUsesCode">
+<object id="54" type="ingenias.editor.entities.CDUsesCode">
+<mapproperties>
+<key id="_view_type">NOICON</key>
+</mapproperties>
+</object>
+<role idEntity="LeaveSpot" class="ingenias.editor.entities.Task" roleName="CDUsesCodesource" type="ingenias.editor.entities.CDUsesCodesourceRole" dgcid="1374115999">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role><role idEntity="LeaveSpotAsl" class="ingenias.editor.entities.AslCodeComponent" roleName="CDUsesCodetarget" type="ingenias.editor.entities.CDUsesCodetargetRole" dgcid="1392601873">
+<mapproperties>
+<key id="attributeToShow">0</key>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</role></relationship>
+</relationships>
+<models> 
+ <model id="Agents" type="ingenias.editor.models.AgentModelModelJGraph">
+<object id="Agents" type="ingenias.editor.entities.AgentModelDataEntity">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+  <path>
+    <package id="Project"/>
+   </path>
+<gxl>
+
+	<graph>
+			
+	<node id="0" nid="985487390" type="AHasMS">
+
+	<connected id="220165304">
+
+
+	</connected>
+	<connected id="1045985568">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="Driver" nid="220165304" type="Agent">
+
+	</node>
+			
+	<node id="1" nid="2063786038" type="AContainsME">
+
+	<connected id="1045985568">
+
+
+	</connected>
+	<connected id="67749199">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="ParkingManager" nid="981487964" type="Agent">
+
+	</node>
+			
+	<node id="DriverState" nid="1045985568" type="MentalState">
+
+	</node>
+			
+	<node id="WantToPark" nid="67749199" type="FrameFact">
+
+	</node>
+	</graph>
+
+
+	<layout>
+			
+	<node id="node4">
+		<attr name="bounds">
+			<rectangle x="480" y="93" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node1">
+		<attr name="bounds">
+			<rectangle x="571" y="23" width="40" height="54"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node5">
+		<attr name="bounds">
+			<rectangle x="214" y="94" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node3">
+		<attr name="bounds">
+			<rectangle x="546" y="192" width="86" height="54"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node2">
+		<attr name="bounds">
+			<rectangle x="318" y="107" width="70" height="76"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node0">
+		<attr name="bounds">
+			<rectangle x="47" y="14" width="63" height="64"></rectangle>		</attr>
+
+	</node>
+	</layout>
+</gxl> </model>
+ <model id="Roles and goals" type="ingenias.editor.models.TasksAndGoalsModelModelJGraph">
+<object id="Roles and goals" type="ingenias.editor.entities.TasksAndGoalsModelDataEntity">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+  <path>
+    <package id="Project"/>
+   </path>
+<gxl>
+
+	<graph>
+			
+	<node id="8" nid="1664165134" type="WFResponsable">
+
+	<connected id="2097361633">
+
+
+	</connected>
+	<connected id="906448455">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="LeaveSpot" nid="1418245573" type="Task">
+
+	</node>
+			
+	<node id="Customer" nid="1373861264" type="Role">
+
+	</node>
+			
+	<node id="7" nid="1545666472" type="WFResponsable">
+
+	<connected id="2097361633">
+
+
+	</connected>
+	<connected id="795594631">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="AskSpot" nid="715289224" type="Task">
+
+	</node>
+			
+	<node id="Attendant" nid="2097361633" type="Role">
+
+	</node>
+			
+	<node id="9" nid="412835761" type="WFResponsable">
+
+	<connected id="2097361633">
+
+
+	</connected>
+	<connected id="540923243">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="3" nid="356691811" type="GTPursues">
+
+	<connected id="2097361633">
+
+
+	</connected>
+	<connected id="1273879638">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="Park" nid="1101451553" type="Goal">
+
+	</node>
+			
+	<node id="ParkCar" nid="1074630954" type="Task">
+
+	</node>
+			
+	<node id="FreeSpot" nid="906448455" type="Task">
+
+	</node>
+			
+	<node id="AssignSpot" nid="795594631" type="Task">
+
+	</node>
+			
+	<node id="5" nid="1632300236" type="WFResponsable">
+
+	<connected id="1373861264">
+
+
+	</connected>
+	<connected id="1074630954">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="2" nid="1471800355" type="GTPursues">
+
+	<connected id="1373861264">
+
+
+	</connected>
+	<connected id="1101451553">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="NoteFreeSpot" nid="540923243" type="Task">
+
+	</node>
+			
+	<node id="ManageParking" nid="1273879638" type="Goal">
+
+	</node>
+			
+	<node id="4" nid="1800932232" type="WFResponsable">
+
+	<connected id="1373861264">
+
+
+	</connected>
+	<connected id="715289224">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="6" nid="1500697171" type="WFResponsable">
+
+	<connected id="1373861264">
+
+
+	</connected>
+	<connected id="1418245573">
+
+
+
+	</connected>
+	</node>
+	</graph>
+
+
+	<layout>
+			
+	<node id="node10">
+		<attr name="bounds">
+			<rectangle x="666" y="212" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node5">
+		<attr name="bounds">
+			<rectangle x="282" y="180" width="54" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node4">
+		<attr name="bounds">
+			<rectangle x="40" y="180" width="53" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node12">
+		<attr name="bounds">
+			<rectangle x="666" y="152" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node0">
+		<attr name="bounds">
+			<rectangle x="280" y="60" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node1">
+		<attr name="bounds">
+			<rectangle x="520" y="180" width="53" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node13">
+		<attr name="bounds">
+			<rectangle x="661" y="271" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node17">
+		<attr name="bounds">
+			<rectangle x="547" y="314" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node7">
+		<attr name="bounds">
+			<rectangle x="42" y="382" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node8">
+		<attr name="bounds">
+			<rectangle x="284" y="291" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node2">
+		<attr name="bounds">
+			<rectangle x="760" y="180" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node6">
+		<attr name="bounds">
+			<rectangle x="760" y="60" width="61" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node16">
+		<attr name="bounds">
+			<rectangle x="188" y="267" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node15">
+		<attr name="bounds">
+			<rectangle x="66" y="313" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node9">
+		<attr name="bounds">
+			<rectangle x="749" y="305" width="72" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node3">
+		<attr name="bounds">
+			<rectangle x="509" y="384" width="81" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node11">
+		<attr name="bounds">
+			<rectangle x="186" y="151" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node14">
+		<attr name="bounds">
+			<rectangle x="187" y="212" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+	</layout>
+</gxl> </model>
+ <model id="Car park organisation" type="ingenias.editor.models.OrganizationModelModelJGraph">
+<object id="Car park organisation" type="ingenias.editor.entities.OrganizationModelDataEntity">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+  <path>
+    <package id="Project"/>
+   </path>
+<gxl>
+
+	<graph>
+			
+	<node id="10" nid="1334528976" type="OHasGroup">
+
+	<connected id="1676428380">
+
+
+
+	</connected>
+	<connected id="1441577726">
+
+
+	</connected>
+	</node>
+			
+	<node id="12" nid="1171713907" type="OHasMember">
+
+	<connected id="1732261462">
+
+
+
+	</connected>
+	<connected id="1676428380">
+
+
+	</connected>
+	</node>
+			
+	<node id="Driver" nid="1248598189" type="Agent">
+
+	</node>
+			
+	<node id="Attendant" nid="1732261462" type="Role">
+
+	</node>
+			
+	<node id="13" nid="1315038402" type="WFPlays">
+
+	<connected id="1248598189">
+
+
+	</connected>
+	<connected id="1245439653">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="11" nid="256703888" type="OHasMember">
+
+	<connected id="1245439653">
+
+
+
+	</connected>
+	<connected id="1676428380">
+
+
+	</connected>
+	</node>
+			
+	<node id="ParkingManager" nid="1802896480" type="Agent">
+
+	</node>
+			
+	<node id="Lot" nid="1676428380" type="OrganizationGroup">
+
+	</node>
+			
+	<node id="CarParkOrg" nid="1441577726" type="Organization">
+
+	</node>
+			
+	<node id="14" nid="1865982601" type="WFPlays">
+
+	<connected id="1802896480">
+
+
+	</connected>
+	<connected id="1732261462">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="Customer" nid="1245439653" type="Role">
+
+	</node>
+	</graph>
+
+
+	<layout>
+			
+	<node id="node6">
+		<attr name="bounds">
+			<rectangle x="211" y="77" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node8">
+		<attr name="bounds">
+			<rectangle x="430" y="166" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node4">
+		<attr name="bounds">
+			<rectangle x="167" y="398" width="40" height="54"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node1">
+		<attr name="bounds">
+			<rectangle x="480" y="220" width="53" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node7">
+		<attr name="bounds">
+			<rectangle x="186" y="342" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node10">
+		<attr name="bounds">
+			<rectangle x="266" y="165" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node2">
+		<attr name="bounds">
+			<rectangle x="464" y="397" width="86" height="54"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node0">
+		<attr name="bounds">
+			<rectangle x="320" y="40" width="60" height="74"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node5">
+		<attr name="bounds">
+			<rectangle x="40" y="40" width="63" height="74"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node9">
+		<attr name="bounds">
+			<rectangle x="506" y="341" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node3">
+		<attr name="bounds">
+			<rectangle x="160" y="220" width="53" height="64"></rectangle>		</attr>
+
+	</node>
+	</layout>
+</gxl> </model>
+ <model id="Car park" type="ingenias.editor.models.EnvironmentModelModelJGraph">
+<object id="Car park" type="ingenias.editor.entities.EnvironmentModelDataEntity">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+  <path>
+    <package id="Project"/>
+   </path>
+<gxl>
+
+	<graph>
+			
+	<node id="ParkingManager" nid="1560406561" type="Agent">
+
+	</node>
+			
+	<node id="34" nid="60221145" type="ApplicationBelongsTo">
+
+	<connected id="1560406561">
+
+
+	</connected>
+	<connected id="253380088">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="CarPark" nid="253380088" type="EnvironmentApplication">
+
+	</node>
+			
+	<node id="35" nid="1110148152" type="EPerceivesNotification">
+
+	<connected id="253380088">
+
+
+
+	</connected>
+	<connected id="1560406561">
+
+
+	</connected>
+	</node>
+	</graph>
+
+
+	<layout>
+			
+	<node id="node1">
+		<attr name="bounds">
+			<rectangle x="40" y="98" width="86" height="54"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node3">
+		<attr name="bounds">
+			<rectangle x="265" y="40" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node0">
+		<attr name="bounds">
+			<rectangle x="440" y="100" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node2">
+		<attr name="bounds">
+			<rectangle x="265" y="200" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+	</layout>
+</gxl> </model>
+ <model id="Parking protocol" type="ingenias.editor.models.InteractionModelModelJGraph">
+<object id="Parking protocol" type="ingenias.editor.entities.InteractionModelDataEntity">
+<objectproperty id="InteractionConsidered">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+  <path>
+    <package id="Project"/>
+   </path>
+<gxl>
+
+	<graph>
+			
+	<node id="41" nid="688722159" type="UIInitiates">
+
+	<connected id="564944564">
+
+
+
+	</connected>
+	<connected id="1836887461">
+
+
+	</connected>
+	<connected id="296974277">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="RequestSpot" nid="1836887461" type="InteractionUnit">
+
+	</node>
+			
+	<node id="CarLeft" nid="377957453" type="InteractionUnit">
+
+	</node>
+			
+	<node id="44" nid="204844842" type="UIColaborates">
+
+	<connected id="1983706553">
+
+
+
+	</connected>
+	<connected id="1878677242">
+
+
+	</connected>
+	<connected id="296974277">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="43" nid="987015126" type="UIInitiates">
+
+	<connected id="487219656">
+
+
+
+	</connected>
+	<connected id="1878677242">
+
+
+	</connected>
+	<connected id="384752294">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="45" nid="81907268" type="UIInitiates">
+
+	<connected id="129924629">
+
+
+
+	</connected>
+	<connected id="377957453">
+
+
+	</connected>
+	<connected id="296974277">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="LeaveSpot" nid="129924629" type="Task">
+
+	</node>
+			
+	<node id="AssignSpot" nid="487219656" type="Task">
+
+	</node>
+			
+	<node id="Customer" nid="296974277" type="Role">
+
+	</node>
+			
+	<node id="FreeSpot" nid="705062537" type="Task">
+
+	</node>
+			
+	<node id="48" nid="2099878104" type="UIPrecedes">
+
+	<connected id="1878677242">
+
+
+	</connected>
+	<connected id="377957453">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="ParkCar" nid="1983706553" type="Task">
+
+	</node>
+			
+	<node id="47" nid="963165280" type="UIPrecedes">
+
+	<connected id="1836887461">
+
+
+	</connected>
+	<connected id="1878677242">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="SpotAssigned" nid="1878677242" type="InteractionUnit">
+
+	</node>
+			
+	<node id="42" nid="1027022907" type="UIColaborates">
+
+	<connected id="487219656">
+
+
+
+	</connected>
+	<connected id="1836887461">
+
+
+	</connected>
+	<connected id="384752294">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="AskSpot" nid="564944564" type="Task">
+
+	</node>
+			
+	<node id="46" nid="1578959831" type="UIColaborates">
+
+	<connected id="705062537">
+
+
+
+	</connected>
+	<connected id="377957453">
+
+
+	</connected>
+	<connected id="384752294">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="Attendant" nid="384752294" type="Role">
+
+	</node>
+	</graph>
+
+
+	<layout>
+			
+	<node id="node15">
+		<attr name="bounds">
+			<rectangle x="231" y="99" width="75" height="19"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node5">
+		<attr name="bounds">
+			<rectangle x="400" y="120" width="67" height="58"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node7">
+		<attr name="bounds">
+			<rectangle x="400" y="520" width="74" height="58"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node11">
+		<attr name="bounds">
+			<rectangle x="181" y="248" width="100" height="19"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node14">
+		<attr name="bounds">
+			<rectangle x="596" y="260" width="75" height="19"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node10">
+		<attr name="bounds">
+			<rectangle x="170" y="351" width="75" height="19"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node4">
+		<attr name="bounds">
+			<rectangle x="29" y="190" width="54" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node3">
+		<attr name="bounds">
+			<rectangle x="515" y="166" width="61" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node1">
+		<attr name="bounds">
+			<rectangle x="40" y="20" width="53" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node9">
+		<attr name="bounds">
+			<rectangle x="806" y="171" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node13">
+		<attr name="bounds">
+			<rectangle x="437" y="449" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node2">
+		<attr name="bounds">
+			<rectangle x="280" y="153" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node17">
+		<attr name="bounds">
+			<rectangle x="434" y="249" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node0">
+		<attr name="bounds">
+			<rectangle x="400" y="320" width="74" height="58"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node12">
+		<attr name="bounds">
+			<rectangle x="540" y="95" width="100" height="19"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node6">
+		<attr name="bounds">
+			<rectangle x="324" y="8" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node16">
+		<attr name="bounds">
+			<rectangle x="623" y="360" width="100" height="19"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node8">
+		<attr name="bounds">
+			<rectangle x="760" y="20" width="53" height="64"></rectangle>		</attr>
+
+	</node>
+	</layout>
+</gxl> </model>
+ <model id="Parking interaction" type="ingenias.editor.models.InteractionModelModelJGraph">
+<object id="Parking interaction" type="ingenias.editor.entities.InteractionModelDataEntity">
+<objectproperty id="InteractionConsidered">
+</objectproperty>
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+  <path>
+    <package id="Project"/>
+   </path>
+<gxl>
+
+	<graph>
+			
+	<node id="Attendant" nid="1928983164" type="Role">
+
+	</node>
+			
+	<node id="ParkingSpec" nid="1846307450" type="GRASIASpecification">
+
+	</node>
+			
+	<node id="40" nid="839180856" type="IHasSpec">
+
+	<connected id="1846307450">
+
+
+
+	</connected>
+	<connected id="566042862">
+
+
+	</connected>
+	</node>
+			
+	<node id="39" nid="446093644" type="IColaborates">
+
+	<connected id="1928983164">
+
+
+
+	</connected>
+	<connected id="566042862">
+
+
+	</connected>
+	</node>
+			
+	<node id="38" nid="1184974266" type="IInitiates">
+
+	<connected id="566042862">
+
+
+	</connected>
+	<connected id="131353113">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="Customer" nid="131353113" type="Role">
+
+	</node>
+			
+	<node id="Parking" nid="566042862" type="Interaction">
+
+	</node>
+	</graph>
+
+
+	<layout>
+			
+	<node id="node2">
+		<attr name="bounds">
+			<rectangle x="600" y="240" width="53" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node1">
+		<attr name="bounds">
+			<rectangle x="300" y="284" width="65" height="76"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node4">
+		<attr name="bounds">
+			<rectangle x="338" y="198" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node6">
+		<attr name="bounds">
+			<rectangle x="485" y="173" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node5">
+		<attr name="bounds">
+			<rectangle x="206" y="173" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node3">
+		<attr name="bounds">
+			<rectangle x="40" y="240" width="53" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node0">
+		<attr name="bounds">
+			<rectangle x="320" y="40" width="50" height="73"></rectangle>		</attr>
+
+	</node>
+	</layout>
+</gxl> </model>
+ <model id="Customer tasks" type="ingenias.editor.models.TasksAndGoalsModelModelJGraph">
+<object id="Customer tasks" type="ingenias.editor.entities.TasksAndGoalsModelDataEntity">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+  <path>
+    <package id="Project"/>
+    <package id="TasksDiagrams"/>
+   </path>
+<gxl>
+
+	<graph>
+			
+	<node id="WantToPark" nid="763008902" type="FrameFact">
+
+	</node>
+			
+	<node id="ParkingConv" nid="79121205" type="Conversation">
+
+	</node>
+			
+	<node id="ParkCar" nid="1818090701" type="Task">
+
+	</node>
+			
+	<node id="18" nid="1145023109" type="GTCreates">
+
+	<connected id="400385823">
+
+
+	</connected>
+	<connected id="79121205">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="Customer" nid="2058661465" type="Role">
+
+	</node>
+			
+	<node id="SpotRequest" nid="1403780103" type="FrameFact">
+
+	</node>
+			
+	<node id="26" nid="1808584758" type="WFProduces">
+
+	<connected id="1579015748">
+
+
+
+	</connected>
+	<connected id="1534888240">
+
+
+	</connected>
+	</node>
+			
+	<node id="Departure" nid="1579015748" type="FrameFact">
+
+	</node>
+			
+	<node id="17" nid="77029509" type="WFProduces">
+
+	<connected id="1403780103">
+
+
+
+	</connected>
+	<connected id="400385823">
+
+
+	</connected>
+	</node>
+			
+	<node id="22" nid="1211297851" type="GTCreates">
+
+	<connected id="1818090701">
+
+
+	</connected>
+	<connected id="763008902">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="24" nid="874189736" type="GTSatisfies">
+
+	<connected id="1534888240">
+
+
+	</connected>
+	<connected id="629016615">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="LeaveSpot" nid="1534888240" type="Task">
+
+	</node>
+			
+	<node id="15" nid="1532644077" type="GTSatisfies">
+
+	<connected id="400385823">
+
+
+	</connected>
+	<connected id="629016615">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="20" nid="1111249924" type="WFConsumes">
+
+	<connected id="1818090701">
+
+
+	</connected>
+	<connected id="884599555">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="25" nid="1831478624" type="WFConsumes">
+
+	<connected id="1534888240">
+
+
+	</connected>
+	<connected id="1078834804">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="AskSpot" nid="400385823" type="Task">
+
+	</node>
+			
+	<node id="Park" nid="629016615" type="Goal">
+
+	</node>
+			
+	<node id="16" nid="1777381620" type="WFConsumes">
+
+	<connected id="400385823">
+
+
+	</connected>
+	<connected id="763008902">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="23" nid="547853628" type="GTCreates">
+
+	<connected id="1818090701">
+
+
+	</connected>
+	<connected id="629016615">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="63" nid="2089942662" type="GTSatisfies">
+
+	<connected id="1818090701"><attr name="extraLabels">
+			<array>
+
+</array>
+</attr>
+
+
+
+
+	</connected>
+	<connected id="629016615">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="Spot" nid="884599555" type="FrameFact">
+
+	</node>
+			
+	<node id="21" nid="1410431463" type="WFProduces">
+
+	<connected id="1078834804">
+
+
+
+	</connected>
+	<connected id="1818090701">
+
+
+	</connected>
+	</node>
+			
+	<node id="Parked" nid="1078834804" type="FrameFact">
+
+	</node>
+	</graph>
+
+
+	<layout>
+			
+	<node id="node2">
+		<attr name="bounds">
+			<rectangle x="280" y="340" width="63" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node0">
+		<attr name="bounds">
+			<rectangle x="20" y="340" width="50" height="77"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node6">
+		<attr name="bounds">
+			<rectangle x="400" y="180" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node17">
+		<attr name="bounds">
+			<rectangle x="115" y="294" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node8">
+		<attr name="bounds">
+			<rectangle x="150" y="16" width="53" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node1">
+		<attr name="bounds">
+			<rectangle x="151" y="463" width="67" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node16">
+		<attr name="bounds">
+			<rectangle x="667" y="372" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node7">
+		<attr name="bounds">
+			<rectangle x="640" y="500" width="54" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node19">
+		<attr name="bounds">
+			<rectangle x="184" y="353" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node13">
+		<attr name="bounds">
+			<rectangle x="368" y="292" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node15">
+		<attr name="bounds">
+			<rectangle x="545" y="130" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node4">
+		<attr name="bounds">
+			<rectangle x="640" y="180" width="54" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node21">
+		<attr name="bounds">
+			<rectangle x="305" y="131" width="1" height="1"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node11">
+		<attr name="bounds">
+			<rectangle x="425" y="372" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node20">
+		<attr name="bounds">
+			<rectangle x="605" y="292" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node3">
+		<attr name="bounds">
+			<rectangle x="160" y="180" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node5">
+		<attr name="bounds">
+			<rectangle x="400" y="19" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node14">
+		<attr name="bounds">
+			<rectangle x="248" y="291" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node18">
+		<attr name="bounds">
+			<rectangle x="420" y="110" width="80" height="20"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node22">
+		<attr name="bounds">
+			<rectangle x="378" y="150" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node9">
+		<attr name="bounds">
+			<rectangle x="400" y="500" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node12">
+		<attr name="bounds">
+			<rectangle x="485" y="292" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node10">
+		<attr name="bounds">
+			<rectangle x="520" y="340" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+	</layout>
+</gxl> </model>
+ <model id="Attendant tasks" type="ingenias.editor.models.TasksAndGoalsModelModelJGraph">
+<object id="Attendant tasks" type="ingenias.editor.entities.TasksAndGoalsModelDataEntity">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+  <path>
+    <package id="Project"/>
+    <package id="TasksDiagrams"/>
+   </path>
+<gxl>
+
+	<graph>
+			
+	<node id="FreeSpot" nid="431097582" type="Task">
+
+	</node>
+			
+	<node id="SpotRequest" nid="1402606475" type="FrameFact">
+
+	</node>
+			
+	<node id="AssignSpot" nid="2125594830" type="Task">
+
+	</node>
+			
+	<node id="SpotFreed" nid="281312377" type="ApplicationEventSlots">
+
+	</node>
+			
+	<node id="CarPark" nid="1322057909" type="EnvironmentApplication">
+
+	</node>
+			
+	<node id="Spot" nid="2140617236" type="FrameFact">
+
+	</node>
+			
+	<node id="29" nid="547973118" type="WFProduces">
+
+	<connected id="2140617236">
+
+
+
+	</connected>
+	<connected id="2125594830">
+
+
+	</connected>
+	</node>
+			
+	<node id="Departure" nid="1572557043" type="FrameFact">
+
+	</node>
+			
+	<node id="37" nid="86384329" type="WFUses">
+
+	<connected id="431097582">
+
+
+	</connected>
+	<connected id="1322057909">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="33" nid="1879202713" type="WFConsumes">
+
+	<connected id="1000556746">
+
+
+	</connected>
+	<connected id="281312377">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="NoteFreeSpot" nid="1000556746" type="Task">
+
+	</node>
+			
+	<node id="32" nid="1432929903" type="GTSatisfies">
+
+	<connected id="1000556746">
+
+
+	</connected>
+	<connected id="1628848368">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="30" nid="2123492724" type="GTSatisfies">
+
+	<connected id="431097582">
+
+
+	</connected>
+	<connected id="1628848368">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="36" nid="1336953458" type="WFUses">
+
+	<connected id="2125594830">
+
+
+	</connected>
+	<connected id="1322057909">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="ManageParking" nid="1628848368" type="Goal">
+
+	</node>
+			
+	<node id="27" nid="800218956" type="GTSatisfies">
+
+	<connected id="2125594830">
+
+
+	</connected>
+	<connected id="1628848368">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="28" nid="1487540468" type="WFConsumes">
+
+	<connected id="2125594830">
+
+
+	</connected>
+	<connected id="1402606475">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="31" nid="121245483" type="WFConsumes">
+
+	<connected id="431097582">
+
+
+	</connected>
+	<connected id="1572557043">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="Attendant" nid="969502280" type="Role">
+
+	</node>
+	</graph>
+
+
+	<layout>
+			
+	<node id="node8">
+		<attr name="bounds">
+			<rectangle x="480" y="180" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node6">
+		<attr name="bounds">
+			<rectangle x="12" y="373" width="67" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node2">
+		<attr name="bounds">
+			<rectangle x="200" y="180" width="61" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node9">
+		<attr name="bounds">
+			<rectangle x="772" y="366" width="54" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node3">
+		<attr name="bounds">
+			<rectangle x="374" y="374" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node0">
+		<attr name="bounds">
+			<rectangle x="206" y="380" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node13">
+		<attr name="bounds">
+			<rectangle x="185" y="332" width="92" height="19"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node4">
+		<attr name="bounds">
+			<rectangle x="605" y="367" width="54" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node16">
+		<attr name="bounds">
+			<rectangle x="417" y="299" width="68" height="20"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node10">
+		<attr name="bounds">
+			<rectangle x="797" y="305" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node5">
+		<attr name="bounds">
+			<rectangle x="760" y="180" width="72" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node11">
+		<attr name="bounds">
+			<rectangle x="654" y="135" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node17">
+		<attr name="bounds">
+			<rectangle x="506" y="137" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node14">
+		<attr name="bounds">
+			<rectangle x="282" y="300" width="68" height="20"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node7">
+		<attr name="bounds">
+			<rectangle x="468" y="21" width="81" height="74"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node15">
+		<attr name="bounds">
+			<rectangle x="364" y="137" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node18">
+		<attr name="bounds">
+			<rectangle x="58" y="327" width="99" height="19"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node12">
+		<attr name="bounds">
+			<rectangle x="568" y="305" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node1">
+		<attr name="bounds">
+			<rectangle x="37" y="80" width="63" height="74"></rectangle>		</attr>
+
+	</node>
+	</layout>
+</gxl> </model>
+ <model id="Deployment" type="ingenias.editor.models.DeployDiagramModelJGraph">
+<object id="Deployment" type="ingenias.editor.entities.DeployDiagramDataEntity">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+  <path>
+    <package id="Project"/>
+    <package id="CodeComponents"/>
+   </path>
+<gxl>
+
+	<graph>
+			
+	<node id="19" nid="1652552120" type="DefinesDeployment">
+
+	<connected id="1602154134">
+
+
+	</connected>
+	<connected id="146605930">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="Drivers" nid="1602154134" type="DeploymentUnitByType">
+
+	</node>
+			
+	<node id="CarParkDeployment" nid="146605930" type="DeploymentPackage">
+
+	</node>
+			
+	<node id="Manager" nid="473163048" type="DeploymentUnitByType">
+
+	</node>
+			
+	<node id="62" nid="355920448" type="DefinesDeployment">
+
+	<connected id="473163048">
+
+
+	</connected>
+	<connected id="146605930">
+
+
+
+	</connected>
+	</node>
+	</graph>
+
+
+	<layout>
+			
+	<node id="node4">
+		<attr name="bounds">
+			<rectangle x="250" y="55" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node2">
+		<attr name="bounds">
+			<rectangle x="355" y="23" width="41" height="45"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node1">
+		<attr name="bounds">
+			<rectangle x="40" y="40" width="106" height="59"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node0">
+		<attr name="bounds">
+			<rectangle x="300" y="160" width="46" height="45"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node3">
+		<attr name="bounds">
+			<rectangle x="223" y="133" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+	</layout>
+</gxl> </model>
+ <model id="Java code" type="ingenias.editor.models.ComponentDiagramModelJGraph">
+<object id="Java code" type="ingenias.editor.entities.ComponentDiagramDataEntity">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+  <path>
+    <package id="Project"/>
+    <package id="CodeComponents"/>
+   </path>
+<gxl>
+
+	<graph>
+			
+	<node id="AskSpot" nid="1841967595" type="Task">
+
+	</node>
+			
+	<node id="AskSpotJava" nid="1146626470" type="INGENIASCodeComponent">
+
+	</node>
+			
+	<node id="55" nid="929066990" type="CDUsesCode">
+
+	<connected id="2040008077">
+
+
+	</connected>
+	<connected id="445976541">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="AssignSpotJava" nid="445976541" type="INGENIASCodeComponent">
+
+	</node>
+			
+	<node id="FreeSpot" nid="78227576" type="Task">
+
+	</node>
+			
+	<node id="61" nid="1514723919" type="UMLRealizes">
+
+	<connected id="1947060963">
+
+
+	</connected>
+	<connected id="527658240">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="NoteFreeSpot" nid="690070378" type="Task">
+
+	</node>
+			
+	<node id="49" nid="2119344747" type="CDUsesCode">
+
+	<connected id="1841967595">
+
+
+	</connected>
+	<connected id="1146626470">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="57" nid="976949492" type="CDUsesCode">
+
+	<connected id="78227576">
+
+
+	</connected>
+	<connected id="628402659">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="FreeSpotJava" nid="628402659" type="INGENIASCodeComponent">
+
+	</node>
+			
+	<node id="ParkCar" nid="1655939830" type="Task">
+
+	</node>
+			
+	<node id="ParkCarJava" nid="1342725532" type="INGENIASCodeComponent">
+
+	</node>
+			
+	<node id="NoteFreeSpotJava" nid="1303868418" type="INGENIASCodeComponent">
+
+	</node>
+			
+	<node id="59" nid="130096434" type="CDUsesCode">
+
+	<connected id="690070378">
+
+
+	</connected>
+	<connected id="1303868418">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="LeaveSpotJava" nid="2145001473" type="INGENIASCodeComponent">
+
+	</node>
+			
+	<node id="53" nid="2007031139" type="CDUsesCode">
+
+	<connected id="390537668">
+
+
+	</connected>
+	<connected id="2145001473">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="AssignSpot" nid="2040008077" type="Task">
+
+	</node>
+			
+	<node id="LeaveSpot" nid="390537668" type="Task">
+
+	</node>
+			
+	<node id="CarPark" nid="527658240" type="EnvironmentApplication">
+
+	</node>
+			
+	<node id="51" nid="1928117427" type="CDUsesCode">
+
+	<connected id="1655939830">
+
+
+	</connected>
+	<connected id="1342725532">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="CarParkComponent" nid="1947060963" type="INGENIASComponent">
+
+	</node>
+	</graph>
+
+
+	<layout>
+			
+	<node id="node12">
+		<attr name="bounds">
+			<rectangle x="40" y="30" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node9">
+		<attr name="bounds">
+			<rectangle x="320" y="24" width="106" height="68"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node20">
+		<attr name="bounds">
+			<rectangle x="210" y="389" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node10">
+		<attr name="bounds">
+			<rectangle x="320" y="354" width="117" height="68"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node7">
+		<attr name="bounds">
+			<rectangle x="40" y="470" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node18">
+		<attr name="bounds">
+			<rectangle x="713" y="176" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node2">
+		<attr name="bounds">
+			<rectangle x="40" y="580" width="72" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node15">
+		<attr name="bounds">
+			<rectangle x="205" y="59" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node16">
+		<attr name="bounds">
+			<rectangle x="205" y="499" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node3">
+		<attr name="bounds">
+			<rectangle x="320" y="470" width="106" height="56"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node6">
+		<attr name="bounds">
+			<rectangle x="40" y="140" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node11">
+		<attr name="bounds">
+			<rectangle x="320" y="134" width="106" height="68"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node8">
+		<attr name="bounds">
+			<rectangle x="320" y="574" width="128" height="68"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node14">
+		<attr name="bounds">
+			<rectangle x="216" y="609" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node1">
+		<attr name="bounds">
+			<rectangle x="320" y="244" width="110" height="68"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node19">
+		<attr name="bounds">
+			<rectangle x="207" y="279" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node0">
+		<attr name="bounds">
+			<rectangle x="40" y="360" width="61" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node4">
+		<attr name="bounds">
+			<rectangle x="40" y="250" width="54" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node5">
+		<attr name="bounds">
+			<rectangle x="690" y="253" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node17">
+		<attr name="bounds">
+			<rectangle x="205" y="169" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node13">
+		<attr name="bounds">
+			<rectangle x="640" y="24" width="145" height="82"></rectangle>		</attr>
+
+	</node>
+	</layout>
+</gxl> </model>
+ <model id="AgentSpeak code" type="ingenias.editor.models.ComponentDiagramModelJGraph">
+<object id="AgentSpeak code" type="ingenias.editor.entities.ComponentDiagramDataEntity">
+<mapproperties>
+<key id="_view_type">INGENIAS</key>
+</mapproperties>
+</object>
+  <path>
+    <package id="Project"/>
+    <package id="CodeComponents"/>
+   </path>
+<gxl>
+
+	<graph>
+			
+	<node id="58" nid="1753134165" type="CDUsesCode">
+
+	<connected id="736951628">
+
+
+	</connected>
+	<connected id="432914967">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="FreeSpot" nid="736951628" type="Task">
+
+	</node>
+			
+	<node id="AssignSpotAsl" nid="93560356" type="AslCodeComponent">
+
+	</node>
+			
+	<node id="54" nid="1970590893" type="CDUsesCode">
+
+	<connected id="1374115999">
+
+
+	</connected>
+	<connected id="1392601873">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="AskSpot" nid="1852333676" type="Task">
+
+	</node>
+			
+	<node id="50" nid="1715802200" type="CDUsesCode">
+
+	<connected id="1852333676">
+
+
+	</connected>
+	<connected id="700791887">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="FreeSpotAsl" nid="432914967" type="AslCodeComponent">
+
+	</node>
+			
+	<node id="NoteFreeSpot" nid="860148067" type="Task">
+
+	</node>
+			
+	<node id="AskSpotAsl" nid="700791887" type="AslCodeComponent">
+
+	</node>
+			
+	<node id="ParkCar" nid="946448101" type="Task">
+
+	</node>
+			
+	<node id="LeaveSpot" nid="1374115999" type="Task">
+
+	</node>
+			
+	<node id="NoteFreeSpotAsl" nid="93974967" type="AslCodeComponent">
+
+	</node>
+			
+	<node id="52" nid="61852204" type="CDUsesCode">
+
+	<connected id="946448101">
+
+
+	</connected>
+	<connected id="977320786">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="ParkCarAsl" nid="977320786" type="AslCodeComponent">
+
+	</node>
+			
+	<node id="60" nid="1270823096" type="CDUsesCode">
+
+	<connected id="860148067">
+
+
+	</connected>
+	<connected id="93974967">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="56" nid="2059702021" type="CDUsesCode">
+
+	<connected id="350703813">
+
+
+	</connected>
+	<connected id="93560356">
+
+
+
+	</connected>
+	</node>
+			
+	<node id="AssignSpot" nid="350703813" type="Task">
+
+	</node>
+			
+	<node id="LeaveSpotAsl" nid="1392601873" type="AslCodeComponent">
+
+	</node>
+	</graph>
+
+
+	<layout>
+			
+	<node id="node14">
+		<attr name="bounds">
+			<rectangle x="205" y="543" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node10">
+		<attr name="bounds">
+			<rectangle x="40" y="510" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node2">
+		<attr name="bounds">
+			<rectangle x="320" y="384" width="148" height="82"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node17">
+		<attr name="bounds">
+			<rectangle x="158" y="173" width="98" height="20"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node11">
+		<attr name="bounds">
+			<rectangle x="40" y="30" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node12">
+		<attr name="bounds">
+			<rectangle x="205" y="63" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node9">
+		<attr name="bounds">
+			<rectangle x="320" y="504" width="148" height="82"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node6">
+		<attr name="bounds">
+			<rectangle x="40" y="630" width="72" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node3">
+		<attr name="bounds">
+			<rectangle x="320" y="24" width="148" height="82"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node5">
+		<attr name="bounds">
+			<rectangle x="42" y="270" width="50" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node0">
+		<attr name="bounds">
+			<rectangle x="40" y="150" width="54" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node1">
+		<attr name="bounds">
+			<rectangle x="320" y="624" width="148" height="82"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node16">
+		<attr name="bounds">
+			<rectangle x="158" y="293" width="98" height="20"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node4">
+		<attr name="bounds">
+			<rectangle x="322" y="264" width="148" height="82"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node15">
+		<attr name="bounds">
+			<rectangle x="216" y="663" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node13">
+		<attr name="bounds">
+			<rectangle x="210" y="423" width="0" height="0"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node7">
+		<attr name="bounds">
+			<rectangle x="40" y="390" width="61" height="64"></rectangle>		</attr>
+
+	</node>
+			
+	<node id="node8">
+		<attr name="bounds">
+			<rectangle x="320" y="144" width="148" height="82"></rectangle>		</attr>
+
+	</node>
+	</layout>
+</gxl> </model>
+</models>
+</project>

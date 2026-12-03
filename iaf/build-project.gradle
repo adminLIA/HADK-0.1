@@ -1,0 +1,164 @@
+// Gradle build for INGENIAS IAF generated projects. Tasks:
+//   generate, compile, run, rundebug, debug, runProdStandAlone,
+//   runjade, runfederatedjade, alljunit, test, clean
+//
+// Requires: JAVA_HOME set to JDK 17 or later (or org.gradle.java.home written
+//           into gradle.properties by IAFProjectCreator at project creation time).
+// Usage: ./gradlew <target>
+
+defaultTasks 'run'
+
+def javaHome   = System.getProperty('java.home')  // JDK written by IAFProjectCreator
+def classesDir = file('tmp')
+def libJars    = fileTree(dir: 'lib', include: '**/*.jar')
+def allCp      = files(classesDir, 'lib/ingeniaseditor.jar') + libJars  // overrides org.jgraph classes of jgraph.jar
+
+// ── generate ─────────────────────────────────────────────────────────────────
+// Generates gensrc/ (and the permsrc/ stubs that do not exist yet) from the
+// INGENIAS specification. Usage: ./gradlew generate [-Pspecfile=<path>]
+
+task generate(type: JavaExec) {
+    description = 'Generates Java sources from the INGENIAS specification (spec/specification.xml or -Pspecfile=<path>)'
+    classpath   = libJars
+    mainClass   = 'ingenias.codeproc.IAFGenerator'
+    args        file(project.findProperty('specfile') ?: 'spec/specification.xml').absolutePath,
+                projectDir.absolutePath
+    maxHeapSize = '300m'
+    executable  = "${javaHome}/bin/java"
+}
+
+// ── compile ──────────────────────────────────────────────────────────────────
+// Mirrors: <target name="compile"> — javac over gensrc/ permsrc/ src/ → tmp/
+// Also copies non-Java resources (properties, images) to tmp/.
+
+task compile(type: JavaCompile) {
+    description = 'Compiles generated and permanent sources into tmp/'
+    source = fileTree('gensrc').include('**/*.java') +
+             fileTree('permsrc').include('**/*.java') +
+             fileTree('src').include('**/*.java')
+    destinationDirectory = classesDir
+    classpath            = libJars
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+    options.release = 17   // runs on JDK 17 or later
+    options.debug = true
+    options.fork  = true
+    options.forkOptions.executable = "${javaHome}/bin/javac"
+    doFirst {
+        classesDir.mkdirs()
+        copy {
+            from('src') {
+                include '**/*.properties', '**/*.png', '**/*.gif',
+                        '**/*.bmp', '**/*.jpeg'
+            }
+            into classesDir
+        }
+    }
+}
+
+// ── run ──────────────────────────────────────────────────────────────────────
+// Mirrors: <target name="run"> — ingenias.jade.Main port 60000
+
+task run(type: JavaExec, dependsOn: compile) {
+    description = 'Runs the multi-agent system (ingenias.jade.Main)'
+    classpath   = allCp
+    mainClass   = 'ingenias.jade.Main'
+    args        '60000'
+    maxHeapSize = '128m'
+    executable  = "${javaHome}/bin/java"
+}
+
+// ── rundebug ─────────────────────────────────────────────────────────────────
+// Mirrors: <target name="rundebug"> — JDWP suspend=n, 128m
+
+task rundebug(type: JavaExec, dependsOn: compile) {
+    description = 'Runs the MAS with JDWP debug on port 60005 (128m)'
+    classpath   = allCp
+    mainClass   = 'ingenias.jade.Main'
+    maxHeapSize = '128m'
+    executable  = "${javaHome}/bin/java"
+    jvmArgs '-Xdebug', '-Xrunjdwp:transport=dt_socket,address=60005,server=y,suspend=n'
+}
+
+// ── debug ─────────────────────────────────────────────────────────────────────
+// Mirrors: <target name="debug"> — JDWP suspend=n, 256m, with port arg
+
+task debug(type: JavaExec, dependsOn: compile) {
+    description = 'Runs the MAS with JDWP debug on port 60005 (256m)'
+    classpath   = allCp
+    mainClass   = 'ingenias.jade.Main'
+    args        '60000'
+    maxHeapSize = '256m'
+    executable  = "${javaHome}/bin/java"
+    jvmArgs '-Xdebug', '-Xrunjdwp:transport=dt_socket,address=60005,server=y,suspend=n'
+}
+
+// ── runProdStandAlone ────────────────────────────────────────────────────────
+// Mirrors: <target name="runProdStandAlone"> — MainProdStandAlone
+
+task runProdStandAlone(type: JavaExec, dependsOn: compile) {
+    description = 'Runs the production stand-alone MAS (MainProdStandAlone)'
+    classpath   = allCp
+    mainClass   = 'ingenias.jade.MainProdStandAlone'
+    args        '60000'
+    maxHeapSize = '128m'
+    executable  = "${javaHome}/bin/java"
+}
+
+// ── runjade ───────────────────────────────────────────────────────────────────
+// Mirrors: <target name="runjade"> — jade.Boot with GUI + HTTP MTP
+
+task runjade(type: JavaExec) {
+    description = 'Starts a JADE container with GUI and HTTP MTP on port 60000'
+    classpath   = allCp
+    mainClass   = 'jade.Boot'
+    args '-gui', '-port', '60000',
+         '-mtp', 'jade.mtp.http.MessageTransportProtocol(http://127.0.0.1:60001/acc)',
+         '-file-dir', 'jade/'
+    maxHeapSize = '128m'
+    executable  = "${javaHome}/bin/java"
+}
+
+// ── runfederatedjade ──────────────────────────────────────────────────────────
+// Mirrors: <target name="runfederatedjade"> — jade.Boot with DFFederatorAgent
+
+task runfederatedjade(type: JavaExec) {
+    description = 'Starts a federated JADE container with DFFederatorAgent'
+    classpath   = allCp
+    mainClass   = 'jade.Boot'
+    args '-gui', '-port', '60000',
+         '-mtp', 'jade.mtp.http.MessageTransportProtocol(http://127.0.0.1:60001/acc)',
+         '-file-dir', 'jade/',
+         'subDF:jade.domain.df',
+         'federator:jade.misc.DFFederatorAgent(resources/DFFederatorAgent.properties)'
+    maxHeapSize = '128m'
+    executable  = "${javaHome}/bin/java"
+}
+
+// ── alljunit / test ───────────────────────────────────────────────────────────
+// Mirrors: <target name="alljunit"> and <target name="test">
+// Runs all JUnit tests in gensrc/ingenias/testing/ excluding Launchers.
+
+task alljunit(type: Test, dependsOn: compile) {
+    description = 'Runs all IAF-generated JUnit tests'
+    testClassesDirs = files(classesDir)
+    classpath       = allCp
+    include 'ingenias/testing/*'
+    exclude 'ingenias/testing/*Launcher*'
+    useJUnit()
+    executable = "${javaHome}/bin/java"
+    doFirst { file('output/tests').mkdirs() }
+    reports.junitXml.outputLocation = file('output/tests')
+    reports.html.outputLocation     = file('output/tests/html')
+}
+
+// 'test' is kept as an alias so both names work
+task test(dependsOn: alljunit) {
+    description = 'Alias for alljunit'
+}
+
+// ── clean ─────────────────────────────────────────────────────────────────────
+
+task clean(type: Delete) {
+    delete classesDir, file('output')
+}
