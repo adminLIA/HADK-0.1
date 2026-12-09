@@ -205,6 +205,18 @@ public class TasksAndGoalsModelCellViewFactory implements CellViewFactory {
             return new ApplicationWSView(v);
         }
 
+        if (userObject.getClass().equals(Commission.class)) {
+            return new CommissionView(v);
+        }
+
+        if (userObject.getClass().equals(AgenticCapability.class)) {
+            return new AgenticCapabilityView(v);
+        }
+
+        if (userObject.getClass().equals(OutcomeSchema.class)) {
+            return new OutcomeSchemaView(v);
+        }
+
         if (userObject.getClass().equals(Interaction.class)) {
             return new InteractionView(v);
         }
@@ -301,6 +313,26 @@ public class TasksAndGoalsModelCellViewFactory implements CellViewFactory {
 
         if (v.getClass().equals(ContributePositivelyEdge.class)) {
             return new ContributePositivelyView(v);
+        }
+
+        if (v.getClass().equals(HIssuesEdge.class)) {
+            return new HIssuesView(v);
+        }
+
+        if (v.getClass().equals(HAssignedToEdge.class)) {
+            return new HAssignedToView(v);
+        }
+
+        if (v.getClass().equals(HServesEdge.class)) {
+            return new HServesView(v);
+        }
+
+        if (v.getClass().equals(HEscalatesToEdge.class)) {
+            return new HEscalatesToView(v);
+        }
+
+        if (v.getClass().equals(HOutcomeUpdatesEdge.class)) {
+            return new HOutcomeUpdatesView(v);
         }
 
         if (v.getClass().equals(ContributeNegativelyEdge.class)) {

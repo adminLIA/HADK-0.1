@@ -30,6 +30,8 @@ import ingenias.editor.TypedVector;
 
 public class Goal extends ControlMentalEntity {
 
+    public java.lang.String VerificationCriterion;
+
     // Moise (AgentSpeak profile): how many of the agents committed to the goal have to achieve it; empty or "all": all of them
     public java.lang.String MinAgents = "";
 
@@ -46,8 +48,18 @@ public class Goal extends ControlMentalEntity {
         this.MinAgents = MinAgents;
     }
 
+    public java.lang.String getVerificationCriterion() {
+        return VerificationCriterion;
+    }
+    public void setVerificationCriterion(java.lang.String VerificationCriterion) {
+        this.VerificationCriterion = VerificationCriterion;
+    }
+
     public void fromMap(Map ht) {
         super.fromMap(ht);
+
+        if (ht.get("VerificationCriterion") instanceof String)
+            this.setVerificationCriterion(ht.get("VerificationCriterion").toString());
 
         if (ht.get("MinAgents") instanceof String)
             this.setMinAgents(ht.get("MinAgents").toString());
@@ -55,6 +67,9 @@ public class Goal extends ControlMentalEntity {
     }
     public void toMap(Map ht) {
         super.toMap(ht);
+
+        if (this.getVerificationCriterion() instanceof String)
+            ht.put("VerificationCriterion", this.getVerificationCriterion().toString());
 
         if (this.getMinAgents() instanceof String)
             ht.put("MinAgents", encodeutf8Text(this.getMinAgents().toString()));

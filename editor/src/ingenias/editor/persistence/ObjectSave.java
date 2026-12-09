@@ -1116,6 +1116,11 @@ public class ObjectSave extends ObjectSaveAbs {
             String _name;
 
         }
+        if (en.getClass().equals(ingenias.editor.entities.HarnessModelDataEntity.class)) {
+            ingenias.editor.entities.HarnessModelDataEntity nen = (ingenias.editor.entities.HarnessModelDataEntity)en;
+            String _name;
+
+        }
 
         if (en.getClass().equals(ingenias.editor.entities.ComponentDiagramDataEntity.class)) {
             ingenias.editor.entities.ComponentDiagramDataEntity nen = (ingenias.editor.entities.ComponentDiagramDataEntity)en;
@@ -1817,6 +1822,42 @@ public class ObjectSave extends ObjectSaveAbs {
 
         if (en.getClass().equals(ingenias.editor.entities.WFUses.class)) {
             ingenias.editor.entities.WFUses nen = (ingenias.editor.entities.WFUses)en;
+
+            os.write("<objectproperty id=\"Operations\" collection=\"true\">\n");
+            enumeration = nen.getOperationsElements();
+            while (enumeration.hasMoreElements()) {
+                ingenias.editor.entities.Entity next = (ingenias.editor.entities.Entity)enumeration.nextElement();
+                saveObject(next, os);
+            }
+            os.write("</objectproperty>\n");
+
+        }
+        if (en.getClass().equals(ingenias.editor.entities.HMaxScope.class)) {
+            ingenias.editor.entities.HMaxScope nen = (ingenias.editor.entities.HMaxScope)en;
+
+            os.write("<objectproperty id=\"Operations\" collection=\"true\">\n");
+            enumeration = nen.getOperationsElements();
+            while (enumeration.hasMoreElements()) {
+                ingenias.editor.entities.Entity next = (ingenias.editor.entities.Entity)enumeration.nextElement();
+                saveObject(next, os);
+            }
+            os.write("</objectproperty>\n");
+
+        }
+        if (en.getClass().equals(ingenias.editor.entities.HScope.class)) {
+            ingenias.editor.entities.HScope nen = (ingenias.editor.entities.HScope)en;
+
+            os.write("<objectproperty id=\"Operations\" collection=\"true\">\n");
+            enumeration = nen.getOperationsElements();
+            while (enumeration.hasMoreElements()) {
+                ingenias.editor.entities.Entity next = (ingenias.editor.entities.Entity)enumeration.nextElement();
+                saveObject(next, os);
+            }
+            os.write("</objectproperty>\n");
+
+        }
+        if (en.getClass().equals(ingenias.editor.entities.HExposes.class)) {
+            ingenias.editor.entities.HExposes nen = (ingenias.editor.entities.HExposes)en;
 
             os.write("<objectproperty id=\"Operations\" collection=\"true\">\n");
             enumeration = nen.getOperationsElements();

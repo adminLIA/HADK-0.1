@@ -201,6 +201,14 @@ public class AgentModelCellViewFactory implements CellViewFactory {
             return new AgentWSView(v);
         }
 
+        if (userObject.getClass().equals(AgenticCapability.class)) {
+            return new AgenticCapabilityView(v);
+        }
+
+        if (userObject.getClass().equals(Persona.class)) {
+            return new PersonaView(v);
+        }
+
         if (userObject.getClass().equals(MentalInstanceSpecification.class)) {
             return new MentalInstanceSpecificationView(v);
         }
@@ -237,6 +245,14 @@ public class AgentModelCellViewFactory implements CellViewFactory {
 
         if (v.getClass().equals(AContainsMEEdge.class)) {
             return new AContainsMEView(v);
+        }
+
+        if (v.getClass().equals(HGovernsEdge.class)) {
+            return new HGovernsView(v);
+        }
+
+        if (v.getClass().equals(HRepresentsEdge.class)) {
+            return new HRepresentsView(v);
         }
 
         if (v.getClass().equals(WFPlaysEdge.class)) {

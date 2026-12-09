@@ -38,6 +38,9 @@ public class GoalWidgetPreferences extends ControlMentalEntityWidgetPreferences 
         this.setPreferredOrder(preferredOrder);
         Vector result = null;
 
+        // HADK
+        preferredWidget.put("VerificationCriterion", ingenias.editor.widget.ScrolledTArea.class);
+
         // min of the Moise goal: all the agents committed, or a number written in it
         preferredWidget.put("MinAgents", ingenias.editor.widget.CustomJComboBox.class);
         result = new Vector();

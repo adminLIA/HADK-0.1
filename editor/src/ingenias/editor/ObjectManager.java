@@ -187,6 +187,26 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public javax.swing.tree.DefaultMutableTreeNode WorkspaceNode = null;
 
+    public javax.swing.tree.DefaultMutableTreeNode AgenticCapabilityNode = null;
+
+    public javax.swing.tree.DefaultMutableTreeNode PersonaNode = null;
+
+    public javax.swing.tree.DefaultMutableTreeNode LLMModelNode = null;
+
+    public javax.swing.tree.DefaultMutableTreeNode SkillNode = null;
+
+    public javax.swing.tree.DefaultMutableTreeNode CommissionNode = null;
+
+    public javax.swing.tree.DefaultMutableTreeNode ConfirmationPolicyNode = null;
+
+    public javax.swing.tree.DefaultMutableTreeNode ContextProjectionNode = null;
+
+    public javax.swing.tree.DefaultMutableTreeNode OutcomeSchemaNode = null;
+
+    public javax.swing.tree.DefaultMutableTreeNode ExecutionWorkspaceNode = null;
+
+    public javax.swing.tree.DefaultMutableTreeNode MCPServerNode = null;
+
     public javax.swing.tree.DefaultMutableTreeNode ApplicationEventSlotsNode = null;
 
     public javax.swing.tree.DefaultMutableTreeNode AgentDescriptionNode = null;
@@ -423,6 +443,26 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
         WorkspaceNode = new javax.swing.tree.DefaultMutableTreeNode("Workspace");
 
+        AgenticCapabilityNode = new javax.swing.tree.DefaultMutableTreeNode("AgenticCapability");
+
+        PersonaNode = new javax.swing.tree.DefaultMutableTreeNode("Persona");
+
+        LLMModelNode = new javax.swing.tree.DefaultMutableTreeNode("LLMModel");
+
+        SkillNode = new javax.swing.tree.DefaultMutableTreeNode("Skill");
+
+        CommissionNode = new javax.swing.tree.DefaultMutableTreeNode("Commission");
+
+        ConfirmationPolicyNode = new javax.swing.tree.DefaultMutableTreeNode("ConfirmationPolicy");
+
+        ContextProjectionNode = new javax.swing.tree.DefaultMutableTreeNode("ContextProjection");
+
+        OutcomeSchemaNode = new javax.swing.tree.DefaultMutableTreeNode("OutcomeSchema");
+
+        ExecutionWorkspaceNode = new javax.swing.tree.DefaultMutableTreeNode("ExecutionWorkspace");
+
+        MCPServerNode = new javax.swing.tree.DefaultMutableTreeNode("MCPServer");
+
         ApplicationEventSlotsNode = new javax.swing.tree.DefaultMutableTreeNode("ApplicationEventSlots");
 
         AgentDescriptionNode = new javax.swing.tree.DefaultMutableTreeNode("AgentDescription");
@@ -656,6 +696,26 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
         addNodeInSortedOrder(ApplicationNode, EnvironmentApplicationNode);
 
         addNodeInSortedOrder(INGENIASObjectNode, WorkspaceNode);
+
+        addNodeInSortedOrder(INGENIASObjectNode, AgenticCapabilityNode);
+
+        addNodeInSortedOrder(INGENIASObjectNode, PersonaNode);
+
+        addNodeInSortedOrder(INGENIASObjectNode, LLMModelNode);
+
+        addNodeInSortedOrder(INGENIASObjectNode, SkillNode);
+
+        addNodeInSortedOrder(INGENIASObjectNode, CommissionNode);
+
+        addNodeInSortedOrder(INGENIASObjectNode, ConfirmationPolicyNode);
+
+        addNodeInSortedOrder(INGENIASObjectNode, ContextProjectionNode);
+
+        addNodeInSortedOrder(INGENIASObjectNode, OutcomeSchemaNode);
+
+        addNodeInSortedOrder(INGENIASObjectNode, ExecutionWorkspaceNode);
+
+        addNodeInSortedOrder(INGENIASObjectNode, MCPServerNode);
 
         addNodeInSortedOrder(ApplicationEventNode, ApplicationEventSlotsNode);
 
@@ -1738,8 +1798,158 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
         return object;
     }
 
+    public AgenticCapability createAgenticCapability(String id) {
+        AgenticCapability object = new     AgenticCapability(id);
+        DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
+        AgenticCapabilityNode.insert(nn, AgenticCapabilityNode.getChildCount());
+        nn.setParent(AgenticCapabilityNode);
+        this.reload();
+        arbolObjetos.repaint();
+        return object;
+    }
+
+    public Persona createPersona(String id) {
+        Persona object = new     Persona(id);
+        DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
+        PersonaNode.insert(nn, PersonaNode.getChildCount());
+        nn.setParent(PersonaNode);
+        this.reload();
+        arbolObjetos.repaint();
+        return object;
+    }
+
+    public LLMModel createLLMModel(String id) {
+        LLMModel object = new     LLMModel(id);
+        DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
+        LLMModelNode.insert(nn, LLMModelNode.getChildCount());
+        nn.setParent(LLMModelNode);
+        this.reload();
+        arbolObjetos.repaint();
+        return object;
+    }
+
+    public Skill createSkill(String id) {
+        Skill object = new     Skill(id);
+        DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
+        SkillNode.insert(nn, SkillNode.getChildCount());
+        nn.setParent(SkillNode);
+        this.reload();
+        arbolObjetos.repaint();
+        return object;
+    }
+
+    public Commission createCommission(String id) {
+        Commission object = new     Commission(id);
+        DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
+        CommissionNode.insert(nn, CommissionNode.getChildCount());
+        nn.setParent(CommissionNode);
+        this.reload();
+        arbolObjetos.repaint();
+        return object;
+    }
+
+    public ConfirmationPolicy createConfirmationPolicy(String id) {
+        ConfirmationPolicy object = new     ConfirmationPolicy(id);
+        DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
+        ConfirmationPolicyNode.insert(nn, ConfirmationPolicyNode.getChildCount());
+        nn.setParent(ConfirmationPolicyNode);
+        this.reload();
+        arbolObjetos.repaint();
+        return object;
+    }
+
+    public ContextProjection createContextProjection(String id) {
+        ContextProjection object = new     ContextProjection(id);
+        DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
+        ContextProjectionNode.insert(nn, ContextProjectionNode.getChildCount());
+        nn.setParent(ContextProjectionNode);
+        this.reload();
+        arbolObjetos.repaint();
+        return object;
+    }
+
+    public OutcomeSchema createOutcomeSchema(String id) {
+        OutcomeSchema object = new     OutcomeSchema(id);
+        DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
+        OutcomeSchemaNode.insert(nn, OutcomeSchemaNode.getChildCount());
+        nn.setParent(OutcomeSchemaNode);
+        this.reload();
+        arbolObjetos.repaint();
+        return object;
+    }
+
+    public ExecutionWorkspace createExecutionWorkspace(String id) {
+        ExecutionWorkspace object = new     ExecutionWorkspace(id);
+        DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
+        ExecutionWorkspaceNode.insert(nn, ExecutionWorkspaceNode.getChildCount());
+        nn.setParent(ExecutionWorkspaceNode);
+        this.reload();
+        arbolObjetos.repaint();
+        return object;
+    }
+
+    public MCPServer createMCPServer(String id) {
+        MCPServer object = new     MCPServer(id);
+        DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
+        MCPServerNode.insert(nn, MCPServerNode.getChildCount());
+        nn.setParent(MCPServerNode);
+        this.reload();
+        arbolObjetos.repaint();
+        return object;
+    }
+
     public Object getWorkspace(String object) {
         Object o = findUserObject(WorkspaceNode, object);
+        return o;
+    }
+
+    public Object getAgenticCapability(String object) {
+        Object o = findUserObject(AgenticCapabilityNode, object);
+        return o;
+    }
+
+    public Object getPersona(String object) {
+        Object o = findUserObject(PersonaNode, object);
+        return o;
+    }
+
+    public Object getLLMModel(String object) {
+        Object o = findUserObject(LLMModelNode, object);
+        return o;
+    }
+
+    public Object getSkill(String object) {
+        Object o = findUserObject(SkillNode, object);
+        return o;
+    }
+
+    public Object getCommission(String object) {
+        Object o = findUserObject(CommissionNode, object);
+        return o;
+    }
+
+    public Object getConfirmationPolicy(String object) {
+        Object o = findUserObject(ConfirmationPolicyNode, object);
+        return o;
+    }
+
+    public Object getContextProjection(String object) {
+        Object o = findUserObject(ContextProjectionNode, object);
+        return o;
+    }
+
+    public Object getOutcomeSchema(String object) {
+        Object o = findUserObject(OutcomeSchemaNode, object);
+        return o;
+    }
+
+    public Object getExecutionWorkspace(String object) {
+        Object o = findUserObject(ExecutionWorkspaceNode, object);
+        return o;
+    }
+
+    public Object getMCPServer(String object) {
+        Object o = findUserObject(MCPServerNode, object);
         return o;
     }
 
@@ -2434,6 +2644,26 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
         result.add(Workspace.class);
 
+        result.add(AgenticCapability.class);
+
+        result.add(Persona.class);
+
+        result.add(LLMModel.class);
+
+        result.add(Skill.class);
+
+        result.add(Commission.class);
+
+        result.add(ConfirmationPolicy.class);
+
+        result.add(ContextProjection.class);
+
+        result.add(OutcomeSchema.class);
+
+        result.add(ExecutionWorkspace.class);
+
+        result.add(MCPServer.class);
+
         result.add(ApplicationEventSlots.class);
 
         result.add(AgentDescription.class);
@@ -2513,6 +2743,8 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
         result.add(UMLObject.class);
 
         result.add(EnvironmentModelModelEntity.class);
+
+        result.add(HarnessModelModelEntity.class);
 
         result.add(ComponentDiagramModelEntity.class);
 

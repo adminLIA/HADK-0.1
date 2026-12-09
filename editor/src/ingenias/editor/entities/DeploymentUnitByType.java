@@ -30,6 +30,10 @@ import ingenias.editor.TypedVector;
 
 public class DeploymentUnitByType extends INGENIASObject {
 
+    public java.lang.String AgentServer;
+
+    public java.lang.String ModelPerEnvironment;
+
     public java.lang.String NumberInstances;
 
     public ingenias.editor.entities.Agent AgentTypeDeployed;
@@ -56,8 +60,28 @@ public class DeploymentUnitByType extends INGENIASObject {
         this.AgentTypeDeployed = AgentTypeDeployed;
     }
 
+    public java.lang.String getAgentServer() {
+        return AgentServer;
+    }
+    public void setAgentServer(java.lang.String AgentServer) {
+        this.AgentServer = AgentServer;
+    }
+
+    public java.lang.String getModelPerEnvironment() {
+        return ModelPerEnvironment;
+    }
+    public void setModelPerEnvironment(java.lang.String ModelPerEnvironment) {
+        this.ModelPerEnvironment = ModelPerEnvironment;
+    }
+
     public void fromMap(Map ht) {
         super.fromMap(ht);
+
+        if (ht.get("AgentServer") instanceof String)
+            this.setAgentServer(ht.get("AgentServer").toString());
+
+        if (ht.get("ModelPerEnvironment") instanceof String)
+            this.setModelPerEnvironment(ht.get("ModelPerEnvironment").toString());
 
         if (ht.get("NumberInstances") instanceof String)
             this.setNumberInstances(ht.get("NumberInstances").toString());
@@ -65,6 +89,12 @@ public class DeploymentUnitByType extends INGENIASObject {
     }
     public void toMap(Map ht) {
         super.toMap(ht);
+
+        if (this.getAgentServer() instanceof String)
+            ht.put("AgentServer", this.getAgentServer().toString());
+
+        if (this.getModelPerEnvironment() instanceof String)
+            ht.put("ModelPerEnvironment", this.getModelPerEnvironment().toString());
 
         if (this.getNumberInstances() instanceof String)
             ht.put("NumberInstances", this.getNumberInstances().toString());

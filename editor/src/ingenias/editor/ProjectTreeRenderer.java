@@ -57,6 +57,8 @@ public class ProjectTreeRenderer extends javax.swing.tree.DefaultTreeCellRendere
 
     static ImageIcon modeloEnvironmentModel = EntityIcons.forDiagram("EnvironmentModel");
 
+    static ImageIcon modeloHarnessModel = EntityIcons.forDiagram("HarnessModel");
+
     static ImageIcon modeloComponentDiagram = EntityIcons.forDiagram("ComponentDiagram");
 
     static ImageIcon modeloOrganizationModel = EntityIcons.forDiagram("OrganizationModel");
@@ -185,6 +187,16 @@ public class ProjectTreeRenderer extends javax.swing.tree.DefaultTreeCellRendere
 
     static ImageIcon EnvironmentApplicationIcon = new ImageIcon(ImageLoader.getImage("images/mappe.png"));
     static ImageIcon WorkspaceIcon = new ImageIcon(ImageLoader.getImage("images/mworkspace.png"));
+    static ImageIcon AgenticCapabilityIcon = new ImageIcon(ImageLoader.getImage("images/magenticcapability.png"));
+    static ImageIcon PersonaIcon = new ImageIcon(ImageLoader.getImage("images/mpersona.png"));
+    static ImageIcon LLMModelIcon = new ImageIcon(ImageLoader.getImage("images/mllmmodel.png"));
+    static ImageIcon SkillIcon = new ImageIcon(ImageLoader.getImage("images/mskill.png"));
+    static ImageIcon CommissionIcon = new ImageIcon(ImageLoader.getImage("images/mcommission.png"));
+    static ImageIcon ConfirmationPolicyIcon = new ImageIcon(ImageLoader.getImage("images/mconfirmationpolicy.png"));
+    static ImageIcon ContextProjectionIcon = new ImageIcon(ImageLoader.getImage("images/mcontextprojection.png"));
+    static ImageIcon OutcomeSchemaIcon = new ImageIcon(ImageLoader.getImage("images/moutcomeschema.png"));
+    static ImageIcon ExecutionWorkspaceIcon = new ImageIcon(ImageLoader.getImage("images/mexecutionworkspace.png"));
+    static ImageIcon MCPServerIcon = new ImageIcon(ImageLoader.getImage("images/mmcpserver.png"));
 
     static ImageIcon ApplicationEventSlotsIcon = new ImageIcon(ImageLoader.getImage("images/meventas.png"));
 
@@ -453,6 +465,26 @@ public class ProjectTreeRenderer extends javax.swing.tree.DefaultTreeCellRendere
             return "images/mappe.png";
         if (userObject.getClass().equals(Workspace.class))
             return "images/mworkspace.png";
+        if (userObject.getClass().equals(AgenticCapability.class))
+            return "images/magenticcapability.png";
+        if (userObject.getClass().equals(Persona.class))
+            return "images/mpersona.png";
+        if (userObject.getClass().equals(LLMModel.class))
+            return "images/mllmmodel.png";
+        if (userObject.getClass().equals(Skill.class))
+            return "images/mskill.png";
+        if (userObject.getClass().equals(Commission.class))
+            return "images/mcommission.png";
+        if (userObject.getClass().equals(ConfirmationPolicy.class))
+            return "images/mconfirmationpolicy.png";
+        if (userObject.getClass().equals(ContextProjection.class))
+            return "images/mcontextprojection.png";
+        if (userObject.getClass().equals(OutcomeSchema.class))
+            return "images/moutcomeschema.png";
+        if (userObject.getClass().equals(ExecutionWorkspace.class))
+            return "images/mexecutionworkspace.png";
+        if (userObject.getClass().equals(MCPServer.class))
+            return "images/mmcpserver.png";
 
         if (userObject.getClass().equals(ApplicationEventSlots.class))
             return "images/meventas.png";
@@ -546,6 +578,9 @@ public class ProjectTreeRenderer extends javax.swing.tree.DefaultTreeCellRendere
 
         if (userObject.getClass().equals(ingenias.editor.models.EnvironmentModelModelJGraph.class))
             return EntityIcons.diagramImage("EnvironmentModel");
+
+        if (userObject.getClass().equals(ingenias.editor.models.HarnessModelModelJGraph.class))
+            return EntityIcons.diagramImage("HarnessModel");
 
         if (userObject.getClass().equals(ingenias.editor.models.ComponentDiagramModelJGraph.class))
             return EntityIcons.diagramImage("ComponentDiagram");
@@ -759,6 +794,36 @@ public class ProjectTreeRenderer extends javax.swing.tree.DefaultTreeCellRendere
         if (userObject.getClass().equals(Workspace.class))
             return WorkspaceIcon;
 
+        if (userObject.getClass().equals(AgenticCapability.class))
+            return AgenticCapabilityIcon;
+
+        if (userObject.getClass().equals(Persona.class))
+            return PersonaIcon;
+
+        if (userObject.getClass().equals(LLMModel.class))
+            return LLMModelIcon;
+
+        if (userObject.getClass().equals(Skill.class))
+            return SkillIcon;
+
+        if (userObject.getClass().equals(Commission.class))
+            return CommissionIcon;
+
+        if (userObject.getClass().equals(ConfirmationPolicy.class))
+            return ConfirmationPolicyIcon;
+
+        if (userObject.getClass().equals(ContextProjection.class))
+            return ContextProjectionIcon;
+
+        if (userObject.getClass().equals(OutcomeSchema.class))
+            return OutcomeSchemaIcon;
+
+        if (userObject.getClass().equals(ExecutionWorkspace.class))
+            return ExecutionWorkspaceIcon;
+
+        if (userObject.getClass().equals(MCPServer.class))
+            return MCPServerIcon;
+
         if (userObject.getClass().equals(ApplicationEventSlots.class))
             return ApplicationEventSlotsIcon;
 
@@ -851,6 +916,9 @@ public class ProjectTreeRenderer extends javax.swing.tree.DefaultTreeCellRendere
 
         if (userObject.getClass().equals(ingenias.editor.models.EnvironmentModelModelJGraph.class))
             return modeloEnvironmentModel;
+
+        if (userObject.getClass().equals(ingenias.editor.models.HarnessModelModelJGraph.class))
+            return modeloHarnessModel;
 
         if (userObject.getClass().equals(ingenias.editor.models.ComponentDiagramModelJGraph.class))
             return modeloComponentDiagram;

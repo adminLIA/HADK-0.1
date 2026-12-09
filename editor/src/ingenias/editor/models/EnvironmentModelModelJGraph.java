@@ -285,6 +285,26 @@ public class EnvironmentModelModelJGraph extends ModelJGraph {
             jb.setToolTipText("ApplicationWS");
             toolbar.add(jb);
 
+            Image img_MCPServer =
+                ImageLoader.getImage("images/mmcpserver.png");
+            undoIcon = EntityIcons.forToolbar("MCPServer", img_MCPServer);
+            Action MCPServer =
+            new AbstractAction("MCPServer", undoIcon) {
+                public void actionPerformed(ActionEvent e) {
+                    try {
+                        insert(new Point(0, 0), "MCPServer");
+                    } catch (InvalidEntity e1) {
+                        e1.printStackTrace();
+                    }
+                }
+            };
+            MCPServer.setEnabled(true);
+            jb = new JButton(MCPServer);
+            jb.setText("");
+            jb.setName("MCPServer");
+            jb.setToolTipText("MCPServer");
+            toolbar.add(jb);
+
             Image img_FrameFact =
                 ImageLoader.getImage("images/mffact.png");
             undoIcon = EntityIcons.forToolbar("FrameFact", img_FrameFact);
@@ -388,6 +408,8 @@ public class EnvironmentModelModelJGraph extends ModelJGraph {
 
         relationships.add("EContainsArtifact");
 
+        relationships.add("HExposes");
+
         relationships.add("EJoinsWorkspace");
 
         relationships.add("AExecutes");
@@ -415,6 +437,8 @@ public class EnvironmentModelModelJGraph extends ModelJGraph {
         entities.add("Workspace");
 
         entities.add("ApplicationWS");
+
+        entities.add("MCPServer");
 
         entities.add("ApplicationEventSlots");
 
@@ -501,6 +525,11 @@ public class EnvironmentModelModelJGraph extends ModelJGraph {
                 }
 
                 // N-ary relationships. Sometimes they can be also binary.
+                if (HExposesEdge.acceptConnection(this.getModel(), selected)) {
+                    v.add("HExposes");
+                }
+
+                // N-ary relationships. Sometimes they can be also binary.
                 if (EJoinsWorkspaceEdge.acceptConnection(this.getModel(), selected)) {
                     v.add("EJoinsWorkspace");
                 }
@@ -555,6 +584,11 @@ public class EnvironmentModelModelJGraph extends ModelJGraph {
                 if (selectedEdge instanceof EContainsArtifactEdge &&
                         (EContainsArtifactEdge.acceptConnection(this.getModel(), selected))) {
                     v.add("EContainsArtifact");
+                }
+
+                if (selectedEdge instanceof HExposesEdge &&
+                        (HExposesEdge.acceptConnection(this.getModel(), selected))) {
+                    v.add("HExposes");
                 }
 
                 if (selectedEdge instanceof EJoinsWorkspaceEdge &&
@@ -653,6 +687,13 @@ public class EnvironmentModelModelJGraph extends ModelJGraph {
                         return new EContainsArtifactEdge(new EContainsArtifact(getMJGraph().getNewId()));
                     }
                 }
+                case "HEXPOSES" -> {
+                    if (nAryEdgesNum == 1 && selectedEdge instanceof HExposesEdge) {
+                        return selectedEdge;
+                    } else if (nAryEdgesNum == 0) {
+                        return new HExposesEdge(new HExposes(getMJGraph().getNewId()));
+                    }
+                }
                 case "EJOINSWORKSPACE" -> {
                     if (nAryEdgesNum == 1 && selectedEdge instanceof EJoinsWorkspaceEdge) {
                         return selectedEdge;
@@ -715,6 +756,10 @@ public class EnvironmentModelModelJGraph extends ModelJGraph {
                 ApplicationWS nentity = getOM().createApplicationWS(getMJGraph().getNewId("ApplicationWS"));
                 return new ApplicationWSCell(nentity);
             }
+            case "mcpserver" -> {
+                MCPServer nentity = getOM().createMCPServer(getMJGraph().getNewId("MCPServer"));
+                return new MCPServerCell(nentity);
+            }
             case "framefact" -> {
                 FrameFact nentity = getOM().createFrameFact(getMJGraph().getNewId("FrameFact"));
                 return new FrameFactCell(nentity);
@@ -745,6 +790,7 @@ public class EnvironmentModelModelJGraph extends ModelJGraph {
             case "environmentapplication" -> { return EnvironmentApplicationView.getSize((EnvironmentApplication)entity); }
             case "workspace" -> { return WorkspaceView.getSize((Workspace)entity); }
             case "applicationws" -> { return ApplicationWSView.getSize((ApplicationWS)entity); }
+            case "mcpserver" -> { return MCPServerView.getSize((MCPServer)entity); }
             case "framefact" -> { return FrameFactView.getSize((FrameFact)entity); }
             case "applicationeventslots" -> { return ApplicationEventSlotsView.getSize((ApplicationEventSlots)entity); }
             case "textnote" -> { return TextNoteView.getSize((TextNote)entity); }
@@ -847,6 +893,12 @@ public class EnvironmentModelModelJGraph extends ModelJGraph {
                                     vertex = new ApplicationWSCell((ApplicationWS) entity);
                                     // Default Size for the new Vertex with the new entity within
                                     size = ApplicationWSView.getSize((ApplicationWS) entity);
+                                } else
+
+                                if (entity.getClass().equals(MCPServer.class)) {
+                                    vertex = new MCPServerCell((MCPServer) entity);
+                                    // Default Size for the new Vertex with the new entity within
+                                    size = MCPServerView.getSize((MCPServer) entity);
                                 } else
 
                                     if (entity.getClass().equals(FrameFact.class)) {

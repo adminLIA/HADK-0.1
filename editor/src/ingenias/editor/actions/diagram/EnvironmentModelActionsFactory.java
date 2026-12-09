@@ -276,6 +276,16 @@ public class EnvironmentModelActionsFactory extends DiagramMenuEntriesActionsFac
                 }
             });
         }
+        if (ent.getClass().getName().equals("ingenias.editor.entities.MCPServer")) {
+            final ViewPreferences.ViewType current1 = ViewPreferences.ViewType.UML;
+            possibleViews.add(new AbstractAction("UML") {
+                public void actionPerformed(ActionEvent e) {
+                    ent.getPrefs().setView(ViewPreferences.ViewType.UML);
+                    //ingenias.editor.cell.TextUseCaseRenderer.setCurrent(ViewPreferences.ViewType.UML);
+                    graph.repaint();
+                }
+            });
+        }
 
         if (ent.getClass().getName().equals("ingenias.editor.entities.ApplicationWS")) {
             final ViewPreferences.ViewType current1 = ViewPreferences.ViewType.INGENIAS;
@@ -287,6 +297,16 @@ public class EnvironmentModelActionsFactory extends DiagramMenuEntriesActionsFac
                 }
             });
         }
+        if (ent.getClass().getName().equals("ingenias.editor.entities.MCPServer")) {
+            final ViewPreferences.ViewType current1 = ViewPreferences.ViewType.INGENIAS;
+            possibleViews.add(new AbstractAction("INGENIAS") {
+                public void actionPerformed(ActionEvent e) {
+                    ent.getPrefs().setView(ViewPreferences.ViewType.INGENIAS);
+                    //ingenias.editor.cell.TextUseCaseRenderer.setCurrent(ViewPreferences.ViewType.INGENIAS);
+                    graph.repaint();
+                }
+            });
+        }
 
         if (ent.getClass().getName().equals("ingenias.editor.entities.TextNote")) {
             final ViewPreferences.ViewType current1 = ViewPreferences.ViewType.UML;
@@ -523,6 +543,17 @@ public class EnvironmentModelActionsFactory extends DiagramMenuEntriesActionsFac
                 }
             });
         }
+        if (ent.getClass().getName().equals("ingenias.editor.entities.HExposes")) {
+
+            possibleViews.add(new AbstractAction("NOICON") {
+                public void actionPerformed(ActionEvent e) {
+                    ingenias.editor.cell.RenderComponentManager.setRelationshipView(ViewPreferences.ViewType.NOICON,
+                            ent, cell, graph);
+
+                    graph.repaint();
+                }
+            });
+        }
 
         if (ent.getClass().getName().equals("ingenias.editor.entities.EContainsArtifact")) {
 
@@ -535,8 +566,30 @@ public class EnvironmentModelActionsFactory extends DiagramMenuEntriesActionsFac
                 }
             });
         }
+        if (ent.getClass().getName().equals("ingenias.editor.entities.HExposes")) {
+
+            possibleViews.add(new AbstractAction("INGENIAS") {
+                public void actionPerformed(ActionEvent e) {
+                    ingenias.editor.cell.RenderComponentManager.setRelationshipView(ViewPreferences.ViewType.INGENIAS,
+                            ent, cell, graph);
+
+                    graph.repaint();
+                }
+            });
+        }
 
         if (ent.getClass().getName().equals("ingenias.editor.entities.EContainsArtifact")) {
+
+            possibleViews.add(new AbstractAction("LABEL") {
+                public void actionPerformed(ActionEvent e) {
+                    ingenias.editor.cell.RenderComponentManager.setRelationshipView(ViewPreferences.ViewType.LABEL,
+                            ent, cell, graph);
+
+                    graph.repaint();
+                }
+            });
+        }
+        if (ent.getClass().getName().equals("ingenias.editor.entities.HExposes")) {
 
             possibleViews.add(new AbstractAction("LABEL") {
                 public void actionPerformed(ActionEvent e) {
@@ -805,6 +858,20 @@ public class EnvironmentModelActionsFactory extends DiagramMenuEntriesActionsFac
                 } catch (InvalidEntity e) {
                     e.printStackTrace();
                     JOptionPane.showMessageDialog(graph, "Object type ApplicationWS is not allowed in this diagram",
+                                                  "Warning", JOptionPane.WARNING_MESSAGE);
+                }
+            }
+        });
+
+        // Insert an object of type MCPServer
+        nobjects.add(
+        new AbstractAction("Insert MCPServer") {
+            public void actionPerformed(ActionEvent ev) {
+                try {
+                    graph.insert(pt, "MCPServer");
+                } catch (InvalidEntity e) {
+                    e.printStackTrace();
+                    JOptionPane.showMessageDialog(graph, "Object type MCPServer is not allowed in this diagram",
                                                   "Warning", JOptionPane.WARNING_MESSAGE);
                 }
             }

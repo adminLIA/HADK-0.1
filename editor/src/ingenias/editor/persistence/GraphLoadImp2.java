@@ -233,6 +233,36 @@ public class GraphLoadImp2 extends GraphLoadImp2Abs
             if (en.getClass().equals(ingenias.editor.entities.Workspace.class))
                 return  new ingenias.editor.cell.WorkspaceCell((Workspace)en);
 
+            if (en.getClass().equals(ingenias.editor.entities.AgenticCapability.class))
+                return  new ingenias.editor.cell.AgenticCapabilityCell((AgenticCapability)en);
+
+            if (en.getClass().equals(ingenias.editor.entities.Persona.class))
+                return  new ingenias.editor.cell.PersonaCell((Persona)en);
+
+            if (en.getClass().equals(ingenias.editor.entities.LLMModel.class))
+                return  new ingenias.editor.cell.LLMModelCell((LLMModel)en);
+
+            if (en.getClass().equals(ingenias.editor.entities.Skill.class))
+                return  new ingenias.editor.cell.SkillCell((Skill)en);
+
+            if (en.getClass().equals(ingenias.editor.entities.Commission.class))
+                return  new ingenias.editor.cell.CommissionCell((Commission)en);
+
+            if (en.getClass().equals(ingenias.editor.entities.ConfirmationPolicy.class))
+                return  new ingenias.editor.cell.ConfirmationPolicyCell((ConfirmationPolicy)en);
+
+            if (en.getClass().equals(ingenias.editor.entities.ContextProjection.class))
+                return  new ingenias.editor.cell.ContextProjectionCell((ContextProjection)en);
+
+            if (en.getClass().equals(ingenias.editor.entities.OutcomeSchema.class))
+                return  new ingenias.editor.cell.OutcomeSchemaCell((OutcomeSchema)en);
+
+            if (en.getClass().equals(ingenias.editor.entities.ExecutionWorkspace.class))
+                return  new ingenias.editor.cell.ExecutionWorkspaceCell((ExecutionWorkspace)en);
+
+            if (en.getClass().equals(ingenias.editor.entities.MCPServer.class))
+                return  new ingenias.editor.cell.MCPServerCell((MCPServer)en);
+
             if (en.getClass().equals(ingenias.editor.entities.ApplicationEventSlots.class))
                 return  new ingenias.editor.cell.ApplicationEventSlotsCell((ApplicationEventSlots)en);
 
@@ -618,6 +648,60 @@ public class GraphLoadImp2 extends GraphLoadImp2Abs
 
             if (en instanceof ContributePositively)
                 return  new ContributePositivelyEdge((ContributePositively)en);
+
+            if (en instanceof HGoverns)
+                return  new HGovernsEdge((HGoverns)en);
+
+            if (en instanceof HRepresents)
+                return  new HRepresentsEdge((HRepresents)en);
+
+            if (en instanceof HEmbodies)
+                return  new HEmbodiesEdge((HEmbodies)en);
+
+            if (en instanceof HUsesModel)
+                return  new HUsesModelEdge((HUsesModel)en);
+
+            if (en instanceof HLoadsSkill)
+                return  new HLoadsSkillEdge((HLoadsSkill)en);
+
+            if (en instanceof HRunsIn)
+                return  new HRunsInEdge((HRunsIn)en);
+
+            if (en instanceof HMaxScope)
+                return  new HMaxScopeEdge((HMaxScope)en);
+
+            if (en instanceof HIssues)
+                return  new HIssuesEdge((HIssues)en);
+
+            if (en instanceof HAssignedTo)
+                return  new HAssignedToEdge((HAssignedTo)en);
+
+            if (en instanceof HServes)
+                return  new HServesEdge((HServes)en);
+
+            if (en instanceof HScope)
+                return  new HScopeEdge((HScope)en);
+
+            if (en instanceof HUnderPolicy)
+                return  new HUnderPolicyEdge((HUnderPolicy)en);
+
+            if (en instanceof HProjects)
+                return  new HProjectsEdge((HProjects)en);
+
+            if (en instanceof HProduces)
+                return  new HProducesEdge((HProduces)en);
+
+            if (en instanceof HEscalatesTo)
+                return  new HEscalatesToEdge((HEscalatesTo)en);
+
+            if (en instanceof HConfirmationEscalatesTo)
+                return  new HConfirmationEscalatesToEdge((HConfirmationEscalatesTo)en);
+
+            if (en instanceof HOutcomeUpdates)
+                return  new HOutcomeUpdatesEdge((HOutcomeUpdates)en);
+
+            if (en instanceof HExposes)
+                return  new HExposesEdge((HExposes)en);
 
             // relationships that are not in the list above (AExecutes, AObserves,
             // EProvidesOperation...): ingenias.editor.cell.<Type>Edge(<Type>)

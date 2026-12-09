@@ -725,6 +725,46 @@ public class AgentModelModelJGraph extends ModelJGraph {
             jb.setToolTipText("AgentWS");
             toolbar.add(jb);
 
+            Image img_AgenticCapability =
+                ImageLoader.getImage("images/magenticcapability.png");
+            undoIcon = EntityIcons.forToolbar("AgenticCapability", img_AgenticCapability);
+            Action AgenticCapability =
+            new AbstractAction("AgenticCapability", undoIcon) {
+                public void actionPerformed(ActionEvent e) {
+                    try {
+                        insert(new Point(0, 0), "AgenticCapability");
+                    } catch (InvalidEntity e1) {
+                        e1.printStackTrace();
+                    }
+                }
+            };
+            AgenticCapability.setEnabled(true);
+            jb = new JButton(AgenticCapability);
+            jb.setText("");
+            jb.setName("AgenticCapability");
+            jb.setToolTipText("AgenticCapability");
+            toolbar.add(jb);
+
+            Image img_Persona =
+                ImageLoader.getImage("images/mpersona.png");
+            undoIcon = EntityIcons.forToolbar("Persona", img_Persona);
+            Action Persona =
+            new AbstractAction("Persona", undoIcon) {
+                public void actionPerformed(ActionEvent e) {
+                    try {
+                        insert(new Point(0, 0), "Persona");
+                    } catch (InvalidEntity e1) {
+                        e1.printStackTrace();
+                    }
+                }
+            };
+            Persona.setEnabled(true);
+            jb = new JButton(Persona);
+            jb.setText("");
+            jb.setName("Persona");
+            jb.setToolTipText("Persona");
+            toolbar.add(jb);
+
             Image img_MentalInstanceSpecification =
                 ImageLoader.getImage("images/mmispec.png");
             undoIcon = EntityIcons.forToolbar("MentalInstanceSpecification", img_MentalInstanceSpecification);
@@ -767,6 +807,10 @@ public class AgentModelModelJGraph extends ModelJGraph {
         relationships.add("AInstanceOf");
 
         relationships.add("AContainsME");
+
+        relationships.add("HGoverns");
+
+        relationships.add("HRepresents");
 
         relationships.add("WFPlays");
 
@@ -854,6 +898,10 @@ public class AgentModelModelJGraph extends ModelJGraph {
 
         entities.add("AgentWS");
 
+        entities.add("AgenticCapability");
+
+        entities.add("Persona");
+
         entities.add("MentalInstanceSpecification");
 
         return entities;
@@ -930,6 +978,16 @@ public class AgentModelModelJGraph extends ModelJGraph {
                 // N-ary relationships. Sometimes they can be also binary.
                 if (AContainsMEEdge.acceptConnection(this.getModel(), selected)) {
                     v.add("AContainsME");
+                }
+
+                // N-ary relationships. Sometimes they can be also binary.
+                if (HGovernsEdge.acceptConnection(this.getModel(), selected)) {
+                    v.add("HGoverns");
+                }
+
+                // N-ary relationships. Sometimes they can be also binary.
+                if (HRepresentsEdge.acceptConnection(this.getModel(), selected)) {
+                    v.add("HRepresents");
                 }
 
                 // N-ary relationships. Sometimes they can be also binary.
@@ -1017,6 +1075,16 @@ public class AgentModelModelJGraph extends ModelJGraph {
                 if (selectedEdge instanceof AContainsMEEdge &&
                         (AContainsMEEdge.acceptConnection(this.getModel(), selected))) {
                     v.add("AContainsME");
+                }
+
+                if (selectedEdge instanceof HGovernsEdge &&
+                        (HGovernsEdge.acceptConnection(this.getModel(), selected))) {
+                    v.add("HGoverns");
+                }
+
+                if (selectedEdge instanceof HRepresentsEdge &&
+                        (HRepresentsEdge.acceptConnection(this.getModel(), selected))) {
+                    v.add("HRepresents");
                 }
 
                 if (selectedEdge instanceof WFPlaysEdge &&
@@ -1143,6 +1211,20 @@ public class AgentModelModelJGraph extends ModelJGraph {
                         return selectedEdge;
                     } else if (nAryEdgesNum == 0) {
                         return new AContainsMEEdge(new AContainsME(getMJGraph().getNewId()));
+                    }
+                }
+                case "HGOVERNS" -> {
+                    if (nAryEdgesNum == 1 && selectedEdge instanceof HGovernsEdge) {
+                        return selectedEdge;
+                    } else if (nAryEdgesNum == 0) {
+                        return new HGovernsEdge(new HGoverns(getMJGraph().getNewId()));
+                    }
+                }
+                case "HREPRESENTS" -> {
+                    if (nAryEdgesNum == 1 && selectedEdge instanceof HRepresentsEdge) {
+                        return selectedEdge;
+                    } else if (nAryEdgesNum == 0) {
+                        return new HRepresentsEdge(new HRepresents(getMJGraph().getNewId()));
                     }
                 }
                 case "WFPLAYS" -> {
@@ -1341,6 +1423,14 @@ public class AgentModelModelJGraph extends ModelJGraph {
                 AgentWS nentity = getOM().createAgentWS(getMJGraph().getNewId("AgentWS"));
                 return new AgentWSCell(nentity);
             }
+            case "agenticcapability" -> {
+                AgenticCapability nentity = getOM().createAgenticCapability(getMJGraph().getNewId("AgenticCapability"));
+                return new AgenticCapabilityCell(nentity);
+            }
+            case "persona" -> {
+                Persona nentity = getOM().createPersona(getMJGraph().getNewId("Persona"));
+                return new PersonaCell(nentity);
+            }
             case "mentalinstancespecification" -> {
                 MentalInstanceSpecification nentity = getOM().createMentalInstanceSpecification(getMJGraph().getNewId("MentalInstanceSpecification"));
                 return new MentalInstanceSpecificationCell(nentity);
@@ -1382,6 +1472,8 @@ public class AgentModelModelJGraph extends ModelJGraph {
             case "taskws" -> { return TaskWSView.getSize((TaskWS)entity); }
             case "goalstatews" -> { return GoalStateWSView.getSize((GoalStateWS)entity); }
             case "agentws" -> { return AgentWSView.getSize((AgentWS)entity); }
+            case "agenticcapability" -> { return AgenticCapabilityView.getSize((AgenticCapability)entity); }
+            case "persona" -> { return PersonaView.getSize((Persona)entity); }
             case "mentalinstancespecification" -> { return MentalInstanceSpecificationView.getSize((MentalInstanceSpecification)entity); }
             default -> throw new ingenias.exception.InvalidEntity("Entity type " + entity + " is not allowed in this diagram");
         }
@@ -1619,6 +1711,18 @@ public class AgentModelModelJGraph extends ModelJGraph {
                                                                                                                                     vertex = new AgentWSCell((AgentWS) entity);
                                                                                                                                     // Default Size for the new Vertex with the new entity within
                                                                                                                                     size = AgentWSView.getSize((AgentWS) entity);
+                                                                                                                                } else
+
+                                                                                                                                if (entity.getClass().equals(AgenticCapability.class)) {
+                                                                                                                                    vertex = new AgenticCapabilityCell((AgenticCapability) entity);
+                                                                                                                                    // Default Size for the new Vertex with the new entity within
+                                                                                                                                    size = AgenticCapabilityView.getSize((AgenticCapability) entity);
+                                                                                                                                } else
+
+                                                                                                                                if (entity.getClass().equals(Persona.class)) {
+                                                                                                                                    vertex = new PersonaCell((Persona) entity);
+                                                                                                                                    // Default Size for the new Vertex with the new entity within
+                                                                                                                                    size = PersonaView.getSize((Persona) entity);
                                                                                                                                 } else
 
                                                                                                                                     if (entity.getClass().equals(MentalInstanceSpecification.class)) {

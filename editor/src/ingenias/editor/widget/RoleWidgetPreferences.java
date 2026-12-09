@@ -38,6 +38,9 @@ public class RoleWidgetPreferences extends INGENIASObjectWidgetPreferences {
         this.setPreferredOrder(preferredOrder);
         Vector result = null;
 
+        // HADK
+        preferredWidget.put("AllowedTools", ingenias.editor.widget.ScrolledTArea.class);
+
     };
 
     public Object getWidget(String attName)  throws IllegalAccessException, InstantiationException {

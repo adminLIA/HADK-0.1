@@ -67,6 +67,7 @@ import ingenias.editor.actions.diagram.AgentModelActionsFactory;
 import ingenias.editor.actions.diagram.ComponentDiagramActionsFactory;
 import ingenias.editor.actions.diagram.DeployDiagramActionsFactory;
 import ingenias.editor.actions.diagram.EnvironmentModelActionsFactory;
+import ingenias.editor.actions.diagram.HarnessModelActionsFactory;
 import ingenias.editor.actions.diagram.InteractionModelActionsFactory;
 import ingenias.editor.actions.diagram.OrganizationModelActionsFactory;
 import ingenias.editor.actions.diagram.TasksAndGoalsModelActionsFactory;

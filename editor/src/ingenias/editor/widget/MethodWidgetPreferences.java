@@ -38,6 +38,20 @@ public class MethodWidgetPreferences extends INGENIASObjectWidgetPreferences {
         this.setPreferredOrder(preferredOrder);
         Vector result = null;
 
+        // HADK
+        preferredWidget.put("EffectClass", ingenias.editor.widget.ChoiceComboBox.class);
+        result = new Vector();
+        result.add("readOnly");
+        result.add("reversible");
+        result.add("irreversible");
+        defaultValues.put("EffectClass", result);
+        // HADK
+        preferredWidget.put("ExposeMCP", ingenias.editor.widget.ChoiceComboBox.class);
+        result = new Vector();
+        result.add("no");
+        result.add("yes");
+        defaultValues.put("ExposeMCP", result);
+
         preferredWidget.put("Result", CustomJTextField.class);
         result = new Vector();
 

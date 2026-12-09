@@ -67,6 +67,11 @@
 
 			<relationship>UMLAnnotatedElement</relationship>
 
+					<!-- HADK: the harness of agentic intelligences -->
+			<entity>AgenticCapability</entity>
+			<entity>Persona</entity>
+			<relationship>HGoverns</relationship>
+			<relationship>HRepresents</relationship>
 		</diagram>
 
 		<!-- Goals and plans: task/goal decomposition view.
@@ -210,6 +215,15 @@
 
 			<relationship>UMLAnnotatedElement</relationship>
 
+					<!-- HADK: the harness of agentic intelligences -->
+			<entity>Commission</entity>
+			<entity>AgenticCapability</entity>
+			<entity>OutcomeSchema</entity>
+			<relationship>HIssues</relationship>
+			<relationship>HAssignedTo</relationship>
+			<relationship>HServes</relationship>
+			<relationship>HEscalatesTo</relationship>
+			<relationship>HOutcomeUpdates</relationship>
 		</diagram>
 
 		<!-- Interactions: the messages between agents (Jason's .send). A message is an
@@ -453,6 +467,9 @@
 
 			<relationship>UMLAnnotatedElement</relationship>
 
+					<!-- HADK: the harness of agentic intelligences -->
+			<entity>MCPServer</entity>
+			<relationship>HExposes</relationship>
 		</diagram>
 
 		<!-- Component mapping: links model elements to their code.
@@ -560,6 +577,48 @@
 
 			<relationship>DefinesDeployment</relationship>
 
+			<relationship>UMLAnnotatedElement</relationship>
+
+		</diagram>
+
+	
+		<!-- HADK: Harness Model. The BDI agent as the outer harness of agentic
+		     intelligences (AgenticCapability) and simulated personas (Persona):
+		     their models, skills, workspaces and tools, and the commissions the
+		     agent gives them, with their policy, context and outcome. -->
+		<diagram name="HarnessModel">
+
+			<entity>AgenticCapability</entity>
+			<entity>Persona</entity>
+			<entity>LLMModel</entity>
+			<entity>Skill</entity>
+			<entity>Commission</entity>
+			<entity>ConfirmationPolicy</entity>
+			<entity>ContextProjection</entity>
+			<entity>OutcomeSchema</entity>
+			<entity>ExecutionWorkspace</entity>
+			<entity>MCPServer</entity>
+			<entity>Agent</entity>
+			<entity>Role</entity>
+			<entity>EnvironmentApplication</entity>
+			<entity>Application</entity>
+			<entity>TextNote</entity>
+			<entity>UMLComment</entity>
+
+			<relationship>HGoverns</relationship>
+			<relationship>HRepresents</relationship>
+			<relationship>HEmbodies</relationship>
+			<relationship>HUsesModel</relationship>
+			<relationship>HLoadsSkill</relationship>
+			<relationship>HRunsIn</relationship>
+			<relationship>HMaxScope</relationship>
+			<relationship>HAssignedTo</relationship>
+			<relationship>HScope</relationship>
+			<relationship>HUnderPolicy</relationship>
+			<relationship>HProjects</relationship>
+			<relationship>HProduces</relationship>
+			<relationship>HConfirmationEscalatesTo</relationship>
+			<relationship>HExposes</relationship>
 			<relationship>UMLAnnotatedElement</relationship>
 
 		</diagram>

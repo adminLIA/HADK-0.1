@@ -30,18 +30,33 @@ import ingenias.editor.TypedVector;
 
 public class Role extends INGENIASObject {
 
+    public java.lang.String AllowedTools;
+
     public Role(String id) {
         super(id);
         this.setHelpDesc("<br>A role is a self-contained grouping of functionalities. When an agent plays a role we<br>want to express that you have to to execute tasks associated to a role and participate<br>in the same interactions that role.<br>");
         this.setHelpRecom("");
     }
 
+    public java.lang.String getAllowedTools() {
+        return AllowedTools;
+    }
+    public void setAllowedTools(java.lang.String AllowedTools) {
+        this.AllowedTools = AllowedTools;
+    }
+
     public void fromMap(Map ht) {
         super.fromMap(ht);
+
+        if (ht.get("AllowedTools") instanceof String)
+            this.setAllowedTools(ht.get("AllowedTools").toString());
 
     }
     public void toMap(Map ht) {
         super.toMap(ht);
+
+        if (this.getAllowedTools() instanceof String)
+            ht.put("AllowedTools", this.getAllowedTools().toString());
 
     }
 

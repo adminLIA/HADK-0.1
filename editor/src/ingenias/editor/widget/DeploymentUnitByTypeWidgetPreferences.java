@@ -38,6 +38,7 @@ public class DeploymentUnitByTypeWidgetPreferences extends INGENIASObjectWidgetP
         this.setPreferredOrder(preferredOrder);
         Vector result = null;
 
+
         preferredWidget.put("NumberInstances", ingenias.editor.widget.CustomJTextField.class);
         result = new Vector();
 

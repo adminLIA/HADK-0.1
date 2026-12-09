@@ -381,6 +381,36 @@ public class GraphLoadImp1
             if (en instanceof ingenias.editor.entities.Workspace)
                 return  new ingenias.editor.cell.WorkspaceCell((Workspace)en);
 
+            if (en instanceof ingenias.editor.entities.AgenticCapability)
+                return  new ingenias.editor.cell.AgenticCapabilityCell((AgenticCapability)en);
+
+            if (en instanceof ingenias.editor.entities.Persona)
+                return  new ingenias.editor.cell.PersonaCell((Persona)en);
+
+            if (en instanceof ingenias.editor.entities.LLMModel)
+                return  new ingenias.editor.cell.LLMModelCell((LLMModel)en);
+
+            if (en instanceof ingenias.editor.entities.Skill)
+                return  new ingenias.editor.cell.SkillCell((Skill)en);
+
+            if (en instanceof ingenias.editor.entities.Commission)
+                return  new ingenias.editor.cell.CommissionCell((Commission)en);
+
+            if (en instanceof ingenias.editor.entities.ConfirmationPolicy)
+                return  new ingenias.editor.cell.ConfirmationPolicyCell((ConfirmationPolicy)en);
+
+            if (en instanceof ingenias.editor.entities.ContextProjection)
+                return  new ingenias.editor.cell.ContextProjectionCell((ContextProjection)en);
+
+            if (en instanceof ingenias.editor.entities.OutcomeSchema)
+                return  new ingenias.editor.cell.OutcomeSchemaCell((OutcomeSchema)en);
+
+            if (en instanceof ingenias.editor.entities.ExecutionWorkspace)
+                return  new ingenias.editor.cell.ExecutionWorkspaceCell((ExecutionWorkspace)en);
+
+            if (en instanceof ingenias.editor.entities.MCPServer)
+                return  new ingenias.editor.cell.MCPServerCell((MCPServer)en);
+
             if (en instanceof ingenias.editor.entities.ApplicationEventSlots)
                 return  new ingenias.editor.cell.ApplicationEventSlotsCell((ApplicationEventSlots)en);
 
@@ -768,6 +798,60 @@ public class GraphLoadImp1
 
             if (en instanceof ContributePositively)
                 return  new ContributePositivelyEdge((ContributePositively)en);
+
+            if (en instanceof HGoverns)
+                return  new HGovernsEdge((HGoverns)en);
+
+            if (en instanceof HRepresents)
+                return  new HRepresentsEdge((HRepresents)en);
+
+            if (en instanceof HEmbodies)
+                return  new HEmbodiesEdge((HEmbodies)en);
+
+            if (en instanceof HUsesModel)
+                return  new HUsesModelEdge((HUsesModel)en);
+
+            if (en instanceof HLoadsSkill)
+                return  new HLoadsSkillEdge((HLoadsSkill)en);
+
+            if (en instanceof HRunsIn)
+                return  new HRunsInEdge((HRunsIn)en);
+
+            if (en instanceof HMaxScope)
+                return  new HMaxScopeEdge((HMaxScope)en);
+
+            if (en instanceof HIssues)
+                return  new HIssuesEdge((HIssues)en);
+
+            if (en instanceof HAssignedTo)
+                return  new HAssignedToEdge((HAssignedTo)en);
+
+            if (en instanceof HServes)
+                return  new HServesEdge((HServes)en);
+
+            if (en instanceof HScope)
+                return  new HScopeEdge((HScope)en);
+
+            if (en instanceof HUnderPolicy)
+                return  new HUnderPolicyEdge((HUnderPolicy)en);
+
+            if (en instanceof HProjects)
+                return  new HProjectsEdge((HProjects)en);
+
+            if (en instanceof HProduces)
+                return  new HProducesEdge((HProduces)en);
+
+            if (en instanceof HEscalatesTo)
+                return  new HEscalatesToEdge((HEscalatesTo)en);
+
+            if (en instanceof HConfirmationEscalatesTo)
+                return  new HConfirmationEscalatesToEdge((HConfirmationEscalatesTo)en);
+
+            if (en instanceof HOutcomeUpdates)
+                return  new HOutcomeUpdatesEdge((HOutcomeUpdates)en);
+
+            if (en instanceof HExposes)
+                return  new HExposesEdge((HExposes)en);
 
             // relationships that are not in the list above (AExecutes, AObserves,
             // EProvidesOperation...): ingenias.editor.cell.<Type>Edge(<Type>)

@@ -742,8 +742,48 @@ public class AgentModelActionsFactory extends DiagramMenuEntriesActionsFactory  
                 }
             });
         }
+        if (ent.getClass().getName().equals("ingenias.editor.entities.AgenticCapability")) {
+            final ViewPreferences.ViewType current1 = ViewPreferences.ViewType.UML;
+            possibleViews.add(new AbstractAction("UML") {
+                public void actionPerformed(ActionEvent e) {
+                    ent.getPrefs().setView(ViewPreferences.ViewType.UML);
+                    //ingenias.editor.cell.TextUseCaseRenderer.setCurrent(ViewPreferences.ViewType.UML);
+                    graph.repaint();
+                }
+            });
+        }
+        if (ent.getClass().getName().equals("ingenias.editor.entities.Persona")) {
+            final ViewPreferences.ViewType current1 = ViewPreferences.ViewType.UML;
+            possibleViews.add(new AbstractAction("UML") {
+                public void actionPerformed(ActionEvent e) {
+                    ent.getPrefs().setView(ViewPreferences.ViewType.UML);
+                    //ingenias.editor.cell.TextUseCaseRenderer.setCurrent(ViewPreferences.ViewType.UML);
+                    graph.repaint();
+                }
+            });
+        }
 
         if (ent.getClass().getName().equals("ingenias.editor.entities.AgentWS")) {
+            final ViewPreferences.ViewType current1 = ViewPreferences.ViewType.INGENIAS;
+            possibleViews.add(new AbstractAction("INGENIAS") {
+                public void actionPerformed(ActionEvent e) {
+                    ent.getPrefs().setView(ViewPreferences.ViewType.INGENIAS);
+                    //ingenias.editor.cell.TextUseCaseRenderer.setCurrent(ViewPreferences.ViewType.INGENIAS);
+                    graph.repaint();
+                }
+            });
+        }
+        if (ent.getClass().getName().equals("ingenias.editor.entities.AgenticCapability")) {
+            final ViewPreferences.ViewType current1 = ViewPreferences.ViewType.INGENIAS;
+            possibleViews.add(new AbstractAction("INGENIAS") {
+                public void actionPerformed(ActionEvent e) {
+                    ent.getPrefs().setView(ViewPreferences.ViewType.INGENIAS);
+                    //ingenias.editor.cell.TextUseCaseRenderer.setCurrent(ViewPreferences.ViewType.INGENIAS);
+                    graph.repaint();
+                }
+            });
+        }
+        if (ent.getClass().getName().equals("ingenias.editor.entities.Persona")) {
             final ViewPreferences.ViewType current1 = ViewPreferences.ViewType.INGENIAS;
             possibleViews.add(new AbstractAction("INGENIAS") {
                 public void actionPerformed(ActionEvent e) {
@@ -1039,6 +1079,28 @@ public class AgentModelActionsFactory extends DiagramMenuEntriesActionsFactory  
                 }
             });
         }
+        if (ent.getClass().getName().equals("ingenias.editor.entities.HGoverns")) {
+
+            possibleViews.add(new AbstractAction("NOICON") {
+                public void actionPerformed(ActionEvent e) {
+                    ingenias.editor.cell.RenderComponentManager.setRelationshipView(ViewPreferences.ViewType.NOICON,
+                            ent, cell, graph);
+
+                    graph.repaint();
+                }
+            });
+        }
+        if (ent.getClass().getName().equals("ingenias.editor.entities.HRepresents")) {
+
+            possibleViews.add(new AbstractAction("NOICON") {
+                public void actionPerformed(ActionEvent e) {
+                    ingenias.editor.cell.RenderComponentManager.setRelationshipView(ViewPreferences.ViewType.NOICON,
+                            ent, cell, graph);
+
+                    graph.repaint();
+                }
+            });
+        }
 
         if (ent.getClass().getName().equals("ingenias.editor.entities.AContainsME")) {
 
@@ -1051,8 +1113,52 @@ public class AgentModelActionsFactory extends DiagramMenuEntriesActionsFactory  
                 }
             });
         }
+        if (ent.getClass().getName().equals("ingenias.editor.entities.HGoverns")) {
+
+            possibleViews.add(new AbstractAction("INGENIAS") {
+                public void actionPerformed(ActionEvent e) {
+                    ingenias.editor.cell.RenderComponentManager.setRelationshipView(ViewPreferences.ViewType.INGENIAS,
+                            ent, cell, graph);
+
+                    graph.repaint();
+                }
+            });
+        }
+        if (ent.getClass().getName().equals("ingenias.editor.entities.HRepresents")) {
+
+            possibleViews.add(new AbstractAction("INGENIAS") {
+                public void actionPerformed(ActionEvent e) {
+                    ingenias.editor.cell.RenderComponentManager.setRelationshipView(ViewPreferences.ViewType.INGENIAS,
+                            ent, cell, graph);
+
+                    graph.repaint();
+                }
+            });
+        }
 
         if (ent.getClass().getName().equals("ingenias.editor.entities.AContainsME")) {
+
+            possibleViews.add(new AbstractAction("LABEL") {
+                public void actionPerformed(ActionEvent e) {
+                    ingenias.editor.cell.RenderComponentManager.setRelationshipView(ViewPreferences.ViewType.LABEL,
+                            ent, cell, graph);
+
+                    graph.repaint();
+                }
+            });
+        }
+        if (ent.getClass().getName().equals("ingenias.editor.entities.HGoverns")) {
+
+            possibleViews.add(new AbstractAction("LABEL") {
+                public void actionPerformed(ActionEvent e) {
+                    ingenias.editor.cell.RenderComponentManager.setRelationshipView(ViewPreferences.ViewType.LABEL,
+                            ent, cell, graph);
+
+                    graph.repaint();
+                }
+            });
+        }
+        if (ent.getClass().getName().equals("ingenias.editor.entities.HRepresents")) {
 
             possibleViews.add(new AbstractAction("LABEL") {
                 public void actionPerformed(ActionEvent e) {
@@ -1715,6 +1821,34 @@ public class AgentModelActionsFactory extends DiagramMenuEntriesActionsFactory  
                 } catch (InvalidEntity e) {
                     e.printStackTrace();
                     JOptionPane.showMessageDialog(graph, "Object type AgentWS is not allowed in this diagram",
+                                                  "Warning", JOptionPane.WARNING_MESSAGE);
+                }
+            }
+        });
+
+        // Insert an object of type AgenticCapability
+        nobjects.add(
+        new AbstractAction("Insert AgenticCapability") {
+            public void actionPerformed(ActionEvent ev) {
+                try {
+                    graph.insert(pt, "AgenticCapability");
+                } catch (InvalidEntity e) {
+                    e.printStackTrace();
+                    JOptionPane.showMessageDialog(graph, "Object type AgenticCapability is not allowed in this diagram",
+                                                  "Warning", JOptionPane.WARNING_MESSAGE);
+                }
+            }
+        });
+
+        // Insert an object of type Persona
+        nobjects.add(
+        new AbstractAction("Insert Persona") {
+            public void actionPerformed(ActionEvent ev) {
+                try {
+                    graph.insert(pt, "Persona");
+                } catch (InvalidEntity e) {
+                    e.printStackTrace();
+                    JOptionPane.showMessageDialog(graph, "Object type Persona is not allowed in this diagram",
                                                   "Warning", JOptionPane.WARNING_MESSAGE);
                 }
             }

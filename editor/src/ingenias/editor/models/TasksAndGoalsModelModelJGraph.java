@@ -745,6 +745,66 @@ public class TasksAndGoalsModelModelJGraph extends ModelJGraph {
             jb.setToolTipText("ApplicationWS");
             toolbar.add(jb);
 
+            Image img_Commission =
+                ImageLoader.getImage("images/mcommission.png");
+            undoIcon = EntityIcons.forToolbar("Commission", img_Commission);
+            Action Commission =
+            new AbstractAction("Commission", undoIcon) {
+                public void actionPerformed(ActionEvent e) {
+                    try {
+                        insert(new Point(0, 0), "Commission");
+                    } catch (InvalidEntity e1) {
+                        e1.printStackTrace();
+                    }
+                }
+            };
+            Commission.setEnabled(true);
+            jb = new JButton(Commission);
+            jb.setText("");
+            jb.setName("Commission");
+            jb.setToolTipText("Commission");
+            toolbar.add(jb);
+
+            Image img_AgenticCapability =
+                ImageLoader.getImage("images/magenticcapability.png");
+            undoIcon = EntityIcons.forToolbar("AgenticCapability", img_AgenticCapability);
+            Action AgenticCapability =
+            new AbstractAction("AgenticCapability", undoIcon) {
+                public void actionPerformed(ActionEvent e) {
+                    try {
+                        insert(new Point(0, 0), "AgenticCapability");
+                    } catch (InvalidEntity e1) {
+                        e1.printStackTrace();
+                    }
+                }
+            };
+            AgenticCapability.setEnabled(true);
+            jb = new JButton(AgenticCapability);
+            jb.setText("");
+            jb.setName("AgenticCapability");
+            jb.setToolTipText("AgenticCapability");
+            toolbar.add(jb);
+
+            Image img_OutcomeSchema =
+                ImageLoader.getImage("images/moutcomeschema.png");
+            undoIcon = EntityIcons.forToolbar("OutcomeSchema", img_OutcomeSchema);
+            Action OutcomeSchema =
+            new AbstractAction("OutcomeSchema", undoIcon) {
+                public void actionPerformed(ActionEvent e) {
+                    try {
+                        insert(new Point(0, 0), "OutcomeSchema");
+                    } catch (InvalidEntity e1) {
+                        e1.printStackTrace();
+                    }
+                }
+            };
+            OutcomeSchema.setEnabled(true);
+            jb = new JButton(OutcomeSchema);
+            jb.setText("");
+            jb.setName("OutcomeSchema");
+            jb.setToolTipText("OutcomeSchema");
+            toolbar.add(jb);
+
             Image img_Interaction =
                 ImageLoader.getImage("images/minter.png");
             undoIcon = EntityIcons.forToolbar("Interaction", img_Interaction);
@@ -817,6 +877,16 @@ public class TasksAndGoalsModelModelJGraph extends ModelJGraph {
         relationships.add("Contribute");
 
         relationships.add("ContributePositively");
+
+        relationships.add("HIssues");
+
+        relationships.add("HAssignedTo");
+
+        relationships.add("HServes");
+
+        relationships.add("HEscalatesTo");
+
+        relationships.add("HOutcomeUpdates");
 
         relationships.add("ContributeNegatively");
 
@@ -899,6 +969,12 @@ public class TasksAndGoalsModelModelJGraph extends ModelJGraph {
         entities.add("GoalStateWS");
 
         entities.add("ApplicationWS");
+
+        entities.add("Commission");
+
+        entities.add("AgenticCapability");
+
+        entities.add("OutcomeSchema");
 
         entities.add("Interaction");
 
@@ -1054,6 +1130,31 @@ public class TasksAndGoalsModelModelJGraph extends ModelJGraph {
                 }
 
                 // N-ary relationships. Sometimes they can be also binary.
+                if (HIssuesEdge.acceptConnection(this.getModel(), selected)) {
+                    v.add("HIssues");
+                }
+
+                // N-ary relationships. Sometimes they can be also binary.
+                if (HAssignedToEdge.acceptConnection(this.getModel(), selected)) {
+                    v.add("HAssignedTo");
+                }
+
+                // N-ary relationships. Sometimes they can be also binary.
+                if (HServesEdge.acceptConnection(this.getModel(), selected)) {
+                    v.add("HServes");
+                }
+
+                // N-ary relationships. Sometimes they can be also binary.
+                if (HEscalatesToEdge.acceptConnection(this.getModel(), selected)) {
+                    v.add("HEscalatesTo");
+                }
+
+                // N-ary relationships. Sometimes they can be also binary.
+                if (HOutcomeUpdatesEdge.acceptConnection(this.getModel(), selected)) {
+                    v.add("HOutcomeUpdates");
+                }
+
+                // N-ary relationships. Sometimes they can be also binary.
                 if (ContributeNegativelyEdge.acceptConnection(this.getModel(), selected)) {
                     v.add("ContributeNegatively");
                 }
@@ -1198,6 +1299,31 @@ public class TasksAndGoalsModelModelJGraph extends ModelJGraph {
                 if (selectedEdge instanceof ContributePositivelyEdge &&
                         (ContributePositivelyEdge.acceptConnection(this.getModel(), selected))) {
                     v.add("ContributePositively");
+                }
+
+                if (selectedEdge instanceof HIssuesEdge &&
+                        (HIssuesEdge.acceptConnection(this.getModel(), selected))) {
+                    v.add("HIssues");
+                }
+
+                if (selectedEdge instanceof HAssignedToEdge &&
+                        (HAssignedToEdge.acceptConnection(this.getModel(), selected))) {
+                    v.add("HAssignedTo");
+                }
+
+                if (selectedEdge instanceof HServesEdge &&
+                        (HServesEdge.acceptConnection(this.getModel(), selected))) {
+                    v.add("HServes");
+                }
+
+                if (selectedEdge instanceof HEscalatesToEdge &&
+                        (HEscalatesToEdge.acceptConnection(this.getModel(), selected))) {
+                    v.add("HEscalatesTo");
+                }
+
+                if (selectedEdge instanceof HOutcomeUpdatesEdge &&
+                        (HOutcomeUpdatesEdge.acceptConnection(this.getModel(), selected))) {
+                    v.add("HOutcomeUpdates");
                 }
 
                 if (selectedEdge instanceof ContributeNegativelyEdge &&
@@ -1416,6 +1542,41 @@ public class TasksAndGoalsModelModelJGraph extends ModelJGraph {
                         return new ContributePositivelyEdge(new ContributePositively(getMJGraph().getNewId()));
                     }
                 }
+                case "HISSUES" -> {
+                    if (nAryEdgesNum == 1 && selectedEdge instanceof HIssuesEdge) {
+                        return selectedEdge;
+                    } else if (nAryEdgesNum == 0) {
+                        return new HIssuesEdge(new HIssues(getMJGraph().getNewId()));
+                    }
+                }
+                case "HASSIGNEDTO" -> {
+                    if (nAryEdgesNum == 1 && selectedEdge instanceof HAssignedToEdge) {
+                        return selectedEdge;
+                    } else if (nAryEdgesNum == 0) {
+                        return new HAssignedToEdge(new HAssignedTo(getMJGraph().getNewId()));
+                    }
+                }
+                case "HSERVES" -> {
+                    if (nAryEdgesNum == 1 && selectedEdge instanceof HServesEdge) {
+                        return selectedEdge;
+                    } else if (nAryEdgesNum == 0) {
+                        return new HServesEdge(new HServes(getMJGraph().getNewId()));
+                    }
+                }
+                case "HESCALATESTO" -> {
+                    if (nAryEdgesNum == 1 && selectedEdge instanceof HEscalatesToEdge) {
+                        return selectedEdge;
+                    } else if (nAryEdgesNum == 0) {
+                        return new HEscalatesToEdge(new HEscalatesTo(getMJGraph().getNewId()));
+                    }
+                }
+                case "HOUTCOMEUPDATES" -> {
+                    if (nAryEdgesNum == 1 && selectedEdge instanceof HOutcomeUpdatesEdge) {
+                        return selectedEdge;
+                    } else if (nAryEdgesNum == 0) {
+                        return new HOutcomeUpdatesEdge(new HOutcomeUpdates(getMJGraph().getNewId()));
+                    }
+                }
                 case "CONTRIBUTENEGATIVELY" -> {
                     if (nAryEdgesNum == 1 && selectedEdge instanceof ContributeNegativelyEdge) {
                         return selectedEdge;
@@ -1599,6 +1760,18 @@ public class TasksAndGoalsModelModelJGraph extends ModelJGraph {
                 ApplicationWS nentity = getOM().createApplicationWS(getMJGraph().getNewId("ApplicationWS"));
                 return new ApplicationWSCell(nentity);
             }
+            case "commission" -> {
+                Commission nentity = getOM().createCommission(getMJGraph().getNewId("Commission"));
+                return new CommissionCell(nentity);
+            }
+            case "agenticcapability" -> {
+                AgenticCapability nentity = getOM().createAgenticCapability(getMJGraph().getNewId("AgenticCapability"));
+                return new AgenticCapabilityCell(nentity);
+            }
+            case "outcomeschema" -> {
+                OutcomeSchema nentity = getOM().createOutcomeSchema(getMJGraph().getNewId("OutcomeSchema"));
+                return new OutcomeSchemaCell(nentity);
+            }
             case "interaction" -> {
                 Interaction nentity = getOM().createInteraction(getMJGraph().getNewId("Interaction"));
                 return new InteractionCell(nentity);
@@ -1641,6 +1814,9 @@ public class TasksAndGoalsModelModelJGraph extends ModelJGraph {
             case "taskws" -> { return TaskWSView.getSize((TaskWS)entity); }
             case "goalstatews" -> { return GoalStateWSView.getSize((GoalStateWS)entity); }
             case "applicationws" -> { return ApplicationWSView.getSize((ApplicationWS)entity); }
+            case "commission" -> { return CommissionView.getSize((Commission)entity); }
+            case "agenticcapability" -> { return AgenticCapabilityView.getSize((AgenticCapability)entity); }
+            case "outcomeschema" -> { return OutcomeSchemaView.getSize((OutcomeSchema)entity); }
             case "interaction" -> { return InteractionView.getSize((Interaction)entity); }
             default -> throw new ingenias.exception.InvalidEntity("Entity type " + entity + " is not allowed in this diagram");
         }
@@ -1884,6 +2060,24 @@ public class TasksAndGoalsModelModelJGraph extends ModelJGraph {
                                                                                                                         vertex = new ApplicationWSCell((ApplicationWS) entity);
                                                                                                                         // Default Size for the new Vertex with the new entity within
                                                                                                                         size = ApplicationWSView.getSize((ApplicationWS) entity);
+                                                                                                                    } else
+
+                                                                                                                    if (entity.getClass().equals(Commission.class)) {
+                                                                                                                        vertex = new CommissionCell((Commission) entity);
+                                                                                                                        // Default Size for the new Vertex with the new entity within
+                                                                                                                        size = CommissionView.getSize((Commission) entity);
+                                                                                                                    } else
+
+                                                                                                                    if (entity.getClass().equals(AgenticCapability.class)) {
+                                                                                                                        vertex = new AgenticCapabilityCell((AgenticCapability) entity);
+                                                                                                                        // Default Size for the new Vertex with the new entity within
+                                                                                                                        size = AgenticCapabilityView.getSize((AgenticCapability) entity);
+                                                                                                                    } else
+
+                                                                                                                    if (entity.getClass().equals(OutcomeSchema.class)) {
+                                                                                                                        vertex = new OutcomeSchemaCell((OutcomeSchema) entity);
+                                                                                                                        // Default Size for the new Vertex with the new entity within
+                                                                                                                        size = OutcomeSchemaView.getSize((OutcomeSchema) entity);
                                                                                                                     } else
 
                                                                                                                         if (entity.getClass().equals(Interaction.class)) {

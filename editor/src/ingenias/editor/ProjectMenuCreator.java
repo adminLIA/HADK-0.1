@@ -91,6 +91,33 @@ public class ProjectMenuCreator {
             };
             actions.add(ma);
         }
+        if (ids.getDiagramFilter().isValidDiagram("HarnessModel")) {
+            // Menu to add a HarnessModel model instance
+            ma = new DiagramCreationAction() {
+                public String getActionName() {
+                    return "Add HarnessModel";
+                }
+                public ModelJGraph execute(String diagramName, Object[] path, IDEState ids) {
+                    HarnessModelModelJGraph mjg =
+                        new HarnessModelModelJGraph(new
+                                                            HarnessModelDataEntity(
+                                                                diagramName), diagramName, ids.om, new Model(ids),
+                                                            new BasicMarqueeHandler(), ids.prefs);
+                    HarnessModelActionsFactory ema = new  HarnessModelActionsFactory(resources, ids);
+                    mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
+                    MarqueeHandler marquee = new MarqueeHandler(mjg, resources, ids, ema);
+                    mjg.setMarqueeHandler(marquee);
+                    ids.gm.addModel(path, diagramName, mjg);
+                    ids.addNewDiagram(mjg);
+                    return mjg;
+                }
+                public String getIconName() {
+                    // TODO Auto-generated method stub
+                    return EntityIcons.diagramImage("HarnessModel");
+                }
+            };
+            actions.add(ma);
+        }
 
         if (ids.getDiagramFilter().isValidDiagram("ComponentDiagram")) {
             // Menu to add a ComponentDiagram model instance
@@ -387,6 +414,45 @@ public class ProjectMenuCreator {
                                                                                 diagramName), diagramName, ids.om, new Model(ids),
                                                                             new BasicMarqueeHandler(), ids.prefs);
                                     EnvironmentModelActionsFactory ema = new  EnvironmentModelActionsFactory(resources, ids);
+                                    mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
+                                    MarqueeHandler marquee = new MarqueeHandler(mjg, resources, ids, ema);
+                                    mjg.setMarqueeHandler(marquee);
+                                    ids.gm.addModel(tp.getPath(), diagramName, mjg);
+                                    ids.addNewDiagram(mjg);
+
+                                }
+                            }
+
+                        }
+                    });
+                }
+                if (ids.getDiagramFilter().isValidDiagram("HarnessModel")) {
+                    menu.add(
+                    new AbstractAction("Add HarnessModel") {
+
+                        public void actionPerformed(ActionEvent e) {
+                            TreePath tp = ids.gm.arbolProyecto.getSelectionPath();
+                            DefaultMutableTreeNode dmtn = (DefaultMutableTreeNode) tp.
+                                                          getLastPathComponent();
+                            if (tp != null && dmtn.getUserObject()instanceof String) {
+                                String diagramName = JOptionPane.showInputDialog(owner,
+                                                     "Type graph name",
+                                                     "New graph",
+                                                     JOptionPane.QUESTION_MESSAGE);
+                                diagramName = typedName(diagramName);
+                                if (diagramName != null && ids.gm.existsModel(diagramName)) {
+
+                                    JOptionPane.showMessageDialog(owner,
+                                                                  "There exists a model with the same name. Please, select another",
+                                                                  "Warning",
+                                                                  JOptionPane.WARNING_MESSAGE);
+                                } else if (diagramName != null) {
+                                    HarnessModelModelJGraph mjg =
+                                        new HarnessModelModelJGraph(new
+                                                                            HarnessModelDataEntity(
+                                                                                diagramName), diagramName, ids.om, new Model(ids),
+                                                                            new BasicMarqueeHandler(), ids.prefs);
+                                    HarnessModelActionsFactory ema = new  HarnessModelActionsFactory(resources, ids);
                                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
                                     MarqueeHandler marquee = new MarqueeHandler(mjg, resources, ids, ema);
                                     mjg.setMarqueeHandler(marquee);

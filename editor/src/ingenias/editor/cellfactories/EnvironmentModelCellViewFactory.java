@@ -109,6 +109,10 @@ public class EnvironmentModelCellViewFactory implements CellViewFactory {
             return new ApplicationWSView(v);
         }
 
+        if (userObject.getClass().equals(MCPServer.class)) {
+            return new MCPServerView(v);
+        }
+
         if (userObject.getClass().equals(FrameFact.class)) {
             return new FrameFactView(v);
         }
@@ -157,6 +161,10 @@ public class EnvironmentModelCellViewFactory implements CellViewFactory {
 
         if (v.getClass().equals(EContainsArtifactEdge.class)) {
             return new EContainsArtifactView(v);
+        }
+
+        if (v.getClass().equals(HExposesEdge.class)) {
+            return new HExposesView(v);
         }
 
         if (v.getClass().equals(EJoinsWorkspaceEdge.class)) {

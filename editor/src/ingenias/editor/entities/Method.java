@@ -30,6 +30,10 @@ import ingenias.editor.TypedVector;
 
 public class Method extends INGENIASObject {
 
+    public java.lang.String EffectClass = "readOnly";
+
+    public java.lang.String ExposeMCP = "no";
+
     public java.lang.String Result;
 
     public java.lang.String Name;
@@ -97,8 +101,28 @@ public class Method extends INGENIASObject {
             this.Parameter.remove(found);
     }
 
+    public java.lang.String getEffectClass() {
+        return EffectClass;
+    }
+    public void setEffectClass(java.lang.String EffectClass) {
+        this.EffectClass = EffectClass;
+    }
+
+    public java.lang.String getExposeMCP() {
+        return ExposeMCP;
+    }
+    public void setExposeMCP(java.lang.String ExposeMCP) {
+        this.ExposeMCP = ExposeMCP;
+    }
+
     public void fromMap(Map ht) {
         super.fromMap(ht);
+
+        if (ht.get("EffectClass") instanceof String)
+            this.setEffectClass(ht.get("EffectClass").toString());
+
+        if (ht.get("ExposeMCP") instanceof String)
+            this.setExposeMCP(ht.get("ExposeMCP").toString());
 
         if (ht.get("Result") instanceof String)
             this.setResult(ht.get("Result").toString());
@@ -109,6 +133,12 @@ public class Method extends INGENIASObject {
     }
     public void toMap(Map ht) {
         super.toMap(ht);
+
+        if (this.getEffectClass() instanceof String)
+            ht.put("EffectClass", this.getEffectClass().toString());
+
+        if (this.getExposeMCP() instanceof String)
+            ht.put("ExposeMCP", this.getExposeMCP().toString());
 
         if (this.getResult() instanceof String)
             ht.put("Result", this.getResult().toString());
