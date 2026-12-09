@@ -338,6 +338,9 @@ public class AgentSpeakGenerator
                 fatalError();
                 return p;
             }
+            // ── HADK: the rules of the harness (R1–R11), before writing any code ──
+            if (!harnessRulesHold())
+                return p;
             String projName = JaCaMoNames.projectName(project, prop("projectname", ""));
             project.mkdirs();
             copyGradleWrapper(project);
@@ -1760,6 +1763,37 @@ public class AgentSpeakGenerator
                 }
             }
         }
+    }
+
+    /** After a fatal error nothing is written: the project folder may be unknown. */
+    @Override
+    protected boolean templatesAfterFatalError() {
+        return false;
+    }
+
+    /**
+     * HADK: the well-formedness rules of the harness (R1–R11) of a
+     * specification with agentic intelligences, commissions or personas. An
+     * error stops the generation: no code is written.
+     */
+    private boolean harnessRulesHold() {
+        if (!ingenias.generator.harness.HarnessRules.hasHarness(getBrowser()))
+            return true;
+        boolean hold = true;
+        for (ingenias.generator.harness.HarnessRules.Problem pr
+                : ingenias.generator.harness.HarnessRules.check(getBrowser())) {
+            if (pr.error()) {
+                Log.getInstance().logERROR(pr.message(), pr.diagram(), pr.element());
+                hold = false;
+            } else
+                Log.getInstance().logWARNING(pr.message(), pr.diagram(), pr.element());
+        }
+        if (!hold) {
+            Log.getInstance().logERROR("The rules of the harness (R1-R11) do not hold: no code has been generated. "
+                                       + "Correct the elements above and generate again");
+            fatalError();
+        }
+        return hold;
     }
 
     /** An error or warning about a code component, once, with links to its diagram and to it. */

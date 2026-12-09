@@ -37,7 +37,7 @@ public class OutcomeSchema extends INGENIASObject {
 
     public java.lang.String LiteralTemplate;
 
-    public java.lang.String SourceAnnotation;
+    public java.lang.String SourceAnnotation = "source(capability)";
 
     public OutcomeSchema(String id) {
         super(id);

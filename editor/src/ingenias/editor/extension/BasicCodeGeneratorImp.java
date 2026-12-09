@@ -260,6 +260,13 @@ public abstract class BasicCodeGeneratorImp
         setProperties(browser.getState().prop);
 
         Sequences seq = this.generate();
+        // a module that stops on a fatal error writes nothing: its variables
+        // (the project folder) may be missing, and the files would go anywhere
+        if (this.isError() && !this.templatesAfterFatalError()) {
+            ingenias.editor.Log.getInstance().logERROR("Module " + this.getName()
+                    + " stopped because of the errors above: no file has been written");
+            return;
+        }
         if (templates.size() == 0) {
             ingenias.editor.Log.getInstance().logERROR(
                 "Module " + this.getName() + " has no templates, so it generates nothing. "
@@ -377,6 +384,15 @@ public abstract class BasicCodeGeneratorImp
         }
 
         return this.isError() != true;
+    }
+
+    /**
+     * Whether the templates are applied after a fatal error in generate():
+     * yes by default (the IAF generates what it can); a module whose files
+     * depend on variables that a fatal error leaves unset says no.
+     */
+    protected boolean templatesAfterFatalError() {
+        return true;
     }
 
     public void fatalError() {

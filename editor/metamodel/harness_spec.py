@@ -87,7 +87,8 @@ ENTITIES = {
         help="The structured outcome of a commission, turned into beliefs of the agent "
              "annotated with their source (HOutcomeUpdates).",
         attrs=[("Format", ["JavaType", "JSONSchema"]), ("Fields", "area"),
-               ("LiteralTemplate", "text"), ("SourceAnnotation", "text")],
+               ("LiteralTemplate", "text"),
+               ("SourceAnnotation", ["source(capability)", "source(capability,commission)"])],
         letter="O", color=(77, 124, 15)),
     "ExecutionWorkspace": dict(
         proposal="Workspace (del arnés)",

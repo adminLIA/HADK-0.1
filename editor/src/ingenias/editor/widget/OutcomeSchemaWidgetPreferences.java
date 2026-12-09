@@ -44,6 +44,11 @@ public class OutcomeSchemaWidgetPreferences extends INGENIASObjectWidgetPreferen
         result.add("JSONSchema");
         defaultValues.put("Format", result);
         preferredWidget.put("Fields", ingenias.editor.widget.ScrolledTArea.class);
+        preferredWidget.put("SourceAnnotation", ingenias.editor.widget.ChoiceComboBox.class);
+        result = new Vector();
+        result.add("source(capability)");
+        result.add("source(capability,commission)");
+        defaultValues.put("SourceAnnotation", result);
 
     };
 
