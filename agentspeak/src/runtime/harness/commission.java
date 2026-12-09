@@ -18,17 +18,9 @@ import jason.asSyntax.Term;
 public class commission extends ConcurrentInternalAction {
 
     @Override
-    public int getMinArgs() {
-        return 2;
-    }
-
-    @Override
-    public int getMaxArgs() {
-        return 3;
-    }
-
-    @Override
     public Object execute(TransitionSystem ts, Unifier un, Term[] args) throws Exception {
+        if (args.length < 2 || args.length > 3)
+            throw new IllegalArgumentException("harness.commission(Commission, [Context,] Outcome)");
         String c = args[0].isString() ? args[0].toString().replace("\"", "") : args[0].toString();
         String context = args.length == 3 ? args[1].toString() : "";
         Term out = args[args.length - 1];
