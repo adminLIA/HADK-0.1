@@ -257,8 +257,8 @@ public class GraphLoadImp2 extends GraphLoadImp2Abs
             if (en.getClass().equals(ingenias.editor.entities.OutcomeSchema.class))
                 return  new ingenias.editor.cell.OutcomeSchemaCell((OutcomeSchema)en);
 
-            if (en.getClass().equals(ingenias.editor.entities.ExecutionWorkspace.class))
-                return  new ingenias.editor.cell.ExecutionWorkspaceCell((ExecutionWorkspace)en);
+            if (en.getClass().equals(ingenias.editor.entities.Sandbox.class))
+                return  new ingenias.editor.cell.SandboxCell((Sandbox)en);
 
             if (en.getClass().equals(ingenias.editor.entities.MCPServer.class))
                 return  new ingenias.editor.cell.MCPServerCell((MCPServer)en);

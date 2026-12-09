@@ -29,7 +29,7 @@ import java.util.*;
 import ingenias.editor.TypedVector;
 
 /** HADK: Workspace (del arnés). */
-public class ExecutionWorkspace extends INGENIASObject {
+public class Sandbox extends INGENIASObject {
 
     public java.lang.String Kind = "inProcess";
 
@@ -39,9 +39,9 @@ public class ExecutionWorkspace extends INGENIASObject {
 
     public java.lang.String NetworkIsolation = "yes";
 
-    public ExecutionWorkspace(String id) {
+    public Sandbox(String id) {
         super(id);
-        this.setHelpDesc("<br>Where an intelligence runs (HRunsIn): inside the JVM of the agent or on a separate server. (It is not a CArtAgO Workspace.)<br>");
+        this.setHelpDesc("<br>Deployment: where the engine of an intelligence runs (HRunsIn, drawn in the Deployment diagram): in the JVM of the agent that governs it (inProcess), in another process of the same machine (local), in a container (docker, Image) or on another node (remote, ServerUrl). An intelligence without a Sandbox runs in process. (It is not a CArtAgO Workspace: the intelligence never enters the environment; the agent runs its tools.)<br>");
         this.setHelpRecom("");
     }
 

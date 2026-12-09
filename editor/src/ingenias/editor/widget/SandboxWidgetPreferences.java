@@ -27,12 +27,12 @@ package ingenias.editor.widget;
 import org.jgraph.graph.*;
 import java.util.*;
 
-public class ExecutionWorkspaceWidgetPreferences extends INGENIASObjectWidgetPreferences {
+public class SandboxWidgetPreferences extends INGENIASObjectWidgetPreferences {
 
     Hashtable preferredWidget = new Hashtable();
     Hashtable defaultValues = new Hashtable();
 
-    public ExecutionWorkspaceWidgetPreferences() {
+    public SandboxWidgetPreferences() {
         super();
         String[] preferredOrder = {"id", "Description", "Kind", "ServerUrl", "Image", "NetworkIsolation", ""};
         this.setPreferredOrder(preferredOrder);

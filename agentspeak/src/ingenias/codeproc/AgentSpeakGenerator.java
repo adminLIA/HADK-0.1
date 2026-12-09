@@ -341,7 +341,7 @@ public class AgentSpeakGenerator
                 fatalError();
                 return p;
             }
-            // ── HADK: the rules of the harness (R1–R11), before writing any code ──
+            // ── HADK: the rules of the harness (R1–R11, R13, R14), before writing any code ──
             if (!harnessRulesHold())
                 return p;
             String projName = JaCaMoNames.projectName(project, prop("projectname", ""));
@@ -354,6 +354,7 @@ public class AgentSpeakGenerator
                 Repeat deps = new Repeat("harnessdeps");
                 p.addRepeat(deps);
                 deps.add(new Var("langchain4j", HarnessGeneration.LANGCHAIN4J));
+                    deps.add(new Var("langchain4jmcp", HarnessGeneration.LANGCHAIN4J_MCP));
             }
             p.addVar(new Var("projectfolder", project.getAbsolutePath().replace('\\', '/')));
             p.addVar(new Var("projectname", projName));
@@ -1787,7 +1788,7 @@ public class AgentSpeakGenerator
     }
 
     /**
-     * HADK: the well-formedness rules of the harness (R1–R11) of a
+     * HADK: the well-formedness rules of the harness (R1–R11, R13, R14) of a
      * specification with agentic intelligences, commissions or personas. An
      * error stops the generation: no code is written.
      */
@@ -1804,7 +1805,7 @@ public class AgentSpeakGenerator
                 Log.getInstance().logWARNING(pr.message(), pr.diagram(), pr.element());
         }
         if (!hold) {
-            Log.getInstance().logERROR("The rules of the harness (R1-R11) do not hold: no code has been generated. "
+            Log.getInstance().logERROR("The rules of the harness (R1–R14) do not hold: no code has been generated. "
                                        + "Correct the elements above and generate again");
             fatalError();
         }

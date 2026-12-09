@@ -325,26 +325,6 @@ public class HarnessModelModelJGraph extends ModelJGraph {
             jb.setToolTipText("OutcomeSchema");
             toolbar.add(jb);
 
-            Image img_ExecutionWorkspace =
-                ImageLoader.getImage("images/mexecutionworkspace.png");
-            undoIcon = EntityIcons.forToolbar("ExecutionWorkspace", img_ExecutionWorkspace);
-            Action ExecutionWorkspace =
-            new AbstractAction("ExecutionWorkspace", undoIcon) {
-                public void actionPerformed(ActionEvent e) {
-                    try {
-                        insert(new Point(0, 0), "ExecutionWorkspace");
-                    } catch (InvalidEntity e1) {
-                        e1.printStackTrace();
-                    }
-                }
-            };
-            ExecutionWorkspace.setEnabled(true);
-            jb = new JButton(ExecutionWorkspace);
-            jb.setText("");
-            jb.setName("ExecutionWorkspace");
-            jb.setToolTipText("ExecutionWorkspace");
-            toolbar.add(jb);
-
             Image img_Role =
                 ImageLoader.getImage("images/mrole.png");
             undoIcon = EntityIcons.forToolbar("Role", img_Role);
@@ -442,8 +422,6 @@ public class HarnessModelModelJGraph extends ModelJGraph {
 
         relationships.add("HLoadsSkill");
 
-        relationships.add("HRunsIn");
-
         relationships.add("HMaxScope");
 
         relationships.add("HAssignedTo");
@@ -489,8 +467,6 @@ public class HarnessModelModelJGraph extends ModelJGraph {
         entities.add("ContextProjection");
 
         entities.add("OutcomeSchema");
-
-        entities.add("ExecutionWorkspace");
 
         entities.add("Role");
 
@@ -559,11 +535,6 @@ public class HarnessModelModelJGraph extends ModelJGraph {
                 // N-ary relationships. Sometimes they can be also binary.
                 if (HLoadsSkillEdge.acceptConnection(this.getModel(), selected)) {
                     v.add("HLoadsSkill");
-                }
-
-                // N-ary relationships. Sometimes they can be also binary.
-                if (HRunsInEdge.acceptConnection(this.getModel(), selected)) {
-                    v.add("HRunsIn");
                 }
 
                 // N-ary relationships. Sometimes they can be also binary.
@@ -636,11 +607,6 @@ public class HarnessModelModelJGraph extends ModelJGraph {
                 if (selectedEdge instanceof HLoadsSkillEdge &&
                         (HLoadsSkillEdge.acceptConnection(this.getModel(), selected))) {
                     v.add("HLoadsSkill");
-                }
-
-                if (selectedEdge instanceof HRunsInEdge &&
-                        (HRunsInEdge.acceptConnection(this.getModel(), selected))) {
-                    v.add("HRunsIn");
                 }
 
                 if (selectedEdge instanceof HMaxScopeEdge &&
@@ -746,13 +712,6 @@ public class HarnessModelModelJGraph extends ModelJGraph {
                         return selectedEdge;
                     } else if (nAryEdgesNum == 0) {
                         return new HLoadsSkillEdge(new HLoadsSkill(getMJGraph().getNewId()));
-                    }
-                }
-                case "HRUNSIN" -> {
-                    if (nAryEdgesNum == 1 && selectedEdge instanceof HRunsInEdge) {
-                        return selectedEdge;
-                    } else if (nAryEdgesNum == 0) {
-                        return new HRunsInEdge(new HRunsIn(getMJGraph().getNewId()));
                     }
                 }
                 case "HMAXSCOPE" -> {
@@ -871,10 +830,6 @@ public class HarnessModelModelJGraph extends ModelJGraph {
                 OutcomeSchema nentity = getOM().createOutcomeSchema(getMJGraph().getNewId("OutcomeSchema"));
                 return new OutcomeSchemaCell(nentity);
             }
-            case "executionworkspace" -> {
-                ExecutionWorkspace nentity = getOM().createExecutionWorkspace(getMJGraph().getNewId("ExecutionWorkspace"));
-                return new ExecutionWorkspaceCell(nentity);
-            }
             case "role" -> {
                 Role nentity = getOM().createRole(getMJGraph().getNewId("Role"));
                 return new RoleCell(nentity);
@@ -908,7 +863,6 @@ public class HarnessModelModelJGraph extends ModelJGraph {
             case "confirmationpolicy" -> { return ConfirmationPolicyView.getSize((ConfirmationPolicy)entity); }
             case "contextprojection" -> { return ContextProjectionView.getSize((ContextProjection)entity); }
             case "outcomeschema" -> { return OutcomeSchemaView.getSize((OutcomeSchema)entity); }
-            case "executionworkspace" -> { return ExecutionWorkspaceView.getSize((ExecutionWorkspace)entity); }
             case "role" -> { return RoleView.getSize((Role)entity); }
             case "mcpserver" -> { return MCPServerView.getSize((MCPServer)entity); }
             case "textnote" -> { return TextNoteView.getSize((TextNote)entity); }
@@ -1029,12 +983,6 @@ public class HarnessModelModelJGraph extends ModelJGraph {
                                     vertex = new OutcomeSchemaCell((OutcomeSchema) entity);
                                     // Default Size for the new Vertex with the new entity within
                                     size = OutcomeSchemaView.getSize((OutcomeSchema) entity);
-                                } else
-
-                                if (entity.getClass().equals(ExecutionWorkspace.class)) {
-                                    vertex = new ExecutionWorkspaceCell((ExecutionWorkspace) entity);
-                                    // Default Size for the new Vertex with the new entity within
-                                    size = ExecutionWorkspaceView.getSize((ExecutionWorkspace) entity);
                                 } else
 
                                 if (entity.getClass().equals(Role.class)) {

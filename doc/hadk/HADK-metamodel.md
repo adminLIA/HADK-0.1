@@ -8,8 +8,10 @@ allows, confirms the irreversible actions and verifies the result against the
 goal. The engine of each intelligence is its **inner harness**.
 
 Version 0.1 covers the metamodel in the editor, the well-formedness rules
-R1–R11 and the generation for the AgentSpeak (JaCaMo) profile. The IAF
-generation, OpenHands and the MCP bridge are left for 0.2.
+R1–R11 (and R13, R14 of the deployment), the generation for the AgentSpeak
+(JaCaMo) profile and the environment of other nodes through remote MCP
+servers. The IAF generation, OpenHands and the MCP bridge that exposes the
+environment of this node are left for 0.2.
 
 ## How the metamodel is extended
 
@@ -28,7 +30,7 @@ relationships take the prefix `H` (harness), as the families `GT`, `WF`, `E`, `A
 
 | Proposal | HADK | Diagrams |
 | --- | --- | --- |
-| AgenticCapability (Inteligencia) | `AgenticCapability` | Harness, Agent, Tasks and Goals |
+| AgenticCapability (Inteligencia) | `AgenticCapability` | Harness, Agent, Tasks and Goals, Deployment |
 | Persona | `Persona` | Harness, Agent |
 | LLMModel | `LLMModel` | Harness |
 | Skill | `Skill` | Harness |
@@ -36,14 +38,14 @@ relationships take the prefix `H` (harness), as the families `GT`, `WF`, `E`, `A
 | ConfirmationPolicy | `ConfirmationPolicy` | Harness |
 | ContextProjection | `ContextProjection` | Harness |
 | OutcomeSchema | `OutcomeSchema` | Harness, Tasks and Goals |
-| Workspace | `ExecutionWorkspace` | Harness |
-| MCPServer | `MCPServer` | Harness, Environment |
+| Workspace (of the harness) | `Sandbox` | Deployment |
+| MCPServer | `MCPServer` | Harness, Environment, Deployment |
 | AgenteGobierna | `HGoverns` Agent → AgenticCapability | Harness, Agent |
 | AgenteRepresenta | `HRepresents` Agent → Persona | Harness, Agent |
 | CapacidadEncarna | `HEmbodies` AgenticCapability → Persona | Harness |
 | CapacidadUsaModelo | `HUsesModel` AgenticCapability → LLMModel | Harness |
 | CapacidadCargaSkill | `HLoadsSkill` AgenticCapability → Skill (Order) | Harness |
-| CapacidadSeEjecutaEn | `HRunsIn` AgenticCapability → ExecutionWorkspace | Harness |
+| CapacidadSeEjecutaEn | `HRunsIn` AgenticCapability → Sandbox | Deployment |
 | CapacidadAlcanceMax | `HMaxScope` AgenticCapability → Application (Operations) | Harness |
 | TareaEmiteComision | `HIssues` Task/Plan → Commission | Tasks and Goals |
 | ComisionAsignaA | `HAssignedTo` Commission → AgenticCapability | Harness, Tasks and Goals |
@@ -69,22 +71,36 @@ gains `AgentServer` and `ModelPerEnvironment`.
   not nodes of a diagram, so `HMaxScope`, `HScope` and `HExposes` go to the
   application and choose its operations in their `Operations` attribute, as
   `WFUses` and `EPerceives` already do.
-- **`ExecutionWorkspace`.** `Workspace` is already the CArtAgO workspace.
+- **`Sandbox`.** The proposal calls it Workspace, but `Workspace` is the
+  CArtAgO workspace, a part of the environment where agents use artifacts. A
+  `Sandbox` is deployment: where the engine of an intelligence runs (`Kind`
+  inProcess, local, docker or remote, with its `Image` or `ServerUrl`). It is
+  not a kind of `Workspace`: the intelligence never enters the environment,
+  the agent runs its tools. An intelligence without a Sandbox runs in the
+  process of its agent.
 - **Agent in the Harness Model.** `HGoverns` and `HRepresents` are also drawn
   there, so that the diagram shows who governs each intelligence.
 - **Belief of `HOutcomeUpdates`.** A `FrameFact`: the satisfaction beliefs of
   the AgentSpeak profile are an attribute of `GTSatisfies`, not an entity.
-- **Organization and Deploy views.** `HConfirmationEscalatesTo` and
-  `HRunsIn` are only drawn in the Harness Model in 0.1.
+- **Deployment.** `Sandbox` and `HRunsIn` are drawn in the Deployment
+  diagram (with `AgenticCapability` and `MCPServer`), not in the Harness
+  Model. `HConfirmationEscalatesTo` is only drawn in the Harness Model in 0.1.
+- **The environment of another node** (not in the proposal). An `MCPServer`
+  has a `Location`: local (it exposes the environment of this node to engines
+  outside the JVM, 0.2) or remote (it is the environment of another node). The
+  `Application` a remote server exposes (`HExposes`, with its `Operations`) is
+  not a local artifact: when an intelligence calls one of its operations, the
+  gate checks it as any other tool and the agent runs it through the server
+  (`harness.remote`); the agent can also use it in its own plans.
 - `Description` is the one every entity inherits from `INGENIASObject`.
 
 ## Profiles
 
-The Harness Model is in the full profile (`configs/default.xml`) and in the
-AgentSpeak profile (`configs/agentspeakFilter.xml`); the IAF profile gets it in
-0.2.
+The Harness Model, and the harness elements of the Deployment diagram, are in
+the full profile (`configs/default.xml`) and in the AgentSpeak profile
+(`configs/agentspeakFilter.xml`); the IAF profile gets them in 0.2.
 
-## Rules R1–R11
+## Rules R1–R11, R13 and R14
 
 `ingenias.generator.harness.HarnessRules` checks them before any code is
 written; an error stops the generation and every message links to its
@@ -102,6 +118,19 @@ element. Interpretations of the proposal:
 - **R12** is about adopting an evolved inner harness and is not checked by
   the generator.
 
+Two rules of the deployment that HADK adds:
+
+- **R13 SandboxFitsEngine.** An intelligence runs in one Sandbox at most. An
+  engine outside the JVM (OpenHands, PydanticAI) needs a Sandbox local, docker
+  (with its Image) or remote (with its ServerUrl). An engine inside the JVM in
+  a Sandbox that is not inProcess is a warning: 0.1 runs it in the process of
+  the agent.
+- **R14 RemoteEnvironment.** A remote `MCPServer` has an `Endpoint` and
+  exposes some operations of each application; a commission can only use the
+  operations of another node that its server exposes. An
+  `EnvironmentApplication` exposed by a remote server is a warning (it would
+  also be an artifact of this node: use an `Application`).
+
 ## Generation (AgentSpeak profile)
 
 | Model | Generated in the JaCaMo project |
@@ -113,6 +142,8 @@ element. Interpretations of the proposal:
 | `HEscalatesTo` | `+!escalate_c <- !commission_next.`; the last link keeps the decision |
 | ContextProjection | `harness_ctx(c, Ctx) :- .findall(…) & …` with its BeliefPatterns and PersonaMemory |
 | Tools of the scopes | `+!harness_call(Call, op, [Args]) <- op(Args, Result); harness.reply(Call, Result).` |
+| Tools of another node (remote `MCPServer`) | `+!harness_call(Call, op, [Args]) <- harness.remote(server, op, [Args], Result); harness.reply(Call, Result).` and `src/resources/harness/mcp/<server>.properties` (rewritten) |
+| `HRunsIn` Sandbox | `sandbox.*` in the properties of the intelligence |
 | ConfirmationPolicy | `+!harness_confirm(Call, Commission, Op, Args, Risk)` with its DefaultResponse |
 | AgenticCapability, Persona | beliefs `intelligence/4`, `persona/3`, `simulated/1`, `routine/2` |
 | Everything | `src/resources/harness/{commissions,capabilities}/*.properties` (rewritten), `src/resources/harness/emulator/*.txt` and the skill files (generated once), the LangChain4j dependencies |
@@ -129,7 +160,16 @@ the generated one (for example a `+!harness_confirm` that deliberates).
   it goes through its role, norms and artifacts. Everything is printed as
   `[harness] agent: …`.
 - **harness.commission**: a `ConcurrentInternalAction`; only that intention
-  waits while the intelligence works, and it fails on error or Timeout.
+  waits while the intelligence works, and it fails on error or Timeout. The
+  work that waits (commissions, remote operations) runs in virtual threads of
+  its own, not in the few threads of the Jason scheduler that all the agents
+  share: a commission waiting for its agent never holds back the rest.
+- **harness.remote(Server, Operation, [Arguments], Result)**: the agent runs an
+  operation of another node through its remote MCP server (LangChain4j MCP
+  client 1.24.1-beta34, transports http and stdio). Only the operations the
+  server exposes in the model can be called; the positional arguments become
+  the named parameters of the operation; a result `{"result": v}` (the
+  structured output of an MCP tool) becomes `v`.
 - **Engines**: LangChain4j 1.24.1 (Anthropic, OpenAI, Ollama) with the tools
   as dynamic tool specifications whose executors call the gate, and the
   outcome asked as JSON; the **emulator** follows the script of the
@@ -141,6 +181,28 @@ the generated one (for example a `+!harness_confirm` that deliberates).
 The proposal suggests a typed Java service interface per commission; 0.1
 uses one generic engine with dynamic tools instead, so that no Java is
 generated per commission.
+
+## Trying the environment of another node
+
+`doc/hadk/citynode.py` is a small MCP server (official MCP SDK for Python,
+2.x) with the operations `freeSpots(zone)` and `closeZone(zone)`:
+
+    python -m venv venv && venv/bin/pip install mcp
+    venv/bin/python doc/hadk/citynode.py 8765            # http://127.0.0.1:8765/mcp
+    venv/bin/python doc/hadk/citynode.py stdio           # for Transport stdio
+
+Model an `Application` CityParking with the method `freeSpots` (parameter
+`zone`, result `int`), an `MCPServer` CityNode with Location remote, Transport
+http and Endpoint `http://127.0.0.1:8765/mcp` (or Transport stdio and, as
+Endpoint, the command line of the second form), `HExposes` CityNode →
+CityParking with the operation `freeSpots`, and add it to the `HScope` of a
+commission and the `HMaxScope` of its intelligence (and to the AllowedTools of
+the role of the agent, R1). An agent can also call it in its plans:
+
+    harness.remote(cityNode, freeSpots, ["south"], N)
+
+`closeZone` is not exposed in the model, so `harness.remote(cityNode,
+closeZone, …)` fails without reaching the server.
 
 ## Example: GAMS-Fire
 

@@ -28,7 +28,7 @@ package ingenias.editor.entities;
 import java.util.*;
 import ingenias.editor.TypedVector;
 
-/** HADK: ServidorExpone. The operations of the environment offered as MCP tools to engines outside the JVM. */
+/** HADK: ServidorExpone. The operations (Operations) of the application that the MCP server offers as tools: of this node to engines outside the JVM (local server), or of another node to the agents of this one (remote server). */
 public class HExposes extends NAryEdgeEntity {
 
     public java.lang.String AllowedRoles;
@@ -78,7 +78,7 @@ public class HExposes extends NAryEdgeEntity {
 
     public HExposes(String id) {
         super(id);
-        this.setHelpDesc("<br>The operations of the environment offered as MCP tools to engines outside the JVM.<br>");
+        this.setHelpDesc("<br>The operations (Operations) of the application that the MCP server offers as tools: of this node to engines outside the JVM (local server), or of another node to the agents of this one (remote server).<br>");
         this.setHelpRecom("");
     }
 

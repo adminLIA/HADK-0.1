@@ -203,7 +203,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public javax.swing.tree.DefaultMutableTreeNode OutcomeSchemaNode = null;
 
-    public javax.swing.tree.DefaultMutableTreeNode ExecutionWorkspaceNode = null;
+    public javax.swing.tree.DefaultMutableTreeNode SandboxNode = null;
 
     public javax.swing.tree.DefaultMutableTreeNode MCPServerNode = null;
 
@@ -459,7 +459,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
         OutcomeSchemaNode = new javax.swing.tree.DefaultMutableTreeNode("OutcomeSchema");
 
-        ExecutionWorkspaceNode = new javax.swing.tree.DefaultMutableTreeNode("ExecutionWorkspace");
+        SandboxNode = new javax.swing.tree.DefaultMutableTreeNode("Sandbox");
 
         MCPServerNode = new javax.swing.tree.DefaultMutableTreeNode("MCPServer");
 
@@ -713,7 +713,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
         addNodeInSortedOrder(INGENIASObjectNode, OutcomeSchemaNode);
 
-        addNodeInSortedOrder(INGENIASObjectNode, ExecutionWorkspaceNode);
+        addNodeInSortedOrder(INGENIASObjectNode, SandboxNode);
 
         addNodeInSortedOrder(INGENIASObjectNode, MCPServerNode);
 
@@ -1878,11 +1878,11 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
         return object;
     }
 
-    public ExecutionWorkspace createExecutionWorkspace(String id) {
-        ExecutionWorkspace object = new     ExecutionWorkspace(id);
+    public Sandbox createSandbox(String id) {
+        Sandbox object = new     Sandbox(id);
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
-        ExecutionWorkspaceNode.insert(nn, ExecutionWorkspaceNode.getChildCount());
-        nn.setParent(ExecutionWorkspaceNode);
+        SandboxNode.insert(nn, SandboxNode.getChildCount());
+        nn.setParent(SandboxNode);
         this.reload();
         arbolObjetos.repaint();
         return object;
@@ -1943,8 +1943,8 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
         return o;
     }
 
-    public Object getExecutionWorkspace(String object) {
-        Object o = findUserObject(ExecutionWorkspaceNode, object);
+    public Object getSandbox(String object) {
+        Object o = findUserObject(SandboxNode, object);
         return o;
     }
 
@@ -2660,7 +2660,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
         result.add(OutcomeSchema.class);
 
-        result.add(ExecutionWorkspace.class);
+        result.add(Sandbox.class);
 
         result.add(MCPServer.class);
 

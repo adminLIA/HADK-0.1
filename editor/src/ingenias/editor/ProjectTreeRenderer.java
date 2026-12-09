@@ -195,7 +195,7 @@ public class ProjectTreeRenderer extends javax.swing.tree.DefaultTreeCellRendere
     static ImageIcon ConfirmationPolicyIcon = new ImageIcon(ImageLoader.getImage("images/mconfirmationpolicy.png"));
     static ImageIcon ContextProjectionIcon = new ImageIcon(ImageLoader.getImage("images/mcontextprojection.png"));
     static ImageIcon OutcomeSchemaIcon = new ImageIcon(ImageLoader.getImage("images/moutcomeschema.png"));
-    static ImageIcon ExecutionWorkspaceIcon = new ImageIcon(ImageLoader.getImage("images/mexecutionworkspace.png"));
+    static ImageIcon SandboxIcon = new ImageIcon(ImageLoader.getImage("images/msandbox.png"));
     static ImageIcon MCPServerIcon = new ImageIcon(ImageLoader.getImage("images/mmcpserver.png"));
 
     static ImageIcon ApplicationEventSlotsIcon = new ImageIcon(ImageLoader.getImage("images/meventas.png"));
@@ -481,8 +481,8 @@ public class ProjectTreeRenderer extends javax.swing.tree.DefaultTreeCellRendere
             return "images/mcontextprojection.png";
         if (userObject.getClass().equals(OutcomeSchema.class))
             return "images/moutcomeschema.png";
-        if (userObject.getClass().equals(ExecutionWorkspace.class))
-            return "images/mexecutionworkspace.png";
+        if (userObject.getClass().equals(Sandbox.class))
+            return "images/msandbox.png";
         if (userObject.getClass().equals(MCPServer.class))
             return "images/mmcpserver.png";
 
@@ -818,8 +818,8 @@ public class ProjectTreeRenderer extends javax.swing.tree.DefaultTreeCellRendere
         if (userObject.getClass().equals(OutcomeSchema.class))
             return OutcomeSchemaIcon;
 
-        if (userObject.getClass().equals(ExecutionWorkspace.class))
-            return ExecutionWorkspaceIcon;
+        if (userObject.getClass().equals(Sandbox.class))
+            return SandboxIcon;
 
         if (userObject.getClass().equals(MCPServer.class))
             return MCPServerIcon;

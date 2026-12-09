@@ -25,7 +25,7 @@ public class HRunsInEdge extends NAryEdge {
         this.addRole("HRunsIntarget");
         this.setArity("HRunsIntarget", true, 1);
         this.setArity("HRunsIntarget", false, 2147483647);
-        this.addClass("HRunsIntarget", "ingenias.editor.entities.ExecutionWorkspace");
+        this.addClass("HRunsIntarget", "ingenias.editor.entities.Sandbox");
 
         Iterator it = this.getRoles().iterator();
         while (it.hasNext()) {

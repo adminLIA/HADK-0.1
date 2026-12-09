@@ -579,6 +579,11 @@
 
 			<relationship>UMLAnnotatedElement</relationship>
 
+					<!-- HADK: the harness of agentic intelligences -->
+			<entity>Sandbox</entity>
+			<entity>AgenticCapability</entity>
+			<entity>MCPServer</entity>
+			<relationship>HRunsIn</relationship>
 		</diagram>
 
 	
@@ -596,7 +601,6 @@
 			<entity>ConfirmationPolicy</entity>
 			<entity>ContextProjection</entity>
 			<entity>OutcomeSchema</entity>
-			<entity>ExecutionWorkspace</entity>
 			<entity>MCPServer</entity>
 			<entity>Agent</entity>
 			<entity>Role</entity>
@@ -610,7 +614,6 @@
 			<relationship>HEmbodies</relationship>
 			<relationship>HUsesModel</relationship>
 			<relationship>HLoadsSkill</relationship>
-			<relationship>HRunsIn</relationship>
 			<relationship>HMaxScope</relationship>
 			<relationship>HAssignedTo</relationship>
 			<relationship>HScope</relationship>

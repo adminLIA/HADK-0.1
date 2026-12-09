@@ -29,9 +29,9 @@
 package ingenias.editor.cell;
 import org.jgraph.graph.*;
 import ingenias.editor.entities.*;
-public class ExecutionWorkspaceCell extends  DefaultGraphCell {
+public class SandboxCell extends  DefaultGraphCell {
     // Empty Constructor
-    public ExecutionWorkspaceCell(ExecutionWorkspace userObject) {
+    public SandboxCell(Sandbox userObject) {
         super(userObject); ////////// Por quç¯¯ne esto el ejemplo de JGraph.
         // Add a Port
         DefaultPort port = new DefaultPort(userObject);

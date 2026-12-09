@@ -90,19 +90,28 @@ ENTITIES = {
                ("LiteralTemplate", "text"),
                ("SourceAnnotation", ["source(capability)", "source(capability,commission)"])],
         letter="O", color=(77, 124, 15)),
-    "ExecutionWorkspace": dict(
+    "Sandbox": dict(
         proposal="Workspace (del arnés)",
-        help="Where an intelligence runs (HRunsIn): inside the JVM of the agent or on a "
-             "separate server. (It is not a CArtAgO Workspace.)",
+        help="Deployment: where the engine of an intelligence runs (HRunsIn, drawn in the "
+             "Deployment diagram): in the JVM of the agent that governs it (inProcess), in "
+             "another process of the same machine (local), in a container (docker, Image) or "
+             "on another node (remote, ServerUrl). An intelligence without a Sandbox runs in "
+             "process. (It is not a CArtAgO Workspace: the intelligence never enters the "
+             "environment; the agent runs its tools.)",
         attrs=[("Kind", ["inProcess", "local", "docker", "remote"]), ("ServerUrl", "text"),
                ("Image", "text"), ("NetworkIsolation", ["yes", "no"])],
-        letter="W", color=(71, 85, 105)),
+        letter="SB", color=(71, 85, 105)),
     "MCPServer": dict(
         proposal="MCPServer",
-        help="Exposes operations of the environment as MCP tools (HExposes) for engines "
-             "outside the JVM, always through the policy gate.",
-        attrs=[("Transport", ["stdio", "http"]), ("Endpoint", "text"),
-               ("TrustLevel", "text"), ("ProtocolVersion", "text")],
+        help="An MCP server. Location local: it exposes operations of the environment of "
+             "this node as MCP tools (HExposes) for engines outside the JVM, always through "
+             "the policy gate (HADK 0.2). Location remote: it is the environment of another "
+             "node; the Application it exposes (HExposes, with its Operations) is not a local "
+             "artifact, and the agent runs its operations through the server (harness.remote) "
+             "when an intelligence calls them, or in its own plans. Transport http: Endpoint "
+             "is its URL; stdio: Endpoint is the command that starts it.",
+        attrs=[("Location", ["local", "remote"]), ("Transport", ["http", "stdio"]),
+               ("Endpoint", "text"), ("TrustLevel", "text"), ("ProtocolVersion", "text")],
         letter="MCP", color=(15, 118, 110)),
 }
 
@@ -138,8 +147,8 @@ RELATIONSHIPS = {
     "HLoadsSkill": dict(proposal="CapacidadCargaSkill", src=["AgenticCapability"], tgt=["Skill"],
                         attrs=[("Order", "text")],
                         help="A skill that specialises a particular intelligence."),
-    "HRunsIn": dict(proposal="CapacidadSeEjecutaEn", src=["AgenticCapability"], tgt=["ExecutionWorkspace"],
-                    help="Where the intelligence runs."),
+    "HRunsIn": dict(proposal="CapacidadSeEjecutaEn", src=["AgenticCapability"], tgt=["Sandbox"],
+                    help="Deployment: where the engine of the intelligence runs."),
     "HMaxScope": dict(proposal="CapacidadAlcanceMax", src=["AgenticCapability"], tgt=APP, operations=True,
                       help="The ceiling of tools (Operations of the application) of the intelligence, "
                            "for any commission."),
@@ -169,8 +178,9 @@ RELATIONSHIPS = {
                                  "[source(intelligence)]."),
     "HExposes": dict(proposal="ServidorExpone", src=["MCPServer"], tgt=APP, operations=True,
                      attrs=[("AllowedRoles", "text")],
-                     help="The operations of the environment offered as MCP tools to engines outside "
-                          "the JVM."),
+                     help="The operations (Operations) of the application that the MCP server offers as "
+                          "tools: of this node to engines outside the JVM (local server), or of another "
+                          "node to the agents of this one (remote server)."),
 }
 
 # ── diagrams ────────────────────────────────────────────────────────────────
@@ -181,9 +191,9 @@ NEW_RELATIONSHIPS = list(RELATIONSHIPS)
 # the new diagram, cloned from the EnvironmentModel
 HARNESS = dict(
     name="HarnessModel",
-    entities=NEW_ENTITIES + ["Agent", "Role", "EnvironmentApplication", "Application",
+    entities=[e for e in NEW_ENTITIES if e != "Sandbox"] + ["Agent", "Role", "EnvironmentApplication", "Application",
                              "TextNote", "UMLComment"],
-    relationships=["HGoverns", "HRepresents", "HEmbodies", "HUsesModel", "HLoadsSkill", "HRunsIn",
+    relationships=["HGoverns", "HRepresents", "HEmbodies", "HUsesModel", "HLoadsSkill",
                    "HMaxScope", "HAssignedTo", "HScope", "HUnderPolicy", "HProjects", "HProduces",
                    "HConfirmationEscalatesTo", "HExposes", "UMLAnnotatedElement"],
 )
@@ -200,4 +210,8 @@ EXISTING_DIAGRAMS = {
                                               "HOutcomeUpdates"]),
     "EnvironmentModel": dict(ex_entity="ApplicationWS", ex_rel="EContainsArtifact",
                              entities=["MCPServer"], relationships=["HExposes"]),
+    # deployment: where each intelligence runs, and the MCP servers of other nodes
+    "DeployDiagram": dict(ex_entity="DeploymentPackage", ex_rel="DefinesDeployment",
+                          entities=["Sandbox", "AgenticCapability", "MCPServer"],
+                          relationships=["HRunsIn"]),
 }

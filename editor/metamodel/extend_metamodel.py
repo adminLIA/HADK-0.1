@@ -537,9 +537,18 @@ def existing_diagrams():
             write(p, t)
 
 
+def harness_out():
+    """The elements of the harness that are not drawn in the Harness Model (the deployment)."""
+    keep = set(spec.HARNESS["entities"]) | set(spec.HARNESS["relationships"])
+    return [n for n in list(spec.ENTITIES) + list(spec.RELATIONSHIPS) if n not in keep]
+
+
 def harness_diagram():
     h = spec.HARNESS["name"]
     if os.path.exists(f"{SRC}/models/{h}ModelJGraph.java"):
+        # already made: take out the elements that left it
+        for p in diagram_files(h):
+            write(p, remove_in(read(p), harness_out()))
         return
     src = "EnvironmentModel"
     pairs = list(zip(diagram_files(src), diagram_files(h))) + [
@@ -596,6 +605,12 @@ def filters():
                                   + add + "\t\t</diagram>")
                 t = t[:m.start()] + new + t[m.end():]
         h = spec.HARNESS["name"]
+        m = _diagram_section(t, h)
+        if m:
+            sec = m.group(0)
+            for n in harness_out():
+                sec = re.sub(r'\t*<(entity|relationship)>' + n + r'</\1>\n', '', sec)
+            t = t[:m.start()] + sec + t[m.end():]
         if not _diagram_section(t, h):
             block = (f"\n\t\t<!-- HADK: Harness Model. The BDI agent as the outer harness of agentic\n"
                      f"\t\t     intelligences (AgenticCapability) and simulated personas (Persona):\n"

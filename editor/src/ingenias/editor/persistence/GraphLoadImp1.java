@@ -405,8 +405,8 @@ public class GraphLoadImp1
             if (en instanceof ingenias.editor.entities.OutcomeSchema)
                 return  new ingenias.editor.cell.OutcomeSchemaCell((OutcomeSchema)en);
 
-            if (en instanceof ingenias.editor.entities.ExecutionWorkspace)
-                return  new ingenias.editor.cell.ExecutionWorkspaceCell((ExecutionWorkspace)en);
+            if (en instanceof ingenias.editor.entities.Sandbox)
+                return  new ingenias.editor.cell.SandboxCell((Sandbox)en);
 
             if (en instanceof ingenias.editor.entities.MCPServer)
                 return  new ingenias.editor.cell.MCPServerCell((MCPServer)en);

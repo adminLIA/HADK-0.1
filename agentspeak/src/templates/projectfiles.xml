@@ -22,6 +22,8 @@ dependencies {
     implementation 'dev.langchain4j:langchain4j-anthropic:@@@v@@@langchain4j@@@/v@@@'
     implementation 'dev.langchain4j:langchain4j-open-ai:@@@v@@@langchain4j@@@/v@@@'
     implementation 'dev.langchain4j:langchain4j-ollama:@@@v@@@langchain4j@@@/v@@@'
+    // HADK: the MCP client of the environment of other nodes (MCPServer remote)
+    implementation 'dev.langchain4j:langchain4j-mcp:@@@v@@@langchain4jmcp@@@/v@@@'
 @@@/repeat@@@}
 
 sourceSets {

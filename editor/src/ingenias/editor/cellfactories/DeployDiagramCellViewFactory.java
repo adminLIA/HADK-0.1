@@ -85,6 +85,18 @@ public class DeployDiagramCellViewFactory implements CellViewFactory {
             return new DeploymentPackageView(v);
         }
 
+        if (userObject.getClass().equals(Sandbox.class)) {
+            return new SandboxView(v);
+        }
+
+        if (userObject.getClass().equals(AgenticCapability.class)) {
+            return new AgenticCapabilityView(v);
+        }
+
+        if (userObject.getClass().equals(MCPServer.class)) {
+            return new MCPServerView(v);
+        }
+
         if (userObject.getClass().equals(INGENIASComponent.class)) {
             return new INGENIASComponentView(v);
         }
@@ -125,6 +137,10 @@ public class DeployDiagramCellViewFactory implements CellViewFactory {
 
         if (v.getClass().equals(DefinesDeploymentEdge.class)) {
             return new DefinesDeploymentView(v);
+        }
+
+        if (v.getClass().equals(HRunsInEdge.class)) {
+            return new HRunsInView(v);
         }
 
         return null;

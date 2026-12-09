@@ -31,7 +31,9 @@ import ingenias.editor.TypedVector;
 /** HADK: MCPServer. */
 public class MCPServer extends INGENIASObject {
 
-    public java.lang.String Transport = "stdio";
+    public java.lang.String Location = "local";
+
+    public java.lang.String Transport = "http";
 
     public java.lang.String Endpoint;
 
@@ -41,8 +43,15 @@ public class MCPServer extends INGENIASObject {
 
     public MCPServer(String id) {
         super(id);
-        this.setHelpDesc("<br>Exposes operations of the environment as MCP tools (HExposes) for engines outside the JVM, always through the policy gate.<br>");
+        this.setHelpDesc("<br>An MCP server. Location local: it exposes operations of the environment of this node as MCP tools (HExposes) for engines outside the JVM, always through the policy gate (HADK 0.2). Location remote: it is the environment of another node; the Application it exposes (HExposes, with its Operations) is not a local artifact, and the agent runs its operations through the server (harness.remote) when an intelligence calls them, or in its own plans. Transport http: Endpoint is its URL; stdio: Endpoint is the command that starts it.<br>");
         this.setHelpRecom("");
+    }
+
+    public java.lang.String getLocation() {
+        return Location;
+    }
+    public void setLocation(java.lang.String Location) {
+        this.Location = Location;
     }
 
     public java.lang.String getTransport() {
@@ -76,6 +85,9 @@ public class MCPServer extends INGENIASObject {
     public void fromMap(Map ht) {
         super.fromMap(ht);
 
+        if (ht.get("Location") instanceof String)
+            this.setLocation(ht.get("Location").toString());
+
         if (ht.get("Transport") instanceof String)
             this.setTransport(ht.get("Transport").toString());
 
@@ -91,6 +103,9 @@ public class MCPServer extends INGENIASObject {
     }
     public void toMap(Map ht) {
         super.toMap(ht);
+
+        if (this.getLocation() instanceof String)
+            ht.put("Location", this.getLocation().toString());
 
         if (this.getTransport() instanceof String)
             ht.put("Transport", this.getTransport().toString());

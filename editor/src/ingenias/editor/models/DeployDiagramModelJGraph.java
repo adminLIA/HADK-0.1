@@ -145,6 +145,66 @@ public class DeployDiagramModelJGraph extends ModelJGraph {
             jb.setToolTipText("DeploymentPackage");
             toolbar.add(jb);
 
+            Image img_Sandbox =
+                ImageLoader.getImage("images/msandbox.png");
+            undoIcon = EntityIcons.forToolbar("Sandbox", img_Sandbox);
+            Action Sandbox =
+            new AbstractAction("Sandbox", undoIcon) {
+                public void actionPerformed(ActionEvent e) {
+                    try {
+                        insert(new Point(0, 0), "Sandbox");
+                    } catch (InvalidEntity e1) {
+                        e1.printStackTrace();
+                    }
+                }
+            };
+            Sandbox.setEnabled(true);
+            jb = new JButton(Sandbox);
+            jb.setText("");
+            jb.setName("Sandbox");
+            jb.setToolTipText("Sandbox");
+            toolbar.add(jb);
+
+            Image img_AgenticCapability =
+                ImageLoader.getImage("images/magenticcapability.png");
+            undoIcon = EntityIcons.forToolbar("AgenticCapability", img_AgenticCapability);
+            Action AgenticCapability =
+            new AbstractAction("AgenticCapability", undoIcon) {
+                public void actionPerformed(ActionEvent e) {
+                    try {
+                        insert(new Point(0, 0), "AgenticCapability");
+                    } catch (InvalidEntity e1) {
+                        e1.printStackTrace();
+                    }
+                }
+            };
+            AgenticCapability.setEnabled(true);
+            jb = new JButton(AgenticCapability);
+            jb.setText("");
+            jb.setName("AgenticCapability");
+            jb.setToolTipText("AgenticCapability");
+            toolbar.add(jb);
+
+            Image img_MCPServer =
+                ImageLoader.getImage("images/mmcpserver.png");
+            undoIcon = EntityIcons.forToolbar("MCPServer", img_MCPServer);
+            Action MCPServer =
+            new AbstractAction("MCPServer", undoIcon) {
+                public void actionPerformed(ActionEvent e) {
+                    try {
+                        insert(new Point(0, 0), "MCPServer");
+                    } catch (InvalidEntity e1) {
+                        e1.printStackTrace();
+                    }
+                }
+            };
+            MCPServer.setEnabled(true);
+            jb = new JButton(MCPServer);
+            jb.setText("");
+            jb.setName("MCPServer");
+            jb.setToolTipText("MCPServer");
+            toolbar.add(jb);
+
             Image img_INGENIASComponent =
                 ImageLoader.getImage("images/micomponent.png");
             undoIcon = EntityIcons.forToolbar("INGENIASComponent", img_INGENIASComponent);
@@ -316,6 +376,8 @@ public class DeployDiagramModelJGraph extends ModelJGraph {
 
         relationships.add("DefinesDeployment");
 
+        relationships.add("HRunsIn");
+
         return relationships;
     }
 
@@ -325,6 +387,12 @@ public class DeployDiagramModelJGraph extends ModelJGraph {
         entities.add("TestingPackage");
 
         entities.add("DeploymentPackage");
+
+        entities.add("Sandbox");
+
+        entities.add("AgenticCapability");
+
+        entities.add("MCPServer");
 
         entities.add("INGENIASComponent");
 
@@ -388,6 +456,11 @@ public class DeployDiagramModelJGraph extends ModelJGraph {
                     v.add("DefinesDeployment");
                 }
 
+                // N-ary relationships. Sometimes they can be also binary.
+                if (HRunsInEdge.acceptConnection(this.getModel(), selected)) {
+                    v.add("HRunsIn");
+                }
+
             } else if (nAryEdgesNum == 1) {
 
                 if (selectedEdge instanceof UMLAnnotatedElementEdge &&
@@ -398,6 +471,11 @@ public class DeployDiagramModelJGraph extends ModelJGraph {
                 if (selectedEdge instanceof DefinesDeploymentEdge &&
                         (DefinesDeploymentEdge.acceptConnection(this.getModel(), selected))) {
                     v.add("DefinesDeployment");
+                }
+
+                if (selectedEdge instanceof HRunsInEdge &&
+                        (HRunsInEdge.acceptConnection(this.getModel(), selected))) {
+                    v.add("HRunsIn");
                 }
 
             }
@@ -439,6 +517,13 @@ public class DeployDiagramModelJGraph extends ModelJGraph {
                         return new DefinesDeploymentEdge(new DefinesDeployment(getMJGraph().getNewId()));
                     }
                 }
+                case "HRUNSIN" -> {
+                    if (nAryEdgesNum == 1 && selectedEdge instanceof HRunsInEdge) {
+                        return selectedEdge;
+                    } else if (nAryEdgesNum == 0) {
+                        return new HRunsInEdge(new HRunsIn(getMJGraph().getNewId()));
+                    }
+                }
             }
 
         }
@@ -455,6 +540,18 @@ public class DeployDiagramModelJGraph extends ModelJGraph {
             case "deploymentpackage" -> {
                 DeploymentPackage nentity = getOM().createDeploymentPackage(getMJGraph().getNewId("DeploymentPackage"));
                 return new DeploymentPackageCell(nentity);
+            }
+            case "sandbox" -> {
+                Sandbox nentity = getOM().createSandbox(getMJGraph().getNewId("Sandbox"));
+                return new SandboxCell(nentity);
+            }
+            case "agenticcapability" -> {
+                AgenticCapability nentity = getOM().createAgenticCapability(getMJGraph().getNewId("AgenticCapability"));
+                return new AgenticCapabilityCell(nentity);
+            }
+            case "mcpserver" -> {
+                MCPServer nentity = getOM().createMCPServer(getMJGraph().getNewId("MCPServer"));
+                return new MCPServerCell(nentity);
             }
             case "ingeniascomponent" -> {
                 INGENIASComponent nentity = getOM().createINGENIASComponent(getMJGraph().getNewId("INGENIASComponent"));
@@ -496,6 +593,9 @@ public class DeployDiagramModelJGraph extends ModelJGraph {
         switch (entity.getType().toLowerCase()) {
             case "testingpackage" -> { return TestingPackageView.getSize((TestingPackage)entity); }
             case "deploymentpackage" -> { return DeploymentPackageView.getSize((DeploymentPackage)entity); }
+            case "sandbox" -> { return SandboxView.getSize((Sandbox)entity); }
+            case "agenticcapability" -> { return AgenticCapabilityView.getSize((AgenticCapability)entity); }
+            case "mcpserver" -> { return MCPServerView.getSize((MCPServer)entity); }
             case "ingeniascomponent" -> { return INGENIASComponentView.getSize((INGENIASComponent)entity); }
             case "application" -> { return ApplicationView.getSize((Application)entity); }
             case "environmentapplication" -> { return EnvironmentApplicationView.getSize((EnvironmentApplication)entity); }
@@ -566,6 +666,24 @@ public class DeployDiagramModelJGraph extends ModelJGraph {
                 vertex = new DeploymentPackageCell((DeploymentPackage) entity);
                 // Default Size for the new Vertex with the new entity within
                 size = DeploymentPackageView.getSize((DeploymentPackage) entity);
+            } else
+
+            if (entity.getClass().equals(Sandbox.class)) {
+                vertex = new SandboxCell((Sandbox) entity);
+                // Default Size for the new Vertex with the new entity within
+                size = SandboxView.getSize((Sandbox) entity);
+            } else
+
+            if (entity.getClass().equals(AgenticCapability.class)) {
+                vertex = new AgenticCapabilityCell((AgenticCapability) entity);
+                // Default Size for the new Vertex with the new entity within
+                size = AgenticCapabilityView.getSize((AgenticCapability) entity);
+            } else
+
+            if (entity.getClass().equals(MCPServer.class)) {
+                vertex = new MCPServerCell((MCPServer) entity);
+                // Default Size for the new Vertex with the new entity within
+                size = MCPServerView.getSize((MCPServer) entity);
             } else
 
                 if (entity.getClass().equals(INGENIASComponent.class)) {

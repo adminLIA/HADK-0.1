@@ -226,16 +226,6 @@ public class HarnessModelActionsFactory extends DiagramMenuEntriesActionsFactory
                 }
             });
         }
-        if (ent.getClass().getName().equals("ingenias.editor.entities.ExecutionWorkspace")) {
-            final ViewPreferences.ViewType current1 = ViewPreferences.ViewType.UML;
-            possibleViews.add(new AbstractAction("UML") {
-                public void actionPerformed(ActionEvent e) {
-                    ent.getPrefs().setView(ViewPreferences.ViewType.UML);
-                    //ingenias.editor.cell.TextUseCaseRenderer.setCurrent(ViewPreferences.ViewType.UML);
-                    graph.repaint();
-                }
-            });
-        }
         if (ent.getClass().getName().equals("ingenias.editor.entities.Role")) {
             final ViewPreferences.ViewType current1 = ViewPreferences.ViewType.UML;
             possibleViews.add(new AbstractAction("UML") {
@@ -337,16 +327,6 @@ public class HarnessModelActionsFactory extends DiagramMenuEntriesActionsFactory
                 }
             });
         }
-        if (ent.getClass().getName().equals("ingenias.editor.entities.ExecutionWorkspace")) {
-            final ViewPreferences.ViewType current1 = ViewPreferences.ViewType.INGENIAS;
-            possibleViews.add(new AbstractAction("INGENIAS") {
-                public void actionPerformed(ActionEvent e) {
-                    ent.getPrefs().setView(ViewPreferences.ViewType.INGENIAS);
-                    //ingenias.editor.cell.TextUseCaseRenderer.setCurrent(ViewPreferences.ViewType.INGENIAS);
-                    graph.repaint();
-                }
-            });
-        }
         if (ent.getClass().getName().equals("ingenias.editor.entities.Role")) {
             final ViewPreferences.ViewType current1 = ViewPreferences.ViewType.INGENIAS;
             possibleViews.add(new AbstractAction("INGENIAS") {
@@ -482,17 +462,6 @@ public class HarnessModelActionsFactory extends DiagramMenuEntriesActionsFactory
                 }
             });
         }
-        if (ent.getClass().getName().equals("ingenias.editor.entities.HRunsIn")) {
-
-            possibleViews.add(new AbstractAction("NOICON") {
-                public void actionPerformed(ActionEvent e) {
-                    ingenias.editor.cell.RenderComponentManager.setRelationshipView(ViewPreferences.ViewType.NOICON,
-                            ent, cell, graph);
-
-                    graph.repaint();
-                }
-            });
-        }
         if (ent.getClass().getName().equals("ingenias.editor.entities.HMaxScope")) {
 
             possibleViews.add(new AbstractAction("NOICON") {
@@ -637,17 +606,6 @@ public class HarnessModelActionsFactory extends DiagramMenuEntriesActionsFactory
                 }
             });
         }
-        if (ent.getClass().getName().equals("ingenias.editor.entities.HRunsIn")) {
-
-            possibleViews.add(new AbstractAction("INGENIAS") {
-                public void actionPerformed(ActionEvent e) {
-                    ingenias.editor.cell.RenderComponentManager.setRelationshipView(ViewPreferences.ViewType.INGENIAS,
-                            ent, cell, graph);
-
-                    graph.repaint();
-                }
-            });
-        }
         if (ent.getClass().getName().equals("ingenias.editor.entities.HMaxScope")) {
 
             possibleViews.add(new AbstractAction("INGENIAS") {
@@ -782,17 +740,6 @@ public class HarnessModelActionsFactory extends DiagramMenuEntriesActionsFactory
             });
         }
         if (ent.getClass().getName().equals("ingenias.editor.entities.HLoadsSkill")) {
-
-            possibleViews.add(new AbstractAction("LABEL") {
-                public void actionPerformed(ActionEvent e) {
-                    ingenias.editor.cell.RenderComponentManager.setRelationshipView(ViewPreferences.ViewType.LABEL,
-                            ent, cell, graph);
-
-                    graph.repaint();
-                }
-            });
-        }
-        if (ent.getClass().getName().equals("ingenias.editor.entities.HRunsIn")) {
 
             possibleViews.add(new AbstractAction("LABEL") {
                 public void actionPerformed(ActionEvent e) {
@@ -1092,20 +1039,6 @@ public class HarnessModelActionsFactory extends DiagramMenuEntriesActionsFactory
                 } catch (InvalidEntity e) {
                     e.printStackTrace();
                     JOptionPane.showMessageDialog(graph, "Object type OutcomeSchema is not allowed in this diagram",
-                                                  "Warning", JOptionPane.WARNING_MESSAGE);
-                }
-            }
-        });
-
-        // Insert an object of type ExecutionWorkspace
-        nobjects.add(
-        new AbstractAction("Insert ExecutionWorkspace") {
-            public void actionPerformed(ActionEvent ev) {
-                try {
-                    graph.insert(pt, "ExecutionWorkspace");
-                } catch (InvalidEntity e) {
-                    e.printStackTrace();
-                    JOptionPane.showMessageDialog(graph, "Object type ExecutionWorkspace is not allowed in this diagram",
                                                   "Warning", JOptionPane.WARNING_MESSAGE);
                 }
             }

@@ -10,26 +10,40 @@ outcome against the goal.
 
   - Metamodel: 10 entities (AgenticCapability, Persona, LLMModel, Skill,
     Commission, ConfirmationPolicy, ContextProjection, OutcomeSchema,
-    ExecutionWorkspace, MCPServer), 18 relationships (H*), attributes added
+    Sandbox, MCPServer), 18 relationships (H*), attributes added
     to Method (EffectClass, ExposeMCP), Role (AllowedTools), Goal
     (VerificationCriterion) and DeploymentUnitByType, and the Harness Model
     diagram, in the full and AgentSpeak profiles. The code of the editor is
     written by editor/metamodel/extend_metamodel.py from harness_spec.py.
-  - Rules R1-R11 (ingenias.generator.harness.HarnessRules): the AgentSpeak
+  - Deployment: the Workspace of the harness in the proposal is the Sandbox
+    (where the engine of an intelligence runs: inProcess, local, docker or
+    remote), drawn with HRunsIn in the Deployment diagram, not in the
+    Harness Model. It is not a CArtAgO Workspace.
+  - The environment of another node: an MCPServer with Location remote
+    exposes (HExposes) operations of an Application of another node; the
+    agent runs them through the server (harness.remote, LangChain4j MCP
+    client, http or stdio) when an intelligence calls them through the gate,
+    or in its own plans. Only the exposed operations can be called.
+    doc/hadk/citynode.py is a small MCP server to try it.
+  - Rules R1-R11, and R13 SandboxFitsEngine and R14 RemoteEnvironment of the
+    deployment (ingenias.generator.harness.HarnessRules): the AgentSpeak
     generator checks them before writing anything; an error stops it.
   - AgentSpeak generation: the rules of each commission (commission,
     verification, escalation), the tools the agent runs for its
     intelligences, the confirmations, the context projection and the
     outcome as beliefs with their source; the runtime in src/java/harness
-    (gate, harness.commission/reply/decide, LangChain4j 1.24.1 and an
-    emulator that runs without keys or network).
+    (gate, harness.commission/reply/decide/remote, LangChain4j 1.24.1 and an
+    emulator that runs without keys or network). The work that waits runs
+    in virtual threads of its own, not in the scheduler of Jason that all
+    the agents share.
   - GAMS-Fire: the UAV coordinator governs the intelligence ScanAdvisor,
     which proposes the target of each scan.
   - A module can refuse to apply its templates after a fatal error
     (templatesAfterFatalError): the AgentSpeak generator does, so that an
     unsaved specification no longer makes it try to write in the root folder.
   - Not in 0.1: the IAF generation of the harness, OpenHands and the MCP
-    bridge (the metamodel has them; the rules check them).
+    bridge that exposes the environment of this node to engines outside the
+    JVM (the metamodel has them; the rules check them).
 
 JDK 17 baseline (2026)
 ----------------------

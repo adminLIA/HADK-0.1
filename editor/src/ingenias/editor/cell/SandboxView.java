@@ -37,13 +37,13 @@ import org.jgraph.*;
 import ingenias.editor.entities.*;
 
 // Define the View for an AgentCell
-public class ExecutionWorkspaceView extends VertexView {
+public class SandboxView extends VertexView {
 
-    public static ExecutionWorkspaceRenderer renderer = new ExecutionWorkspaceRenderer();
+    public static SandboxRenderer renderer = new SandboxRenderer();
 
     // Constructor for Superclass
     // cell es un AgentCell
-    public ExecutionWorkspaceView(Object cell) {
+    public SandboxView(Object cell) {
         super(cell);
     }
 
@@ -61,7 +61,7 @@ public class ExecutionWorkspaceView extends VertexView {
     public java.awt.Component getRendererComponent(JGraph jg, boolean b1, boolean b2, boolean b3) {
         CellViewRenderer renderer = null;
         try {
-            ingenias.editor.entities.ExecutionWorkspace ent = (ingenias.editor.entities.ExecutionWorkspace)((DefaultGraphCell)this.getCell()).getUserObject();
+            ingenias.editor.entities.Sandbox ent = (ingenias.editor.entities.Sandbox)((DefaultGraphCell)this.getCell()).getUserObject();
             this.renderer.setEntity(ent);
             JPanel uop = (JPanel)this.renderer.getRendererComponent(null, this, false, false, false);
             return (Component)uop;
@@ -79,7 +79,7 @@ public class ExecutionWorkspaceView extends VertexView {
     }
 
     // Default size with entity ent inside
-    static public Dimension getSize(ExecutionWorkspace ent) {
+    static public Dimension getSize(Sandbox ent) {
         renderer.setEntity(ent);
         return renderer.getSize();
     }

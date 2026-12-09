@@ -28,14 +28,14 @@ package ingenias.editor.entities;
 import java.util.*;
 import ingenias.editor.TypedVector;
 
-/** HADK: CapacidadSeEjecutaEn. Where the intelligence runs. */
+/** HADK: CapacidadSeEjecutaEn. Deployment: where the engine of the intelligence runs. */
 public class HRunsIn extends NAryEdgeEntity {
 
 
 
     public HRunsIn(String id) {
         super(id);
-        this.setHelpDesc("<br>Where the intelligence runs.<br>");
+        this.setHelpDesc("<br>Deployment: where the engine of the intelligence runs.<br>");
         this.setHelpRecom("");
     }
 

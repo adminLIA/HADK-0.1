@@ -34,14 +34,19 @@ public class MCPServerWidgetPreferences extends INGENIASObjectWidgetPreferences 
 
     public MCPServerWidgetPreferences() {
         super();
-        String[] preferredOrder = {"id", "Description", "Transport", "Endpoint", "TrustLevel", "ProtocolVersion", ""};
+        String[] preferredOrder = {"id", "Description", "Location", "Transport", "Endpoint", "TrustLevel", "ProtocolVersion", ""};
         this.setPreferredOrder(preferredOrder);
         Vector result = null;
 
+        preferredWidget.put("Location", ingenias.editor.widget.ChoiceComboBox.class);
+        result = new Vector();
+        result.add("local");
+        result.add("remote");
+        defaultValues.put("Location", result);
         preferredWidget.put("Transport", ingenias.editor.widget.ChoiceComboBox.class);
         result = new Vector();
-        result.add("stdio");
         result.add("http");
+        result.add("stdio");
         defaultValues.put("Transport", result);
 
     };

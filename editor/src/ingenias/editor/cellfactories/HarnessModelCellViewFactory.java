@@ -121,10 +121,6 @@ public class HarnessModelCellViewFactory implements CellViewFactory {
             return new OutcomeSchemaView(v);
         }
 
-        if (userObject.getClass().equals(ExecutionWorkspace.class)) {
-            return new ExecutionWorkspaceView(v);
-        }
-
         if (userObject.getClass().equals(Role.class)) {
             return new RoleView(v);
         }
@@ -161,10 +157,6 @@ public class HarnessModelCellViewFactory implements CellViewFactory {
 
         if (v.getClass().equals(HLoadsSkillEdge.class)) {
             return new HLoadsSkillView(v);
-        }
-
-        if (v.getClass().equals(HRunsInEdge.class)) {
-            return new HRunsInView(v);
         }
 
         if (v.getClass().equals(HMaxScopeEdge.class)) {

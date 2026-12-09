@@ -15,6 +15,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicLong;
@@ -32,6 +34,14 @@ import java.util.concurrent.atomic.AtomicLong;
 public final class Gate {
 
     private static final Map<String, Gate> GATES = new ConcurrentHashMap<>();
+
+    /**
+     * The threads of the work that waits (commissions, remote operations): virtual
+     * threads of their own, not the few of the scheduler of Jason, which all the
+     * agents share, so that a commission waiting for its agent never holds back a
+     * remote operation, another commission or the timeouts.
+     */
+    static final ExecutorService WORK = Executors.newVirtualThreadPerTaskExecutor();
     private static final AtomicLong CALLS = new AtomicLong();
 
     private final String agent;

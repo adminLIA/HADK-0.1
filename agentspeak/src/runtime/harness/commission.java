@@ -27,7 +27,7 @@ public class commission extends ConcurrentInternalAction {
         Gate gate = Gate.of(ts);
         long timeout = Config.commission(c).number("timeout", 60) * 1000L;
         String key = suspendInt(ts, "harness_" + c, (int) Math.min(Integer.MAX_VALUE, timeout + 5000));
-        startInternalAction(ts, () -> {
+        Gate.WORK.execute(() -> {
             try {
                 Term outcome = gate.run(c, context);
                 if (un.unifies(out, outcome))

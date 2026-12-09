@@ -79,6 +79,19 @@ public class HarnessModel {
         return result;
     }
 
+    /**
+     * The remote MCP server (an MCPServer with Location remote) that exposes a
+     * tool (HExposes), or null: a tool of such a server is an operation of the
+     * environment of another node, which the agent runs through the server.
+     */
+    public GraphEntity remoteServer(Tool t) {
+        for (GraphRelationship rel : rels("HExposes"))
+            for (GraphEntity s : players(rel, true))
+                if ("remote".equals(attr(s, "Location")) && tools(rel).containsKey(t.key()))
+                    return s;
+        return null;
+    }
+
     /** The agents responsible for the task or plan that issues the commission. */
     public List<GraphEntity> issuers(GraphEntity c) {
         Map<String, GraphEntity> agents = new LinkedHashMap<>();

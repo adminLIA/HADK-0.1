@@ -44,7 +44,7 @@ import ingenias.editor.entities.*;
 import org.swixml.SwingEngine;
 import ingenias.editor.entities.Entity;
 
-public class ExecutionWorkspaceRenderer extends VertexRenderer implements CellViewRenderer, Serializable {
+public class SandboxRenderer extends VertexRenderer implements CellViewRenderer, Serializable {
 
     private static ViewPreferences.ViewType current = ViewPreferences.ViewType.INGENIAS;
 
@@ -56,12 +56,12 @@ public class ExecutionWorkspaceRenderer extends VertexRenderer implements CellVi
             index = ViewPreferences.ViewType.INGENIAS;
 
             index = ViewPreferences.ViewType.UML;
-            RenderComponentManager.loadRenderFile("ExecutionWorkspace",
-                                                  index, "/ingenias/editor/rendererxml/ExecutionWorkspaceUMLPanel.xml");
+            RenderComponentManager.loadRenderFile("Sandbox",
+                                                  index, "/ingenias/editor/rendererxml/SandboxUMLPanel.xml");
 
             index = ViewPreferences.ViewType.INGENIAS;
-            RenderComponentManager.loadRenderFile("ExecutionWorkspace",
-                                                  index, "/ingenias/editor/rendererxml/ExecutionWorkspaceINGENIASPanel.xml");
+            RenderComponentManager.loadRenderFile("Sandbox",
+                                                  index, "/ingenias/editor/rendererxml/SandboxINGENIASPanel.xml");
 
         } catch (Exception ex) {
             ex.printStackTrace();
@@ -72,19 +72,19 @@ public class ExecutionWorkspaceRenderer extends VertexRenderer implements CellVi
     /**
      * Constructs a renderer that may be used to render vertices.
      */
-    public ExecutionWorkspaceRenderer() {
+    public SandboxRenderer() {
     }
 
     public Dimension getSize() {
-        return RenderComponentManager.getSize("ExecutionWorkspace", current);
+        return RenderComponentManager.getSize("Sandbox", current);
     }
 
     public boolean supportsAttribute(Object key) {
         return true;
     }
 
-    public static void setEntity(ExecutionWorkspace ent) {
-        Map currentMap = (Map)  RenderComponentManager.retrieveIDs("ExecutionWorkspace", ent.getPrefs().getView());
+    public static void setEntity(Sandbox ent) {
+        Map currentMap = (Map)  RenderComponentManager.retrieveIDs("Sandbox", ent.getPrefs().getView());
 
         if (ent != null
                 && currentMap.get("_attributes_") != null
@@ -119,7 +119,7 @@ public class ExecutionWorkspaceRenderer extends VertexRenderer implements CellVi
     public Component getRendererComponent(JGraph graph,
                                           CellView view, boolean sel,
                                           boolean focus, boolean preview) {
-        return RenderComponentManager.retrievePanel("ExecutionWorkspace",
+        return RenderComponentManager.retrievePanel("Sandbox",
                 ((Entity)((DefaultGraphCell)(view.getCell())).getUserObject()).getPrefs().getView());
 
     }
@@ -128,7 +128,7 @@ public class ExecutionWorkspaceRenderer extends VertexRenderer implements CellVi
 
         current = ViewPreferences.ViewType.INGENIAS;
 
-        return (JPanel) RenderComponentManager.retrievePanel("ExecutionWorkspace", current);
+        return (JPanel) RenderComponentManager.retrievePanel("Sandbox", current);
     }
 
 }

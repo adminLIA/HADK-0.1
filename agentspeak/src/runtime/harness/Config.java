@@ -12,9 +12,10 @@ import java.util.List;
 import java.util.Properties;
 
 /**
- * The description of a commission or an intelligence that the generator
- * writes in src/resources/harness/{commissions,capabilities}/&lt;id&gt;.properties
- * from the Harness Model.
+ * The description of a commission, an intelligence or a remote MCP server that
+ * the generator writes in
+ * src/resources/harness/{commissions,capabilities,mcp}/&lt;id&gt;.properties from
+ * the model.
  */
 final class Config {
 
@@ -32,6 +33,11 @@ final class Config {
 
     static Config capability(String id) {
         return load("capabilities", id);
+    }
+
+    /** A remote MCP server: the environment of another node. */
+    static Config mcp(String id) {
+        return load("mcp", id);
     }
 
     private static Config load(String kind, String id) {

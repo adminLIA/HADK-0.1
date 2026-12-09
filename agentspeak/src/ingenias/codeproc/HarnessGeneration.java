@@ -42,6 +42,8 @@ import java.util.Set;
  *   src/resources/harness/capabilities/ tools, policy, outcome (rewritten)
  *   src/resources/harness/emulator/    what the emulator does for each commission
  *                                      (generated once: yours)
+ *   src/resources/harness/mcp/         the remote MCP servers (the environment of
+ *                                      other nodes) and their operations (rewritten)
  *   in the .asl of each agent          its intelligences, the rules of its
  *                                      commissions (commission, verification,
  *                                      escalation), its tools and confirmations
@@ -51,8 +53,11 @@ final class HarnessGeneration {
     /** The version of LangChain4j the projects use. */
     static final String LANGCHAIN4J = "1.24.1";
 
+    /** The version of its MCP client (still published as beta). */
+    static final String LANGCHAIN4J_MCP = "1.24.1-beta34";
+
     private static final String[] RUNTIME = {"Config", "Engine", "EmulatorEngine", "LangChain4jEngine", "Gate",
-                                             "Json", "Outcomes", "Work", "commission", "decide", "reply"};
+                                             "Json", "Mcp", "Outcomes", "Work", "commission", "decide", "remote", "reply"};
 
     private final HarnessModel m;
 
@@ -83,6 +88,8 @@ final class HarnessGeneration {
                   commissionProperties(c), true);
             write(new File(project, "src/resources/harness/emulator/" + atom(c) + ".txt"), emulatorScript(c), false);
         }
+        for (GraphEntity s : remoteServers())
+            write(new File(project, "src/resources/harness/mcp/" + atom(s) + ".properties"), mcpProperties(s), true);
         for (GraphEntity cap : m.all("AgenticCapability")) {
             write(new File(project, "src/resources/harness/capabilities/" + atom(cap) + ".properties"),
                   capabilityProperties(cap), true);
@@ -126,6 +133,9 @@ final class HarnessGeneration {
             p.put("tool." + op + ".effect", HarnessModel.attrDef(t.op(), "EffectClass", "readOnly"));
             p.put("tool." + op + ".params", String.join(",", inParams(t.op())));
             p.put("tool." + op + ".description", HarnessModel.attr(t.op(), "Description"));
+            GraphEntity server = m.remoteServer(t);
+            if (server != null)
+                p.put("tool." + op + ".server", atom(server));
         }
         p.put("tools", String.join(",", tools));
         GraphEntity schema = first(m.out(c, "HProduces"));
@@ -153,12 +163,49 @@ final class HarnessGeneration {
             if (!HarnessModel.attr(s, "Content").isBlank())
                 skills.add(HarnessModel.attr(s, "Content"));
         p.put("skills", String.join(",", skills));
+        GraphEntity sandbox = first(m.out(cap, "HRunsIn"));
+        p.put("sandbox", sandbox == null ? "" : atom(sandbox));
+        p.put("sandbox.kind", sandbox == null ? "inProcess" : HarnessModel.attrDef(sandbox, "Kind", "inProcess"));
+        for (String a : List.of("ServerUrl", "Image", "NetworkIsolation"))
+            p.put("sandbox." + Character.toLowerCase(a.charAt(0)) + a.substring(1),
+                  sandbox == null ? "" : HarnessModel.attr(sandbox, a));
         GraphEntity persona = first(m.out(cap, "HEmbodies"));
         if (persona != null)
             for (String a : List.of("Profile", "Traits", "Values", "DailyRoutine", "Biography"))
                 p.put("persona." + (a.equals("DailyRoutine") ? "routine" : a.toLowerCase()),
                       HarnessModel.attr(persona, a));
         return properties("Intelligence " + cap.getID(), p);
+    }
+
+    /** The MCP servers of the environment of other nodes (Location remote). */
+    private List<GraphEntity> remoteServers() {
+        List<GraphEntity> result = new ArrayList<>();
+        for (GraphEntity s : m.all("MCPServer"))
+            if ("remote".equals(HarnessModel.attr(s, "Location")))
+                result.add(s);
+        return result;
+    }
+
+    private String mcpProperties(GraphEntity s) {
+        Map<String, String> p = new LinkedHashMap<>();
+        p.put("transport", HarnessModel.attrDef(s, "Transport", "http"));
+        p.put("endpoint", HarnessModel.attr(s, "Endpoint"));
+        p.put("protocolVersion", HarnessModel.attr(s, "ProtocolVersion"));
+        p.put("trustLevel", HarnessModel.attr(s, "TrustLevel"));
+        p.put("timeout", "30");
+        List<String> tools = new ArrayList<>();
+        for (GraphRelationship rel : m.relsOf(s, "HExposes", true))
+            for (HarnessModel.Tool t : m.tools(rel).values()) {
+                String op = opName(t.op());
+                if (tools.contains(op))
+                    continue;
+                tools.add(op);
+                p.put("tool." + op + ".application", t.app());
+                p.put("tool." + op + ".params", String.join(",", inParams(t.op())));
+                p.put("tool." + op + ".effect", HarnessModel.attrDef(t.op(), "EffectClass", "readOnly"));
+            }
+        p.put("tools", String.join(",", tools));
+        return properties("Remote MCP server " + s.getID() + " (the environment of another node)", p);
     }
 
     private String emulatorScript(GraphEntity c) {
@@ -257,11 +304,21 @@ final class HarnessGeneration {
                     toolList.add(t);
         }
         if (!toolList.isEmpty()) {
-            sb.append("\n// tools of its commissions: the agent runs them when an intelligence calls them\n");
+            sb.append("\n// tools of its commissions: the agent runs them when an intelligence calls them\n")
+              .append("// (those of the environment of another node, through its remote MCP server)\n");
             for (HarnessModel.Tool t : toolList) {
                 List<String> in = new ArrayList<>();
                 for (String p : inParams(t.op()))
                     in.add(variable(p));
+                GraphEntity server = m.remoteServer(t);
+                if (server != null) {
+                    // an operation of the environment of another node: through its remote MCP server
+                    sb.append("+!harness_call(Call, ").append(opName(t.op())).append(", [").append(String.join(", ", in))
+                      .append("]) <-\n    harness.remote(").append(atom(server)).append(", ").append(opName(t.op()))
+                      .append(", [").append(String.join(", ", in)).append("], Result);\n")
+                      .append("    harness.reply(Call, Result).\n");
+                    continue;
+                }
                 boolean result = hasResult(t.op());
                 List<String> call = new ArrayList<>(in);
                 if (result)

@@ -30,7 +30,10 @@ import java.util.Set;
 /**
  * The well-formedness rules of the harness (HADK) that a generator checks
  * before writing code: R1–R11 of the proposal (R12, about the evolution of an
- * inner harness, is checked when an evolved harness is adopted, not here).
+ * inner harness, is checked when an evolved harness is adopted, not here), and
+ * two of the deployment that HADK adds: R13 (the Sandbox where each
+ * intelligence runs fits its engine) and R14 (the environment of another node
+ * is reached only through a remote MCP server, and only its exposed operations).
  *
  * The tools of a commission or an intelligence are the Operations (Methods
  * of an Application) chosen in its HScope or HMaxScope; a tool is named
@@ -63,11 +66,12 @@ public final class HarnessRules extends HarnessModel {
         return r.problems;
     }
 
-    /** True if the specification has elements of the harness. */
+    /** True if the specification has elements of the harness (or the environment of another node). */
     public static boolean hasHarness(Browser browser) {
         for (GraphEntity e : browser.getAllEntities())
             if (e.getType().equals("AgenticCapability") || e.getType().equals("Commission")
-                    || e.getType().equals("Persona"))
+                    || e.getType().equals("Persona")
+                    || e.getType().equals("MCPServer") && "remote".equals(attr(e, "Location")))
                 return true;
         return false;
     }
@@ -86,7 +90,9 @@ public final class HarnessRules extends HarnessModel {
         for (GraphEntity cap : all("AgenticCapability")) {
             r6CapabilityIsGoverned(cap);
             r7ParticularIsSpecialised(cap);
+            r13SandboxFitsEngine(cap);
         }
+        r14RemoteEnvironment(commissions);
         r6IssuerGoverns(commissions);
         r8EscalationAcyclic(commissions);
         for (GraphEntity p : all("Persona"))
@@ -170,7 +176,7 @@ public final class HarnessRules extends HarnessModel {
                     error("R4", c, "Commission " + q(c) + " is carried out by " + q(cap) + " (engine " + engine
                           + ", outside the JVM), but its tool " + t + " is not exposed by an MCPServer (HExposes): "
                           + "it could only reach it without passing through the gate");
-                else if (!"yes".equals(attr(t.op(), "ExposeMCP")))
+                else if (remoteServer(t) == null && !"yes".equals(attr(t.op(), "ExposeMCP")))
                     warning("R4", c, "Tool " + t + " is exposed by an MCPServer but its ExposeMCP is not yes");
             }
         }
@@ -314,6 +320,66 @@ public final class HarnessRules extends HarnessModel {
         }
     }
 
+    /** R13 SandboxFitsEngine (HADK, deployment): where an intelligence runs (HRunsIn) fits its engine. */
+    private void r13SandboxFitsEngine(GraphEntity cap) {
+        List<GraphEntity> sandboxes = out(cap, "HRunsIn");
+        String engine = attrDef(cap, "Engine", "LangChain4j");
+        if (sandboxes.size() > 1)
+            error("R13", cap, "Intelligence " + q(cap) + " runs in " + sandboxes.size() + " Sandboxes (HRunsIn): "
+                  + "it runs in one");
+        GraphEntity sb = sandboxes.isEmpty() ? null : sandboxes.get(0);
+        String kind = sb == null ? "inProcess" : attrDef(sb, "Kind", "inProcess");
+        if (JVM_ENGINES.contains(engine)) {
+            if (!kind.equals("inProcess"))
+                warning("R13", cap, "Intelligence " + q(cap) + " (engine " + engine + ") runs in Sandbox " + q(sb)
+                        + " of Kind " + kind + ", but HADK 0.1 runs the engines inside the JVM in the process of "
+                        + "the agent that governs them: the Sandbox only documents the deployment for now");
+            return;
+        }
+        if (kind.equals("inProcess"))
+            error("R13", cap, "Intelligence " + q(cap) + " has engine " + engine + ", which runs outside the JVM: "
+                  + "it needs a Sandbox (HRunsIn, in the Deployment diagram) of Kind local, docker or remote");
+        else if (kind.equals("docker") && attr(sb, "Image").isBlank())
+            error("R13", sb, "Sandbox " + q(sb) + " is of Kind docker but has no Image");
+        else if (kind.equals("remote") && attr(sb, "ServerUrl").isBlank())
+            error("R13", sb, "Sandbox " + q(sb) + " is of Kind remote but has no ServerUrl");
+    }
+
+    /**
+     * R14 RemoteEnvironment (HADK, deployment): the operations of the environment
+     * of another node are reached through a remote MCP server (an MCPServer of
+     * Location remote, HExposes), always run by the agent; a commission can only
+     * use the ones the server exposes.
+     */
+    private void r14RemoteEnvironment(List<GraphEntity> commissions) {
+        Map<String, GraphEntity> remoteApps = new HashMap<>();
+        for (GraphEntity s : all("MCPServer")) {
+            if (!"remote".equals(attr(s, "Location")))
+                continue;
+            if (attr(s, "Endpoint").isBlank())
+                error("R14", s, "MCPServer " + q(s) + " is remote but has no Endpoint (its URL, or the command that "
+                      + "starts it if its Transport is stdio)");
+            for (GraphRelationship rel : relsOf(s, "HExposes", true)) {
+                for (GraphEntity app : players(rel, false)) {
+                    remoteApps.put(app.getID(), s);
+                    if (tools(rel).isEmpty())
+                        error("R14", s, "MCPServer " + q(s) + " exposes application " + q(app) + " (HExposes) but "
+                              + "chooses none of its operations (Operations)");
+                    if (app.getType().equals("EnvironmentApplication"))
+                        warning("R14", app, "EnvironmentApplication " + q(app) + " is exposed by remote MCPServer "
+                                + q(s) + ", so it is in another node, but it is also an artifact of this one: use an "
+                                + "Application for the environment of another node");
+                }
+            }
+        }
+        for (GraphEntity c : commissions)
+            for (Tool t : scope(c, "HScope").values())
+                if (remoteApps.containsKey(t.app()) && remoteServer(t) == null)
+                    error("R14", c, "Commission " + q(c) + " can use " + t + " (HScope), an operation of the "
+                          + "environment of another node, but MCPServer " + q(remoteApps.get(t.app()))
+                          + " does not expose it (Operations of its HExposes)");
+    }
+
     private void error(String rule, GraphEntity e, String message) {
         add(rule, true, e, message);
     }
@@ -345,5 +411,6 @@ public final class HarnessRules extends HarnessModel {
     public static final List<String> RULES = Arrays.asList(
         "R1 ScopeWithinIssuer", "R2 GoalIsVerifiable", "R3 IrreversibleIsConfirmed", "R4 ToolsOnlyThroughGate",
         "R5 ScopeWithinCapability", "R6 CapabilityIsGoverned", "R7 ParticularIsSpecialised",
-        "R8 EscalationAcyclic", "R9 OutcomeIsTyped", "R10 PersonaIsGovernedAndDisclosed", "R11 PersonaIsConsistent");
+        "R8 EscalationAcyclic", "R9 OutcomeIsTyped", "R10 PersonaIsGovernedAndDisclosed", "R11 PersonaIsConsistent",
+        "R13 SandboxFitsEngine", "R14 RemoteEnvironment");
 }

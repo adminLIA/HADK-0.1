@@ -37,6 +37,10 @@ interface Engine {
                                        + " is not set, so the emulator does its work");
                     return new EmulatorEngine();
                 }
+                String sandbox = capability.get("sandbox.kind", "inProcess");
+                if (!sandbox.equals("inProcess"))
+                    System.out.println("[harness] intelligence " + capability.id + ": its Sandbox is " + sandbox
+                                       + ", but HADK 0.1 runs engines inside the JVM in the process of the agent");
                 if (!engine.equals("LangChain4j"))
                     System.out.println("[harness] intelligence " + capability.id + ": engine " + engine
                                        + " runs with LangChain4j in HADK 0.1");
