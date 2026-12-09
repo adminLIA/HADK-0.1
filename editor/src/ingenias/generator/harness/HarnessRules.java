@@ -37,7 +37,7 @@ import java.util.Set;
  * "operation" or "Application.operation" in the text attributes AllowedTools
  * (Role) and CoveredTools (ConfirmationPolicy).
  */
-public final class HarnessRules {
+public final class HarnessRules extends HarnessModel {
 
     /** A rule that does not hold: an error stops the generation. */
     public record Problem(String rule, boolean error, String message, String element, String diagram) {
@@ -50,11 +50,10 @@ public final class HarnessRules {
     /** The engines that run inside the JVM of the agent: their tools are Java callbacks of the gate. */
     public static final Set<String> JVM_ENGINES = Set.of("LangChain4j", "ADK-Java", "SpringAI");
 
-    private final Browser browser;
     private final List<Problem> problems = new ArrayList<>();
 
     private HarnessRules(Browser browser) {
-        this.browser = browser;
+        super(browser);
     }
 
     /** The rules that do not hold in the specification (empty if it has no harness elements). */
@@ -137,7 +136,7 @@ public final class HarnessRules {
     private void r3IrreversibleIsConfirmed(GraphEntity c) {
         List<Tool> irreversible = new ArrayList<>();
         for (Tool t : scope(c, "HScope").values())
-            if ("irreversible".equals(attr(t.op, "EffectClass")))
+            if ("irreversible".equals(attr(t.op(), "EffectClass")))
                 irreversible.add(t);
         if (irreversible.isEmpty())
             return;
@@ -171,7 +170,7 @@ public final class HarnessRules {
                     error("R4", c, "Commission " + q(c) + " is carried out by " + q(cap) + " (engine " + engine
                           + ", outside the JVM), but its tool " + t + " is not exposed by an MCPServer (HExposes): "
                           + "it could only reach it without passing through the gate");
-                else if (!"yes".equals(attr(t.op, "ExposeMCP")))
+                else if (!"yes".equals(attr(t.op(), "ExposeMCP")))
                     warning("R4", c, "Tool " + t + " is exposed by an MCPServer but its ExposeMCP is not yes");
             }
         }
@@ -313,216 +312,6 @@ public final class HarnessRules {
                     error("R11", p, "Persona " + q(p) + " has no PlausibilityCriteria: say how its plausibility is "
                           + "validated");
         }
-    }
-
-    // ── model ──────────────────────────────────────────────────────────────
-
-    /** An operation (Method) of an application. */
-    private record Tool(GraphEntity op, String app) {
-        String name() {
-            String n = attrOf(op, "Name");
-            return n.isBlank() ? op.getID() : n;
-        }
-        String key() { return app + "." + name(); }
-        boolean in(Set<String> names) { return names.contains(name()) || names.contains(key()); }
-        @Override public String toString() { return "'" + key() + "'"; }
-    }
-
-    /** The tools (Operations) of the scope relationships of e (HScope, HMaxScope), by key. */
-    private Map<String, Tool> scope(GraphEntity e, String relType) {
-        Map<String, Tool> result = new LinkedHashMap<>();
-        for (GraphRelationship rel : relsOf(e, relType, true))
-            result.putAll(tools(rel));
-        return result;
-    }
-
-    private Map<String, Tool> tools(GraphRelationship rel) {
-        Map<String, Tool> result = new LinkedHashMap<>();
-        String app = "";
-        for (GraphEntity t : players(rel, false))
-            app = t.getID();
-        try {
-            GraphCollection ops = rel.getAttributeByName("Operations").getCollectionValue();
-            for (int i = 0; i < ops.size(); i++) {
-                Tool t = new Tool(ops.getElementAt(i), app);
-                result.put(t.key(), t);
-            }
-        } catch (Exception ex) {
-            // without Operations
-        }
-        return result;
-    }
-
-    /** The agents responsible for the task or plan that issues the commission. */
-    private List<GraphEntity> issuers(GraphEntity c) {
-        Map<String, GraphEntity> agents = new LinkedHashMap<>();
-        for (GraphEntity task : in(c, "HIssues"))
-            for (GraphEntity a : responsible(task, new HashSet<>()))
-                agents.put(a.getID(), a);
-        return new ArrayList<>(agents.values());
-    }
-
-    /** The agents responsible for a task or plan: directly, through a role, or through the plan that contains it. */
-    private List<GraphEntity> responsible(GraphEntity task, Set<String> seen) {
-        List<GraphEntity> result = new ArrayList<>();
-        if (!seen.add(task.getID()))
-            return result;
-        for (GraphEntity r : in(task, "WFResponsable")) {
-            if (r.getType().equals("Agent"))
-                result.add(r);
-            else if (r.getType().equals("Role"))
-                result.addAll(in(r, "WFPlays"));
-        }
-        for (GraphEntity plan : in(task, "WFContainsTask"))
-            result.addAll(responsible(plan, seen));
-        return result;
-    }
-
-    private List<GraphEntity> playedRoles(GraphEntity agent) {
-        return out(agent, "WFPlays");
-    }
-
-    /** The tools a role allows: its AllowedTools, or else the Operations of the WFUses of its tasks. */
-    private Set<String> allowedTools(GraphEntity role) {
-        Set<String> explicit = names(attr(role, "AllowedTools"));
-        if (!explicit.isEmpty())
-            return explicit;
-        Set<String> derived = new HashSet<>();
-        for (GraphEntity task : out(role, "WFResponsable"))
-            for (GraphRelationship rel : relsOf(task, "WFUses", true))
-                for (Tool t : tools(rel).values())
-                    derived.add(t.key());
-        return derived;
-    }
-
-    private boolean hasSatisfactionBeliefs(GraphEntity goal) {
-        for (GraphRelationship rel : relsOf(goal, "GTSatisfies", false))
-            try {
-                if (rel.getAttributeByName("SatisfactionBeliefs").getCollectionValue().size() > 0)
-                    return true;
-            } catch (Exception ex) {
-                // without SatisfactionBeliefs
-            }
-        return false;
-    }
-
-    // ── navigation ─────────────────────────────────────────────────────────
-
-    private List<GraphEntity> all(String type) {
-        List<GraphEntity> result = new ArrayList<>();
-        Set<String> seen = new HashSet<>();
-        for (GraphEntity e : browser.getAllEntities())
-            if (e.getType().equals(type) && seen.add(e.getID()))
-                result.add(e);
-        return result;
-    }
-
-    private List<GraphRelationship> rels(String type) {
-        List<GraphRelationship> result = new ArrayList<>();
-        Set<String> seen = new HashSet<>();
-        for (GraphEntity e : browser.getAllEntities())
-            for (GraphRelationship r : relsOf(e, type, true))
-                if (seen.add(r.getID()))
-                    result.add(r);
-        return result;
-    }
-
-    /** The relationships of a type where e is the source (or the target). */
-    private List<GraphRelationship> relsOf(GraphEntity e, String type, boolean asSource) {
-        List<GraphRelationship> result = new ArrayList<>();
-        Set<String> seen = new HashSet<>();
-        for (Object o : e.getAllRelationships()) {
-            if (!(o instanceof GraphRelationship))
-                continue;
-            GraphRelationship r = (GraphRelationship) o;
-            if (!type.equals(r.getType()) || !seen.add(r.getID()))
-                continue;
-            for (GraphEntity p : players(r, asSource))
-                if (p.getID().equals(e.getID())) {
-                    result.add(r);
-                    break;
-                }
-        }
-        return result;
-    }
-
-    private static List<GraphEntity> players(GraphRelationship r, boolean source) {
-        List<GraphEntity> result = new ArrayList<>();
-        for (GraphRole role : r.getRoles()) {
-            if (role.getName().endsWith("source") != source)
-                continue;
-            try {
-                GraphEntity p = role.getPlayer();
-                if (p != null)
-                    result.add(p);
-            } catch (NullEntity ex) {
-                // a role without player
-            }
-        }
-        return result;
-    }
-
-    /** The targets of the relationships of a type where e is the source. */
-    private List<GraphEntity> out(GraphEntity e, String type) {
-        return others(e, type, true);
-    }
-
-    /** The sources of the relationships of a type where e is the target. */
-    private List<GraphEntity> in(GraphEntity e, String type) {
-        return others(e, type, false);
-    }
-
-    private List<GraphEntity> others(GraphEntity e, String type, boolean asSource) {
-        Map<String, GraphEntity> result = new LinkedHashMap<>();
-        for (GraphRelationship r : relsOf(e, type, asSource))
-            for (GraphEntity p : players(r, !asSource))
-                if (!p.getID().equals(e.getID()) || type.equals("HEscalatesTo"))
-                    result.put(p.getID(), p);
-        return new ArrayList<>(result.values());
-    }
-
-    // ── values and reports ─────────────────────────────────────────────────
-
-    static String attrOf(GraphEntity e, String name) {
-        try {
-            String v = e.getAttributeByName(name).getSimpleValue();
-            return v == null ? "" : v.trim();
-        } catch (Exception ex) {
-            return "";
-        }
-    }
-
-    private static String attr(GraphEntity e, String name) {
-        return attrOf(e, name);
-    }
-
-    private static String attrDef(GraphEntity e, String name, String def) {
-        String v = attrOf(e, name);
-        return v.isBlank() ? def : v;
-    }
-
-    /** The names in a text attribute: separated by commas, spaces or lines. */
-    private static Set<String> names(String text) {
-        Set<String> result = new HashSet<>();
-        for (String s : text.split("[,;\\s]+"))
-            if (!s.isBlank())
-                result.add(s.trim());
-        return result;
-    }
-
-    private static Set<String> ids(List<GraphEntity> es) {
-        Set<String> result = new HashSet<>();
-        for (GraphEntity e : es)
-            result.add(e.getID());
-        return result;
-    }
-
-    private static String q(GraphEntity e) {
-        return "'" + e.getID() + "'";
-    }
-
-    private static String list(List<Tool> tools) {
-        return String.join(", ", tools.stream().map(Tool::toString).toList());
     }
 
     private void error(String rule, GraphEntity e, String message) {

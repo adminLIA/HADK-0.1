@@ -264,6 +264,9 @@ public class AgentSpeakGenerator
 
     // ── generate() ────────────────────────────────────────────────────────────
 
+    /** HADK: the harness of the specification (null if it has none). */
+    private HarnessGeneration harness;
+
     /** Warnings already given in this generation. */
     private final Set<String> warned = new HashSet<>();
 
@@ -344,6 +347,14 @@ public class AgentSpeakGenerator
             String projName = JaCaMoNames.projectName(project, prop("projectname", ""));
             project.mkdirs();
             copyGradleWrapper(project);
+            // ── HADK: the runtime of the harness and what each commission is ──
+            harness = HarnessGeneration.of(getBrowser());
+            if (harness != null) {
+                harness.writeFiles(project);
+                Repeat deps = new Repeat("harnessdeps");
+                p.addRepeat(deps);
+                deps.add(new Var("langchain4j", HarnessGeneration.LANGCHAIN4J));
+            }
             p.addVar(new Var("projectfolder", project.getAbsolutePath().replace('\\', '/')));
             p.addVar(new Var("projectname", projName));
 
@@ -478,6 +489,7 @@ public class AgentSpeakGenerator
                 // the other rules of the agent: its own code components
                 ar.add(new Var("agentnode", agent.getID()));
                 ar.add(new Var("agentcode", code(agent)));
+                ar.add(new Var("harnessrules", harness == null ? "" : harness.rules(agent)));
                 generatedBlocks.put(agent.getID(), code(agent));
                 // an agent that plays a role with norms fulfils its obligations (Moise)
                 if (moise.isObedient(agent.getID()))
@@ -1465,6 +1477,9 @@ public class AgentSpeakGenerator
             String g = JaCaMoNames.atom(group.getID());
             result.add(new String[] {"destroy" + in(g, group), "destroy[artifact_name(" + g, "removes group " + g, "GTDestroys"});
         }
+        // the commissions it issues to intelligences (HIssues, HADK): !commission_c
+        if (harness != null)
+            result.addAll(harness.actions(element));
         return result;
     }
 

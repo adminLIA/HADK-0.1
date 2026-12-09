@@ -45,6 +45,7 @@
 //#start_node:@@@v@@@agentnode@@@/v@@@ <--- DO NOT REMOVE THIS
 @@@v@@@agentcode@@@/v@@@
 //#end_node:@@@v@@@agentnode@@@/v@@@ <--- DO NOT REMOVE THIS
+@@@v@@@harnessrules@@@/v@@@
 
 // --- Environment: artifacts it focuses on (observable properties = beliefs) ---
 @@@repeat id="perceived_artifacts"@@@

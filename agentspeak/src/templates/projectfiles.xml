@@ -17,7 +17,12 @@ repositories {
 
 dependencies {
     implementation 'org.jacamo:jacamo:1.3.0'
-}
+@@@repeat id="harnessdeps"@@@    // HADK: the engine of the intelligences the agents govern (LangChain4j)
+    implementation 'dev.langchain4j:langchain4j:@@@v@@@langchain4j@@@/v@@@'
+    implementation 'dev.langchain4j:langchain4j-anthropic:@@@v@@@langchain4j@@@/v@@@'
+    implementation 'dev.langchain4j:langchain4j-open-ai:@@@v@@@langchain4j@@@/v@@@'
+    implementation 'dev.langchain4j:langchain4j-ollama:@@@v@@@langchain4j@@@/v@@@'
+@@@/repeat@@@}
 
 sourceSets {
     main {
