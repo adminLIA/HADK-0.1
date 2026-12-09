@@ -83,3 +83,70 @@ gains `AgentServer` and `ModelPerEnvironment`.
 The Harness Model is in the full profile (`configs/default.xml`) and in the
 AgentSpeak profile (`configs/agentspeakFilter.xml`); the IAF profile gets it in
 0.2.
+
+## Rules R1–R11
+
+`ingenias.generator.harness.HarnessRules` checks them before any code is
+written; an error stops the generation and every message links to its
+element. Interpretations of the proposal:
+
+- **R1** the tools a role allows are its `AllowedTools` or, if empty, the
+  Operations of the `WFUses` of the tasks it is responsible for; the issuer is
+  the agent responsible for the task (directly, through a role it plays or
+  through the plan that contains the task).
+- **R4** engines inside the JVM (LangChain4j, ADK-Java, Spring AI) get their
+  tools as callbacks of the gate, so it always holds; an engine outside the
+  JVM needs every tool of the scope exposed by an `MCPServer`.
+- **R8** the sovereignty fallback of the last link: a generic intelligence or
+  a confirmation raised to a human role; otherwise a warning.
+- **R12** is about adopting an evolved inner harness and is not checked by
+  the generator.
+
+## Generation (AgentSpeak profile)
+
+| Model | Generated in the JaCaMo project |
+| --- | --- |
+| Task or Plan `HIssues` Commission | `!commission_c` in the body of its rule (a warning if its code lacks it) |
+| Commission | `+!commission_c <- harness.commission(c, [Ctx,] Outcome); !verify_c(Outcome).` and `-!commission_c <- !escalate_c.` |
+| `HServes` Goal + `VerificationCriterion` | `+!verify_c(Outcome) : Outcome = schema(F1, …) & (criterion) <- …` |
+| `HOutcomeUpdates` | `+template[source(intelligence)]` (and `simulated` for a persona) |
+| `HEscalatesTo` | `+!escalate_c <- !commission_next.`; the last link keeps the decision |
+| ContextProjection | `harness_ctx(c, Ctx) :- .findall(…) & …` with its BeliefPatterns and PersonaMemory |
+| Tools of the scopes | `+!harness_call(Call, op, [Args]) <- op(Args, Result); harness.reply(Call, Result).` |
+| ConfirmationPolicy | `+!harness_confirm(Call, Commission, Op, Args, Risk)` with its DefaultResponse |
+| AgenticCapability, Persona | beliefs `intelligence/4`, `persona/3`, `simulated/1`, `routine/2` |
+| Everything | `src/resources/harness/{commissions,capabilities}/*.properties` (rewritten), `src/resources/harness/emulator/*.txt` and the skill files (generated once), the LangChain4j dependencies |
+
+A rule written in the code of the agent with the same trigger is used before
+the generated one (for example a `+!harness_confirm` that deliberates).
+
+## Runtime (`src/java/harness`, copied into the project)
+
+- **Gate**: the outer harness of each agent. A tool outside the scope of the
+  commission is refused; one the ConfirmationPolicy covers, or as risky as its
+  threshold (readOnly low, reversible medium, irreversible high), is submitted
+  to the agent; every tool is run by the agent itself (`+!harness_call`), so
+  it goes through its role, norms and artifacts. Everything is printed as
+  `[harness] agent: …`.
+- **harness.commission**: a `ConcurrentInternalAction`; only that intention
+  waits while the intelligence works, and it fails on error or Timeout.
+- **Engines**: LangChain4j 1.24.1 (Anthropic, OpenAI, Ollama) with the tools
+  as dynamic tool specifications whose executors call the gate, and the
+  outcome asked as JSON; the **emulator** follows the script of the
+  commission. The emulator is used when the provider is `emulator`, when
+  `HADK_MODEL=emulator` (ModelPerEnvironment), or when the key variable of
+  the model is not set (with a warning), so the examples run in class
+  without keys or network.
+
+The proposal suggests a typed Java service interface per commission; 0.1
+uses one generic engine with dynamic tools instead, so that no Java is
+generated per commission.
+
+## Example: GAMS-Fire
+
+The UAV coordinator governs the intelligence `ScanAdvisor` (particular,
+skill `FirefrontScanning`), to which the task `ScanFirefront` commissions
+`ProposeScan` for the goal `MonitorFirefront`, with the tool
+`proposeScanTarget` of `LlmAdvisor`. The coordinator keeps the decision:
+it takes the proposal unless it was scanned in the last two ticks. See
+`workspace/gamsfire/README.txt`.

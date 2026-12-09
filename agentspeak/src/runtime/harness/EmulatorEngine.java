@@ -22,6 +22,8 @@ import java.util.Map;
  *   outcome &lt;field&gt;=&lt;value&gt;; &lt;field&gt;=&lt;value&gt;  the outcome it gives
  *   fail &lt;reason&gt;                               the commission fails
  *
+ * A value $last is the result of the last tool it called.
+ *
  * Without a script, it gives an outcome whose fields are "emulated".
  */
 final class EmulatorEngine implements Engine {
@@ -35,6 +37,7 @@ final class EmulatorEngine implements Engine {
     public Term run(Work w) throws Exception {
         List<String> script = script(w.commission.id);
         Map<String, Object> outcome = new LinkedHashMap<>();
+        String last = "";
         for (String[] f : w.fields())
             outcome.put(f[0], "emulated");
         for (String line : script) {
@@ -49,15 +52,14 @@ final class EmulatorEngine implements Engine {
                     List<Object> args = new ArrayList<>();
                     if (t.length > 1)
                         for (String a : t[1].split(","))
-                            args.add(value(a.trim()));
-                    String result = w.gate.tool(w, t[0], args);
-                    outcome.put("_last", result);
+                            args.add(a.trim().equals("$last") ? last : value(a.trim()));
+                    last = w.gate.tool(w, t[0], args);
                 }
                 case "outcome" -> {
                     for (String kv : rest.split(";")) {
                         String[] e = kv.split("=", 2);
                         if (e.length == 2)
-                            outcome.put(e[0].trim(), unquote(e[1].trim()));
+                            outcome.put(e[0].trim(), e[1].trim().equals("$last") ? last : unquote(e[1].trim()));
                     }
                 }
                 case "fail" -> throw new IllegalStateException(rest.isEmpty() ? "the emulator failed" : rest);

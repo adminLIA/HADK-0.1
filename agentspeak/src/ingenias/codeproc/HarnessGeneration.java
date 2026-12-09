@@ -169,7 +169,8 @@ final class HarnessGeneration {
           .append("# One line each (generated once: change it as you need):\n")
           .append("#   tool <operation> <argument>, <argument>    calls a tool, through the gate\n")
           .append("#   outcome <field>=<value>; <field>=<value>   the outcome it gives\n")
-          .append("#   fail <reason>                              the commission fails\n");
+          .append("#   fail <reason>                              the commission fails\n")
+          .append("# A value $last is the result of the last tool it called.\n");
         for (HarnessModel.Tool t : m.scope(c, "HScope").values()) {
             List<String> args = new ArrayList<>();
             for (String param : inParams(t.op()))

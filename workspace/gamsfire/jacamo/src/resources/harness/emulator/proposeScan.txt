@@ -1,0 +1,10 @@
+# What the emulator does for commission ProposeScan (HADK) when the intelligence
+# ScanAdvisor runs without a language model (HADK_MODEL=emulator, or
+# ANTHROPIC_API_KEY not set): it asks for the most urgent target of the
+# ranking and proposes it. One line each:
+#   tool <operation> <argument>, <argument>    calls a tool, through the gate
+#   outcome <field>=<value>; <field>=<value>   the outcome it gives
+#   fail <reason>                              the commission fails
+# A value $last is the result of the last tool it called.
+tool proposeScanTarget 0
+outcome target=$last; reason=the most urgent target of the ranking

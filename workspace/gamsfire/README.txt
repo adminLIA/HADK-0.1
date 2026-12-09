@@ -71,6 +71,17 @@ steps; the order of the events within a tick depends on the scheduling of each
 platform, and with it which landmark the UAV scans (a firefront more or less).
 
 
+HADK: the harness of an agentic intelligence (AgentSpeak profile). The UAV
+coordinator governs the intelligence ScanAdvisor (Harness of the UAV
+coordinator, Harness Model): the task ScanFirefront commissions ProposeScan to
+it (Commission of the UAV coordinator, Tasks and Goals Model), whose only tool
+is proposeScanTarget of LlmAdvisor. The coordinator keeps the decision: it
+takes the proposal unless it was scanned in the last two ticks. Its model is
+Claude (ANTHROPIC_API_KEY); without the key, or with HADK_MODEL=emulator, the
+emulator follows jacamo/src/resources/harness/emulator/proposeScan.txt. The
+skill is jacamo/skills/firefront-scanning.md. Each step is printed:
+[harness] uavc: ... The IAF ignores the harness in HADK 0.1.
+
 GAMS-Fire: respuesta nocturna a incendios, un modelo común a los perfiles IAF y AgentSpeak
 =========================================================================================
 
@@ -149,3 +160,15 @@ eventos de cada tipo; después detenla con Ctrl+C. Las dos plataformas pasan por
 los mismos pasos; el orden de los eventos dentro de un tick depende de la
 planificación de cada plataforma, y con él qué lugar escanea el UAV (un frente
 más o menos).
+
+HADK: el arnés de una inteligencia agéntica (perfil AgentSpeak). El
+coordinador de los drones gobierna la inteligencia ScanAdvisor (Harness of the
+UAV coordinator, Modelo de arnés): la tarea ScanFirefront le encarga la
+comisión ProposeScan (Commission of the UAV coordinator, Modelo de tareas y
+objetivos), cuya única herramienta es proposeScanTarget de LlmAdvisor. El
+coordinador conserva la decisión: acepta la propuesta salvo que se haya
+escaneado en los dos últimos ticks. Su modelo es Claude (ANTHROPIC_API_KEY);
+sin la clave, o con HADK_MODEL=emulator, el emulador sigue
+jacamo/src/resources/harness/emulator/proposeScan.txt. La skill está en
+jacamo/skills/firefront-scanning.md. Cada paso se imprime: [harness] uavc: ...
+El IAF no usa el arnés en HADK 0.1.

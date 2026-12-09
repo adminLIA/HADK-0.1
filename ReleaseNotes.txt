@@ -1,3 +1,36 @@
+HADK 0.1 (2026): the BDI agent as the harness of agentic intelligences
+----------------------------------------------------------------------
+
+HADK extends IADK 1.0 with the proposal "Extensión del IADK: el agente BDI
+como arnés de inteligencias agénticas y personas simuladas" (doc/hadk/
+HADK-metamodel.md). A JaCaMo agent is the outer harness of the
+intelligences it governs: it chooses them, projects their context, limits
+their tools to its scope, confirms the risky actions and verifies the
+outcome against the goal.
+
+  - Metamodel: 10 entities (AgenticCapability, Persona, LLMModel, Skill,
+    Commission, ConfirmationPolicy, ContextProjection, OutcomeSchema,
+    ExecutionWorkspace, MCPServer), 18 relationships (H*), attributes added
+    to Method (EffectClass, ExposeMCP), Role (AllowedTools), Goal
+    (VerificationCriterion) and DeploymentUnitByType, and the Harness Model
+    diagram, in the full and AgentSpeak profiles. The code of the editor is
+    written by editor/metamodel/extend_metamodel.py from harness_spec.py.
+  - Rules R1-R11 (ingenias.generator.harness.HarnessRules): the AgentSpeak
+    generator checks them before writing anything; an error stops it.
+  - AgentSpeak generation: the rules of each commission (commission,
+    verification, escalation), the tools the agent runs for its
+    intelligences, the confirmations, the context projection and the
+    outcome as beliefs with their source; the runtime in src/java/harness
+    (gate, harness.commission/reply/decide, LangChain4j 1.24.1 and an
+    emulator that runs without keys or network).
+  - GAMS-Fire: the UAV coordinator governs the intelligence ScanAdvisor,
+    which proposes the target of each scan.
+  - A module can refuse to apply its templates after a fatal error
+    (templatesAfterFatalError): the AgentSpeak generator does, so that an
+    unsaved specification no longer makes it try to write in the root folder.
+  - Not in 0.1: the IAF generation of the harness, OpenHands and the MCP
+    bridge (the metamodel has them; the rules check them).
+
 JDK 17 baseline (2026)
 ----------------------
 
