@@ -74,13 +74,27 @@ platform, and with it which landmark the UAV scans (a firefront more or less).
 HADK: the harness of an agentic intelligence (AgentSpeak profile). The UAV
 coordinator governs the intelligence ScanAdvisor (Harness of the UAV
 coordinator, Harness Model): the task ScanFirefront commissions ProposeScan to
-it (Commission of the UAV coordinator, Tasks and Goals Model), whose only tool
-is proposeScanTarget of LlmAdvisor. The coordinator keeps the decision: it
+it (Commission of the UAV coordinator, Tasks and Goals Model), whose tools are
+proposeScanTarget of LlmAdvisor and getWeather of WeatherService, the regional
+weather service, which is on another node: the remote MCP server WeatherNode
+exposes it, and the coordinator runs the call through it (harness.remote).
+The Deployment of the harness diagram shows where ScanAdvisor runs (in the
+process of the coordinator) and the node. The coordinator keeps the decision: it
 takes the proposal unless it was scanned in the last two ticks. Its model is
 Claude (ANTHROPIC_API_KEY); without the key, or with HADK_MODEL=emulator, the
 emulator follows jacamo/src/resources/harness/emulator/proposeScan.txt. The
 skill is jacamo/skills/firefront-scanning.md. Each step is printed:
-[harness] uavc: ... The IAF ignores the harness in HADK 0.1.
+[harness] uavc: ... The IAF ignores the harness in HADK 0.1 (its generator
+only writes an empty WeatherServiceAppImp in permsrc).
+
+The weather node is node/weather_node.py (official MCP SDK for Python, 2.x):
+
+    python -m venv venv && venv/bin/pip install mcp
+    venv/bin/python node/weather_node.py      (http://127.0.0.1:8770/mcp)
+
+Start it before the JaCaMo project. Without it the example runs the same:
+the call fails ([harness] uavc: remote getWeather[Aldea] ... failed) and the
+advisor proposes the target of the ranking.
 
 GAMS-Fire: respuesta nocturna a incendios, un modelo común a los perfiles IAF y AgentSpeak
 =========================================================================================
@@ -165,10 +179,25 @@ HADK: el arnés de una inteligencia agéntica (perfil AgentSpeak). El
 coordinador de los drones gobierna la inteligencia ScanAdvisor (Harness of the
 UAV coordinator, Modelo de arnés): la tarea ScanFirefront le encarga la
 comisión ProposeScan (Commission of the UAV coordinator, Modelo de tareas y
-objetivos), cuya única herramienta es proposeScanTarget de LlmAdvisor. El
-coordinador conserva la decisión: acepta la propuesta salvo que se haya
+objetivos), cuyas herramientas son proposeScanTarget de LlmAdvisor y
+getWeather de WeatherService, el servicio meteorológico regional, que está en
+otro nodo: lo expone el servidor MCP remoto WeatherNode y el coordinador hace
+la llamada a través de él (harness.remote). El diagrama Deployment of the
+harness muestra dónde se ejecuta ScanAdvisor (en el proceso del coordinador)
+y el nodo. El coordinador conserva la decisión: acepta la propuesta salvo que se haya
 escaneado en los dos últimos ticks. Su modelo es Claude (ANTHROPIC_API_KEY);
 sin la clave, o con HADK_MODEL=emulator, el emulador sigue
 jacamo/src/resources/harness/emulator/proposeScan.txt. La skill está en
 jacamo/skills/firefront-scanning.md. Cada paso se imprime: [harness] uavc: ...
-El IAF no usa el arnés en HADK 0.1.
+El IAF no usa el arnés en HADK 0.1 (su generador solo escribe un
+WeatherServiceAppImp vacío en permsrc).
+
+El nodo meteorológico es node/weather_node.py (SDK oficial de MCP para
+Python, 2.x):
+
+    python -m venv venv && venv/bin/pip install mcp
+    venv/bin/python node/weather_node.py      (http://127.0.0.1:8770/mcp)
+
+Arráncalo antes que el proyecto JaCaMo. Sin él el ejemplo funciona igual: la
+llamada falla ([harness] uavc: remote getWeather[Aldea] ... failed) y el
+asesor propone el objetivo de la clasificación.

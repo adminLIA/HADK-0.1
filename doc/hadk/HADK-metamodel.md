@@ -209,6 +209,8 @@ closeZone, …)` fails without reaching the server.
 The UAV coordinator governs the intelligence `ScanAdvisor` (particular,
 skill `FirefrontScanning`), to which the task `ScanFirefront` commissions
 `ProposeScan` for the goal `MonitorFirefront`, with the tool
-`proposeScanTarget` of `LlmAdvisor`. The coordinator keeps the decision:
+`proposeScanTarget` of `LlmAdvisor` and `getWeather` of `WeatherService`, the
+regional weather service on another node (remote MCP server `WeatherNode`,
+`workspace/gamsfire/node/weather_node.py`). The coordinator keeps the decision:
 it takes the proposal unless it was scanned in the last two ticks. See
 `workspace/gamsfire/README.txt`.

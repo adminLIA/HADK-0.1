@@ -71,6 +71,19 @@ final class Mcp {
     }
 
     private static McpClient client(Config s) {
+        try {
+            return connect(s);
+        } catch (RuntimeException e) {
+            Throwable root = e;
+            while (root.getCause() != null && root.getCause() != root)
+                root = root.getCause();
+            throw new IllegalStateException("cannot reach MCP server " + s.id + " at " + s.get("endpoint") + " ("
+                                            + root.getClass().getSimpleName()
+                                            + (root.getMessage() == null ? "" : ": " + root.getMessage()) + ")", e);
+        }
+    }
+
+    private static McpClient connect(Config s) {
         return CLIENTS.computeIfAbsent(s.id, id -> {
             Duration timeout = Duration.ofSeconds(s.number("timeout", 30));
             String endpoint = s.get("endpoint");
