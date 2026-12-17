@@ -177,7 +177,7 @@ public class ObjectTreeMenuEntries {
     private void helpEntry(JPopupMenu menu, final String type) {
         if (ingenias.editor.help.MetamodelHelp.get(type) == null)
             return;
-        menu.add(new AbstractAction(CommonMenuEntriesActionFactory.HELP + ": " + type) {
+        menu.add(new AbstractAction(ingenias.editor.help.MetamodelHelp.menuLabel(type)) {
             public void actionPerformed(ActionEvent e) {
                 ingenias.editor.help.HelpBrowser.open(ids.om.arbolObjetos, type);
             }

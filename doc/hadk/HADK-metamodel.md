@@ -24,11 +24,14 @@ it from `editor/` after changing the spec, then `metamodel/make_icons.py` for th
 icons, and build.
 
 Every diagram and element is described, in Spanish and English, in
-`editor/help/metamodel-help.xml`: the editor shows it with *Help · Ayuda* in the
-context menu of each element, relationship and diagram (and of the project and
-entities views), with a right click on a palette button, in the tooltips of the
-palette and in *Help > Metamodel help · Ayuda del metamodelo*, which lists and
-searches them all. It adds by itself what a relationship connects, the diagrams
+`editor/help/metamodel-help.xml`. The user chooses the language to read it in
+(*Help > Help language · Idioma de la ayuda*, the same menu in *Preferences*, or
+the *Español* / *English* buttons of the help window); the choice is remembered
+and the window, tooltips and menu entries of the help change at once. The editor
+shows it with *Ayuda* / *Help* in the context menu of each element, relationship
+and diagram (and of the project and entities views), with a right click on a
+palette button, in the tooltips of the palette and in *Help > Metamodel help ·
+Ayuda del metamodelo*, which lists and searches them all. It adds by itself what a relationship connects, the diagrams
 where an element appears and the profiles that use it. After adding an element,
 describe it there and run `python3 editor/metamodel/check_help.py`, which fails
 if a diagram, palette element or type of the entities view has no description in

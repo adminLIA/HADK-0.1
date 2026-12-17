@@ -29,6 +29,7 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Window;
 import java.awt.event.KeyEvent;
@@ -38,6 +39,7 @@ import java.util.Enumeration;
 import java.util.Locale;
 
 import javax.swing.BorderFactory;
+import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JEditorPane;
@@ -46,7 +48,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
-import javax.swing.JTabbedPane;
+import javax.swing.JToggleButton;
 import javax.swing.JTextField;
 import javax.swing.JTree;
 import javax.swing.KeyStroke;
@@ -63,9 +65,11 @@ import javax.swing.tree.TreePath;
 
 /**
  * The help of the metamodel: every diagram, entity and relationship, with
- * its description in Spanish and in English (one tab each; the help opens in
- * the last language chosen). The names of other elements are links, and the
- * search field filters the list by name and text.
+ * its description in the language the user chooses, Spanish or English (the
+ * buttons on top of the page, or Help > Help language). The choice is
+ * remembered and also changes the tooltips and menu entries of the help. The
+ * names of other elements are links, and the search field filters the list by
+ * name and text in both languages.
  */
 public final class HelpBrowser extends JFrame {
 
@@ -73,9 +77,10 @@ public final class HelpBrowser extends JFrame {
 
     private final JTextField search = new JTextField();
     private final JTree tree = new JTree();
-    private final JTabbedPane tabs = new JTabbedPane();
-    private final JEditorPane es = page();
-    private final JEditorPane en = page();
+    private final JEditorPane page = page();
+    private final JToggleButton esButton = new JToggleButton("Espa\u00f1ol");
+    private final JToggleButton enButton = new JToggleButton("English");
+    private final JLabel languageLabel = new JLabel();
     private final JButton back = new JButton("←");
     private final Deque<String> history = new ArrayDeque<>();
     private String current;
@@ -97,17 +102,15 @@ public final class HelpBrowser extends JFrame {
     }
 
     private HelpBrowser() {
-        super("Metamodel help · Ayuda del metamodelo");
         setDefaultCloseOperation(HIDE_ON_CLOSE);
 
-        tabs.addTab("Español", new JScrollPane(es));
-        tabs.addTab("English", new JScrollPane(en));
-        tabs.setSelectedIndex(MetamodelHelp.ES.equals(MetamodelHelp.language()) ? 0 : 1);
-        tabs.addChangeListener(e -> {
-            MetamodelHelp.setLanguage(tabs.getSelectedIndex() == 0 ? MetamodelHelp.ES : MetamodelHelp.EN);
-            fillTree(search.getText());
-            select(current);
-        });
+        // the language of the page: one click changes it, here and in the rest of the editor
+        ButtonGroup group = new ButtonGroup();
+        group.add(esButton);
+        group.add(enButton);
+        esButton.addActionListener(e -> MetamodelHelp.setLanguage(MetamodelHelp.ES));
+        enButton.addActionListener(e -> MetamodelHelp.setLanguage(MetamodelHelp.EN));
+        MetamodelHelp.addLanguageListener(this::languageChanged);
 
         tree.setRootVisible(false);
         tree.setShowsRootHandles(true);
@@ -130,14 +133,12 @@ public final class HelpBrowser extends JFrame {
                 show(((Entry) o).name, true);
         });
 
-        search.putClientProperty("JTextField.placeholderText", "Buscar · Search");
         search.getDocument().addDocumentListener(new DocumentListener() {
             public void insertUpdate(DocumentEvent e) { fillTree(search.getText()); }
             public void removeUpdate(DocumentEvent e) { fillTree(search.getText()); }
             public void changedUpdate(DocumentEvent e) { fillTree(search.getText()); }
         });
 
-        back.setToolTipText("Atrás · Back");
         back.setEnabled(false);
         back.addActionListener(e -> {
             if (!history.isEmpty())
@@ -152,8 +153,13 @@ public final class HelpBrowser extends JFrame {
         left.add(top, BorderLayout.NORTH);
         left.add(new JScrollPane(tree), BorderLayout.CENTER);
         left.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 0));
-        JPanel right = new JPanel(new BorderLayout());
-        right.add(tabs, BorderLayout.CENTER);
+        JPanel languages = new JPanel(new FlowLayout(FlowLayout.RIGHT, 4, 0));
+        languages.add(languageLabel);
+        languages.add(esButton);
+        languages.add(enButton);
+        JPanel right = new JPanel(new BorderLayout(0, 4));
+        right.add(languages, BorderLayout.NORTH);
+        right.add(new JScrollPane(page), BorderLayout.CENTER);
         right.setBorder(BorderFactory.createEmptyBorder(6, 0, 6, 6));
         JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, left, right);
         split.setDividerLocation(320);
@@ -166,11 +172,29 @@ public final class HelpBrowser extends JFrame {
         getRootPane().registerKeyboardAction(e -> setVisible(false), KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0),
                                              JComponent.WHEN_IN_FOCUSED_WINDOW);
         setSize(new Dimension(980, 640));
-        fillTree("");
+        languageChanged();
     }
 
     private String lang() {
-        return tabs.getSelectedIndex() == 0 ? MetamodelHelp.ES : MetamodelHelp.EN;
+        return MetamodelHelp.language();
+    }
+
+    /** Everything in the chosen language: the page, the list and the labels of the window. */
+    private void languageChanged() {
+        String l = lang();
+        esButton.setSelected(MetamodelHelp.ES.equals(l));
+        enButton.setSelected(MetamodelHelp.EN.equals(l));
+        setTitle(MetamodelHelp.label("window", l));
+        languageLabel.setText(MetamodelHelp.label("language", l));
+        esButton.setToolTipText(MetamodelHelp.label("languageTip", l));
+        enButton.setToolTipText(MetamodelHelp.label("languageTip", l));
+        back.setToolTipText(MetamodelHelp.label("back", l));
+        search.putClientProperty("JTextField.placeholderText", MetamodelHelp.label("search", l));
+        search.setToolTipText(MetamodelHelp.label("search", l));
+        search.repaint();
+        fillTree(search.getText());
+        if (current != null)
+            render();
     }
 
     private String treeLabel(Entry e) {
@@ -180,8 +204,7 @@ public final class HelpBrowser extends JFrame {
     private void fillTree(String filter) {
         String f = filter == null ? "" : filter.trim().toLowerCase(Locale.ROOT);
         DefaultMutableTreeNode root = new DefaultMutableTreeNode();
-        String[][] folders = {{"Diagramas", "Diagrams"}, {"Entidades", "Entities"}, {"Relaciones", "Relationships"},
-                              {"Otros elementos", "Other elements"}};
+        String[] folders = MetamodelHelp.label("folders", lang()).split("\\|");
         for (int i = 0; i < folders.length; i++) {
             Kind kind = i == 0 ? Kind.DIAGRAM : i == 2 ? Kind.RELATIONSHIP : Kind.ENTITY;
             DefaultMutableTreeNode folder = new DefaultMutableTreeNode();
@@ -196,7 +219,7 @@ public final class HelpBrowser extends JFrame {
                     n++;
                 }
             }
-            folder.setUserObject(folders[i][lang().equals(MetamodelHelp.ES) ? 0 : 1] + " (" + n + ")");
+            folder.setUserObject(folders[i] + " (" + n + ")");
             if (n > 0)
                 root.add(folder);
         }
@@ -213,11 +236,13 @@ public final class HelpBrowser extends JFrame {
             back.setEnabled(true);
         }
         current = name;
-        es.setText(MetamodelHelp.html(name, MetamodelHelp.ES));
-        en.setText(MetamodelHelp.html(name, MetamodelHelp.EN));
-        es.setCaretPosition(0);
-        en.setCaretPosition(0);
+        render();
         select(name);
+    }
+
+    private void render() {
+        page.setText(MetamodelHelp.html(current, lang()));
+        page.setCaretPosition(0);
     }
 
     private void select(String name) {

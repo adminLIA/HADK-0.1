@@ -855,7 +855,7 @@ public class ProjectMenuCreator {
                     final ModelJGraph diagram = (ModelJGraph) dmtn.getUserObject();
                     final String type = CommonMenuEntriesActionFactory.diagramType(diagram);
                     menu.add(
-                    new AbstractAction(CommonMenuEntriesActionFactory.HELP + ": " + type) {
+                    new AbstractAction(ingenias.editor.help.MetamodelHelp.menuLabel(type)) {
                         public void actionPerformed(ActionEvent e) {
                             ingenias.editor.help.HelpBrowser.open(ids.gm.arbolProyecto, type);
                         }
@@ -983,8 +983,7 @@ public class ProjectMenuCreator {
             if (c instanceof javax.swing.JMenuItem && ((javax.swing.JMenuItem) c).getText() != null
                 && ((javax.swing.JMenuItem) c).getText().startsWith("Add ")) {
                 String type = ((javax.swing.JMenuItem) c).getText().substring(4);
-                if (ingenias.editor.help.MetamodelHelp.get(type) != null)
-                    ((javax.swing.JMenuItem) c).setToolTipText(ingenias.editor.help.MetamodelHelp.tooltip(type, false));
+                ingenias.editor.help.MetamodelHelp.describe((javax.swing.JMenuItem) c, type, false);
             }
         return menu;
     };

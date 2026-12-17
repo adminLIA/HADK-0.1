@@ -95,7 +95,8 @@ public class CommonMenuEntriesActionFactory {
         //      Help
 
         actions.add(
-        new AbstractAction(HELP) {
+        new AbstractAction(ingenias.editor.help.MetamodelHelp.menuLabel(
+                               ((ingenias.editor.entities.Entity) cell.getUserObject()).getType())) {
             public void actionPerformed(ActionEvent e) {
                 ingenias.editor.entities.Entity ent = ((ingenias.editor.entities.Entity)cell.getUserObject());
                 if (ingenias.editor.help.MetamodelHelp.get(ent.getType()) != null) {
@@ -221,9 +222,6 @@ public class CommonMenuEntriesActionFactory {
 
     }
 
-    /** The label of the help entries of the context menus. */
-    public static final String HELP = "Help · Ayuda";
-
     /** The type of a diagram, as in the palettes and profiles: AgentModel, ActivityDiagram... */
     public static String diagramType(ModelJGraph graph) {
         String n = graph.getClass().getSimpleName();
@@ -233,7 +231,7 @@ public class CommonMenuEntriesActionFactory {
     public Vector<AbstractAction> createDiagramOperations(final ModelJGraph graph) {
         Vector<AbstractAction> actions = new Vector<AbstractAction>();
         actions.add(
-        new AbstractAction(HELP + ": " + diagramType(graph)) {
+        new AbstractAction(ingenias.editor.help.MetamodelHelp.menuLabel(diagramType(graph))) {
             public void actionPerformed(ActionEvent e) {
                 ingenias.editor.help.HelpBrowser.open(graph, diagramType(graph));
             }

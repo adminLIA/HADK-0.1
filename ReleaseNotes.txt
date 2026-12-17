@@ -40,11 +40,14 @@ outcome against the goal.
     which proposes the target of each scan.
   - Help of the metamodel in Spanish and English: every diagram, entity
     and relationship (11, 124 and 118) is described in
-    editor/help/metamodel-help.xml. Help · Ayuda in the context menu of
-    each element, relationship, diagram and node of the project and
-    entities views, a right click on a palette button, the tooltips of the
-    palette and Help > Metamodel help (a list with search, links between
-    elements and one tab per language; the last one chosen is remembered).
+    editor/help/metamodel-help.xml, and the user chooses the language to
+    read it in: Help > Help language · Idioma de la ayuda (also in
+    Preferences) or the Español / English buttons of the help window. The
+    choice is remembered and changes the window, the tooltips and the menu
+    entries at once. Ayuda / Help in the context menu of each element,
+    relationship, diagram and node of the project and entities views, a
+    right click on a palette button, the tooltips of the palette and
+    Help > Metamodel help (a list with search and links between elements).
     The editor adds what a relationship connects, the diagrams where an
     element appears and the profiles that use it.
     editor/metamodel/check_help.py checks that nothing is left undescribed.

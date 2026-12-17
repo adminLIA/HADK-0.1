@@ -54,7 +54,8 @@ public class FilteredJToolBar extends JToolBar {
         final String type = b.getName();
         if (type == null || ingenias.editor.help.MetamodelHelp.get(type) == null)
             return;
-        b.setToolTipText(ingenias.editor.help.MetamodelHelp.tooltip(type, true));
+        // in the language chosen for the help; it changes with it
+        ingenias.editor.help.MetamodelHelp.describe(b, type, true);
         b.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mousePressed(java.awt.event.MouseEvent e) {

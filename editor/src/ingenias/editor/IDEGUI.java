@@ -620,6 +620,8 @@ public abstract class IDEGUI extends javax.swing.JFrame  {
         mainMenuBar.add(project);
         mainMenuBar.add(menuModules);
         mainMenuBar.add(profiles);
+        preferences.addSeparator();
+        preferences.add(ingenias.editor.help.MetamodelHelp.languageMenu());
         mainMenuBar.add(preferences);
         mainMenuBar.add(help);
         file.add(newProject);
@@ -740,6 +742,8 @@ public abstract class IDEGUI extends javax.swing.JFrame  {
         edit.add(copyImage);
         edit.add(cpClipboard);
         help.add(metamodelHelp);
+        help.add(ingenias.editor.help.MetamodelHelp.languageMenu());
+        help.addSeparator();
         help.add(manual);
         help.add(about);
         help.add(forcegc);
