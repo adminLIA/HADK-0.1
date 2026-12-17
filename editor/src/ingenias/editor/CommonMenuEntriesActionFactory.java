@@ -95,11 +95,15 @@ public class CommonMenuEntriesActionFactory {
         //      Help
 
         actions.add(
-        new AbstractAction("Help") {
+        new AbstractAction(HELP) {
             public void actionPerformed(ActionEvent e) {
-                CellHelpWindow chw = new CellHelpWindow();
-
                 ingenias.editor.entities.Entity ent = ((ingenias.editor.entities.Entity)cell.getUserObject());
+                if (ingenias.editor.help.MetamodelHelp.get(ent.getType()) != null) {
+                    // the description in Spanish and English (help/metamodel-help.xml)
+                    ingenias.editor.help.HelpBrowser.open(graph, ent.getType());
+                    return;
+                }
+                CellHelpWindow chw = new CellHelpWindow();
                 chw.setDescription(ent.getHelpDesc());
                 chw.setRec(ent.getHelpRecom());
                 chw.setSize(350, 300);
@@ -217,8 +221,23 @@ public class CommonMenuEntriesActionFactory {
 
     }
 
+    /** The label of the help entries of the context menus. */
+    public static final String HELP = "Help · Ayuda";
+
+    /** The type of a diagram, as in the palettes and profiles: AgentModel, ActivityDiagram... */
+    public static String diagramType(ModelJGraph graph) {
+        String n = graph.getClass().getSimpleName();
+        return n.endsWith("ModelJGraph") ? n.substring(0, n.length() - "ModelJGraph".length()) : n;
+    }
+
     public Vector<AbstractAction> createDiagramOperations(final ModelJGraph graph) {
         Vector<AbstractAction> actions = new Vector<AbstractAction>();
+        actions.add(
+        new AbstractAction(HELP + ": " + diagramType(graph)) {
+            public void actionPerformed(ActionEvent e) {
+                ingenias.editor.help.HelpBrowser.open(graph, diagramType(graph));
+            }
+        });
         actions.add(
         new AbstractAction("Show in project view") {
 

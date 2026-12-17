@@ -851,6 +851,17 @@ public class ProjectMenuCreator {
                     }
                 });
             } else {
+                if (dmtn.getUserObject() instanceof ModelJGraph) {
+                    final ModelJGraph diagram = (ModelJGraph) dmtn.getUserObject();
+                    final String type = CommonMenuEntriesActionFactory.diagramType(diagram);
+                    menu.add(
+                    new AbstractAction(CommonMenuEntriesActionFactory.HELP + ": " + type) {
+                        public void actionPerformed(ActionEvent e) {
+                            ingenias.editor.help.HelpBrowser.open(ids.gm.arbolProyecto, type);
+                        }
+                    });
+                    menu.addSeparator();
+                }
 
                 // Edit
                 menu.add(
@@ -967,6 +978,14 @@ public class ProjectMenuCreator {
                 });
             }
         }
+        // the entries that add a diagram describe it (help/metamodel-help.xml)
+        for (java.awt.Component c : menu.getComponents())
+            if (c instanceof javax.swing.JMenuItem && ((javax.swing.JMenuItem) c).getText() != null
+                && ((javax.swing.JMenuItem) c).getText().startsWith("Add ")) {
+                String type = ((javax.swing.JMenuItem) c).getText().substring(4);
+                if (ingenias.editor.help.MetamodelHelp.get(type) != null)
+                    ((javax.swing.JMenuItem) c).setToolTipText(ingenias.editor.help.MetamodelHelp.tooltip(type, false));
+            }
         return menu;
     };
 

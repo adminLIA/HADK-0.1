@@ -50,6 +50,7 @@ public class ObjectTreeMenuEntries {
 
             if (dmtn != null && dmtn.getUserObject()instanceof Entity) {
                 Entity entity = (Entity) dmtn.getUserObject();
+                helpEntry(menu, entity.getType());
 
                 // Edit
                 menu.add(
@@ -150,6 +151,9 @@ public class ObjectTreeMenuEntries {
                     }
                 });
             } else {
+                // a folder of the entities view is named after its type
+                if (dmtn != null && dmtn.getUserObject() instanceof String)
+                    helpEntry(menu, (String) dmtn.getUserObject());
                 menu.add(
                 new AbstractAction("Expand") {
 
@@ -167,6 +171,18 @@ public class ObjectTreeMenuEntries {
         }
 
         return menu;
+    }
+
+    /** Help on a type of element, if the help describes it. */
+    private void helpEntry(JPopupMenu menu, final String type) {
+        if (ingenias.editor.help.MetamodelHelp.get(type) == null)
+            return;
+        menu.add(new AbstractAction(CommonMenuEntriesActionFactory.HELP + ": " + type) {
+            public void actionPerformed(ActionEvent e) {
+                ingenias.editor.help.HelpBrowser.open(ids.om.arbolObjetos, type);
+            }
+        });
+        menu.addSeparator();
     }
 
 }

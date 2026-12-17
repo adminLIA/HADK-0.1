@@ -27,7 +27,9 @@ public class FilteredJToolBar extends JToolBar {
             int k = 0;
             while (this.getComponentAtIndex(k) != null) {
                 if (this.getComponentAtIndex(k) instanceof JButton) {
-                    originalButtons.add((JButton) this.getComponentAtIndex(k));
+                    JButton b = (JButton) this.getComponentAtIndex(k);
+                    originalButtons.add(b);
+                    describe(b);
                 }
                 k = k + 1;
             }
@@ -46,4 +48,19 @@ public class FilteredJToolBar extends JToolBar {
         }
     }
 
+
+    /** The tooltip of a palette button describes its element; a right click opens its help. */
+    private static void describe(final JButton b) {
+        final String type = b.getName();
+        if (type == null || ingenias.editor.help.MetamodelHelp.get(type) == null)
+            return;
+        b.setToolTipText(ingenias.editor.help.MetamodelHelp.tooltip(type, true));
+        b.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mousePressed(java.awt.event.MouseEvent e) {
+                if (javax.swing.SwingUtilities.isRightMouseButton(e) || e.isPopupTrigger())
+                    ingenias.editor.help.HelpBrowser.open(b, type);
+            }
+        });
+    }
 }

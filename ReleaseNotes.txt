@@ -38,6 +38,16 @@ outcome against the goal.
     the agents share.
   - GAMS-Fire: the UAV coordinator governs the intelligence ScanAdvisor,
     which proposes the target of each scan.
+  - Help of the metamodel in Spanish and English: every diagram, entity
+    and relationship (11, 124 and 118) is described in
+    editor/help/metamodel-help.xml. Help · Ayuda in the context menu of
+    each element, relationship, diagram and node of the project and
+    entities views, a right click on a palette button, the tooltips of the
+    palette and Help > Metamodel help (a list with search, links between
+    elements and one tab per language; the last one chosen is remembered).
+    The editor adds what a relationship connects, the diagrams where an
+    element appears and the profiles that use it.
+    editor/metamodel/check_help.py checks that nothing is left undescribed.
   - A module can refuse to apply its templates after a fatal error
     (templatesAfterFatalError): the AgentSpeak generator does, so that an
     unsaved specification no longer makes it try to write in the root folder.

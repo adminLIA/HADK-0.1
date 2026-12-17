@@ -116,6 +116,7 @@ public abstract class IDEGUI extends javax.swing.JFrame  {
     JTextPane logs = new JTextPane();
     JMenuBar mainMenuBar = new JMenuBar();
     JMenuItem manual = new JMenuItem();
+    JMenuItem metamodelHelp = new JMenuItem();
     JPopupMenu messagesMenu = new JPopupMenu();
     JTabbedPaneWithCloseIcons messagespane = new JTabbedPaneWithCloseIcons();
     ingenias.editor.assistant.AgentTabs agentTabs;
@@ -343,6 +344,9 @@ public abstract class IDEGUI extends javax.swing.JFrame  {
             }
         });
         help.setText("Help");
+        metamodelHelp.setText("Metamodel help \u00b7 Ayuda del metamodelo");
+        metamodelHelp.setToolTipText("Every diagram, entity and relationship, in Spanish and English");
+        metamodelHelp.addActionListener(e -> ingenias.editor.help.HelpBrowser.open(this, null));
         manual.setText("Tool manual");
         manual.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -735,6 +739,7 @@ public abstract class IDEGUI extends javax.swing.JFrame  {
         edit.addSeparator();
         edit.add(copyImage);
         edit.add(cpClipboard);
+        help.add(metamodelHelp);
         help.add(manual);
         help.add(about);
         help.add(forcegc);

@@ -16,6 +16,8 @@ the same kind that is already there (the exemplar):
 
 It is idempotent: an element whose class already exists is left as it is.
 Run it from the editor folder:  python3 metamodel/extend_metamodel.py
+Then describe the new elements, in Spanish and English, in help/metamodel-help.xml
+and run python3 metamodel/check_help.py.
 """
 import os
 import re

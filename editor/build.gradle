@@ -49,6 +49,7 @@ task buildEditorJar(type: Jar, dependsOn: compileEditorSrc) {
     from editorClassesDir
     from('images')  { into 'images' }
     from('configs') { into 'configs' }
+    from('help')    { into 'help' }      // configs/ holds only profiles: the editor reads every file there as one
     from(fileTree(dir: 'src/ingenias/editor/rendererxml', include: '**/*')) {
         into 'ingenias/editor/rendererxml'
     }

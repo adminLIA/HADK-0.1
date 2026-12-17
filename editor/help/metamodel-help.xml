@@ -1,0 +1,2932 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Descriptions of the diagrams and modelling elements of the editor, in Spanish and English.
+  Descripciones de los diagramas y elementos de modelado del editor, en español e inglés.
+
+  The editor shows them with Help in the context menu of each element, diagram, palette button
+  and node of the project and entities views, and in Help > Metamodel help; it adds by itself
+  what a relationship connects, the diagrams where an element appears and the profiles that
+  use it. Paragraphs are separated by a blank line; line breaks inside a paragraph are spaces.
+  After adding an entity, relationship or diagram to the metamodel, describe it here and run
+  python3 editor/metamodel/check_help.py.
+-->
+<metamodel-help>
+
+  <!-- ═══ Diagrams / Diagramas ═══ -->
+  <diagram name="AgentModel">
+    <es>
+      Diagrama de agente (punto de vista del agente). Describe un agente concreto o un tipo de
+      agente: los roles que desempeña (WFPlays), los objetivos que persigue (GTPursues), las
+      tareas de las que es responsable (WFResponsable) y su estado mental, es decir, las
+      creencias, hechos, objetivos y eventos que tiene al empezar o en un momento dado (AHasMS y
+      AContainsME).
+
+      Se usa sobre todo para dar el estado inicial de los agentes y para describir estados
+      intermedios que interesan. Con el arnés de HADK también indica qué inteligencias agénticas
+      gobierna el agente (HGoverns) y qué persona simulada representa (HRepresents).
+    </es>
+    <en>
+      Agent diagram (agent viewpoint). It describes one agent or one type of agent: the roles it
+      plays (WFPlays), the goals it pursues (GTPursues), the tasks it is responsible for
+      (WFResponsable) and its mental state, that is, the beliefs, facts, goals and events it has
+      at the start or at a given moment (AHasMS and AContainsME).
+
+      It is used mainly to give the initial state of the agents and to describe intermediate
+      states of interest. With the HADK harness it also says which agentic intelligences the
+      agent governs (HGoverns) and which simulated persona it represents (HRepresents).
+    </en>
+  </diagram>
+  <diagram name="OrganizationModel">
+    <es>
+      Diagrama de organización (punto de vista de la organización). Es la arquitectura del
+      sistema multiagente. La estructura la forman la organización, sus grupos (OHasGroup) y los
+      agentes, roles, recursos y aplicaciones que los integran (OHasMember). La funcionalidad la
+      forman los objetivos de la organización y los flujos de trabajo con los que los alcanza
+      (OHasWF).
+
+      Con el perfil AgentSpeak define una organización Moise: los grupos y roles (especificación
+      estructural), los esquemas y misiones con sus objetivos (especificación funcional) y las
+      normas que obligan o permiten a cada rol comprometerse con una misión (WFParticipates,
+      especificación normativa).
+    </es>
+    <en>
+      Organization diagram (organization viewpoint). It is the architecture of the multi-agent
+      system. The structure is made of the organization, its groups (OHasGroup) and the agents,
+      roles, resources and applications that belong to them (OHasMember). The functionality is
+      made of the goals of the organization and the workflows that achieve them (OHasWF).
+
+      With the AgentSpeak profile it defines a Moise organisation: groups and roles (structural
+      specification), schemes and missions with their goals (functional specification) and the
+      norms that oblige or permit each role to commit to a mission (WFParticipates, normative
+      specification).
+    </en>
+  </diagram>
+  <diagram name="EnvironmentModel">
+    <es>
+      Diagrama de entorno (punto de vista del entorno). Describe lo que rodea al sistema
+      multiagente y lo que origina la percepción y la acción de los agentes: los recursos, las
+      aplicaciones (envoltorios de todo lo que no es un agente ni un recurso) y qué agentes
+      perciben cada aplicación (EPerceives, EPerceivesPolling, EPerceivesNotification) y a quién
+      pertenecen (ApplicationBelongsTo, EResourceBelongsTo).
+
+      Con el perfil AgentSpeak, las EnvironmentApplication son artefactos de CArtAgO con sus
+      operaciones (Methods) y propiedades observables (EHasObservableProperty), agrupados en
+      Workspaces. Con el arnés de HADK, un MCPServer expone operaciones del entorno como
+      herramientas MCP (HExposes) o representa el entorno de otro nodo.
+    </es>
+    <en>
+      Environment diagram (environment viewpoint). It describes what surrounds the multi-agent
+      system and what causes the perception and action of the agents: resources, applications
+      (wrappers of whatever is not an agent or a resource), which agents perceive each
+      application (EPerceives, EPerceivesPolling, EPerceivesNotification) and to whom they
+      belong (ApplicationBelongsTo, EResourceBelongsTo).
+
+      With the AgentSpeak profile, EnvironmentApplications are CArtAgO artifacts with their
+      operations (Methods) and observable properties (EHasObservableProperty), grouped in
+      Workspaces. With the HADK harness, an MCPServer exposes operations of the environment as
+      MCP tools (HExposes) or stands for the environment of another node.
+    </en>
+  </diagram>
+  <diagram name="TasksAndGoalsModel">
+    <es>
+      Diagrama de tareas y objetivos (punto de vista de tareas y objetivos). Describe cómo
+      cambia el estado mental de los agentes: qué objetivo satisface cada tarea (GTSatisfies),
+      qué consume (WFConsumes) y qué produce (WFProduces, GTCreates), qué aplicaciones y
+      recursos usa (WFUses), y cómo se descomponen y dependen entre sí los objetivos
+      (GTDecomposes, GTDepends).
+
+      Con el perfil AgentSpeak, cada Plan contiene sus tareas (WFContainsTask) y cada tarea es
+      una regla +!objetivo : contexto &lt;- cuerpo. Con el arnés de HADK, una tarea puede
+      encargar su trabajo a una inteligencia agéntica mediante una Commission (HIssues).
+    </es>
+    <en>
+      Tasks and goals diagram (tasks and goals viewpoint). It describes how the mental state of
+      the agents changes: which goal each task satisfies (GTSatisfies), what it consumes
+      (WFConsumes) and produces (WFProduces, GTCreates), which applications and resources it
+      uses (WFUses), and how goals are decomposed and depend on each other (GTDecomposes,
+      GTDepends).
+
+      With the AgentSpeak profile, each Plan contains its tasks (WFContainsTask) and each task
+      is a rule +!goal : context &lt;- body. With the HADK harness, a task can commission its
+      work to an agentic intelligence through a Commission (HIssues).
+    </en>
+  </diagram>
+  <diagram name="InteractionModel">
+    <es>
+      Diagrama de interacción (punto de vista de la interacción). Describe cómo se comunican dos
+      o más agentes o roles: quién inicia la interacción (IInitiates) y quién colabora en ella
+      (IColaborates), qué objetivo persigue (IPursues), y qué unidades de interacción (mensajes)
+      la forman, con su emisor (UIInitiates), sus receptores (UIColaborates) y su orden
+      (UIPrecedes).
+
+      La interacción es un elemento de primera clase: su comportamiento puede detallarse con una
+      especificación GRASIA, UML o AUML (IHasSpec). Con el perfil AgentSpeak, cada unidad de
+      interacción es un mensaje .send con su performativa.
+    </es>
+    <en>
+      Interaction diagram (interaction viewpoint). It describes how two or more agents or roles
+      communicate: who starts the interaction (IInitiates) and who collaborates in it
+      (IColaborates), which goal it pursues (IPursues), and which interaction units (messages)
+      it is made of, with their sender (UIInitiates), their receivers (UIColaborates) and their
+      order (UIPrecedes).
+
+      The interaction is a first class element: its behaviour can be detailed with a GRASIA, UML
+      or AUML specification (IHasSpec). With the AgentSpeak profile, each interaction unit is a
+      .send message with its performative.
+    </en>
+  </diagram>
+  <diagram name="HarnessModel">
+    <es>
+      Diagrama de arnés (HADK). Describe cómo un agente BDI gobierna inteligencias agénticas
+      basadas en modelos de lenguaje: el agente es el arnés externo de la inteligencia
+      (HGoverns), que usa un modelo (HUsesModel) y habilidades (HLoadsSkill) y tiene un techo de
+      herramientas (HMaxScope). Cada encargo (Commission) de una tarea del agente a una
+      inteligencia (HAssignedTo) tiene su alcance (HScope), su contexto (HProjects), su política
+      de confirmación (HUnderPolicy) y la forma de su resultado (HProduces).
+
+      También describe personas simuladas (Persona, HRepresents, HEmbodies) y los servidores MCP
+      (HExposes). El agente conserva siempre la decisión: lo que devuelve la inteligencia son
+      creencias anotadas con su origen. Lo comprueban las reglas R1 a R14 al generar el código
+      AgentSpeak.
+    </es>
+    <en>
+      Harness diagram (HADK). It describes how a BDI agent governs agentic intelligences based
+      on language models: the agent is the outer harness of the intelligence (HGoverns), which
+      uses a model (HUsesModel) and skills (HLoadsSkill) and has a ceiling of tools (HMaxScope).
+      Each commission (Commission) of a task of the agent to an intelligence (HAssignedTo) has
+      its scope (HScope), its context (HProjects), its confirmation policy (HUnderPolicy) and
+      the shape of its outcome (HProduces).
+
+      It also describes simulated personas (Persona, HRepresents, HEmbodies) and MCP servers
+      (HExposes). The agent always keeps the decision: what the intelligence returns are beliefs
+      annotated with their source. Rules R1 to R14 check it when the AgentSpeak code is
+      generated.
+    </en>
+  </diagram>
+  <diagram name="ComponentDiagram">
+    <es>
+      Diagrama de componentes. Asocia código a los elementos del modelo: un componente de código
+      (INGENIASCodeComponent o AslCodeComponent) se une con CDUsesCode a la tarea, plan,
+      aplicación, agente o hecho cuyo código contiene. También relaciona componentes INGENIAS
+      con los elementos que realizan (UMLRealizes).
+
+      Con el perfil IAF el código suele ser Java; con el perfil AgentSpeak, el código de un
+      AslCodeComponent es el cuerpo de la regla de una tarea, el código de un plan o de un
+      agente, o la condición de una creencia definida por una regla.
+    </es>
+    <en>
+      Component diagram. It attaches code to the elements of the model: a code component
+      (INGENIASCodeComponent or AslCodeComponent) is joined with CDUsesCode to the task, plan,
+      application, agent or fact whose code it holds. It also relates INGENIAS components to the
+      elements they realize (UMLRealizes).
+
+      With the IAF profile the code is usually Java; with the AgentSpeak profile, the code of an
+      AslCodeComponent is the body of the rule of a task, the code of a plan or of an agent, or
+      the condition of a belief defined by a rule.
+    </en>
+  </diagram>
+  <diagram name="DeployDiagram">
+    <es>
+      Diagrama de despliegue. Describe cómo se pone en marcha el sistema: los paquetes de
+      despliegue (DeploymentPackage) y, para cada uno, cuántos agentes de cada tipo se arrancan
+      y con qué estado mental inicial (DeploymentUnitByType y sus variantes, unidas con
+      DefinesDeployment). También describe los paquetes de pruebas (TestingPackage).
+
+      Con el arnés de HADK indica además dónde se ejecuta el motor de cada inteligencia agéntica
+      (HRunsIn hacia un Sandbox) y en qué nodo están los servidores MCP. Es despliegue, no
+      entorno: un Sandbox no es un Workspace de CArtAgO.
+    </es>
+    <en>
+      Deployment diagram. It describes how the system is started: the deployment packages
+      (DeploymentPackage) and, for each one, how many agents of each type are started and with
+      which initial mental state (DeploymentUnitByType and its variants, joined with
+      DefinesDeployment). It also describes the testing packages (TestingPackage).
+
+      With the HADK harness it also says where the engine of each agentic intelligence runs
+      (HRunsIn to a Sandbox) and on which node the MCP servers are. It is deployment, not
+      environment: a Sandbox is not a CArtAgO Workspace.
+    </en>
+  </diagram>
+  <diagram name="UseCaseDiagram">
+    <es>
+      Diagrama de casos de uso. Recoge los requisitos del sistema al estilo de UML: los casos de
+      uso, quién participa en ellos (ParticipatesInUseCase), las relaciones entre casos
+      (Includes, Extends, Generalizes) y, a diferencia de UML, el objetivo que persigue cada
+      caso de uso (UseCasePursues) y la interacción que lo describe (UMLDescribesUseCase).
+
+      Es un diagrama de análisis: los generadores de código no lo traducen.
+    </es>
+    <en>
+      Use case diagram. It gathers the requirements of the system in the style of UML: use
+      cases, who participates in them (ParticipatesInUseCase), the relationships between cases
+      (Includes, Extends, Generalizes) and, unlike UML, the goal each use case pursues
+      (UseCasePursues) and the interaction that describes it (UMLDescribesUseCase).
+
+      It is an analysis diagram: the code generators do not translate it.
+    </en>
+  </diagram>
+  <diagram name="ActivityDiagram">
+    <es>
+      Diagrama de actividad. Describe un flujo de trabajo como una actividad de UML: un nodo
+      inicial (WFStarts), tareas que se suceden (WFFollows, o WFFollowsGuarded con una
+      condición), nodos de decisión (WFDecides) y de bifurcación (ForkNode), y nodos finales
+      (WFEnds). Los WorkflowBox agrupan tareas por rol, como calles.
+
+      Es un diagrama de diseño: los generadores de código no lo traducen.
+    </es>
+    <en>
+      Activity diagram. It describes a workflow as a UML activity: an initial node (WFStarts),
+      tasks that follow each other (WFFollows, or WFFollowsGuarded with a condition), decision
+      nodes (WFDecides) and fork nodes (ForkNode), and end nodes (WFEnds). WorkflowBoxes group
+      tasks by role, like swimlanes.
+
+      It is a design diagram: the code generators do not translate it.
+    </en>
+  </diagram>
+  <diagram name="AUMLInteractionDiagram">
+    <es>
+      Diagrama de interacción AUML. Detalla un protocolo de interacción con la notación de
+      diagramas de protocolo de AUML: el protocolo y sus subprotocolos, las líneas de vida de
+      los participantes (Lifeline, Column), los puertos por los que se envían los mensajes
+      (AUMLPort) y las alternativas (AUMLAlternativeBox, AUMLAlternativeRow). Los mensajes se
+      dibujan con AUMLSendSimple, las elecciones con AUMLSelection y el uso de otro protocolo
+      con AUMLUseProtocol.
+
+      Se usa como especificación de una Interaction (AUMLSpecification). Los generadores de
+      código no lo traducen.
+    </es>
+    <en>
+      AUML interaction diagram. It details an interaction protocol with the notation of AUML
+      protocol diagrams: the protocol and its subprotocols, the lifelines of the participants
+      (Lifeline, Column), the ports through which messages are sent (AUMLPort) and the
+      alternatives (AUMLAlternativeBox, AUMLAlternativeRow). Messages are drawn with
+      AUMLSendSimple, choices with AUMLSelection and the use of another protocol with
+      AUMLUseProtocol.
+
+      It is used as the specification of an Interaction (AUMLSpecification). The code generators
+      do not translate it.
+    </en>
+  </diagram>
+
+  <!-- ═══ Entities of the palettes / Entidades de las paletas ═══ -->
+  <entity name="Agent">
+    <es>
+      Un agente es una entidad autónoma con identidad y propósito, que ejecuta actividades para
+      alcanzar sus objetivos. Persigue objetivos (GTPursues), desempeña roles (WFPlays), es
+      responsable de tareas (WFResponsable) y tiene un estado mental (AHasMS).
+
+      Con el perfil IAF se genera un agente JADE; con el perfil AgentSpeak, un agente Jason con
+      su fichero .asl. En HADK, un agente puede gobernar inteligencias agénticas (HGoverns) y
+      representar a una persona simulada (HRepresents).
+    </es>
+    <en>
+      An agent is an autonomous entity with identity and purpose, which performs activities to
+      achieve its goals. It pursues goals (GTPursues), plays roles (WFPlays), is responsible for
+      tasks (WFResponsable) and has a mental state (AHasMS).
+
+      With the IAF profile it becomes a JADE agent; with the AgentSpeak profile, a Jason agent
+      with its .asl file. In HADK, an agent can govern agentic intelligences (HGoverns) and
+      represent a simulated persona (HRepresents).
+    </en>
+  </entity>
+  <entity name="AgentWS">
+    <es>
+      Variante de Agent del metamodelo original de INGENIAS para modelar agentes como servicios
+      web (WS). Tiene el mismo significado que Agent. Solo la muestra el perfil Full INGENIAS.
+    </es>
+    <en>
+      Variant of Agent from the original INGENIAS metamodel, for modelling agents as web
+      services (WS). It means the same as Agent. Only the Full INGENIAS profile shows it.
+    </en>
+  </entity>
+  <entity name="Role">
+    <es>
+      Un rol es una agrupación autocontenida de funcionalidades: los objetivos que persigue
+      (GTPursues), las tareas de las que es responsable (WFResponsable) y las interacciones en
+      las que participa. Cuando un agente desempeña un rol (WFPlays) asume esas
+      responsabilidades.
+
+      Los roles pueden heredar unos de otros (ARoleInheritance) y depender entre sí
+      (ORoleDependency). Con el perfil AgentSpeak, los roles de los grupos son roles de Moise, y
+      el código de un rol se añade a los agentes que lo desempeñan.
+    </es>
+    <en>
+      A role is a self-contained grouping of functionalities: the goals it pursues (GTPursues),
+      the tasks it is responsible for (WFResponsable) and the interactions it takes part in.
+      When an agent plays a role (WFPlays) it takes on those responsibilities.
+
+      Roles can inherit from one another (ARoleInheritance) and depend on each other
+      (ORoleDependency). With the AgentSpeak profile, the roles of groups are Moise roles, and
+      the code of a role is added to the agents that play it.
+    </en>
+  </entity>
+  <entity name="RoleWS">
+    <es>
+      Variante de Role del metamodelo original de INGENIAS para modelar servicios web (WS).
+      Tiene el mismo significado que Role. Solo la muestra el perfil Full INGENIAS.
+    </es>
+    <en>
+      Variant of Role from the original INGENIAS metamodel, for modelling web services (WS). It
+      means the same as Role. Only the Full INGENIAS profile shows it.
+    </en>
+  </entity>
+  <entity name="Organization">
+    <es>
+      Una organización es un conjunto de agentes, roles, recursos y aplicaciones que se reúnen
+      para alcanzar uno o varios objetivos. Su estructura son sus grupos (OHasGroup) y miembros
+      (OHasMember); su funcionalidad, sus objetivos (GTPursues) y sus flujos de trabajo
+      (OHasWF).
+
+      Con el perfil AgentSpeak es una organización Moise (src/org/&lt;organización&gt;.xml): el
+      grupo raíz, sus grupos y sus esquemas.
+    </es>
+    <en>
+      An organization is a set of agents, roles, resources and applications that come together
+      to achieve one or several goals. Its structure is its groups (OHasGroup) and members
+      (OHasMember); its functionality, its goals (GTPursues) and its workflows (OHasWF).
+
+      With the AgentSpeak profile it is a Moise organisation (src/org/&lt;organisation&gt;.xml):
+      the root group, its groups and its schemes.
+    </en>
+  </entity>
+  <entity name="OrganizationGroup">
+    <es>
+      Un grupo de una organización. Contiene otros grupos (ODecomposesGroup), roles, agentes,
+      aplicaciones o recursos (OHasMember), y representa la estructura de la organización.
+
+      Con el perfil AgentSpeak es un grupo de Moise: sus roles, con la cardinalidad de cada uno,
+      son los que pueden adoptar los agentes en él.
+    </es>
+    <en>
+      A group of an organization. It contains other groups (ODecomposesGroup), roles, agents,
+      applications or resources (OHasMember), and represents the structure of the organization.
+
+      With the AgentSpeak profile it is a Moise group: its roles, with the cardinality of each
+      one, are the ones agents can adopt in it.
+    </en>
+  </entity>
+  <entity name="OrganizationNetwork">
+    <es>
+      Un grupo de la organización formado por una red de roles que desempeñan unos agentes, sin
+      una jerarquía fija entre ellos. Es una especialización de OrganizationGroup. Los
+      generadores de código no lo traducen.
+    </es>
+    <en>
+      A group of the organization made of a network of roles played by some agents, without a
+      fixed hierarchy among them. It is a specialization of OrganizationGroup. The code
+      generators do not translate it.
+    </en>
+  </entity>
+  <entity name="AutonomousEntityQuery">
+    <es>
+      Representa en tiempo de ejecución una instancia de agente o un conjunto de agentes,
+      identificados de distintas formas: por un identificador, por los roles que desempeñan o
+      por condiciones sobre su estado. Permite hablar de "los agentes que..." en vez de un tipo
+      de agente.
+    </es>
+    <en>
+      It stands for an instance of an agent, or a set of agents, at run time, identified in
+      different ways: by an identifier, by the roles they play or by conditions on their state.
+      It lets the model talk about "the agents that..." instead of a type of agent.
+    </en>
+  </entity>
+  <entity name="AgentRequirementsQuery">
+    <es>
+      Describe instancias de agente en ejecución mediante una expresión: los requisitos que
+      deben cumplir. Sirve para denotar grupos de agentes, por ejemplo los agentes que
+      desempeñan un rol con cierto estado mental. Es una especialización de
+      AutonomousEntityQuery.
+    </es>
+    <en>
+      It describes running instances of agents by an expression: the requirements they must
+      meet. It denotes groups of agents, for instance the agents that play a role with a certain
+      mental state. It is a specialization of AutonomousEntityQuery.
+    </en>
+  </entity>
+  <entity name="ConcreteAgent">
+    <es>
+      Una instancia concreta de un agente en ejecución, identificada por su nombre. Se une al
+      tipo de agente al que pertenece (AInstanceOf). Es una especialización de
+      AutonomousEntityQuery.
+    </es>
+    <en>
+      A concrete running instance of an agent, identified by its name. It is joined to the type
+      of agent it belongs to (AInstanceOf). It is a specialization of AutonomousEntityQuery.
+    </en>
+  </entity>
+  <entity name="Goal">
+    <es>
+      Un objetivo es, según el modelo BDI, un estado que el agente quiere alcanzar. Los agentes
+      lo persiguen (GTPursues) y las tareas lo satisfacen (GTSatisfies). Puede descomponerse en
+      subobjetivos (GTDecomposes, GTDecomposesAND, GTDecomposesOR) y depender de otros objetivos
+      (GTDepends).
+
+      Con el perfil AgentSpeak, un objetivo que persigue un agente es un objetivo inicial
+      (!objetivo) y cada tarea que lo satisface es una regla +!objetivo. Su
+      VerificationCriterion es la condición con la que el arnés de HADK comprueba el resultado
+      de un encargo.
+    </es>
+    <en>
+      A goal is, according to the BDI model, a state the agent wants to reach. Agents pursue it
+      (GTPursues) and tasks satisfy it (GTSatisfies). It can be decomposed into subgoals
+      (GTDecomposes, GTDecomposesAND, GTDecomposesOR) and depend on other goals (GTDepends).
+
+      With the AgentSpeak profile, a goal an agent pursues is an initial goal (!goal) and each
+      task that satisfies it is a rule +!goal. Its VerificationCriterion is the condition the
+      HADK harness uses to check the outcome of a commission.
+    </en>
+  </entity>
+  <entity name="StateGoal">
+    <es>
+      Un objetivo (LinkedGoal) junto con su estado (State) en el ciclo de vida de los objetivos
+      de INGENIAS: Pending (activado y a la espera de refinarse), Refined (refinado en
+      subobjetivos), Solving (una tarea que puede satisfacerlo se ha ejecutado), Satisfied
+      (alcanzado) o Failed (no pudo alcanzarse). Permite expresar en un estado mental en qué
+      punto está un objetivo.
+    </es>
+    <en>
+      A goal (LinkedGoal) together with its state (State) in the lifecycle of goals in INGENIAS:
+      Pending (activated and waiting for refinements), Refined (refined into subgoals), Solving
+      (a task that can satisfy it has been run), Satisfied (achieved) or Failed (it could not be
+      achieved). It lets a mental state say at which point a goal is.
+    </en>
+  </entity>
+  <entity name="GoalStateWS">
+    <es>
+      Variante de Goal del metamodelo original de INGENIAS para modelar servicios web (WS).
+      Tiene el mismo significado que Goal. Solo la muestra el perfil Full INGENIAS.
+    </es>
+    <en>
+      Variant of Goal from the original INGENIAS metamodel, for modelling web services (WS). It
+      means the same as Goal. Only the Full INGENIAS profile shows it.
+    </en>
+  </entity>
+  <entity name="Task">
+    <es>
+      Una tarea encapsula acciones o algoritmos no distribuibles. Satisface objetivos
+      (GTSatisfies), consume información del estado mental (WFConsumes), produce información
+      nueva (WFProduces, GTCreates) y usa aplicaciones y recursos (WFUses).
+
+      Con el perfil IAF es una clase Java que se ejecuta cuando el agente persigue su objetivo y
+      tiene sus entradas; con el perfil AgentSpeak es una regla de su plan. Con el arnés de
+      HADK, una tarea puede encargar el trabajo a una inteligencia (HIssues).
+    </es>
+    <en>
+      A task encapsulates actions or non-distributable algorithms. It satisfies goals
+      (GTSatisfies), consumes information of the mental state (WFConsumes), produces new
+      information (WFProduces, GTCreates) and uses applications and resources (WFUses).
+
+      With the IAF profile it is a Java class run when the agent pursues its goal and has its
+      inputs; with the AgentSpeak profile it is a rule of its plan. With the HADK harness, a
+      task can commission the work to an intelligence (HIssues).
+    </en>
+  </entity>
+  <entity name="TaskWS">
+    <es>
+      Variante de Task del metamodelo original de INGENIAS para modelar servicios web (WS); las
+      tareas de este tipo se encadenan con WSConnects. Solo la muestra el perfil Full INGENIAS.
+    </es>
+    <en>
+      Variant of Task from the original INGENIAS metamodel, for modelling web services (WS);
+      tasks of this kind are chained with WSConnects. Only the Full INGENIAS profile shows it.
+    </en>
+  </entity>
+  <entity name="Plan">
+    <es>
+      Un plan es una tarea compuesta: agrupa las tareas que lo forman (WFContainsTask) para
+      alcanzar un objetivo (GTSatisfies).
+
+      Con el perfil AgentSpeak es el elemento central del comportamiento: cada tarea del plan es
+      una regla +!objetivo : contexto &lt;- cuerpo, y el plan puede tener código propio en un
+      AslCodeComponent (CDUsesCode).
+    </es>
+    <en>
+      A plan is a composite task: it groups the tasks it is made of (WFContainsTask) to achieve
+      a goal (GTSatisfies).
+
+      With the AgentSpeak profile it is the core of behaviour: each task of the plan is a rule
+      +!goal : context &lt;- body, and the plan can have code of its own in an AslCodeComponent
+      (CDUsesCode).
+    </en>
+  </entity>
+  <entity name="Workflow">
+    <es>
+      Un flujo de trabajo es la abstracción de un proceso automatizado mediante actividades
+      (tareas) con responsables. Pertenece a una organización (OHasWF), contiene tareas
+      (WFContainsTask) y se descompone en otros flujos (WFDecomposesWF). Los agentes y roles
+      participan en él (WFParticipates).
+    </es>
+    <en>
+      A workflow is the abstraction of a process automated through activities (tasks) with
+      someone responsible for them. It belongs to an organization (OHasWF), contains tasks
+      (WFContainsTask) and is decomposed into other workflows (WFDecomposesWF). Agents and roles
+      take part in it (WFParticipates).
+    </en>
+  </entity>
+  <entity name="Scheme">
+    <es>
+      Un esquema de Moise (perfil AgentSpeak): el plan de una organización para alcanzar sus
+      objetivos. Sus objetivos son los que satisface (GTSatisfies), descompuestos con
+      GTDecomposesAND y GTDecomposesOR, y sus misiones son las que contiene (WFDecomposesWF).
+
+      Únelo a su Organization con OHasWF y a sus Missions con WFDecomposesWF.
+    </es>
+    <en>
+      A Moise scheme (AgentSpeak profile): the plan of an organisation to achieve its goals. Its
+      goals are the ones it satisfies (GTSatisfies), decomposed with GTDecomposesAND and
+      GTDecomposesOR, and its missions are the ones it contains (WFDecomposesWF).
+
+      Join it to its Organization with OHasWF and to its Missions with WFDecomposesWF.
+    </en>
+  </entity>
+  <entity name="Mission">
+    <es>
+      Una misión de Moise (perfil AgentSpeak): un conjunto de objetivos de un esquema con los
+      que se comprometen los agentes. Sus objetivos son los que satisface (GTSatisfies).
+
+      Únela a su Scheme con WFDecomposesWF. Los roles que deben o pueden comprometerse con ella
+      se unen con WFParticipates (una norma: obligación o permiso).
+    </es>
+    <en>
+      A Moise mission (AgentSpeak profile): a set of goals of a scheme that agents commit to.
+      Its goals are the ones it satisfies (GTSatisfies).
+
+      Join its Scheme to it with WFDecomposesWF. The roles that must or may commit to it are
+      joined with WFParticipates (a norm: obligation or permission).
+    </en>
+  </entity>
+  <entity name="WorkflowBox">
+    <es>
+      Una calle de un diagrama de actividad: agrupa las tareas de un flujo de trabajo que
+      realiza un rol.
+    </es>
+    <en>
+      A swimlane of an activity diagram: it groups the tasks of a workflow that one role
+      performs.
+    </en>
+  </entity>
+  <entity name="InitialNode">
+    <es>
+      Nodo inicial de un diagrama de actividad: donde empieza el flujo. Se une a la primera
+      actividad con WFStarts.
+    </es>
+    <en>
+      Initial node of an activity diagram: where the flow starts. It is joined to the first
+      activity with WFStarts.
+    </en>
+  </entity>
+  <entity name="EndNode">
+    <es>
+      Nodo final de un diagrama de actividad: donde termina el flujo. Las últimas actividades se
+      unen a él con WFEnds.
+    </es>
+    <en>
+      End node of an activity diagram: where the flow ends. The last activities are joined to it
+      with WFEnds.
+    </en>
+  </entity>
+  <entity name="DecisionNode">
+    <es>
+      Nodo de decisión de un diagrama de actividad: el punto donde se elige cuál es la siguiente
+      actividad (WFDecides), según una condición.
+    </es>
+    <en>
+      Decision node of an activity diagram: the point where the next activity is chosen
+      (WFDecides), according to a condition.
+    </en>
+  </entity>
+  <entity name="ForkNode">
+    <es>
+      Nodo de bifurcación de un diagrama de actividad: a partir de él se lanzan varias
+      actividades en paralelo (WFFollows).
+    </es>
+    <en>
+      Fork node of an activity diagram: several activities are launched from it in parallel
+      (WFFollows).
+    </en>
+  </entity>
+  <entity name="MentalState">
+    <es>
+      El estado mental de un agente en un momento dado: un agregado de entidades mentales
+      (creencias, hechos, objetivos, eventos) unidas con AContainsME. El de un agente se une a
+      él con AHasMS.
+
+      Con el perfil AgentSpeak, el estado mental de un agente da sus creencias iniciales
+      (count(5).) y sus objetivos iniciales (!start.). En el diagrama de despliegue da el estado
+      inicial de los agentes que se arrancan.
+    </es>
+    <en>
+      The mental state of an agent at a given moment: an aggregate of mental entities (beliefs,
+      facts, goals, events) joined with AContainsME. The one of an agent is joined to it with
+      AHasMS.
+
+      With the AgentSpeak profile, the mental state of an agent gives its initial beliefs
+      (count(5).) and initial goals (!start.). In the deployment diagram it gives the initial
+      state of the agents started.
+    </en>
+  </entity>
+  <entity name="ConditionalMentalState">
+    <es>
+      Un estado mental con una condición (Condition) que deben cumplir las entidades que agrega.
+      Sirve, por ejemplo, para expresar la condición en la que una tarea puede ejecutarse.
+    </es>
+    <en>
+      A mental state with a condition (Condition) that the entities it aggregates must satisfy.
+      It serves, for instance, to express the condition under which a task can run.
+    </en>
+  </entity>
+  <entity name="MentalInstanceSpecification">
+    <es>
+      Una instancia concreta de una entidad mental, con los valores de sus campos (SlotsValues).
+      Se usa cuando el modelo necesita referirse a una instancia y no a un tipo, por ejemplo un
+      hecho con valores concretos en el estado mental inicial de un agente.
+    </es>
+    <en>
+      A concrete instance of a mental entity, with the values of its slots (SlotsValues). It is
+      used when the model needs to refer to an instance rather than a type, for instance a fact
+      with concrete values in the initial mental state of an agent.
+    </en>
+  </entity>
+  <entity name="MentalStateManager">
+    <es>
+      El componente de un agente que gestiona su estado mental: añade, modifica y elimina
+      entidades mentales. Se une al agente con AHasMSManager.
+    </es>
+    <en>
+      The component of an agent that manages its mental state: it adds, modifies and removes
+      mental entities. It is joined to the agent with AHasMSManager.
+    </en>
+  </entity>
+  <entity name="MentalStateProcessor">
+    <es>
+      El componente de un agente que toma decisiones a partir de su estado mental: decide qué
+      tarea ejecutar o qué objetivo perseguir. Se une al agente con AHasMSProcessor.
+    </es>
+    <en>
+      The component of an agent that takes decisions from its mental state: it decides which
+      task to run or which goal to pursue. It is joined to the agent with AHasMSProcessor.
+    </en>
+  </entity>
+  <entity name="Fact">
+    <es>
+      Un hecho es una información que el agente acepta como fiable. Este hecho general guarda la
+      información en su descripción; para un hecho con estructura, usa FrameFact.
+    </es>
+    <en>
+      A fact is information the agent accepts as reliable. This general fact keeps the
+      information in its description; for a fact with structure, use FrameFact.
+    </en>
+  </entity>
+  <entity name="FrameFact">
+    <es>
+      Un hecho cuya información está en sus campos (slots). Es la forma habitual de modelar
+      creencias.
+
+      Con el perfil AgentSpeak es una creencia nombre(Campo1, Campo2...): las tareas la añaden
+      (WFProduces, GTCreates) o la quitan (WFConsumes). Unido a un AslCodeComponent es una
+      creencia definida por una regla. En el entorno es una propiedad observable de un artefacto
+      (EHasObservableProperty), y en el arnés de HADK, la creencia en la que se convierte el
+      resultado de un encargo (HOutcomeUpdates).
+    </es>
+    <en>
+      A fact whose information is in its slots. It is the usual way to model beliefs.
+
+      With the AgentSpeak profile it is a belief name(Slot1, Slot2...): tasks add it
+      (WFProduces, GTCreates) or remove it (WFConsumes). Joined to an AslCodeComponent it is a
+      belief defined by a rule. In the environment it is an observable property of an artifact
+      (EHasObservableProperty), and in the HADK harness, the belief the outcome of a commission
+      becomes (HOutcomeUpdates).
+    </en>
+  </entity>
+  <entity name="Believe">
+    <es>
+      Una creencia: un conjunto de afirmaciones que no son certezas, solo expectativas del
+      agente.
+    </es>
+    <en>
+      A belief: a set of assertions that are not certainties, only expectations of the agent.
+    </en>
+  </entity>
+  <entity name="AgentModelBelieve">
+    <es>
+      Una creencia expresada como un diagrama de agente (Believed): permite que un agente crea
+      algo complejo sobre otro agente, por ejemplo su estado mental.
+    </es>
+    <en>
+      A belief expressed as an agent diagram (Believed): it lets an agent believe something
+      complex about another agent, for instance its mental state.
+    </en>
+  </entity>
+  <entity name="Compromise">
+    <es>
+      Un compromiso: el agente debe ejecutar una tarea porque otro agente se lo ha pedido.
+    </es>
+    <en>
+      A commitment: the agent has to run a task because another agent has asked for it.
+    </en>
+  </entity>
+  <entity name="Conversation">
+    <es>
+      Una conversación es una instancia de una interacción con actores concretos. Las tareas la
+      crean (GTCreates) o la cancelan (WFCancels), y las entidades que produce una tarea con
+      WFProduces van a la conversación de esa tarea.
+    </es>
+    <en>
+      A conversation is an instance of an interaction with concrete actors. Tasks create it
+      (GTCreates) or cancel it (WFCancels), and what a task produces with WFProduces goes to the
+      conversation of that task.
+    </en>
+  </entity>
+  <entity name="GeneralEvent">
+    <es>
+      Un evento: algo que ocurre y que el agente percibe, como información de su estado mental.
+      Sus especializaciones son ApplicationEvent (lo produce una aplicación) y
+      CommunicationEvent (lo produce una comunicación).
+    </es>
+    <en>
+      An event: something that happens and the agent perceives, as information of its mental
+      state. Its specializations are ApplicationEvent (produced by an application) and
+      CommunicationEvent (produced by a communication).
+    </en>
+  </entity>
+  <entity name="ApplicationEvent">
+    <es>
+      Un evento producido por una aplicación del entorno, que perciben los agentes que la
+      observan.
+    </es>
+    <en>
+      An event produced by an application of the environment, perceived by the agents that
+      observe it.
+    </en>
+  </entity>
+  <entity name="ApplicationEventSlots">
+    <es>
+      Un evento de una aplicación que determina, como campos (slots), la información que
+      transmite.
+
+      Con el perfil AgentSpeak es la percepción o la señal de un artefacto que dispara una
+      regla: la tarea que lo consume (WFConsumes) es +tick(N) : true &lt;- cuerpo.
+    </es>
+    <en>
+      An event of an application that determines, as slots, the information it carries.
+
+      With the AgentSpeak profile it is the perception or signal of an artifact that triggers a
+      rule: the task that consumes it (WFConsumes) is +tick(N) : true &lt;- body.
+    </en>
+  </entity>
+  <entity name="CommunicationEvent">
+    <es>
+      Un evento producido en una comunicación, por ejemplo la llegada de un mensaje.
+    </es>
+    <en>
+      An event produced within a communication, for instance the arrival of a message.
+    </en>
+  </entity>
+  <entity name="Application">
+    <es>
+      Una aplicación envuelve una entidad computacional (con una interfaz y un comportamiento
+      concretos) que no es un agente ni un recurso. Sus operaciones son sus Methods. Los agentes
+      la perciben (EPerceives) y las tareas la usan (WFUses).
+
+      Sus especializaciones son EnvironmentApplication (ya existe en el entorno) e
+      InternalApplication (se desarrolla para el sistema).
+    </es>
+    <en>
+      An application wraps a computational entity (with a concrete interface and behaviour) that
+      is not an agent or a resource. Its operations are its Methods. Agents perceive it
+      (EPerceives) and tasks use it (WFUses).
+
+      Its specializations are EnvironmentApplication (it already exists in the environment) and
+      InternalApplication (it is developed for the system).
+    </en>
+  </entity>
+  <entity name="ApplicationWS">
+    <es>
+      Variante de Application del metamodelo original de INGENIAS para modelar servicios web
+      (WS). Solo la muestra el perfil Full INGENIAS.
+    </es>
+    <en>
+      Variant of Application from the original INGENIAS metamodel, for modelling web services
+      (WS). Only the Full INGENIAS profile shows it.
+    </en>
+  </entity>
+  <entity name="EnvironmentApplication">
+    <es>
+      Una aplicación que ya existe en el entorno del sistema multiagente. Sus operaciones
+      (Methods) son lo que los agentes pueden hacer con ella.
+
+      Con el perfil IAF se genera su interfaz Java y un esqueleto de implementación; con el
+      perfil AgentSpeak es un artefacto de CArtAgO con sus operaciones y propiedades observables
+      (EHasObservableProperty), dentro de un Workspace (EContainsArtifact). En HADK, sus
+      operaciones son las herramientas de las inteligencias (HMaxScope, HScope) y cada Method
+      dice si su efecto es readOnly, reversible o irreversible.
+    </es>
+    <en>
+      An application that already exists in the environment of the multi-agent system. Its
+      operations (Methods) are what agents can do with it.
+
+      With the IAF profile its Java interface and an implementation skeleton are generated; with
+      the AgentSpeak profile it is a CArtAgO artifact with its operations and observable
+      properties (EHasObservableProperty), inside a Workspace (EContainsArtifact). In HADK, its
+      operations are the tools of the intelligences (HMaxScope, HScope) and each Method says
+      whether its effect is readOnly, reversible or irreversible.
+    </en>
+  </entity>
+  <entity name="InternalApplication">
+    <es>
+      Una aplicación que se desarrolla para este sistema, en lugar de existir ya en el entorno.
+      Se genera igual que una EnvironmentApplication, y su implementación forma parte del
+      proyecto.
+    </es>
+    <en>
+      An application developed for this system, instead of already existing in the environment.
+      It is generated like an EnvironmentApplication, and its implementation is part of the
+      project.
+    </en>
+  </entity>
+  <entity name="Resource">
+    <es>
+      Un recurso según la notación TAEMS, con su valor actual, mínimo y máximo, que las tareas
+      consumen o usan (WFUses) y producen (WFProduces). A diferencia de TAEMS, no distingue
+      entre recursos consumibles y no consumibles. Pertenece a un agente, rol o grupo
+      (EResourceBelongsTo).
+    </es>
+    <en>
+      A resource in the TAEMS notation, with its current, minimum and maximum value, which tasks
+      consume or use (WFUses) and produce (WFProduces). Unlike TAEMS, it does not distinguish
+      consumable from non-consumable resources. It belongs to an agent, role or group
+      (EResourceBelongsTo).
+    </en>
+  </entity>
+  <entity name="Workspace">
+    <es>
+      Un workspace de CArtAgO (perfil AgentSpeak): un lugar del entorno del sistema multiagente
+      que contiene artefactos (EnvironmentApplication, unidas con EContainsArtifact) y en el que
+      entran los agentes (EJoinsWorkspace). Una tarea puede crearlo en ejecución (GTCreates).
+
+      No confundir con Sandbox, que es despliegue del arnés de HADK.
+    </es>
+    <en>
+      A CArtAgO workspace (AgentSpeak profile): a place of the environment of the multi-agent
+      system that contains artifacts (EnvironmentApplications, joined with EContainsArtifact)
+      and that agents join (EJoinsWorkspace). A task can create it at run time (GTCreates).
+
+      Do not confuse it with Sandbox, which is deployment of the HADK harness.
+    </en>
+  </entity>
+  <entity name="Interaction">
+    <es>
+      Una interacción entre dos o más agentes o roles: un único iniciador (IInitiates) y al
+      menos un colaborador (IColaborates), con un objetivo (IPursues). Se detalla con unidades
+      de interacción o con una especificación (IHasSpec).
+
+      Con el perfil IAF genera el protocolo de conversación; con el perfil AgentSpeak, los
+      mensajes de sus unidades de interacción.
+    </es>
+    <en>
+      An interaction between two or more agents or roles: a single initiator (IInitiates) and at
+      least one collaborator (IColaborates), with a goal (IPursues). It is detailed with
+      interaction units or with a specification (IHasSpec).
+
+      With the IAF profile it generates the conversation protocol; with the AgentSpeak profile,
+      the messages of its interaction units.
+    </en>
+  </entity>
+  <entity name="InteractionUnit">
+    <es>
+      Una unidad de interacción: un paso de la comunicación, normalmente el envío de un mensaje
+      con su performativa. Tiene un emisor (UIInitiates), receptores (UIColaborates) y un orden
+      respecto a otras unidades (UIPrecedes).
+
+      Con el perfil AgentSpeak es un .send: la regla +!unidad en el código del emisor, llamada
+      por la tarea que lo envía.
+    </es>
+    <en>
+      An interaction unit: one step of the communication, usually sending a message with its
+      performative. It has a sender (UIInitiates), receivers (UIColaborates) and an order with
+      respect to other units (UIPrecedes).
+
+      With the AgentSpeak profile it is a .send: the rule +!unit in the code of the sender,
+      called by the task that sends it.
+    </en>
+  </entity>
+  <entity name="IUConcurrence">
+    <es>
+      Un contenedor de unidades de interacción que se ejecutan en un orden no determinista, es
+      decir, concurrentemente.
+    </es>
+    <en>
+      A container of interaction units run in a non-deterministic order, that is, concurrently.
+    </en>
+  </entity>
+  <entity name="IUIterate">
+    <es>
+      Un contenedor de unidades de interacción que se repiten. El bucle termina cuando se
+      ejecuta la unidad de interacción siguiente o tras el número de iteraciones indicado
+      (NumberIterations).
+    </es>
+    <en>
+      A container of interaction units that are repeated. The loop ends when the next
+      interaction unit runs or after the given number of iterations (NumberIterations).
+    </en>
+  </entity>
+  <entity name="GRASIASpecification">
+    <es>
+      Una especificación de una interacción con elementos GRASIA (unidades de interacción en el
+      diagrama de interacción). Es la especificación que traducen los generadores IAF y
+      AgentSpeak.
+    </es>
+    <en>
+      A specification of an interaction with GRASIA elements (interaction units in the
+      interaction diagram). It is the specification that the IAF and AgentSpeak generators
+      translate.
+    </en>
+  </entity>
+  <entity name="UMLSpecification">
+    <es>
+      Una especificación de una interacción con conceptos de UML: un diagrama de colaboración.
+      Los generadores de código no la traducen.
+    </es>
+    <en>
+      A specification of an interaction with UML concepts: a collaboration diagram. The code
+      generators do not translate it.
+    </en>
+  </entity>
+  <entity name="AUMLSpecification">
+    <es>
+      Una especificación de una interacción con un diagrama de protocolo AUML
+      (AUMLInteractionDiagram). Los generadores de código no la traducen.
+    </es>
+    <en>
+      A specification of an interaction with an AUML protocol diagram (AUMLInteractionDiagram).
+      The code generators do not translate it.
+    </en>
+  </entity>
+  <entity name="Protocol">
+    <es>
+      Un protocolo AUML: el contenedor de las líneas de vida y los mensajes de un diagrama de
+      interacción AUML.
+    </es>
+    <en>
+      An AUML protocol: the container of the lifelines and messages of an AUML interaction
+      diagram.
+    </en>
+  </entity>
+  <entity name="SubProtocol">
+    <es>
+      Un subprotocolo AUML: una parte de un protocolo que se usa dentro de otro
+      (AUMLUseProtocol).
+    </es>
+    <en>
+      An AUML subprotocol: part of a protocol used within another one (AUMLUseProtocol).
+    </en>
+  </entity>
+  <entity name="Lifeline">
+    <es>
+      Una línea de vida de un protocolo AUML: un participante (agente o rol) a lo largo del
+      tiempo.
+    </es>
+    <en>
+      A lifeline of an AUML protocol: a participant (agent or role) over time.
+    </en>
+  </entity>
+  <entity name="Column">
+    <es>
+      Una columna de un protocolo AUML: una línea de vida en la que se colocan los puertos de
+      los mensajes.
+    </es>
+    <en>
+      A column of an AUML protocol: a lifeline on which the ports of the messages are placed.
+    </en>
+  </entity>
+  <entity name="AUMLPort">
+    <es>
+      Un puerto de una línea de vida AUML: el punto del que sale o al que llega un mensaje
+      (AUMLSendSimple), una elección (AUMLSelection) o el uso de otro protocolo
+      (AUMLUseProtocol).
+    </es>
+    <en>
+      A port of an AUML lifeline: the point a message (AUMLSendSimple), a choice (AUMLSelection)
+      or the use of another protocol (AUMLUseProtocol) leaves from or arrives at.
+    </en>
+  </entity>
+  <entity name="AUMLAlternativeBox">
+    <es>
+      Un bloque de alternativas de un protocolo AUML: contiene varias filas
+      (AUMLAlternativeRow), de las que solo se ejecuta una.
+    </es>
+    <en>
+      An alternatives box of an AUML protocol: it contains several rows (AUMLAlternativeRow), of
+      which only one is run.
+    </en>
+  </entity>
+  <entity name="AUMLAlternativeRow">
+    <es>
+      Una fila de un bloque de alternativas AUML: una de las secuencias de mensajes posibles.
+    </es>
+    <en>
+      A row of an AUML alternatives box: one of the possible sequences of messages.
+    </en>
+  </entity>
+  <entity name="TextUseCase">
+    <es>
+      Un caso de uso de UML cuya descripción se da en lenguaje natural.
+    </es>
+    <en>
+      A UML use case whose description is given in natural language.
+    </en>
+  </entity>
+  <entity name="INGENIASUseCase">
+    <es>
+      Un caso de uso con información de precondiciones y postcondiciones y de las interacciones
+      que pueden darse en él (UMLDescribesUseCase). A diferencia de un caso de uso de UML,
+      persigue un objetivo (UseCasePursues).
+    </es>
+    <en>
+      A use case with information about its preconditions and postconditions and the
+      interactions that may happen in it (UMLDescribesUseCase). Unlike a UML use case, it
+      pursues a goal (UseCasePursues).
+    </en>
+  </entity>
+  <entity name="INGENIASComponent">
+    <es>
+      Un componente (según UML 2): una unidad modular con interfaces bien definidas,
+      reemplazable en su entorno. Se une con UMLRealizes a los elementos del modelo que realiza.
+    </es>
+    <en>
+      A component (as in UML 2): a modular unit with well-defined interfaces, replaceable within
+      its environment. It is joined with UMLRealizes to the elements of the model it realizes.
+    </en>
+  </entity>
+  <entity name="INGENIASCodeComponent">
+    <es>
+      Un componente de código: guarda el código fuente de una tarea, aplicación, agente u otro
+      elemento, al que se une con CDUsesCode. Su Language dice en qué lenguaje está escrito
+      (Java, Python, AgentSpeak u Other).
+
+      Con el perfil IAF, el código Java de una tarea es el cuerpo de su ejecución.
+    </es>
+    <en>
+      A code component: it holds the source code of a task, application, agent or other element,
+      to which it is joined with CDUsesCode. Its Language says in which language it is written
+      (Java, Python, AgentSpeak or Other).
+
+      With the IAF profile, the Java code of a task is the body of its execution.
+    </en>
+  </entity>
+  <entity name="AslCodeComponent">
+    <es>
+      Un componente de código Jason/AgentSpeak. Unido con CDUsesCode a una tarea, es el cuerpo
+      de su regla; a un plan o a un agente, código del plan o del agente; a un FrameFact, la
+      condición de una creencia definida por una regla (cabeza :- código).
+
+      El generador AgentSpeak lo copia en el .asl del agente, y lo que cambies en el .asl vuelve
+      al modelo con el sincronizador de código.
+    </es>
+    <en>
+      A Jason/AgentSpeak code component. Joined with CDUsesCode to a task, it is the body of its
+      rule; to a plan or an agent, code of the plan or of the agent; to a FrameFact, the
+      condition of a belief defined by a rule (head :- code).
+
+      The AgentSpeak generator copies it into the .asl of the agent, and what you change in the
+      .asl comes back to the model with the code synchronizer.
+    </en>
+  </entity>
+  <entity name="DeploymentPackage">
+    <es>
+      Un paquete de despliegue: una configuración con la que se arranca el sistema. Sus unidades
+      de despliegue (DefinesDeployment) dicen cuántos agentes de cada tipo se arrancan y con qué
+      estado inicial.
+
+      Sin paquetes de despliegue se arranca un agente de cada tipo.
+    </es>
+    <en>
+      A deployment package: a configuration the system is started with. Its deployment units
+      (DefinesDeployment) say how many agents of each type are started and with which initial
+      state.
+
+      Without deployment packages, one agent of each type is started.
+    </en>
+  </entity>
+  <entity name="DeploymentUnitByType">
+    <es>
+      Una unidad de despliegue: cuántas instancias de un tipo de agente se arrancan en un
+      paquete de despliegue (DefinesDeployment).
+    </es>
+    <en>
+      A deployment unit: how many instances of a type of agent are started in a deployment
+      package (DefinesDeployment).
+    </en>
+  </entity>
+  <entity name="DeploymentUnitByTypeEnumInitMS">
+    <es>
+      Una unidad de despliegue que además da el estado mental inicial de los agentes que
+      arranca, enumerando sus entidades mentales (InitialState).
+    </es>
+    <en>
+      A deployment unit that also gives the initial mental state of the agents it starts,
+      listing their mental entities (InitialState).
+    </en>
+  </entity>
+  <entity name="DeploymentUnitByTypeMSEntity">
+    <es>
+      Una unidad de despliegue que da el estado mental inicial de los agentes que arranca
+      mediante una entidad MentalState (InitialState).
+    </es>
+    <en>
+      A deployment unit that gives the initial mental state of the agents it starts through a
+      MentalState entity (InitialState).
+    </en>
+  </entity>
+  <entity name="TestingPackage">
+    <es>
+      Un paquete de pruebas: un despliegue (TestingDeployment) y las pruebas (Tests) que se
+      ejecutan sobre él, con sus parámetros.
+
+      Con el perfil IAF genera las pruebas JUnit del sistema.
+    </es>
+    <en>
+      A testing package: a deployment (TestingDeployment) and the tests (Tests) run on it, with
+      their parameters.
+
+      With the IAF profile it generates the JUnit tests of the system.
+    </en>
+  </entity>
+  <entity name="Test">
+    <es>
+      Una prueba del sistema, cuyo código se asocia con un componente de código (CDUsesCode). Se
+      agrupa en un TestingPackage.
+    </es>
+    <en>
+      A test of the system, whose code is attached with a code component (CDUsesCode). It is
+      grouped in a TestingPackage.
+    </en>
+  </entity>
+  <entity name="TextNote">
+    <es>
+      Una nota de texto: un objeto gráfico que muestra un texto con detalles del diagrama. No
+      forma parte de la semántica del modelo.
+    </es>
+    <en>
+      A text note: a graphical object that shows text explaining details of the diagram. It is
+      not part of the semantics of the model.
+    </en>
+  </entity>
+  <entity name="UMLComment">
+    <es>
+      Un comentario de UML: un texto que se une a los elementos que comenta
+      (UMLAnnotatedElement). No forma parte de la semántica del modelo.
+    </es>
+    <en>
+      A UML comment: a text joined to the elements it comments on (UMLAnnotatedElement). It is
+      not part of the semantics of the model.
+    </en>
+  </entity>
+  <entity name="AgenticCapability">
+    <es>
+      Una inteligencia agéntica (basada en un modelo de lenguaje) que gobierna un agente BDI
+      (HGoverns). El agente es su arnés externo: la elige, proyecta su contexto, limita sus
+      herramientas a las que permite su rol, confirma las acciones irreversibles y comprueba el
+      resultado frente al objetivo. El motor (Engine) es su arnés interno.
+
+      Kind: generic (tareas abiertas, escalado), particular (especializada con habilidades o un
+      alcance menor) o persona (da voz y criterio a una Persona simulada).
+    </es>
+    <en>
+      An agentic intelligence (based on a language model) that a BDI agent governs (HGoverns).
+      The agent is its outer harness: it chooses it, projects its context, limits its tools to
+      the ones its role allows, confirms the irreversible actions and checks the outcome against
+      the goal. The engine (Engine) is its inner harness.
+
+      Kind: generic (open tasks, escalation), particular (specialised with skills or a smaller
+      scope) or persona (it gives voice and judgement to a simulated Persona).
+    </en>
+  </entity>
+  <entity name="Persona">
+    <es>
+      Una persona simulada en su vida profesional o cotidiana. El agente BDI que la representa
+      (HRepresents) mantiene sus objetivos, su rutina, su rol y sus normas; una inteligencia de
+      tipo persona (HEmbodies) le da verosimilitud.
+
+      Todo lo que produce se marca como simulado (Disclosure); una persona real necesita
+      consentimiento (Consent).
+    </es>
+    <en>
+      A simulated person in their professional or daily life. The BDI agent that represents it
+      (HRepresents) holds its goals, routine, role and norms; an intelligence of kind persona
+      (HEmbodies) gives it plausibility.
+
+      Everything it produces is marked as simulated (Disclosure); a real person needs consent
+      (Consent).
+    </en>
+  </entity>
+  <entity name="LLMModel">
+    <es>
+      Un modelo de lenguaje que pueden usar varias inteligencias (HUsesModel): su proveedor
+      (Provider), modelo, URL y temperatura. La clave nunca se escribe en el modelo:
+      ApiKeyVariable es el nombre de la variable de entorno que la contiene. El proveedor
+      emulator ejecuta guiones sin modelo, para clase y pruebas.
+    </es>
+    <en>
+      A language model that several intelligences can use (HUsesModel): its provider (Provider),
+      model, URL and temperature. The key is never written in the model: ApiKeyVariable is the
+      name of the environment variable that holds it. The emulator provider runs scripts without
+      a model, for classes and tests.
+    </en>
+  </entity>
+  <entity name="Skill">
+    <es>
+      Instrucciones o conocimiento que especializan una inteligencia particular (HLoadsSkill).
+      Su Content es un fichero Markdown del proyecto.
+    </es>
+    <en>
+      Instructions or knowledge that specialise a particular intelligence (HLoadsSkill). Its
+      Content is a Markdown file of the project.
+    </en>
+  </entity>
+  <entity name="Commission">
+    <es>
+      Un encargo acotado de una tarea del agente (HIssues) a una inteligencia (HAssignedTo): el
+      objetivo al que sirve (HServes), su contexto (HProjects), su alcance de herramientas
+      (HScope), lo que debe confirmarse (HUnderPolicy), la forma de su resultado (HProduces) y
+      su presupuesto. Si la verificación falla, el siguiente intento es el encargo al que escala
+      (HEscalatesTo).
+
+      Para una persona, cada intervención (hablar, decidir) es un encargo. Con el perfil
+      AgentSpeak es el objetivo !commission_&lt;encargo&gt;, que ejecuta harness.commission.
+    </es>
+    <en>
+      A bounded order of a task of the agent (HIssues) to an intelligence (HAssignedTo): the
+      goal it serves (HServes), its context (HProjects), its scope of tools (HScope), what must
+      be confirmed (HUnderPolicy), the shape of its outcome (HProduces) and its budget. If its
+      verification fails, the next attempt is the commission it escalates to (HEscalatesTo).
+
+      For a persona, each intervention (talking, deciding) is a commission. With the AgentSpeak
+      profile it is the goal !commission_&lt;commission&gt;, run by harness.commission.
+    </en>
+  </entity>
+  <entity name="ConfirmationPolicy">
+    <es>
+      Qué acciones internas de una inteligencia se suspenden y se envían al agente que emitió el
+      encargo para que delibere. CoveredTools: las operaciones (Aplicación.operación, separadas
+      por comas) que necesitan confirmación; deben incluir las irreversibles del alcance (regla
+      R3). Si el agente no puede decidir, la confirmación escala a un rol humano
+      (HConfirmationEscalatesTo).
+    </es>
+    <en>
+      Which internal actions of an intelligence are suspended and sent to the agent that issued
+      the commission so that it deliberates. CoveredTools: the operations
+      (Application.operation, separated by commas) that need confirmation; the irreversible ones
+      of the scope must be among them (rule R3). If the agent cannot decide, the confirmation
+      escalates to a human role (HConfirmationEscalatesTo).
+    </en>
+  </entity>
+  <entity name="ContextProjection">
+    <es>
+      Qué creencias, recursos y memorias ve la inteligencia y cuáles no (Excluded), con un
+      presupuesto de tokens. La memoria de una persona la guarda el agente, no la inteligencia
+      (PersonaMemory).
+    </es>
+    <en>
+      Which beliefs, resources and memories the intelligence sees and which it does not
+      (Excluded), with a token budget. The memory of a persona is kept by the agent, not by the
+      intelligence (PersonaMemory).
+    </en>
+  </entity>
+  <entity name="OutcomeSchema">
+    <es>
+      El resultado estructurado de un encargo: sus campos (Fields) y su formato. Se convierte en
+      creencias del agente anotadas con su origen, source(inteligencia), según la plantilla de
+      HOutcomeUpdates. El agente decide con ellas; la inteligencia nunca actúa por él.
+    </es>
+    <en>
+      The structured outcome of a commission: its fields (Fields) and format. It becomes beliefs
+      of the agent annotated with their source, source(intelligence), following the template of
+      HOutcomeUpdates. The agent decides with them; the intelligence never acts for it.
+    </en>
+  </entity>
+  <entity name="Sandbox">
+    <es>
+      Despliegue: dónde se ejecuta el motor de una inteligencia (HRunsIn, en el diagrama de
+      despliegue). Puede ser la JVM del agente que la gobierna (inProcess), otro proceso de la
+      misma máquina (local), un contenedor (docker, con Image) u otro nodo (remote, con
+      ServerUrl). Una inteligencia sin Sandbox se ejecuta en el proceso del agente.
+
+      No es un Workspace de CArtAgO: la inteligencia nunca entra en el entorno; el agente
+      ejecuta sus herramientas.
+    </es>
+    <en>
+      Deployment: where the engine of an intelligence runs (HRunsIn, in the deployment diagram).
+      It can be the JVM of the agent that governs it (inProcess), another process of the same
+      machine (local), a container (docker, with Image) or another node (remote, with
+      ServerUrl). An intelligence without a Sandbox runs in the process of the agent.
+
+      It is not a CArtAgO Workspace: the intelligence never enters the environment; the agent
+      runs its tools.
+    </en>
+  </entity>
+  <entity name="MCPServer">
+    <es>
+      Un servidor MCP (Model Context Protocol). Con Location local expone operaciones del
+      entorno de este nodo como herramientas MCP (HExposes), para motores fuera de la JVM,
+      siempre a través de la puerta de políticas. Con Location remote es el entorno de otro
+      nodo: la aplicación que expone no es un artefacto local, y el agente ejecuta sus
+      operaciones a través del servidor (harness.remote), cuando se lo pide una inteligencia o
+      en sus propios planes.
+
+      Transport http: Endpoint es su URL; stdio: Endpoint es la orden que lo arranca.
+    </es>
+    <en>
+      An MCP (Model Context Protocol) server. With Location local it exposes operations of the
+      environment of this node as MCP tools (HExposes), for engines outside the JVM, always
+      through the policy gate. With Location remote it is the environment of another node: the
+      application it exposes is not a local artifact, and the agent runs its operations through
+      the server (harness.remote), when an intelligence asks for them or in its own plans.
+
+      Transport http: Endpoint is its URL; stdio: Endpoint is the command that starts it.
+    </en>
+  </entity>
+
+  <!-- ═══ Relationships / Relaciones ═══ -->
+  <relationship name="AHasMS">
+    <es>
+      El agente, rol o conjunto de agentes tiene ese estado mental. Con el perfil AgentSpeak, el
+      estado mental de un agente da sus creencias y objetivos iniciales.
+    </es>
+    <en>
+      The agent, role or set of agents has that mental state. With the AgentSpeak profile, the
+      mental state of an agent gives its initial beliefs and goals.
+    </en>
+  </relationship>
+  <relationship name="AContainsME">
+    <es>
+      El estado mental contiene esa entidad mental (creencia, hecho, objetivo, evento) o esa
+      instancia concreta. Es una composición.
+    </es>
+    <en>
+      The mental state contains that mental entity (belief, fact, goal, event) or that concrete
+      instance. It is a composition.
+    </en>
+  </relationship>
+  <relationship name="AHasMSManager">
+    <es>
+      El agente tiene ese gestor de su estado mental.
+    </es>
+    <en>
+      The agent has that manager of its mental state.
+    </en>
+  </relationship>
+  <relationship name="AHasMSProcessor">
+    <es>
+      El agente tiene ese procesador de su estado mental, que toma sus decisiones.
+    </es>
+    <en>
+      The agent has that processor of its mental state, which takes its decisions.
+    </en>
+  </relationship>
+  <relationship name="AInherits">
+    <es>
+      El agente hereda del agente destino: sus roles, objetivos, tareas y estado mental. El
+      destino es el padre.
+    </es>
+    <en>
+      The agent inherits from the target agent: its roles, goals, tasks and mental state. The
+      target is the parent.
+    </en>
+  </relationship>
+  <relationship name="ARoleInheritance">
+    <es>
+      El rol hereda del rol destino, que es el padre. Con el perfil AgentSpeak es la herencia de
+      roles de Moise (el rol que extiende).
+    </es>
+    <en>
+      The role inherits from the target role, which is the parent. With the AgentSpeak profile
+      it is Moise role inheritance (the role it extends).
+    </en>
+  </relationship>
+  <relationship name="AInstanceOf">
+    <es>
+      El agente o rol es del tipo que describe esa consulta de agentes; o, al revés, la
+      instancia concreta pertenece a ese tipo de agente.
+    </es>
+    <en>
+      The agent or role is of the type that query of agents describes; or, the other way round,
+      the concrete instance belongs to that type of agent.
+    </en>
+  </relationship>
+  <relationship name="AExecutes">
+    <es>
+      El agente o rol (o conjunto de agentes) ejecuta, es decir, atiende, ese evento. Con el
+      perfil AgentSpeak es una composición: el disparador del evento y sus reglas forman parte
+      del código del agente.
+    </es>
+    <en>
+      The agent or role (or set of agents) executes, that is, handles, that event. With the
+      AgentSpeak profile it is a composition: the trigger of the event and its rules are part of
+      the code of the agent.
+    </en>
+  </relationship>
+  <relationship name="AObserves">
+    <es>
+      El agente o rol observa ese hecho: está atento a sus cambios.
+    </es>
+    <en>
+      The agent or role observes that fact: it is aware of its changes.
+    </en>
+  </relationship>
+  <relationship name="WFPlays">
+    <es>
+      El agente (o conjunto de agentes) desempeña ese rol y asume sus objetivos, tareas e
+      interacciones.
+    </es>
+    <en>
+      The agent (or set of agents) plays that role and takes on its goals, tasks and
+      interactions.
+    </en>
+  </relationship>
+  <relationship name="WFResponsable">
+    <es>
+      El agente o rol es responsable de esa tarea: la ejecuta. Una tarea de un rol la ejecuta el
+      agente que lo desempeña.
+    </es>
+    <en>
+      The agent or role is responsible for that task: it runs it. A task of a role is run by the
+      agent that plays the role.
+    </en>
+  </relationship>
+  <relationship name="GTPursues">
+    <es>
+      El agente, rol, organización o conjunto de agentes persigue ese objetivo. Con el perfil
+      AgentSpeak, el objetivo que persigue un agente es un objetivo inicial (!objetivo) si está
+      en su estado mental.
+    </es>
+    <en>
+      The agent, role, organization or set of agents pursues that goal. With the AgentSpeak
+      profile, a goal an agent pursues is an initial goal (!goal) if it is in its mental state.
+    </en>
+  </relationship>
+  <relationship name="GTSatisfies">
+    <es>
+      La tarea, plan o flujo de trabajo satisface ese objetivo. Sus SatisfactionBeliefs son las
+      creencias que deben cumplirse para que lo satisfaga.
+
+      Con el perfil AgentSpeak, la tarea es una regla +!objetivo y sus SatisfactionBeliefs, el
+      contexto de la regla. En una organización Moise, da los objetivos de un esquema o una
+      misión.
+    </es>
+    <en>
+      The task, plan or workflow satisfies that goal. Its SatisfactionBeliefs are the beliefs
+      that must hold for it to satisfy it.
+
+      With the AgentSpeak profile, the task is a rule +!goal and its SatisfactionBeliefs, the
+      context of the rule. In a Moise organisation, it gives the goals of a scheme or a mission.
+    </en>
+  </relationship>
+  <relationship name="GTFails">
+    <es>
+      La tarea, plan o flujo de trabajo hace fallar ese objetivo; puede indicar una tarea
+      auxiliar (HelperTask) que trata el fallo.
+    </es>
+    <en>
+      The task, plan or workflow makes that goal fail; it can name a helper task (HelperTask)
+      that handles the failure.
+    </en>
+  </relationship>
+  <relationship name="GTDecomposes">
+    <es>
+      El objetivo se descompone en el subobjetivo destino, sin decir si hacen falta todos o
+      basta uno.
+    </es>
+    <en>
+      The goal is decomposed into the target subgoal, without saying whether all of them are
+      needed or one is enough.
+    </en>
+  </relationship>
+  <relationship name="GTDecomposesAND">
+    <es>
+      El objetivo se alcanza cuando se alcanzan todos sus subobjetivos (descomposición Y). En un
+      esquema de Moise, los subobjetivos van en secuencia o en paralelo, en el orden en que se
+      crearon las relaciones.
+    </es>
+    <en>
+      The goal is achieved when all its subgoals are achieved (AND decomposition). In a Moise
+      scheme, the subgoals go in sequence or in parallel, in the order the relationships were
+      created.
+    </en>
+  </relationship>
+  <relationship name="GTDecomposesOR">
+    <es>
+      El objetivo se alcanza cuando se alcanza uno de sus subobjetivos (descomposición O). En un
+      esquema de Moise es una elección.
+    </es>
+    <en>
+      The goal is achieved when one of its subgoals is achieved (OR decomposition). In a Moise
+      scheme it is a choice.
+    </en>
+  </relationship>
+  <relationship name="GTDepends">
+    <es>
+      El objetivo depende del objetivo destino: no puede alcanzarse sin él.
+    </es>
+    <en>
+      The goal depends on the target goal: it cannot be achieved without it.
+    </en>
+  </relationship>
+  <relationship name="GTAndDepends">
+    <es>
+      El objetivo depende conjuntamente de los objetivos destino: necesita todos ellos.
+    </es>
+    <en>
+      The goal depends jointly on the target goals: it needs all of them.
+    </en>
+  </relationship>
+  <relationship name="GTOrDepends">
+    <es>
+      El objetivo depende de alguno de los objetivos destino: le basta uno de ellos.
+    </es>
+    <en>
+      The goal depends on any of the target goals: one of them is enough.
+    </en>
+  </relationship>
+  <relationship name="GTInherits">
+    <es>
+      La entidad mental hereda de la entidad mental destino, que es la padre.
+    </es>
+    <en>
+      The mental entity inherits from the target mental entity, which is the parent.
+    </en>
+  </relationship>
+  <relationship name="Contribute">
+    <es>
+      El objetivo contribuye a alcanzar el objetivo destino, sin decir en qué sentido.
+    </es>
+    <en>
+      The goal contributes to achieving the target goal, without saying in which direction.
+    </en>
+  </relationship>
+  <relationship name="ContributePositively">
+    <es>
+      Alcanzar el objetivo ayuda a alcanzar el objetivo destino.
+    </es>
+    <en>
+      Achieving the goal helps to achieve the target goal.
+    </en>
+  </relationship>
+  <relationship name="ContributeNegatively">
+    <es>
+      Alcanzar el objetivo dificulta alcanzar el objetivo destino.
+    </es>
+    <en>
+      Achieving the goal hinders achieving the target goal.
+    </en>
+  </relationship>
+  <relationship name="WFConsumes">
+    <es>
+      La tarea consume esa entidad: es una entrada que se elimina al terminar la tarea. Con el
+      perfil IAF se toma de la conversación de la tarea o, si no está, del estado mental.
+
+      Con el perfil AgentSpeak, consumir un FrameFact es -creencia en el cuerpo de la regla, y
+      consumir un ApplicationEventSlots hace que el evento dispare la regla (+tick(N) : true
+      &lt;- ...).
+    </es>
+    <en>
+      The task consumes that entity: it is an input deleted when the task finishes. With the IAF
+      profile it is taken from the conversation of the task or, if it is not there, from the
+      mental state.
+
+      With the AgentSpeak profile, consuming a FrameFact is -belief in the body of the rule, and
+      consuming an ApplicationEventSlots makes the event trigger the rule (+tick(N) : true &lt;-
+      ...).
+    </en>
+  </relationship>
+  <relationship name="Consumes">
+    <es>
+      La tarea consume esa entidad tomándola solo del estado mental; se elimina al terminar la
+      tarea (perfil IAF).
+    </es>
+    <en>
+      The task consumes that entity taking it from the mental state only; it is deleted when the
+      task finishes (IAF profile).
+    </en>
+  </relationship>
+  <relationship name="GTModifies">
+    <es>
+      La tarea lee esa entidad del estado mental o de su conversación y puede modificarla, pero
+      no la elimina. Una tarea con solo entradas GTModifies se vuelve a planificar mientras
+      existan esas entidades.
+    </es>
+    <en>
+      The task reads that entity from the mental state or from its conversation and can modify
+      it, but does not delete it. A task with only GTModifies inputs is scheduled again as long
+      as those entities exist.
+    </en>
+  </relationship>
+  <relationship name="GTAffects">
+    <es>
+      La tarea, plan o flujo de trabajo afecta a esa entidad mental, sin precisar cómo (crearla,
+      modificarla o eliminarla).
+    </es>
+    <en>
+      The task, plan or workflow affects that mental entity, without saying how (creating,
+      modifying or deleting it).
+    </en>
+  </relationship>
+  <relationship name="WFProduces">
+    <es>
+      La tarea produce esa entidad o recurso. Con el perfil IAF se guarda en la conversación de
+      la tarea, si la tiene, o en el estado mental. Con el perfil AgentSpeak es +creencia en el
+      cuerpo de la regla, con los valores de sus campos.
+    </es>
+    <en>
+      The task produces that entity or resource. With the IAF profile it is stored in the
+      conversation of the task, if it has one, or in the mental state. With the AgentSpeak
+      profile it is +belief in the body of the rule, with the values of its slots.
+    </en>
+  </relationship>
+  <relationship name="GTCreates">
+    <es>
+      La tarea crea esa entidad en el estado mental. Es la única forma de crear conversaciones.
+
+      Con el perfil AgentSpeak: crear un objetivo es !objetivo en el cuerpo de la regla; crear
+      un FrameFact, +creencia; crear un Workspace, createWorkspace y joinWorkspace con sus
+      artefactos.
+    </es>
+    <en>
+      The task creates that entity in the mental state. It is the only way to create
+      conversations.
+
+      With the AgentSpeak profile: creating a goal is !goal in the body of the rule; creating a
+      FrameFact, +belief; creating a Workspace, createWorkspace and joinWorkspace with its
+      artifacts.
+    </en>
+  </relationship>
+  <relationship name="GTDestroys">
+    <es>
+      La tarea destruye esa entidad mental o ese grupo. Con el perfil AgentSpeak, destruir un
+      OrganizationGroup es la operación destroy de su artefacto de Moise.
+    </es>
+    <en>
+      The task destroys that mental entity or that group. With the AgentSpeak profile,
+      destroying an OrganizationGroup is the destroy operation of its Moise artifact.
+    </en>
+  </relationship>
+  <relationship name="WFCancels">
+    <es>
+      La tarea (o el estado mental) cancela esa conversación, rol, grupo o misión. Con el perfil
+      AgentSpeak: cancelar un Role o una Mission es leaveRole o leaveMission; un
+      OrganizationGroup, abandonar todos sus roles en el grupo.
+    </es>
+    <en>
+      The task (or the mental state) cancels that conversation, role, group or mission. With the
+      AgentSpeak profile: cancelling a Role or a Mission is leaveRole or leaveMission; an
+      OrganizationGroup, leaving all its roles in the group.
+    </en>
+  </relationship>
+  <relationship name="WFUses">
+    <es>
+      La tarea (o el estado mental) usa esa aplicación, recurso, rol, grupo, misión o esquema.
+      En sus Operations se marcan las operaciones de la aplicación que usa.
+
+      Con el perfil IAF genera una referencia a la aplicación para acceder a su API. Con el
+      perfil AgentSpeak llama a las operaciones marcadas; con un Role es adoptRole, con un
+      OrganizationGroup el grupo donde adopta sus roles, con un Scheme se centra en el esquema y
+      con una Mission es commitMission.
+    </es>
+    <en>
+      The task (or the mental state) uses that application, resource, role, group, mission or
+      scheme. Its Operations mark the operations of the application it uses.
+
+      With the IAF profile it generates a reference to the application to access its API. With
+      the AgentSpeak profile it calls the marked operations; with a Role it is adoptRole, with
+      an OrganizationGroup the group where it adopts its roles, with a Scheme it focuses on the
+      scheme and with a Mission it is commitMission.
+    </en>
+  </relationship>
+  <relationship name="WFUsesMethod">
+    <es>
+      La tarea (o el estado mental) usa un método concreto de esa aplicación o recurso.
+    </es>
+    <en>
+      The task (or the mental state) uses a specific method of that application or resource.
+    </en>
+  </relationship>
+  <relationship name="WFDecomposes">
+    <es>
+      La tarea se descompone en la subtarea destino. Con el perfil AgentSpeak, la subtarea se
+      llama con !subtarea y es una regla del mismo agente.
+    </es>
+    <en>
+      The task is decomposed into the target subtask. With the AgentSpeak profile, the subtask
+      is called with !subtask and is a rule of the same agent.
+    </en>
+  </relationship>
+  <relationship name="WFContainsTask">
+    <es>
+      El plan o flujo de trabajo contiene esa tarea o flujo. Con el perfil AgentSpeak, cada
+      tarea de un plan es una de sus reglas.
+    </es>
+    <en>
+      The plan or workflow contains that task or workflow. With the AgentSpeak profile, each
+      task of a plan is one of its rules.
+    </en>
+  </relationship>
+  <relationship name="WFSpecifiesExecution">
+    <es>
+      La tarea se ejecuta según esa interacción: su ejecución consiste en llevarla a cabo.
+    </es>
+    <en>
+      The task is run according to that interaction: running it means carrying the interaction
+      out.
+    </en>
+  </relationship>
+  <relationship name="WFConnects">
+    <es>
+      Conecta dos tareas o flujos de trabajo de una organización: el destino sigue al origen.
+    </es>
+    <en>
+      It connects two tasks or workflows of an organization: the target follows the source.
+    </en>
+  </relationship>
+  <relationship name="WSConnects">
+    <es>
+      Encadena dos tareas de servicio web (TaskWS): el destino sigue al origen. Solo la muestra
+      el perfil Full INGENIAS.
+    </es>
+    <en>
+      It chains two web service tasks (TaskWS): the target follows the source. Only the Full
+      INGENIAS profile shows it.
+    </en>
+  </relationship>
+  <relationship name="IAccesses">
+    <es>
+      La tarea accede a la información que se intercambia en esa interacción, aunque no esté
+      asociada a sus unidades de interacción. Con ese acceso puede lanzar otra instancia de la
+      interacción (perfil IAF).
+    </es>
+    <en>
+      The task accesses the information exchanged in that interaction, even if it is not
+      attached to its interaction units. With that access it can launch another instance of the
+      interaction (IAF profile).
+    </en>
+  </relationship>
+  <relationship name="WFParticipates">
+    <es>
+      El agente, rol o conjunto de agentes participa en ese flujo de trabajo. Con el perfil
+      AgentSpeak, de un Role a una Mission es una norma de Moise: obligación o permiso
+      (Deontic), con su condición y su plazo.
+    </es>
+    <en>
+      The agent, role or set of agents takes part in that workflow. With the AgentSpeak profile,
+      from a Role to a Mission it is a Moise norm: obligation or permission (Deontic), with its
+      condition and time constraint.
+    </en>
+  </relationship>
+  <relationship name="WFDecomposesWF">
+    <es>
+      El flujo de trabajo se descompone en esa tarea o en ese subflujo. Con el perfil
+      AgentSpeak, de un Scheme a una Mission da las misiones del esquema, con la cardinalidad de
+      cada una.
+    </es>
+    <en>
+      The workflow is decomposed into that task or subworkflow. With the AgentSpeak profile,
+      from a Scheme to a Mission it gives the missions of the scheme, with the cardinality of
+      each one.
+    </en>
+  </relationship>
+  <relationship name="OHasWF">
+    <es>
+      La organización tiene ese flujo de trabajo. Con el perfil AgentSpeak, une la Organization
+      a sus Schemes de Moise.
+    </es>
+    <en>
+      The organization has that workflow. With the AgentSpeak profile, it joins the Organization
+      to its Moise Schemes.
+    </en>
+  </relationship>
+  <relationship name="ODecomposesWF">
+    <es>
+      El flujo de trabajo de la organización se descompone en el flujo destino.
+    </es>
+    <en>
+      The workflow of the organization is decomposed into the target workflow.
+    </en>
+  </relationship>
+  <relationship name="OHasGroup">
+    <es>
+      La organización tiene ese grupo. Con el perfil AgentSpeak, los grupos de la Organization
+      son los grupos de Moise del grupo raíz.
+    </es>
+    <en>
+      The organization has that group. With the AgentSpeak profile, the groups of the
+      Organization are the Moise groups of the root group.
+    </en>
+  </relationship>
+  <relationship name="ODecomposesGroup">
+    <es>
+      El grupo se descompone en el subgrupo destino.
+    </es>
+    <en>
+      The group is decomposed into the target subgroup.
+    </en>
+  </relationship>
+  <relationship name="OHasMember">
+    <es>
+      El grupo u organización tiene ese miembro: un agente, rol, recurso o aplicación. Con el
+      perfil AgentSpeak, los roles de un grupo llevan su cardinalidad (1, 0..1, 1..*, 2..5...).
+    </es>
+    <en>
+      The group or organization has that member: an agent, role, resource or application. With
+      the AgentSpeak profile, the roles of a group carry their cardinality (1, 0..1, 1..*,
+      2..5...).
+    </en>
+  </relationship>
+  <relationship name="ORoleDependency">
+    <es>
+      Dependencia entre dos roles. Con el perfil AgentSpeak es un enlace de Moise: conocimiento
+      (acquaintance), comunicación o autoridad, con su alcance, si vale en los subgrupos y si es
+      en los dos sentidos.
+    </es>
+    <en>
+      A dependency between two roles. With the AgentSpeak profile it is a Moise link:
+      acquaintance, communication or authority, with its scope, whether it holds in the
+      subgroups and whether it goes both ways.
+    </en>
+  </relationship>
+  <relationship name="EPerceives">
+    <es>
+      El agente percibe esa aplicación. Con el perfil AgentSpeak se une al workspace del
+      artefacto y se centra en él (focus); sus Operations son las operaciones que usa y sus
+      Events, las percepciones y señales que disparan sus reglas.
+    </es>
+    <en>
+      The agent perceives that application. With the AgentSpeak profile it joins the workspace
+      of the artifact and focuses on it; its Operations are the operations it uses and its
+      Events, the perceptions and signals that trigger its rules.
+    </en>
+  </relationship>
+  <relationship name="EPerceivesPolling">
+    <es>
+      El agente percibe la aplicación consultándola: con el perfil AgentSpeak, percibe las
+      propiedades observables del artefacto (+count(Valor)).
+    </es>
+    <en>
+      The agent perceives the application by polling it: with the AgentSpeak profile, it
+      perceives the observable properties of the artifact (+count(Value)).
+    </en>
+  </relationship>
+  <relationship name="EPerceivesNotification">
+    <es>
+      La aplicación notifica al agente: con el perfil IAF, la aplicación genera eventos
+      ApplicationEventSlots (su atributo Event); con el perfil AgentSpeak, son las señales que
+      emite el artefacto con signal (+tick(N)).
+    </es>
+    <en>
+      The application notifies the agent: with the IAF profile, the application produces
+      ApplicationEventSlots events (its Event attribute); with the AgentSpeak profile, they are
+      the signals the artifact emits with signal (+tick(N)).
+    </en>
+  </relationship>
+  <relationship name="EProvidesOperation">
+    <es>
+      La aplicación ofrece esa operación. Es la forma antigua de modelar operaciones del perfil
+      AgentSpeak: al cargar la especificación se convierten en Methods de la aplicación.
+    </es>
+    <en>
+      The application provides that operation. It is the old way of modelling operations in the
+      AgentSpeak profile: when the specification is loaded they become Methods of the
+      application.
+    </en>
+  </relationship>
+  <relationship name="EHasObservableProperty">
+    <es>
+      El artefacto tiene esa propiedad observable (perfil AgentSpeak): defineObsProperty al
+      iniciarse, que perciben los agentes que se centran en él.
+    </es>
+    <en>
+      The artifact has that observable property (AgentSpeak profile): defineObsProperty when it
+      starts, perceived by the agents that focus on it.
+    </en>
+  </relationship>
+  <relationship name="EContainsArtifact">
+    <es>
+      El workspace contiene ese artefacto (perfil AgentSpeak).
+    </es>
+    <en>
+      The workspace contains that artifact (AgentSpeak profile).
+    </en>
+  </relationship>
+  <relationship name="EJoinsWorkspace">
+    <es>
+      El agente entra en ese workspace de CArtAgO al arrancar (perfil AgentSpeak).
+    </es>
+    <en>
+      The agent joins that CArtAgO workspace when it starts (AgentSpeak profile).
+    </en>
+  </relationship>
+  <relationship name="ApplicationBelongsTo">
+    <es>
+      La aplicación pertenece a ese agente, rol o grupo. Es una agregación.
+    </es>
+    <en>
+      The application belongs to that agent, role or group. It is an aggregation.
+    </en>
+  </relationship>
+  <relationship name="EResourceBelongsTo">
+    <es>
+      El recurso o aplicación pertenece a ese agente, rol o grupo. Es una agregación.
+    </es>
+    <en>
+      The resource or application belongs to that agent, role or group. It is an aggregation.
+    </en>
+  </relationship>
+  <relationship name="IInitiates">
+    <es>
+      El agente o rol inicia esa interacción. Una interacción tiene un único iniciador.
+    </es>
+    <en>
+      The agent or role starts that interaction. An interaction has a single initiator.
+    </en>
+  </relationship>
+  <relationship name="IColaborates">
+    <es>
+      El agente o rol colabora en esa interacción. Una interacción tiene al menos un
+      colaborador.
+    </es>
+    <en>
+      The agent or role collaborates in that interaction. An interaction has at least one
+      collaborator.
+    </en>
+  </relationship>
+  <relationship name="IPursues">
+    <es>
+      La interacción persigue ese objetivo, que sus participantes comparten o persiguen en
+      parte.
+    </es>
+    <en>
+      The interaction pursues that goal, which its participants share or partially pursue.
+    </en>
+  </relationship>
+  <relationship name="IHasSpec">
+    <es>
+      La interacción se detalla con esa especificación: GRASIA, UML o AUML.
+    </es>
+    <en>
+      The interaction is detailed with that specification: GRASIA, UML or AUML.
+    </en>
+  </relationship>
+  <relationship name="UIInitiates">
+    <es>
+      El agente o rol envía esa unidad de interacción. Se le puede asociar la tarea que la
+      envía, que tiene acceso a la información que se intercambia, y condiciones y un plazo para
+      el envío.
+    </es>
+    <en>
+      The agent or role sends that interaction unit. The task that sends it can be attached,
+      which gets access to the information exchanged, and conditions and a timeout for the
+      sending.
+    </en>
+  </relationship>
+  <relationship name="UIColaborates">
+    <es>
+      El agente o rol recibe esa unidad de interacción. Se le puede asociar la tarea que la
+      recibe y condiciones para actualizar el estado mental del receptor.
+    </es>
+    <en>
+      The agent or role receives that interaction unit. The task that receives it can be
+      attached, and conditions to update the mental state of the receiver.
+    </en>
+  </relationship>
+  <relationship name="UIPrecedes">
+    <es>
+      La unidad de interacción precede a la unidad destino. Con el perfil AgentSpeak, una unidad
+      que envía la tarea que recibió la anterior, a quien la envió, es una respuesta.
+    </es>
+    <en>
+      The interaction unit precedes the target unit. With the AgentSpeak profile, a unit sent by
+      the task that received the previous one, to whoever sent it, is a reply.
+    </en>
+  </relationship>
+  <relationship name="UISelection">
+    <es>
+      Tras la unidad de interacción origen se elige una de las unidades destino.
+    </es>
+    <en>
+      After the source interaction unit, one of the target units is chosen.
+    </en>
+  </relationship>
+  <relationship name="UMLSendsMessage">
+    <es>
+      El agente o rol envía un mensaje al agente o rol destino, en una especificación UML de la
+      interacción.
+    </es>
+    <en>
+      The agent or role sends a message to the target agent or role, in a UML specification of
+      the interaction.
+    </en>
+  </relationship>
+  <relationship name="AUMLSendSimple">
+    <es>
+      Un mensaje de un protocolo AUML, de un puerto a otro.
+    </es>
+    <en>
+      A message of an AUML protocol, from one port to another.
+    </en>
+  </relationship>
+  <relationship name="AUMLSelection">
+    <es>
+      Una elección en un protocolo AUML: desde el puerto origen se sigue por uno de los puertos
+      destino.
+    </es>
+    <en>
+      A choice in an AUML protocol: from the source port, one of the target ports is followed.
+    </en>
+  </relationship>
+  <relationship name="AUMLUseProtocol">
+    <es>
+      En ese punto del protocolo AUML se usa otro protocolo (un subprotocolo).
+    </es>
+    <en>
+      At that point of the AUML protocol another protocol (a subprotocol) is used.
+    </en>
+  </relationship>
+  <relationship name="ParticipatesInUseCase">
+    <es>
+      El agente, rol, organización o grupo participa en ese caso de uso.
+    </es>
+    <en>
+      The agent, role, organization or group takes part in that use case.
+    </en>
+  </relationship>
+  <relationship name="UseCasePursues">
+    <es>
+      El caso de uso persigue ese objetivo.
+    </es>
+    <en>
+      The use case pursues that goal.
+    </en>
+  </relationship>
+  <relationship name="UMLDescribesUseCase">
+    <es>
+      El caso de uso se describe con esa interacción.
+    </es>
+    <en>
+      The use case is described by that interaction.
+    </en>
+  </relationship>
+  <relationship name="Includes">
+    <es>
+      El caso de uso incluye el caso de uso destino (include de UML).
+    </es>
+    <en>
+      The use case includes the target use case (UML include).
+    </en>
+  </relationship>
+  <relationship name="Extends">
+    <es>
+      El caso de uso extiende el caso de uso destino (extend de UML).
+    </es>
+    <en>
+      The use case extends the target use case (UML extend).
+    </en>
+  </relationship>
+  <relationship name="Generalizes">
+    <es>
+      El caso de uso generaliza el caso de uso destino.
+    </es>
+    <en>
+      The use case generalizes the target use case.
+    </en>
+  </relationship>
+  <relationship name="UMLAssociation">
+    <es>
+      Una asociación de UML entre dos casos de uso.
+    </es>
+    <en>
+      A UML association between two use cases.
+    </en>
+  </relationship>
+  <relationship name="UMLAnnotatedElement">
+    <es>
+      Une un comentario de UML al elemento que comenta.
+    </es>
+    <en>
+      It joins a UML comment to the element it comments on.
+    </en>
+  </relationship>
+  <relationship name="UMLRealizes">
+    <es>
+      El componente realiza ese elemento del modelo.
+    </es>
+    <en>
+      The component realizes that element of the model.
+    </en>
+  </relationship>
+  <relationship name="CDUsesCode">
+    <es>
+      El elemento usa el código de ese componente de código. Con el perfil IAF es el código Java
+      de una tarea; con el perfil AgentSpeak, el cuerpo de la regla de una tarea, el código de
+      un plan o un agente, o la condición de una creencia definida por una regla.
+    </es>
+    <en>
+      The element uses the code of that code component. With the IAF profile it is the Java code
+      of a task; with the AgentSpeak profile, the body of the rule of a task, the code of a plan
+      or an agent, or the condition of a belief defined by a rule.
+    </en>
+  </relationship>
+  <relationship name="DefinesDeployment">
+    <es>
+      La unidad de despliegue forma parte de ese paquete de despliegue: dice cuántos agentes de
+      un tipo arranca.
+    </es>
+    <en>
+      The deployment unit is part of that deployment package: it says how many agents of a type
+      it starts.
+    </en>
+  </relationship>
+  <relationship name="WFStarts">
+    <es>
+      El flujo de la actividad empieza en el nodo inicial y sigue por la actividad destino.
+    </es>
+    <en>
+      The flow of the activity starts at the initial node and continues with the target
+      activity.
+    </en>
+  </relationship>
+  <relationship name="WFEnds">
+    <es>
+      El flujo de la actividad termina en el nodo final tras la actividad origen.
+    </es>
+    <en>
+      The flow of the activity ends at the end node after the source activity.
+    </en>
+  </relationship>
+  <relationship name="WFDecides">
+    <es>
+      Desde el nodo de decisión, el flujo sigue por la actividad destino.
+    </es>
+    <en>
+      From the decision node, the flow continues with the target activity.
+    </en>
+  </relationship>
+  <relationship name="WFFollows">
+    <es>
+      La actividad destino sigue a la actividad origen.
+    </es>
+    <en>
+      The target activity follows the source activity.
+    </en>
+  </relationship>
+  <relationship name="WFFollowsGuarded">
+    <es>
+      La actividad destino sigue a la actividad origen si se cumple una condición (guarda).
+    </es>
+    <en>
+      The target activity follows the source activity if a condition (guard) holds.
+    </en>
+  </relationship>
+  <relationship name="HGoverns">
+    <es>
+      El agente es el arnés externo de la inteligencia: la elige, proyecta su contexto, limita
+      sus herramientas, confirma las acciones irreversibles y comprueba su resultado. Las
+      herramientas de la inteligencia deben estar permitidas por el rol del agente
+      (AllowedTools).
+    </es>
+    <en>
+      The agent is the outer harness of the intelligence: it chooses it, projects its context,
+      limits its tools, confirms the irreversible actions and checks its outcome. The tools of
+      the intelligence must be allowed by the role of the agent (AllowedTools).
+    </en>
+  </relationship>
+  <relationship name="HRepresents">
+    <es>
+      El agente BDI es la persona simulada: sus objetivos, su rutina como planes, su rol y sus
+      normas.
+    </es>
+    <en>
+      The BDI agent is the simulated persona: its goals, its routine as plans, its role and its
+      norms.
+    </en>
+  </relationship>
+  <relationship name="HEmbodies">
+    <es>
+      La inteligencia de tipo persona da voz y criterio a la persona simulada.
+    </es>
+    <en>
+      The intelligence of kind persona gives voice and judgement to the simulated persona.
+    </en>
+  </relationship>
+  <relationship name="HUsesModel">
+    <es>
+      La inteligencia se ejecuta con ese modelo de lenguaje.
+    </es>
+    <en>
+      The intelligence runs with that language model.
+    </en>
+  </relationship>
+  <relationship name="HLoadsSkill">
+    <es>
+      La inteligencia carga esa habilidad, en el orden indicado (Order), para especializarse.
+    </es>
+    <en>
+      The intelligence loads that skill, in the given order (Order), to specialise.
+    </en>
+  </relationship>
+  <relationship name="HMaxScope">
+    <es>
+      El techo de herramientas de la inteligencia: las operaciones marcadas de esa aplicación
+      (Operations), para cualquier encargo. Ningún encargo puede dar más.
+    </es>
+    <en>
+      The ceiling of tools of the intelligence: the marked operations of that application
+      (Operations), for any commission. No commission can give more.
+    </en>
+  </relationship>
+  <relationship name="HRunsIn">
+    <es>
+      Despliegue: el motor de la inteligencia se ejecuta en ese Sandbox. Se dibuja en el
+      diagrama de despliegue.
+    </es>
+    <en>
+      Deployment: the engine of the intelligence runs in that Sandbox. It is drawn in the
+      deployment diagram.
+    </en>
+  </relationship>
+  <relationship name="HIssues">
+    <es>
+      La tarea o plan encarga el trabajo a una inteligencia en lugar de hacerlo: emite ese
+      encargo.
+    </es>
+    <en>
+      The task or plan commissions the work to an intelligence instead of doing it: it issues
+      that commission.
+    </en>
+  </relationship>
+  <relationship name="HAssignedTo">
+    <es>
+      La inteligencia que lleva a cabo el encargo.
+    </es>
+    <en>
+      The intelligence that carries out the commission.
+    </en>
+  </relationship>
+  <relationship name="HServes">
+    <es>
+      El objetivo que debe alcanzar el encargo (como GTSatisfies). Su VerificationCriterion
+      comprueba el resultado.
+    </es>
+    <en>
+      The goal the commission must achieve (like GTSatisfies). Its VerificationCriterion checks
+      the outcome.
+    </en>
+  </relationship>
+  <relationship name="HScope">
+    <es>
+      Las herramientas de este encargo: las operaciones marcadas de esa aplicación (Operations).
+      Deben estar dentro del techo de la inteligencia (HMaxScope) y del rol del agente.
+    </es>
+    <en>
+      The tools of this commission: the marked operations of that application (Operations). They
+      must be within the ceiling of the intelligence (HMaxScope) and of the role of the agent.
+    </en>
+  </relationship>
+  <relationship name="HUnderPolicy">
+    <es>
+      El encargo está sujeto a esa política de confirmación: qué acciones se someten al agente.
+    </es>
+    <en>
+      The commission is subject to that confirmation policy: which actions are submitted to the
+      agent.
+    </en>
+  </relationship>
+  <relationship name="HProjects">
+    <es>
+      El contexto que recibe el encargo: lo que la inteligencia ve, incluidas las memorias de
+      una persona.
+    </es>
+    <en>
+      The context the commission receives: what the intelligence sees, memories of a persona
+      included.
+    </en>
+  </relationship>
+  <relationship name="HProduces">
+    <es>
+      La forma del resultado del encargo.
+    </es>
+    <en>
+      The shape of the outcome of the commission.
+    </en>
+  </relationship>
+  <relationship name="HEscalatesTo">
+    <es>
+      El siguiente intento si la verificación del encargo falla (de lo particular a lo
+      genérico), en el orden indicado (Order).
+    </es>
+    <en>
+      The next attempt if the verification of the commission fails (from particular to generic),
+      in the given order (Order).
+    </en>
+  </relationship>
+  <relationship name="HOutcomeUpdates">
+    <es>
+      Cómo el resultado se convierte en creencias del agente anotadas con su origen
+      [source(inteligencia)]: LiteralTemplate es la plantilla de la creencia, por ejemplo
+      proposed_scan(Target, Reason).
+    </es>
+    <en>
+      How the outcome becomes beliefs of the agent annotated with their source
+      [source(intelligence)]: LiteralTemplate is the template of the belief, for instance
+      proposed_scan(Target, Reason).
+    </en>
+  </relationship>
+  <relationship name="HConfirmationEscalatesTo">
+    <es>
+      El rol humano al que el agente eleva una confirmación, a partir del umbral de riesgo
+      indicado (Threshold).
+    </es>
+    <en>
+      The human role the agent raises a confirmation to, from the given risk threshold
+      (Threshold).
+    </en>
+  </relationship>
+  <relationship name="HExposes">
+    <es>
+      Las operaciones de la aplicación (Operations) que el servidor MCP ofrece como
+      herramientas: del entorno de este nodo (servidor local) o del entorno de otro nodo
+      (servidor remoto). AllowedRoles limita qué roles pueden usarlas.
+    </es>
+    <en>
+      The operations of the application (Operations) that the MCP server offers as tools: of the
+      environment of this node (local server) or of the environment of another node (remote
+      server). AllowedRoles limits which roles can use them.
+    </en>
+  </relationship>
+  <relationship name="AGORelationshipGroup">
+    <es>
+      Relación entre dos grupos de la organización, sin precisar su tipo.
+    </es>
+    <en>
+      A relationship between two groups of the organization, without saying its kind.
+    </en>
+  </relationship>
+  <relationship name="AGORelationshipMember">
+    <es>
+      Relación entre dos agentes o roles, sin precisar su tipo.
+    </es>
+    <en>
+      A relationship between two agents or roles, without saying its kind.
+    </en>
+  </relationship>
+  <relationship name="AGORelationshipOrg">
+    <es>
+      Relación entre dos organizaciones, sin precisar su tipo.
+    </es>
+    <en>
+      A relationship between two organizations, without saying its kind.
+    </en>
+  </relationship>
+  <relationship name="AGOSubordinationRelationshipGroup">
+    <es>
+      Relación de subordinación entre dos grupos de la organización: el origen está subordinado
+      al destino.
+    </es>
+    <en>
+      A subordination relationship between two groups of the organization: the source is
+      subordinate to the target.
+    </en>
+  </relationship>
+  <relationship name="AGOSubordinationRelationshipMember">
+    <es>
+      Relación de subordinación entre dos agentes o roles: el origen está subordinado al
+      destino.
+    </es>
+    <en>
+      A subordination relationship between two agents or roles: the source is subordinate to the
+      target.
+    </en>
+  </relationship>
+  <relationship name="AGOSubordinationRelationshipOrg">
+    <es>
+      Relación de subordinación entre dos organizaciones: el origen está subordinado al destino.
+    </es>
+    <en>
+      A subordination relationship between two organizations: the source is subordinate to the
+      target.
+    </en>
+  </relationship>
+  <relationship name="AGOCondSubordinationRelationshipGroup">
+    <es>
+      Relación de subordinación condicional entre dos grupos de la organización: el origen está
+      subordinado al destino solo si se cumple una condición.
+    </es>
+    <en>
+      A conditional subordination relationship between two groups of the organization: the
+      source is subordinate to the target only if a condition holds.
+    </en>
+  </relationship>
+  <relationship name="AGOCondSubordinationRelationshipMember">
+    <es>
+      Relación de subordinación condicional entre dos agentes o roles: el origen está
+      subordinado al destino solo si se cumple una condición.
+    </es>
+    <en>
+      A conditional subordination relationship between two agents or roles: the source is
+      subordinate to the target only if a condition holds.
+    </en>
+  </relationship>
+  <relationship name="AGOCondSubordinationRelationshipOrg">
+    <es>
+      Relación de subordinación condicional entre dos organizaciones: el origen está subordinado
+      al destino solo si se cumple una condición.
+    </es>
+    <en>
+      A conditional subordination relationship between two organizations: the source is
+      subordinate to the target only if a condition holds.
+    </en>
+  </relationship>
+  <relationship name="AGOInconditionalSubordinationRelationshipGroup">
+    <es>
+      Relación de subordinación incondicional entre dos grupos de la organización: el origen
+      está siempre subordinado al destino.
+    </es>
+    <en>
+      An unconditional subordination relationship between two groups of the organization: the
+      source is always subordinate to the target.
+    </en>
+  </relationship>
+  <relationship name="AGOInconditionalSubordinationRelationshipMember">
+    <es>
+      Relación de subordinación incondicional entre dos agentes o roles: el origen está siempre
+      subordinado al destino.
+    </es>
+    <en>
+      An unconditional subordination relationship between two agents or roles: the source is
+      always subordinate to the target.
+    </en>
+  </relationship>
+  <relationship name="AGOInconditionalSubordinationRelationshipOrg">
+    <es>
+      Relación de subordinación incondicional entre dos organizaciones: el origen está siempre
+      subordinado al destino.
+    </es>
+    <en>
+      An unconditional subordination relationship between two organizations: the source is
+      always subordinate to the target.
+    </en>
+  </relationship>
+  <relationship name="AGOClientServerRelationshipGroup">
+    <es>
+      Relación cliente-servidor entre dos grupos de la organización: el origen pide servicios
+      que ofrece el destino.
+    </es>
+    <en>
+      A client-server relationship between two groups of the organization: the source requests
+      services the target provides.
+    </en>
+  </relationship>
+  <relationship name="AGOClientServerRelationshipMember">
+    <es>
+      Relación cliente-servidor entre dos agentes o roles: el origen pide servicios que ofrece
+      el destino.
+    </es>
+    <en>
+      A client-server relationship between two agents or roles: the source requests services the
+      target provides.
+    </en>
+  </relationship>
+  <relationship name="AGOClientServerRelationshipOrg">
+    <es>
+      Relación cliente-servidor entre dos organizaciones: el origen pide servicios que ofrece el
+      destino.
+    </es>
+    <en>
+      A client-server relationship between two organizations: the source requests services the
+      target provides.
+    </en>
+  </relationship>
+
+  <!-- ═══ Other elements: abstract types and elements created inside others
+       Otros elementos: tipos abstractos y elementos que se crean dentro de otros ═══ -->
+  <entity name="INGENIASObject">
+    <es>
+      Concepto raíz de las entidades de INGENIAS: todas tienen un identificador, una descripción
+      (Description) y un campo de código (Code). Es un tipo abstracto: no se dibuja, pero cuando
+      una relación admite INGENIASObject, admite cualquier entidad de INGENIAS.
+    </es>
+    <en>
+      Root concept of the INGENIAS entities: all of them have an identifier, a description
+      (Description) and a code field (Code). It is an abstract type: it is not drawn, but when a
+      relationship accepts INGENIASObject, it accepts any INGENIAS entity.
+    </en>
+  </entity>
+  <entity name="Autonomous_entity">
+    <es>
+      Concepto raíz de las entidades con identidad que persiguen objetivos: Agent y
+      Organization. Es un tipo abstracto.
+    </es>
+    <en>
+      Root concept of the entities with identity that pursue goals: Agent and Organization. It
+      is an abstract type.
+    </en>
+  </entity>
+  <entity name="AgentComponent">
+    <es>
+      Cualquier componente posible de un agente: tareas, aplicaciones, recursos, gestor y
+      procesador del estado mental. No impone cómo aparecerá en la arquitectura final del
+      agente, solo que su funcionalidad estará en ella. Es un tipo abstracto.
+    </es>
+    <en>
+      Any possible component of an agent: tasks, applications, resources, manager and processor
+      of the mental state. It does not impose how it will appear in the final architecture of
+      the agent, only that its functionality will be there. It is an abstract type.
+    </en>
+  </entity>
+  <entity name="MentalEntity">
+    <es>
+      Cualquier elemento que puede formar parte del estado mental de un agente: hechos,
+      creencias, eventos, objetivos, compromisos, conversaciones. Es un tipo abstracto: cuando
+      una relación admite MentalEntity, admite cualquiera de ellos.
+    </es>
+    <en>
+      Any element that may form part of the mental state of an agent: facts, beliefs, events,
+      goals, commitments, conversations. It is an abstract type: when a relationship accepts
+      MentalEntity, it accepts any of them.
+    </en>
+  </entity>
+  <entity name="InformationMentalEntity">
+    <es>
+      Una entidad mental que contiene información sobre el mundo: hechos, creencias, eventos y
+      conversaciones. Es un tipo abstracto.
+    </es>
+    <en>
+      A mental entity that holds information about the world: facts, beliefs, events and
+      conversations. It is an abstract type.
+    </en>
+  </entity>
+  <entity name="ControlMentalEntity">
+    <es>
+      Una entidad mental que se usa en los procesos de decisión: objetivos y compromisos. Es un
+      tipo abstracto.
+    </es>
+    <en>
+      A mental entity used in decision processes: goals and commitments. It is an abstract type.
+    </en>
+  </entity>
+  <entity name="Specification">
+    <es>
+      Concepto general para la especificación de una interacción, que puede describirse con
+      distintos formalismos: GRASIASpecification, UMLSpecification o AUMLSpecification. Es un
+      tipo abstracto.
+    </es>
+    <en>
+      General concept for the specification of an interaction, which can be described with
+      different formalisms: GRASIASpecification, UMLSpecification or AUMLSpecification. It is an
+      abstract type.
+    </en>
+  </entity>
+  <entity name="UseCase">
+    <es>
+      Un caso de uso del sistema. Es el tipo general de TextUseCase e INGENIASUseCase.
+    </es>
+    <en>
+      A use case of the system. It is the general type of TextUseCase and INGENIASUseCase.
+    </en>
+  </entity>
+  <entity name="UMLObject">
+    <es>
+      Concepto raíz de los elementos de UML que usa INGENIAS: nodos de actividad, notas, casos
+      de uso. Es un tipo abstracto.
+    </es>
+    <en>
+      Root concept of the UML elements INGENIAS uses: activity nodes, notes, use cases. It is an
+      abstract type.
+    </en>
+  </entity>
+  <entity name="UMLClassifier">
+    <es>
+      Concepto raíz de los clasificadores de UML (clases, componentes). Es un tipo abstracto.
+    </es>
+    <en>
+      Root concept of UML classifiers (classes, components). It is an abstract type.
+    </en>
+  </entity>
+  <entity name="UMLClass">
+    <es>
+      Una clase de UML. Es un tipo abstracto que no aparece en la paleta.
+    </es>
+    <en>
+      A UML class. It is an abstract type that does not appear in the palette.
+    </en>
+  </entity>
+  <entity name="UMLComponent">
+    <es>
+      Un componente de UML: el tipo general de INGENIASComponent.
+    </es>
+    <en>
+      A UML component: the general type of INGENIASComponent.
+    </en>
+  </entity>
+  <entity name="AUMLComponent">
+    <es>
+      Concepto raíz de los elementos de un protocolo AUML, que están contenidos en otro
+      (Parent). Es un tipo abstracto.
+    </es>
+    <en>
+      Root concept of the elements of an AUML protocol, which are contained in another one
+      (Parent). It is an abstract type.
+    </en>
+  </entity>
+  <entity name="AUMLContainer">
+    <es>
+      Un elemento de un protocolo AUML que contiene otros (Children): protocolos, líneas de
+      vida, columnas, alternativas. Es un tipo abstracto.
+    </es>
+    <en>
+      An element of an AUML protocol that contains others (Children): protocols, lifelines,
+      columns, alternatives. It is an abstract type.
+    </en>
+  </entity>
+  <entity name="Method">
+    <es>
+      Una operación de una aplicación: su nombre (Name), sus parámetros (Parameter) y su
+      resultado (Result). Se crea en el diálogo de edición de la aplicación (Methods) y se marca
+      en las Operations de las relaciones que la usan (WFUses, EPerceives, HScope...).
+
+      Con el perfil AgentSpeak es una operación del artefacto (un parámetro de Type out es de
+      salida). En HADK, EffectClass dice si su efecto es readOnly, reversible o irreversible
+      (las irreversibles requieren confirmación) y ExposeMCP si se ofrece por un servidor MCP
+      local.
+    </es>
+    <en>
+      An operation of an application: its name (Name), its parameters (Parameter) and its result
+      (Result). It is created in the edition dialog of the application (Methods) and checked in
+      the Operations of the relationships that use it (WFUses, EPerceives, HScope...).
+
+      With the AgentSpeak profile it is an operation of the artifact (a parameter of Type out is
+      an output). In HADK, EffectClass says whether its effect is readOnly, reversible or
+      irreversible (irreversible ones require confirmation) and ExposeMCP whether a local MCP
+      server offers it.
+    </en>
+  </entity>
+  <entity name="MethodParameter">
+    <es>
+      Un parámetro de una operación (Method): su nombre (Name) y su tipo (Type). Con el perfil
+      AgentSpeak, el Type out indica un parámetro de salida.
+    </es>
+    <en>
+      A parameter of an operation (Method): its name (Name) and its type (Type). With the
+      AgentSpeak profile, Type out marks an output parameter.
+    </en>
+  </entity>
+  <entity name="Slot">
+    <es>
+      Un campo (slot) de un FrameFact o de un evento: su nombre (Name), tipo (Type) y valor
+      (Value). En la implementación es un atributo de un objeto (IAF) o un argumento de la
+      creencia (AgentSpeak). Se crea en el diálogo de edición del hecho.
+    </es>
+    <en>
+      A slot of a FrameFact or an event: its name (Name), type (Type) and value (Value). In the
+      implementation it is an attribute of an object (IAF) or an argument of the belief
+      (AgentSpeak). It is created in the edition dialog of the fact.
+    </en>
+  </entity>
+  <entity name="ObjectSlot">
+    <es>
+      Un campo de un FrameFact cuyo valor es un objeto (ObjectValue).
+    </es>
+    <en>
+      A slot of a FrameFact whose value is an object (ObjectValue).
+    </en>
+  </entity>
+  <entity name="SlotValueSpecification">
+    <es>
+      El valor (Value) que toma un campo (Slot) en una instancia concreta, por ejemplo en una
+      MentalInstanceSpecification.
+    </es>
+    <en>
+      The value (Value) a slot (Slot) takes in a concrete instance, for instance in a
+      MentalInstanceSpecification.
+    </en>
+  </entity>
+  <entity name="Parameter">
+    <es>
+      Un parámetro de configuración de un despliegue o de un paquete de pruebas: su nombre
+      (Name) y su valor (Value).
+    </es>
+    <en>
+      A configuration parameter of a deployment or a testing package: its name (Name) and its
+      value (Value).
+    </en>
+  </entity>
+  <entity name="FileSpecMapping">
+    <es>
+      Asocia una entidad (Entity) con un fichero (File) de la especificación.
+    </es>
+    <en>
+      It associates an entity (Entity) with a file (File) of the specification.
+    </en>
+  </entity>
+  <entity name="FileSpecPatternMapping">
+    <es>
+      Un FileSpecMapping que además declara un patrón (Pattern), por ejemplo que el fichero
+      asociado es único (singleton).
+    </es>
+    <en>
+      A FileSpecMapping that also declares a pattern (Pattern), for instance that the associated
+      file is a singleton.
+    </en>
+  </entity>
+  <entity name="DeploymentUnitByTypeWithInitMS">
+    <es>
+      Una unidad de despliegue que da el estado mental inicial (InitialState) de los agentes que
+      arranca. Es una variante de DeploymentUnitByType.
+    </es>
+    <en>
+      A deployment unit that gives the initial mental state (InitialState) of the agents it
+      starts. It is a variant of DeploymentUnitByType.
+    </en>
+  </entity>
+  <entity name="AgentDescription">
+    <es>
+      Una descripción más detallada de condiciones de satisfacción o fallo de un objetivo, de la
+      colaboración en una interacción o de requisitos de un agente. Sus variantes son
+      NaturalLanguageAgentDescription, PROLOGAgentDescription y GRASIAAgentDescription.
+    </es>
+    <en>
+      A more detailed description of conditions of goal satisfaction or failure, of
+      collaboration in an interaction or of the requirements of an agent. Its variants are
+      NaturalLanguageAgentDescription, PROLOGAgentDescription and GRASIAAgentDescription.
+    </en>
+  </entity>
+  <entity name="NaturalLanguageAgentDescription">
+    <es>
+      Una descripción de un agente en lenguaje natural, para condiciones de satisfacción o fallo
+      de objetivos y de colaboración en interacciones.
+    </es>
+    <en>
+      A description of an agent in natural language, for conditions of goal satisfaction or
+      failure and of collaboration in interactions.
+    </en>
+  </entity>
+  <entity name="PROLOGAgentDescription">
+    <es>
+      Una descripción de un agente en Prolog (PROLOGDescription), para condiciones de
+      satisfacción o fallo de objetivos y de colaboración en interacciones. No se comprueba su
+      sintaxis.
+    </es>
+    <en>
+      A description of an agent in Prolog (PROLOGDescription), for conditions of goal
+      satisfaction or failure and of collaboration in interactions. Its syntax is not checked.
+    </en>
+  </entity>
+  <entity name="GRASIAAgentDescription">
+    <es>
+      Una descripción de un agente mediante un diagrama de agente (DescriptionWithAgentModel),
+      normalmente con estados mentales asociados a un ConcreteAgent o a una
+      AgentRequirementsQuery.
+    </es>
+    <en>
+      A description of an agent through an agent diagram (DescriptionWithAgentModel), usually
+      with mental states associated to a ConcreteAgent or an AgentRequirementsQuery.
+    </en>
+  </entity>
+  <entity name="MentalStatePattern">
+    <es>
+      Una descripción del estado mental que se exige a un agente o conjunto de agentes, que
+      puede expresarse de distintas formas según la plataforma. Es un tipo abstracto.
+    </es>
+    <en>
+      A description of the mental state required from an agent or a set of agents, which can be
+      expressed in different ways depending on the platform. It is an abstract type.
+    </en>
+  </entity>
+  <entity name="SymbolicMentalStatePattern">
+    <es>
+      Un patrón de estado mental expresado con una expresión simbólica. Sus variantes son
+      AOPMentalStatePattern y GRASIAMentalStatePattern.
+    </es>
+    <en>
+      A mental state pattern expressed with a symbolic expression. Its variants are
+      AOPMentalStatePattern and GRASIAMentalStatePattern.
+    </en>
+  </entity>
+  <entity name="AOPMentalStatePattern">
+    <es>
+      Un patrón de estado mental en el lenguaje Agent0 de la programación orientada a agentes de
+      Shoham (AOPExpression). No se comprueba su sintaxis.
+    </es>
+    <en>
+      A mental state pattern in the Agent0 language of Shoham's agent-oriented programming
+      (AOPExpression). Its syntax is not checked.
+    </en>
+  </entity>
+  <entity name="GRASIAMentalStatePattern">
+    <es>
+      Un patrón de estado mental descrito con un diagrama de agente (DescriptionWithAgentModel):
+      una AutonomousEntityQuery asociada a un estado mental con las entidades mentales
+      requeridas.
+    </es>
+    <en>
+      A mental state pattern described with an agent diagram (DescriptionWithAgentModel): an
+      AutonomousEntityQuery associated to a mental state with the required mental entities.
+    </en>
+  </entity>
+  <entity name="MessagePassing">
+    <es>
+      Una unidad de interacción implementada como paso de mensajes entre dos actores.
+    </es>
+    <en>
+      An interaction unit implemented as a message exchange between two actors.
+    </en>
+  </entity>
+  <entity name="RemoteProcedureCall">
+    <es>
+      Una unidad de interacción implementada como llamada a procedimiento remoto: se invocan
+      métodos de objetos de otras máquinas como si fueran locales.
+    </es>
+    <en>
+      An interaction unit implemented as a remote procedure call: methods of objects on other
+      machines are invoked as if they were local.
+    </en>
+  </entity>
+  <entity name="ShareTouple">
+    <es>
+      Una unidad de interacción implementada con un espacio de tuplas compartido: el iniciador
+      deja la información en el espacio y los colaboradores la leen.
+    </es>
+    <en>
+      An interaction unit implemented with a shared tuple space: the initiator leaves the
+      information in the space and the collaborators read it.
+    </en>
+  </entity>
+  <entity name="ActionUML">
+    <es>
+      Una acción de un diagrama de actividad, que realizan las tareas indicadas (Tasks).
+    </es>
+    <en>
+      An action of an activity diagram, performed by the given tasks (Tasks).
+    </en>
+  </entity>
+  <entity name="ActivityFinal">
+    <es>
+      El final de un diagrama de actividad.
+    </es>
+    <en>
+      The end of an activity diagram.
+    </en>
+  </entity>
+  <entity name="JoinNode">
+    <es>
+      Nodo de unión de un diagrama de actividad: espera a que terminen varias actividades
+      paralelas.
+    </es>
+    <en>
+      Join node of an activity diagram: it waits for several parallel activities to finish.
+    </en>
+  </entity>
+  <entity name="MergeNode">
+    <es>
+      Nodo de fusión de un diagrama de actividad: reúne varios caminos alternativos en uno.
+    </es>
+    <en>
+      Merge node of an activity diagram: it brings several alternative paths together into one.
+    </en>
+  </entity>
+  <entity name="RuntimeConversation">
+    <es>
+      Una conversación en ejecución (perfil IAF): su estado, la interacción a la que
+      corresponde, sus conversaciones padre e hijas y la pila de lo que ha ocurrido. La crea el
+      IAF, no el modelo.
+    </es>
+    <en>
+      A conversation at run time (IAF profile): its state, the interaction it corresponds to,
+      its parent and child conversations and the stack of what has happened. The IAF creates it,
+      not the model.
+    </en>
+  </entity>
+  <entity name="RuntimeEvent">
+    <es>
+      Una instancia de un evento en ejecución (perfil IAF), con la pila de lo que le ha
+      ocurrido.
+    </es>
+    <en>
+      A run-time instance of an event (IAF profile), with the stack of what happened to it.
+    </en>
+  </entity>
+  <entity name="RuntimeFact">
+    <es>
+      Una instancia de un hecho en ejecución (perfil IAF), con la pila de lo que le ha ocurrido.
+    </es>
+    <en>
+      A run-time instance of a fact (IAF profile), with the stack of what happened to it.
+    </en>
+  </entity>
+  <entity name="StackEntry">
+    <es>
+      Una entrada de la pila de una entidad en ejecución: la operación, cuándo, quién la hizo y
+      dónde.
+    </es>
+    <en>
+      An entry of the stack of a run-time entity: the operation, when, who did it and where.
+    </en>
+  </entity>
+</metamodel-help>
