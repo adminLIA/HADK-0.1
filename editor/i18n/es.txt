@@ -561,6 +561,9 @@ Search entities	Buscar entidades
 automatic	automática
 manual	manual
 
+# ── the description of a new element ──────────────────────────────────────
+It is recommended to write a description of the modelling element created	Se recomienda crear una descripción del elemento de modelado creado
+
 # [fragments] pieces of messages, translated only inside the parts of a message
 ", ...) in Python)	", ...) en Python)
 (jacamo_api.signal("	(jacamo_api.signal("

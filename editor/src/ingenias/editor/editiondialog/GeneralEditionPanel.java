@@ -163,6 +163,17 @@ public class GeneralEditionPanel
         this.setAlignmentX(Component.LEFT_ALIGNMENT);
         this.add(main);
 
+        // the help of the type of the element (or diagram) edited, in the corporate blue
+        javax.swing.JButton help = ingenias.editor.help.MetamodelHelp.helpButton(
+                                       ingenias.editor.help.MetamodelHelp.typeOf(ent));
+        if (help != null) {
+            JPanel row = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 4, 3));
+            row.add(help);
+            row.setAlignmentX(Component.LEFT_ALIGNMENT);
+            row.setMaximumSize(new Dimension(Integer.MAX_VALUE, help.getPreferredSize().height + 6));
+            main.add(row);
+        }
+
         /*
          *  BoxLayout bl=new BoxLayout(this,BoxLayout.Y_AXIS);
          *  this.setLayout(bl);

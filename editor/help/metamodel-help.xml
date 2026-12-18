@@ -35,6 +35,52 @@
       states of interest. With the HADK harness it also says which agentic intelligences the
       agent governs (HGoverns) and which simulated persona it represents (HRepresents).
     </en>
+    <example profile="AgentSpeak" file="src/agt/greeter.asl">
+      <es>
+        Diagrama de agente del Hello world de JaCaMo: el agente Greeter tiene en su MentalState el
+        objetivo start y es responsable (WFResponsable) del plan greet, que satisface start. El
+        agente es un fichero .asl con sus objetivos iniciales y las reglas de sus planes; el cuerpo
+        de la regla es el componente de código del plan.
+      </es>
+      <en>
+        Agent diagram of the JaCaMo Hello world: the agent Greeter has the goal start in its
+        MentalState and is responsible (WFResponsable) for the plan greet, which satisfies start.
+        The agent is a .asl file with its initial goals and the rules of its plans; the body of the
+        rule is the code component of the plan.
+      </en>
+      <source><![CDATA[
+// --- Initial goals (MentalState and GTPursues of the agent, goals of its roles)
+!start.
+
+//#start_node:greet <--- DO NOT REMOVE THIS
++!start : true <-
+    .print("Hello world!");
+    inc;
+    ?count(N);
+    .print("The counter is now ", N).
+//#end_node:greet <--- DO NOT REMOVE THIS
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/agents/HelloWorldAgentJADEAgent.java">
+      <es>
+        Diagrama de agente del Hello world del IAF: HelloWorldAgent persigue el objetivo GreetWorld
+        y su estado mental inicial tiene el hecho GreetTriggerer. El agente es una clase JADE que
+        crea ese estado mental al arrancar.
+      </es>
+      <en>
+        Agent diagram of the IAF Hello world: HelloWorldAgent pursues the goal GreetWorld and its
+        initial mental state has the fact GreetTriggerer. The agent is a JADE class that creates
+        that mental state when it starts.
+      </en>
+      <source><![CDATA[
+sg= new ingenias.editor.entities.StateGoal("GreetWorld");
+sg.setState("pending");
+this.getMSM().addMentalEntity(sg);
+...
+ff= new GreetTriggerer();
+this.getMSM().addMentalEntity(ff);
+]]></source>
+    </example>
   </diagram>
   <diagram name="OrganizationModel">
     <es>
@@ -60,6 +106,31 @@
       norms that oblige or permit each role to commit to a mission (WFParticipates, normative
       specification).
     </en>
+    <example profile="AgentSpeak" file="src/org/cinemas.xml  ·  cinema.jcm">
+      <es>
+        La organización del ejemplo cinema: el grupo ticketMarket con los roles userAssistant, buyer
+        y seller (OHasMember, con su cardinalidad). Es una especificación Moise, y el .jcm crea sus
+        grupos y da a cada agente su rol.
+      </es>
+      <en>
+        The organisation of the cinema example: the group ticketMarket with the roles userAssistant,
+        buyer and seller (OHasMember, with their cardinality). It is a Moise specification, and the
+        .jcm creates its groups and gives each agent its role.
+      </en>
+      <source><![CDATA[
+<group-specification id="ticketMarket" min="1" max="1">
+    <roles>
+        <role id="userAssistant" min="1" max="1"/>
+        <role id="buyer" min="1"/>
+        <role id="seller" min="1"/>
+    </roles>
+</group-specification>
+
+agent buyerAgent : buyerAgent.asl {
+    roles: buyer in cinemas.ticketMarket
+}
+]]></source>
+    </example>
   </diagram>
   <diagram name="EnvironmentModel">
     <es>
@@ -86,6 +157,57 @@
       Workspaces. With the HADK harness, an MCPServer exposes operations of the environment as
       MCP tools (HExposes) or stands for the environment of another node.
     </en>
+    <example profile="AgentSpeak" file="src/env/tools/Counter.java  ·  hello.jcm">
+      <es>
+        El entorno del Hello world: la EnvironmentApplication counter con la operación inc (un
+        Method) y la propiedad observable count (EHasObservableProperty); el agente Greeter la
+        percibe (EPerceives). Es un artefacto CArtAgO del workspace env, y el .jcm une al agente con
+        él.
+      </es>
+      <en>
+        The environment of the Hello world: the EnvironmentApplication counter with the operation
+        inc (a Method) and the observable property count (EHasObservableProperty); the agent Greeter
+        perceives it (EPerceives). It is a CArtAgO artifact of the workspace env, and the .jcm joins
+        the agent to it.
+      </en>
+      <source><![CDATA[
+public class Counter extends Artifact {
+    void init() {
+        defineObsProperty("count", 0);
+    }
+    @OPERATION
+    void inc() {
+    }
+}
+
+agent greeter : greeter.asl {
+    join: env
+    focus: env.counter
+}
+workspace env {
+    artifact counter : tools.Counter()
+}
+]]></source>
+    </example>
+    <example profile="IAF" file="permsrc/ingenias/jade/components/GUIApp.java">
+      <es>
+        En el IAF el entorno son aplicaciones: la Application GUI del ejemplo GUI agent da una clase
+        abstracta con sus métodos y una implementación (GUIAppImp) que se genera una vez para que la
+        completes.
+      </es>
+      <en>
+        In the IAF the environment is made of applications: the Application GUI of the GUI agent
+        example gives an abstract class with its methods and an implementation (GUIAppImp) generated
+        once for you to complete it.
+      </en>
+      <source><![CDATA[
+public abstract class GUIApp extends Application{
+ public GUIApp(){
+  super();
+ }
+}
+]]></source>
+    </example>
   </diagram>
   <diagram name="TasksAndGoalsModel">
     <es>
@@ -110,6 +232,47 @@
       is a rule +!goal : context &lt;- body. With the HADK harness, a task can commission its
       work to an agentic intelligence through a Commission (HIssues).
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;agent&gt;.asl">
+      <es>
+        Una tarea que satisface el objetivo deliver (GTSatisfies) con la condición stock
+        (SatisfactionBeliefs), consume el hecho order (WFConsumes), produce sent (WFProduces) y crea
+        el objetivo notify (GTCreates). Es una regla del agente responsable: su disparador, su
+        contexto y las acciones de su cuerpo salen de esas relaciones.
+      </es>
+      <en>
+        A task that satisfies the goal deliver (GTSatisfies) with the condition stock
+        (SatisfactionBeliefs), consumes the fact order (WFConsumes), produces sent (WFProduces) and
+        creates the goal notify (GTCreates). It is a rule of the responsible agent: its trigger, its
+        context and the actions of its body come from those relationships.
+      </en>
+      <source><![CDATA[
++!deliver : stock <-
+    -order(_);
+    +sent(N);
+    !notify.
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/components/HelloWorldTaskTask.java">
+      <es>
+        La tarea HelloWorldTask satisface GreetWorld y consume GreetTriggerer: el IAF genera su
+        clase, que recibe sus entradas, y el agente la elige para satisfacer el objetivo cuando las
+        entradas están en su estado mental. Su código es el del componente de código de la tarea.
+      </es>
+      <en>
+        The task HelloWorldTask satisfies GreetWorld and consumes GreetTriggerer: the IAF generates
+        its class, which receives its inputs, and the agent chooses it to satisfy the goal when the
+        inputs are in its mental state. Its code is that of the code component of the task.
+      </en>
+      <source><![CDATA[
+public class HelloWorldTaskTask extends Task{
+ public void execute() throws TaskException{
+  GreetTriggerer eiGreetTriggerer=(GreetTriggerer)this.getFirstInputOfType("GreetTriggerer");
+  ...
+  javax.swing.JOptionPane.showMessageDialog(null,"Hello world", "Hello!", ...);
+ }
+}
+]]></source>
+    </example>
   </diagram>
   <diagram name="InteractionModel">
     <es>
@@ -134,6 +297,47 @@
       or AUML specification (IHasSpec). With the AgentSpeak profile, each interaction unit is a
       .send message with its performative.
     </en>
+    <example profile="AgentSpeak" file="src/agt/buyerAgent.asl">
+      <es>
+        La unidad de interacción obtainTicket del ejemplo cinema: la envía el rol buyer
+        (UIInitiates) al rol seller (UIColaborates) con la performativa tell. El emisor tiene una
+        regla +!obtainTicket con el .send; la tarea que la recibe se dispara cuando llega:
+        +requestedMovie(...)[source(Sender)].
+      </es>
+      <en>
+        The interaction unit obtainTicket of the cinema example: the role buyer sends it
+        (UIInitiates) to the role seller (UIColaborates) with the performative tell. The sender has
+        a rule +!obtainTicket with the .send; the task that receives it is triggered when it
+        arrives: +requestedMovie(...)[source(Sender)].
+      </en>
+      <source><![CDATA[
+@obtainTicket
++!obtainTicket : true <-
+    .my_name(Me);
+    .findall(Ag, play(Ag, seller, _) & Ag \== Me, ToSeller);
+    for (requestedMovie(MovieName, Session, MaxPrice, Cinema)) {
+        .send(ToSeller, tell, requestedMovie(MovieName, Session, MaxPrice, Cinema))
+    }.
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/smachines/InitiatorAgentProtocol.java">
+      <es>
+        En el IAF cada interacción es un protocolo: el ejemplo interaction genera, para el iniciador
+        y para cada colaborador, una máquina de estados (Protocol, StateBehavior) que envía y espera
+        los mensajes de sus unidades de interacción.
+      </es>
+      <en>
+        In the IAF each interaction is a protocol: the interaction example generates, for the
+        initiator and for each collaborator, a state machine (Protocol, StateBehavior) that sends
+        and waits for the messages of its interaction units.
+      </en>
+      <source><![CDATA[
+smachines/InitiatorAgentProtocol.java
+smachines/InitiatorSampleInteractionStateBehavior.java
+smachines/ColAgent1Protocol.java
+smachines/ColaboratorSampleInteractionStateBehavior.java
+]]></source>
+    </example>
   </diagram>
   <diagram name="HarnessModel">
     <es>
@@ -162,6 +366,27 @@
       annotated with their source. Rules R1 to R14 check it when the AgentSpeak code is
       generated.
     </en>
+    <example profile="AgentSpeak" file="src/agt/uavc.asl  ·  src/resources/harness/">
+      <es>
+        El harness de gamsfire: el agente Uavc gobierna la inteligencia ScanAdvisor (HGoverns) y le
+        encarga la comisión ProposeScan (HAssignedTo), que sirve al objetivo MonitorFirefront
+        (HServes). El agente tiene una regla por comisión que llama a harness.commission y verifica
+        el resultado; lo que es cada comisión e inteligencia va en src/resources/harness.
+      </es>
+      <en>
+        The harness of gamsfire: the agent Uavc governs the intelligence ScanAdvisor (HGoverns) and
+        assigns it the commission ProposeScan (HAssignedTo), which serves the goal MonitorFirefront
+        (HServes). The agent has a rule per commission that calls harness.commission and verifies
+        the outcome; what each commission and intelligence is goes in src/resources/harness.
+      </en>
+      <source><![CDATA[
+// commission ProposeScan: to intelligence ScanAdvisor, for goal MonitorFirefront
++!commission_proposeScan <-
+    harness.commission(proposeScan, Outcome);
+    !verify_proposeScan(Outcome).
+-!commission_proposeScan <- !escalate_proposeScan.
+]]></source>
+    </example>
   </diagram>
   <diagram name="ComponentDiagram">
     <es>
@@ -184,6 +409,42 @@
       AslCodeComponent is the body of the rule of a task, the code of a plan or of an agent, or
       the condition of a belief defined by a rule.
     </en>
+    <example profile="AgentSpeak" file="src/agt/greeter.asl">
+      <es>
+        El AslCodeComponent del plan greet (CDUsesCode) tiene el código de su regla. El generador lo
+        escribe entre las marcas del plan; si editas el .asl, el CodeUploader (AgentSpeak) lo sube
+        de nuevo al componente.
+      </es>
+      <en>
+        The AslCodeComponent of the plan greet (CDUsesCode) has the code of its rule. The generator
+        writes it between the marks of the plan; if you edit the .asl, the CodeUploader (AgentSpeak)
+        uploads it to the component again.
+      </en>
+      <source><![CDATA[
+//#start_node:greet <--- DO NOT REMOVE THIS
++!start : true <-
+    .print("Hello world!");
+    ...
+//#end_node:greet <--- DO NOT REMOVE THIS
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/components/HelloWorldTaskTask.java">
+      <es>
+        El INGENIASCodeComponent GreetWorldCode (CDUsesCode) da el cuerpo de la tarea
+        HelloWorldTask: su código va dentro de execute(), entre las marcas que lee el CodeUploader.
+      </es>
+      <en>
+        The INGENIASCodeComponent GreetWorldCode (CDUsesCode) gives the body of the task
+        HelloWorldTask: its code goes inside execute(), between the marks the CodeUploader reads.
+      </en>
+      <source><![CDATA[
+public void execute() throws TaskException{
+  ...
+  javax.swing.JOptionPane.showMessageDialog(null,"Hello world", "Hello!",
+      javax.swing.JOptionPane.INFORMATION_MESSAGE);
+}
+]]></source>
+    </example>
   </diagram>
   <diagram name="DeployDiagram">
     <es>
@@ -206,6 +467,44 @@
       (HRunsIn to a Sandbox) and on which node the MCP servers are. It is deployment, not
       environment: a Sandbox is not a CArtAgO Workspace.
     </en>
+    <example profile="AgentSpeak" file="cinema.jcm">
+      <es>
+        Un DeploymentPackage con una DeploymentUnitByType por cada vendedor, cada una con su estado
+        inicial (cinema("Plaza"), cinema("Sol")): el .jcm arranca esos agentes con esas creencias.
+      </es>
+      <en>
+        A DeploymentPackage with a DeploymentUnitByType for each seller, each with its initial state
+        (cinema("Plaza"), cinema("Sol")): the .jcm starts those agents with those beliefs.
+      </en>
+      <source><![CDATA[
+agent sellerAgent1 : sellerAgent1.asl {
+    beliefs: cinema("Plaza")
+    roles: seller in cinemas.ticketMarket
+}
+agent sellerAgent2 : sellerAgent2.asl {
+    beliefs: cinema("Sol")
+    roles: seller in cinemas.ticketMarket
+}
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/MainSampleDeployment.java">
+      <es>
+        El despliegue SampleDeployment del ejemplo GUI agent crea tres instancias de GUIAgent
+        (NumberInstances 3): el IAF genera una clase Main por despliegue y la tarea Gradle
+        run&lt;despliegue&gt; que la lanza.
+      </es>
+      <en>
+        The deployment SampleDeployment of the GUI agent example creates three instances of GUIAgent
+        (NumberInstances 3): the IAF generates a Main class per deployment and the Gradle task
+        run&lt;deployment&gt; that launches it.
+      </en>
+      <source><![CDATA[
+final jade.wrapper.AgentController agcGUIAgent_0DeploymentUnitByType0 =
+    ac.createNewAgent("GUIAgent_0DeploymentUnitByType0", ...);
+agcGUIAgent_0DeploymentUnitByType0.start();
+final jade.wrapper.AgentController agcGUIAgent_1DeploymentUnitByType0 = ...
+]]></source>
+    </example>
   </diagram>
   <diagram name="UseCaseDiagram">
     <es>
@@ -224,6 +523,18 @@
 
       It is an analysis diagram: the code generators do not translate it.
     </en>
+    <example profile="HTML" file="&lt;project&gt;/html/index.html">
+      <es>
+        Los generadores de código no usan este diagrama: documenta el diseño. El HTML Document
+        generator lo incluye, con su imagen y la descripción de sus elementos, en la documentación
+        de la especificación.
+      </es>
+      <en>
+        The code generators do not use this diagram: it documents the design. The HTML Document
+        generator includes it, with its image and the description of its elements, in the
+        documentation of the specification.
+      </en>
+    </example>
   </diagram>
   <diagram name="ActivityDiagram">
     <es>
@@ -242,6 +553,18 @@
 
       It is a design diagram: the code generators do not translate it.
     </en>
+    <example profile="HTML" file="&lt;project&gt;/html/index.html">
+      <es>
+        Los generadores de código no usan este diagrama: documenta el diseño. El HTML Document
+        generator lo incluye, con su imagen y la descripción de sus elementos, en la documentación
+        de la especificación.
+      </es>
+      <en>
+        The code generators do not use this diagram: it documents the design. The HTML Document
+        generator includes it, with its image and the description of its elements, in the
+        documentation of the specification.
+      </en>
+    </example>
   </diagram>
   <diagram name="AUMLInteractionDiagram">
     <es>
@@ -266,6 +589,18 @@
       It is used as the specification of an Interaction (AUMLSpecification). The code generators
       do not translate it.
     </en>
+    <example profile="HTML" file="&lt;project&gt;/html/index.html">
+      <es>
+        Los generadores de código no usan este diagrama: documenta el diseño. El HTML Document
+        generator lo incluye, con su imagen y la descripción de sus elementos, en la documentación
+        de la especificación.
+      </es>
+      <en>
+        The code generators do not use this diagram: it documents the design. The HTML Document
+        generator includes it, with its image and the description of its elements, in the
+        documentation of the specification.
+      </en>
+    </example>
   </diagram>
 
   <!-- ═══ Entities of the palettes / Entidades de las paletas ═══ -->
@@ -288,6 +623,39 @@
       with its .asl file. In HADK, an agent can govern agentic intelligences (HGoverns) and
       represent a simulated persona (HRepresents).
     </en>
+    <example profile="AgentSpeak" file="src/agt/greeter.asl  ·  hello.jcm">
+      <es>
+        El agente Greeter es el fichero greeter.asl (su programa AgentSpeak) y una entrada agent del
+        .jcm, que lo arranca, lo une a sus workspaces y le da sus roles.
+      </es>
+      <en>
+        The agent Greeter is the file greeter.asl (its AgentSpeak program) and an agent entry of the
+        .jcm, which starts it, joins it to its workspaces and gives it its roles.
+      </en>
+      <source><![CDATA[
+agent greeter : greeter.asl {
+    join: env
+    focus: env.counter
+}
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/agents/HelloWorldAgentJADEAgent.java">
+      <es>
+        El agente HelloWorldAgent es una clase JADE generada: crea su estado mental inicial, elige
+        las tareas que satisfacen sus objetivos y publica sus roles en las páginas amarillas.
+      </es>
+      <en>
+        The agent HelloWorldAgent is a generated JADE class: it creates its initial mental state,
+        chooses the tasks that satisfy its goals and publishes its roles in the yellow pages.
+      </en>
+      <source><![CDATA[
+public class HelloWorldAgentJADEAgent ...
+   public Vector tasksThatSatisfyGoal(String goalname){
+     if (goalname.equals("GreetWorld")){
+        tobject=new HelloWorldTaskTask(...);
+        ...
+]]></source>
+    </example>
   </entity>
   <entity name="AgentWS">
     <es>
@@ -319,6 +687,39 @@
       (ORoleDependency). With the AgentSpeak profile, the roles of groups are Moise roles, and
       the code of a role is added to the agents that play it.
     </en>
+    <example profile="AgentSpeak" file="cinema.jcm  ·  src/org/cinemas.xml">
+      <es>
+        El rol buyer es un rol Moise de su grupo; el agente que lo desempeña (WFPlays) lo adopta en
+        el .jcm y recibe los objetivos, el estado mental y los planes del rol.
+      </es>
+      <en>
+        The role buyer is a Moise role of its group; the agent that plays it (WFPlays) adopts it in
+        the .jcm and gets the goals, the mental state and the plans of the role.
+      </en>
+      <source><![CDATA[
+<role id="buyer"/>
+...
+agent buyerAgent : buyerAgent.asl {
+    roles: buyer in cinemas.ticketMarket
+}
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/agents/&lt;Agent&gt;JADEAgent.java">
+      <es>
+        En el IAF el agente publica en las páginas amarillas de JADE los roles que desempeña
+        (WFPlays), y las interacciones se dirigen a quien desempeña un rol.
+      </es>
+      <en>
+        In the IAF the agent publishes in the yellow pages of JADE the roles it plays (WFPlays), and
+        the interactions are addressed to whoever plays a role.
+      </en>
+      <source><![CDATA[
+Vector playedRoles=new Vector();
+...
+result=new DFAgentDescription[playedRoles.size()];
+playedRoles.toArray(result);
+]]></source>
+    </example>
   </entity>
   <entity name="RoleWS">
     <es>
@@ -348,6 +749,25 @@
       With the AgentSpeak profile it is a Moise organisation (src/org/&lt;organisation&gt;.xml):
       the root group, its groups and its schemes.
     </en>
+    <example profile="AgentSpeak" file="src/org/cinemas.xml  ·  cinema.jcm">
+      <es>
+        La Organization cinemas es una especificación Moise (estructural, funcional y normativa) y
+        una organisation del .jcm que crea sus grupos.
+      </es>
+      <en>
+        The Organization cinemas is a Moise specification (structural, functional and normative) and
+        an organisation of the .jcm that creates its groups.
+      </en>
+      <source><![CDATA[
+<organisational-specification id="cinemas" os-version="0.8" ...>
+
+organisation cinemas : cinemas.xml {
+    group cinemas_group : cinemas {
+        group ticketMarket : ticketMarket
+    }
+}
+]]></source>
+    </example>
   </entity>
   <entity name="OrganizationGroup">
     <es>
@@ -364,6 +784,24 @@
       With the AgentSpeak profile it is a Moise group: its roles, with the cardinality of each
       one, are the ones agents can adopt in it.
     </en>
+    <example profile="AgentSpeak" file="src/org/cinemas.xml">
+      <es>
+        El OrganizationGroup ticketMarket es una group-specification con sus roles (OHasMember) y la
+        cardinalidad de cada uno.
+      </es>
+      <en>
+        The OrganizationGroup ticketMarket is a group-specification with its roles (OHasMember) and
+        the cardinality of each one.
+      </en>
+      <source><![CDATA[
+<group-specification id="ticketMarket" min="1" max="1">
+    <roles>
+        <role id="buyer" min="1"/>
+        <role id="seller" min="1"/>
+    </roles>
+</group-specification>
+]]></source>
+    </example>
   </entity>
   <entity name="OrganizationNetwork">
     <es>
@@ -435,6 +873,36 @@
       task that satisfies it is a rule +!goal. Its VerificationCriterion is the condition the
       HADK harness uses to check the outcome of a commission.
     </en>
+    <example profile="AgentSpeak" file="src/agt/greeter.asl">
+      <es>
+        El objetivo start: en el MentalState del agente (o con GTPursues) es un objetivo inicial,
+        !start; los planes y tareas que lo satisfacen (GTSatisfies) son las reglas +!start.
+      </es>
+      <en>
+        The goal start: in the MentalState of the agent (or with GTPursues) it is an initial goal,
+        !start; the plans and tasks that satisfy it (GTSatisfies) are the rules +!start.
+      </en>
+      <source><![CDATA[
+!start.
+
++!start : true <-
+    ...
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/agents/HelloWorldAgentJADEAgent.java">
+      <es>
+        El objetivo GreetWorld es un StateGoal del estado mental del agente, pendiente al arrancar;
+        el agente busca las tareas que lo satisfacen.
+      </es>
+      <en>
+        The goal GreetWorld is a StateGoal of the mental state of the agent, pending when it starts;
+        the agent looks for the tasks that satisfy it.
+      </en>
+      <source><![CDATA[
+sg= new ingenias.editor.entities.StateGoal("GreetWorld");
+sg.setState("pending");
+]]></source>
+    </example>
   </entity>
   <entity name="StateGoal">
     <es>
@@ -480,6 +948,43 @@
       inputs; with the AgentSpeak profile it is a rule of its plan. With the HADK harness, a
       task can commission the work to an intelligence (HIssues).
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;agent&gt;.asl">
+      <es>
+        Una tarea es una regla. Si satisface un objetivo, la regla es +!objetivo; si consume un
+        evento (ApplicationEventSlots), se dispara con él; su contexto es su condición y su cuerpo,
+        sus producciones, consumos y objetivos creados, o su componente de código.
+      </es>
+      <en>
+        A task is a rule. If it satisfies a goal, the rule is +!goal; if it consumes an event
+        (ApplicationEventSlots), it is triggered by it; its context is its condition and its body,
+        what it produces, consumes and creates, or its code component.
+      </en>
+      <source><![CDATA[
++!deliver : stock <-
+    -order(_);
+    +sent(N);
+    !notify.
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/components/HelloWorldTaskTask.java">
+      <es>
+        La tarea HelloWorldTask es una clase Task: execute() toma sus entradas (WFConsumes) y deja
+        sus salidas (WFProduces) en el estado mental o en la conversación.
+      </es>
+      <en>
+        The task HelloWorldTask is a Task class: execute() takes its inputs (WFConsumes) and leaves
+        its outputs (WFProduces) in the mental state or in the conversation.
+      </en>
+      <source><![CDATA[
+public class HelloWorldTaskTask extends Task{
+ public HelloWorldTaskTask(String id){
+  super(id,"HelloWorldTask");
+ }
+ public void execute() throws TaskException{
+  GreetTriggerer eiGreetTriggerer=(GreetTriggerer)this.getFirstInputOfType("GreetTriggerer");
+  ...
+]]></source>
+    </example>
   </entity>
   <entity name="TaskWS">
     <es>
@@ -508,6 +1013,24 @@
       +!goal : context &lt;- body, and the plan can have code of its own in an AslCodeComponent
       (CDUsesCode).
     </en>
+    <example profile="AgentSpeak" file="src/agt/greeter.asl">
+      <es>
+        El plan greet satisface el objetivo start: sus tareas y su componente de código son las
+        reglas +!start del .asl de cada agente responsable de él (WFResponsable), en un bloque con
+        su nombre.
+      </es>
+      <en>
+        The plan greet satisfies the goal start: its tasks and its code component are the rules
+        +!start of the .asl of each agent responsible for it (WFResponsable), in a block with its
+        name.
+      </en>
+      <source><![CDATA[
+//#start_node:greet <--- DO NOT REMOVE THIS
++!start : true <-
+    ...
+//#end_node:greet <--- DO NOT REMOVE THIS
+]]></source>
+    </example>
   </entity>
   <entity name="Workflow">
     <es>
@@ -538,6 +1061,24 @@
 
       Join it to its Organization with OHasWF and to its Missions with WFDecomposesWF.
     </en>
+    <example profile="AgentSpeak" file="src/org/&lt;organisation&gt;.xml">
+      <es>
+        Un Scheme es un esquema de la especificación funcional de Moise: sus misiones
+        (WFDecomposesWF) y los objetivos que los agentes comprometidos deben alcanzar.
+      </es>
+      <en>
+        A Scheme is a scheme of the functional specification of Moise: its missions (WFDecomposesWF)
+        and the goals the committed agents must achieve.
+      </en>
+      <source><![CDATA[
+<scheme id="count_sch">
+    <goal id="reach_target"/>
+    <mission id="m_count" min="1">
+        <goal id="reach_target"/>
+    </mission>
+</scheme>
+]]></source>
+    </example>
   </entity>
   <entity name="Mission">
     <es>
@@ -554,6 +1095,19 @@
       Join its Scheme to it with WFDecomposesWF. The roles that must or may commit to it are
       joined with WFParticipates (a norm: obligation or permission).
     </en>
+    <example profile="AgentSpeak" file="src/org/&lt;organisation&gt;.xml">
+      <es>
+        Una Mission es una misión de un esquema; WFParticipates de un rol a ella es una norma
+        (obligación o permiso) de la especificación normativa.
+      </es>
+      <en>
+        A Mission is a mission of a scheme; WFParticipates from a role to it is a norm (obligation
+        or permission) of the normative specification.
+      </en>
+      <source><![CDATA[
+<norm id="n1" type="obligation" role="counter_role" mission="m_count"/>
+]]></source>
+    </example>
   </entity>
   <entity name="WorkflowBox">
     <es>
@@ -624,6 +1178,36 @@
       (count(5).) and initial goals (!start.). In the deployment diagram it gives the initial
       state of the agents started.
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;agent&gt;.asl">
+      <es>
+        El MentalState del agente (AHasMS) da su estado inicial: sus FrameFacts son creencias
+        iniciales y sus Goals, objetivos iniciales.
+      </es>
+      <en>
+        The MentalState of the agent (AHasMS) gives its initial state: its FrameFacts are initial
+        beliefs and its Goals, initial goals.
+      </en>
+      <source><![CDATA[
+// --- Initial beliefs (MentalState of the agent and of its roles) -------------
+count(5).
+
+// --- Initial goals (MentalState and GTPursues of the agent, goals of its roles)
+!start.
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/agents/&lt;Agent&gt;JADEAgent.java">
+      <es>
+        En el IAF las entidades del MentalState se crean en el estado mental del agente al arrancar.
+      </es>
+      <en>
+        In the IAF the entities of the MentalState are created in the mental state of the agent when
+        it starts.
+      </en>
+      <source><![CDATA[
+ff= new GreetTriggerer();
+this.getMSM().addMentalEntity(ff);
+]]></source>
+    </example>
   </entity>
   <entity name="ConditionalMentalState">
     <es>
@@ -697,6 +1281,40 @@
       (EHasObservableProperty), and in the HADK harness, the belief the outcome of a commission
       becomes (HOutcomeUpdates).
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;agent&gt;.asl  ·  src/env/tools/&lt;Artifact&gt;.java">
+      <es>
+        Un FrameFact es una creencia: con slots, sus valores son los argumentos (cinema("Plaza")).
+        En el MentalState es una creencia inicial; con EHasObservableProperty, una propiedad
+        observable de un artefacto; con un AslCodeComponent, una regla.
+      </es>
+      <en>
+        A FrameFact is a belief: with slots, their values are the arguments (cinema("Plaza")). In
+        the MentalState it is an initial belief; with EHasObservableProperty, an observable property
+        of an artifact; with an AslCodeComponent, a rule.
+      </en>
+      <source><![CDATA[
+cinema("Plaza").                          // initial belief
+defineObsProperty("count", 0);            // observable property
+enough :- count(C) & C >= 3.              // belief defined by a rule
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/mental/GreetTriggerer.java">
+      <es>
+        El FrameFact GreetTriggerer es una clase del estado mental (RuntimeFact), con un campo por
+        cada slot.
+      </es>
+      <en>
+        The FrameFact GreetTriggerer is a class of the mental state (RuntimeFact), with a field for
+        each slot.
+      </en>
+      <source><![CDATA[
+package ingenias.jade.mental;
+public class GreetTriggerer extends ingenias.editor.entities.RuntimeFact{
+  public GreetTriggerer (String id){
+   super(id);
+   ...
+]]></source>
+    </example>
   </entity>
   <entity name="Believe">
     <es>
@@ -736,6 +1354,22 @@
       (GTCreates) or cancel it (WFCancels), and what a task produces with WFProduces goes to the
       conversation of that task.
     </en>
+    <example profile="IAF" file="gensrc/ingenias/jade/components/&lt;Task&gt;Task.java">
+      <es>
+        Una Conversation es una conversación en curso de una interacción: la tarea que la crea
+        (GTCreates) lanza el protocolo, y las tareas que se ejecutan dentro de ella reciben sus
+        entidades.
+      </es>
+      <en>
+        A Conversation is a running conversation of an interaction: the task that creates it
+        (GTCreates) launches the protocol, and the tasks run inside it receive its entities.
+      </en>
+      <source><![CDATA[
+RuntimeConversation outputsdefaultSampleInteraction=
+    (RuntimeConversation)
+        outputsdefault.getEntityByType("SampleInteraction");
+]]></source>
+    </example>
   </entity>
   <entity name="GeneralEvent">
     <es>
@@ -773,6 +1407,35 @@
       With the AgentSpeak profile it is the perception or signal of an artifact that triggers a
       rule: the task that consumes it (WFConsumes) is +tick(N) : true &lt;- body.
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;agent&gt;.asl">
+      <es>
+        Un ApplicationEventSlots es una percepción o una señal de un artefacto (Events de
+        EPerceivesPolling o EPerceivesNotification); la tarea que lo consume (WFConsumes) se dispara
+        con él.
+      </es>
+      <en>
+        An ApplicationEventSlots is a perception or a signal of an artifact (Events of
+        EPerceivesPolling or EPerceivesNotification); the task that consumes it (WFConsumes) is
+        triggered by it.
+      </en>
+      <source><![CDATA[
++tick(N) : true <-
+    ...
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/mental/SampleGUIEvent.java">
+      <es>
+        En el IAF es un evento del estado mental que produce una aplicación; la tarea
+        ProcessAGUIEvent lo recibe como entrada.
+      </es>
+      <en>
+        In the IAF it is an event of the mental state that an application produces; the task
+        ProcessAGUIEvent receives it as an input.
+      </en>
+      <source><![CDATA[
+SampleGUIEvent eiSampleGUIEvent=(SampleGUIEvent)this.getFirstInputOfType("SampleGUIEvent");
+]]></source>
+    </example>
   </entity>
   <entity name="CommunicationEvent">
     <es>
@@ -799,6 +1462,25 @@
       Its specializations are EnvironmentApplication (it already exists in the environment) and
       InternalApplication (it is developed for the system).
     </en>
+    <example profile="IAF" file="permsrc/ingenias/jade/components/GUIApp.java  ·  GUIAppImp.java">
+      <es>
+        Una Application es una clase abstracta con sus métodos (gensrc o permsrc) y una
+        implementación que se genera una vez para que la completes; las tareas que la usan (WFUses)
+        la reciben.
+      </es>
+      <en>
+        An Application is an abstract class with its methods (gensrc or permsrc) and an
+        implementation generated once for you to complete it; the tasks that use it (WFUses) receive
+        it.
+      </en>
+      <source><![CDATA[
+public abstract class GUIApp extends Application{
+ public GUIApp(){
+  super();
+ }
+}
+]]></source>
+    </example>
   </entity>
   <entity name="ApplicationWS">
     <es>
@@ -831,6 +1513,28 @@
       operations are the tools of the intelligences (HMaxScope, HScope) and each Method says
       whether its effect is readOnly, reversible or irreversible.
     </en>
+    <example profile="AgentSpeak" file="src/env/tools/Counter.java">
+      <es>
+        La EnvironmentApplication counter es un artefacto CArtAgO: cada Method es una operación
+        (@OPERATION) y cada FrameFact unido con EHasObservableProperty, una propiedad observable. Se
+        genera una vez para que escribas sus operaciones.
+      </es>
+      <en>
+        The EnvironmentApplication counter is a CArtAgO artifact: each Method is an operation
+        (@OPERATION) and each FrameFact joined with EHasObservableProperty, an observable property.
+        It is generated once for you to write its operations.
+      </en>
+      <source><![CDATA[
+public class Counter extends Artifact {
+    void init() {
+        defineObsProperty("count", 0);
+    }
+    @OPERATION
+    void inc() {
+    }
+}
+]]></source>
+    </example>
   </entity>
   <entity name="InternalApplication">
     <es>
@@ -843,6 +1547,20 @@
       It is generated like an EnvironmentApplication, and its implementation is part of the
       project.
     </en>
+    <example profile="AgentSpeak" file="src/agt/util/show.java">
+      <es>
+        Una InternalApplication util es una biblioteca de acciones internas: cada Method es una
+        clase de src/agt/util, que las reglas llaman como util.show(X).
+      </es>
+      <en>
+        An InternalApplication util is a library of internal actions: each Method is a class of
+        src/agt/util, which the rules call as util.show(X).
+      </en>
+      <source><![CDATA[
++!report : true <-
+    util.show(X).
+]]></source>
+    </example>
   </entity>
   <entity name="Resource">
     <es>
@@ -873,6 +1591,21 @@
 
       Do not confuse it with Sandbox, which is deployment of the HADK harness.
     </en>
+    <example profile="AgentSpeak" file="hello.jcm">
+      <es>
+        Un Workspace es un workspace de CArtAgO del .jcm con sus artefactos (EContainsArtifact). Los
+        artefactos que no están en ninguno van al workspace env.
+      </es>
+      <en>
+        A Workspace is a CArtAgO workspace of the .jcm with its artifacts (EContainsArtifact). The
+        artifacts in none go to the workspace env.
+      </en>
+      <source><![CDATA[
+workspace env {
+    artifact counter : tools.Counter()
+}
+]]></source>
+    </example>
   </entity>
   <entity name="Interaction">
     <es>
@@ -891,6 +1624,22 @@
       With the IAF profile it generates the conversation protocol; with the AgentSpeak profile,
       the messages of its interaction units.
     </en>
+    <example profile="IAF" file="gensrc/ingenias/jade/smachines/">
+      <es>
+        Una Interaction es un protocolo: una máquina de estados por participante, que crea y sigue
+        la conversación. Su especificación (GRASIASpecification, IHasSpec) da sus unidades de
+        interacción.
+      </es>
+      <en>
+        An Interaction is a protocol: a state machine per participant, which creates and follows the
+        conversation. Its specification (GRASIASpecification, IHasSpec) gives its interaction units.
+      </en>
+      <source><![CDATA[
+InitiatorSampleInteractionStateBehavior.java
+ColaboratorSampleInteractionStateBehavior.java
+InitiatorSampleInteractionDefaultCommControl.java
+]]></source>
+    </example>
   </entity>
   <entity name="InteractionUnit">
     <es>
@@ -909,6 +1658,27 @@
       With the AgentSpeak profile it is a .send: the rule +!unit in the code of the sender,
       called by the task that sends it.
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;sender&gt;.asl  ·  src/agt/&lt;receiver&gt;.asl">
+      <es>
+        Una InteractionUnit es un mensaje. El emisor (UIInitiates) tiene una regla +!unidad con el
+        .send, que llama la tarea que lo envía (UIExecutes); la tarea del receptor (UIColaborates)
+        se dispara cuando llega.
+      </es>
+      <en>
+        An InteractionUnit is a message. The sender (UIInitiates) has a rule +!unit with the .send,
+        which the task that sends it calls (UIExecutes); the task of the receiver (UIColaborates) is
+        triggered when it arrives.
+      </en>
+      <source><![CDATA[
+// sender
++!iDoNotWantIt(To, Content) : true <-
+    .send(To, tell, Content).
+
+// receiver: tell, a belief with its source
++offer(MovieName, Session, Seat, Price, MaxPrice, Cinema)[source(Sender)] : true <-
+    ...
+]]></source>
+    </example>
   </entity>
   <entity name="IUConcurrence">
     <es>
@@ -941,6 +1711,21 @@
       interaction diagram). It is the specification that the IAF and AgentSpeak generators
       translate.
     </en>
+    <example profile="IAF" file="gensrc/ingenias/jade/smachines/">
+      <es>
+        La GRASIASpecification apunta al diagrama del protocolo (ModelThatContainsSpecification); el
+        IAF genera los estados y mensajes de la interacción a partir de sus unidades de interacción.
+      </es>
+      <en>
+        The GRASIASpecification points to the diagram of the protocol
+        (ModelThatContainsSpecification); the IAF generates the states and messages of the
+        interaction from its interaction units.
+      </en>
+      <source><![CDATA[
+InitiatorSampleInteractionStateBehavior.java
+ColaboratorSampleInteractionStateBehavior.java
+]]></source>
+    </example>
   </entity>
   <entity name="UMLSpecification">
     <es>
@@ -1057,6 +1842,39 @@
       A component (as in UML 2): a modular unit with well-defined interfaces, replaceable within
       its environment. It is joined with UMLRealizes to the elements of the model it realizes.
     </en>
+    <example profile="IAF" file="permsrc/ingenias/jade/components/GUIAppImp.java">
+      <es>
+        El INGENIASComponent dice qué fichero implementa cada aplicación que realiza (UMLRealizes,
+        Files): el IAF genera esa clase una vez y no la reescribe.
+      </es>
+      <en>
+        The INGENIASComponent says which file implements each application it realizes (UMLRealizes,
+        Files): the IAF generates that class once and does not rewrite it.
+      </en>
+      <source><![CDATA[
+public class GUIAppImp extends GUIApp{
+ ...
+}
+]]></source>
+    </example>
+    <example profile="AgentSpeak" file="src/python/&lt;module&gt;.py">
+      <es>
+        Con Language Python, el INGENIASComponent que realiza un artefacto o una acción interna hace
+        que se implementen en un módulo Python de src/python, llamado desde una pasarela Java.
+      </es>
+      <en>
+        With Language Python, the INGENIASComponent that realizes an artifact or an internal action
+        makes them be implemented in a Python module of src/python, called from a Java gateway.
+      </en>
+      <source><![CDATA[
+import jacamo_api
+
+def inc():
+    """Operation inc of the artifact counter."""
+    # TODO: code of the operation
+    return None
+]]></source>
+    </example>
   </entity>
   <entity name="INGENIASCodeComponent">
     <es>
@@ -1073,6 +1891,20 @@
 
       With the IAF profile, the Java code of a task is the body of its execution.
     </en>
+    <example profile="IAF" file="gensrc/ingenias/jade/components/HelloWorldTaskTask.java">
+      <es>
+        El INGENIASCodeComponent con Language Java es el cuerpo de la tarea a la que se une
+        (CDUsesCode), dentro de execute().
+      </es>
+      <en>
+        The INGENIASCodeComponent with Language Java is the body of the task it is joined to
+        (CDUsesCode), inside execute().
+      </en>
+      <source><![CDATA[
+javax.swing.JOptionPane.showMessageDialog(null,"Hello world", "Hello!",
+    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+]]></source>
+    </example>
   </entity>
   <entity name="AslCodeComponent">
     <es>
@@ -1091,6 +1923,24 @@
       The AgentSpeak generator copies it into the .asl of the agent, and what you change in the
       .asl comes back to the model with the code synchronizer.
     </en>
+    <example profile="AgentSpeak" file="src/agt/greeter.asl">
+      <es>
+        El AslCodeComponent es código AgentSpeak de un plan, tarea o agente (CDUsesCode): va entre
+        las marcas //#start_node y //#end_node de su elemento. Lo escrito fuera de las marcas se
+        pierde al generar.
+      </es>
+      <en>
+        The AslCodeComponent is AgentSpeak code of a plan, task or agent (CDUsesCode): it goes
+        between the marks //#start_node and //#end_node of its element. What is written outside the
+        marks is lost when generating.
+      </en>
+      <source><![CDATA[
+//#start_node:greet <--- DO NOT REMOVE THIS
++!start : true <-
+    .print("Hello world!").
+//#end_node:greet <--- DO NOT REMOVE THIS
+]]></source>
+    </example>
   </entity>
   <entity name="DeploymentPackage">
     <es>
@@ -1107,6 +1957,36 @@
 
       Without deployment packages, one agent of each type is started.
     </en>
+    <example profile="AgentSpeak" file="cinema.jcm">
+      <es>
+        Un DeploymentPackage es el conjunto de agentes que arranca el .jcm (la propiedad
+        asdeployment elige uno), cada uno con el número de instancias y el estado inicial de su
+        DeploymentUnitByType.
+      </es>
+      <en>
+        A DeploymentPackage is the set of agents the .jcm starts (the property asdeployment chooses
+        one), each with the number of instances and the initial state of its DeploymentUnitByType.
+      </en>
+      <source><![CDATA[
+agent sellerAgent1 : sellerAgent1.asl {
+    beliefs: cinema("Plaza")
+    ...
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/Main&lt;Deployment&gt;.java">
+      <es>
+        En el IAF cada DeploymentPackage es una clase Main y las tareas Gradle run&lt;despliegue&gt;
+        y run&lt;despliegue&gt;ProdStandAlone.
+      </es>
+      <en>
+        In the IAF each DeploymentPackage is a Main class and the Gradle tasks run&lt;deployment&gt;
+        and run&lt;deployment&gt;ProdStandAlone.
+      </en>
+      <source><![CDATA[
+MainSampleDeployment.java
+MainSampleDeploymentProdStandAlone.java
+]]></source>
+    </example>
   </entity>
   <entity name="DeploymentUnitByType">
     <es>
@@ -1117,6 +1997,21 @@
       A deployment unit: how many instances of a type of agent are started in a deployment
       package (DefinesDeployment).
     </en>
+    <example profile="AgentSpeak" file="cinema.jcm">
+      <es>
+        Una DeploymentUnitByType es una entrada agent del .jcm por cada instancia (NumberInstances)
+        del agente de su AgentTypeDeployed, con las creencias de su estado inicial.
+      </es>
+      <en>
+        A DeploymentUnitByType is an agent entry of the .jcm for each instance (NumberInstances) of
+        the agent of its AgentTypeDeployed, with the beliefs of its initial state.
+      </en>
+      <source><![CDATA[
+agent sellerAgent2 : sellerAgent2.asl {
+    beliefs: cinema("Sol")
+}
+]]></source>
+    </example>
   </entity>
   <entity name="DeploymentUnitByTypeEnumInitMS">
     <es>
@@ -1201,6 +2096,25 @@
       Kind: generic (open tasks, escalation), particular (specialised with skills or a smaller
       scope) or persona (it gives voice and judgement to a simulated Persona).
     </en>
+    <example profile="AgentSpeak" file="src/resources/harness/capabilities/scanAdvisor.properties">
+      <es>
+        La inteligencia ScanAdvisor es un fichero de propiedades: su tipo, su motor, su modelo, sus
+        skills y su sandbox; el agente que la gobierna la declara con un hecho intelligence(...).
+      </es>
+      <en>
+        The intelligence ScanAdvisor is a properties file: its kind, its engine, its model, its
+        skills and its sandbox; the agent that governs it declares it with a fact intelligence(...).
+      </en>
+      <source><![CDATA[
+kind=particular
+engine=LangChain4j
+provider=anthropic
+model=claude-haiku-5-5
+skills=skills/firefront-scanning.md
+
+intelligence(scanAdvisor, particular, [firefrontScanning], [getWeather, proposeScanTarget]).
+]]></source>
+    </example>
   </entity>
   <entity name="Persona">
     <es>
@@ -1233,6 +2147,21 @@
       name of the environment variable that holds it. The emulator provider runs scripts without
       a model, for classes and tests.
     </en>
+    <example profile="AgentSpeak" file="src/resources/harness/capabilities/&lt;intelligence&gt;.properties">
+      <es>
+        El LLMModel que usa una inteligencia (HUsesModel) da su proveedor, su modelo y la variable
+        de su clave.
+      </es>
+      <en>
+        The LLMModel an intelligence uses (HUsesModel) gives its provider, its model and the
+        variable of its key.
+      </en>
+      <source><![CDATA[
+provider=anthropic
+model=claude-haiku-5-5
+apiKeyVariable=ANTHROPIC_API_KEY
+]]></source>
+    </example>
   </entity>
   <entity name="Skill">
     <es>
@@ -1243,6 +2172,19 @@
       Instructions or knowledge that specialise a particular intelligence (HLoadsSkill). Its
       Content is a Markdown file of the project.
     </en>
+    <example profile="AgentSpeak" file="skills/firefront-scanning.md">
+      <es>
+        La Skill que carga una inteligencia (HLoadsSkill) es un fichero Markdown del proyecto que se
+        le da como instrucciones.
+      </es>
+      <en>
+        The Skill an intelligence loads (HLoadsSkill) is a Markdown file of the project given to it
+        as instructions.
+      </en>
+      <source><![CDATA[
+skills=skills/firefront-scanning.md
+]]></source>
+    </example>
   </entity>
   <entity name="Commission">
     <es>
@@ -1264,6 +2206,29 @@
       For a persona, each intervention (talking, deciding) is a commission. With the AgentSpeak
       profile it is the goal !commission_&lt;commission&gt;, run by harness.commission.
     </en>
+    <example profile="AgentSpeak" file="src/resources/harness/commissions/proposeScan.properties  ·  src/agt/uavc.asl">
+      <es>
+        La comisión ProposeScan es un fichero de propiedades (inteligencia, objetivo, herramientas,
+        riesgo, resultado) y una regla del agente que la emite, que llama a harness.commission y
+        verifica el resultado.
+      </es>
+      <en>
+        The commission ProposeScan is a properties file (intelligence, goal, tools, risk, outcome)
+        and a rule of the agent that issues it, which calls harness.commission and verifies the
+        outcome.
+      </en>
+      <source><![CDATA[
+capability=scanAdvisor
+goal=monitorFirefront
+risk=high
+tools=proposeScanTarget,getWeather
+outcome.functor=scanProposal
+
++!commission_proposeScan <-
+    harness.commission(proposeScan, Outcome);
+    !verify_proposeScan(Outcome).
+]]></source>
+    </example>
   </entity>
   <entity name="ConfirmationPolicy">
     <es>
@@ -1280,6 +2245,23 @@
       of the scope must be among them (rule R3). If the agent cannot decide, the confirmation
       escalates to a human role (HConfirmationEscalatesTo).
     </en>
+    <example profile="AgentSpeak" file="src/agt/uavc.asl">
+      <es>
+        La ConfirmationPolicy de una comisión (HUnderPolicy) decide qué acciones arriesgadas
+        confirma el agente: su DefaultResponse es una regla +!harness_confirm, que puedes sustituir
+        en el código del agente.
+      </es>
+      <en>
+        The ConfirmationPolicy of a commission (HUnderPolicy) decides which risky actions the agent
+        confirms: its DefaultResponse is a rule +!harness_confirm, which you can replace in the code
+        of the agent.
+      </en>
+      <source><![CDATA[
++!harness_confirm(Call, Commission, Op, Args, Risk) <-
+    .print("[harness] ", Commission, " wants to do ", Op, Args, " (risk ", Risk, "): rejected");
+    harness.decide(Call, reject).
+]]></source>
+    </example>
   </entity>
   <entity name="ContextProjection">
     <es>
@@ -1304,6 +2286,20 @@
       of the agent annotated with their source, source(intelligence), following the template of
       HOutcomeUpdates. The agent decides with them; the intelligence never acts for it.
     </en>
+    <example profile="AgentSpeak" file="src/agt/uavc.asl">
+      <es>
+        El OutcomeSchema (HProduces) es la forma del resultado: la regla de verificación lo
+        comprueba y lo guarda como creencia anotada con su fuente.
+      </es>
+      <en>
+        The OutcomeSchema (HProduces) is the shape of the outcome: the verification rule checks it
+        and keeps it as a belief annotated with its source.
+      </en>
+      <source><![CDATA[
++!verify_proposeScan(Outcome) : Outcome = scanProposal(Target, Reason) & (Target \== "") <-
+    +proposed_scan(Target, Reason)[source(scanAdvisor)].
+]]></source>
+    </example>
   </entity>
   <entity name="Sandbox">
     <es>
@@ -1324,6 +2320,20 @@
       It is not a CArtAgO Workspace: the intelligence never enters the environment; the agent
       runs its tools.
     </en>
+    <example profile="AgentSpeak" file="src/resources/harness/capabilities/&lt;intelligence&gt;.properties">
+      <es>
+        El Sandbox en el que se ejecuta una inteligencia (HRunsIn, diagrama de despliegue) va en sus
+        propiedades.
+      </es>
+      <en>
+        The Sandbox an intelligence runs in (HRunsIn, Deployment diagram) goes in its properties.
+      </en>
+      <source><![CDATA[
+sandbox=uavcProcess
+sandbox.kind=inProcess
+sandbox.networkIsolation=yes
+]]></source>
+    </example>
   </entity>
   <entity name="MCPServer">
     <es>
@@ -1345,6 +2355,26 @@
 
       Transport http: Endpoint is its URL; stdio: Endpoint is the command that starts it.
     </en>
+    <example profile="AgentSpeak" file="src/resources/harness/mcp/weatherNode.properties  ·  src/agt/uavc.asl">
+      <es>
+        El MCPServer remoto WeatherNode expone el entorno de otro nodo: sus propiedades dan el
+        transporte, la dirección y las herramientas, y el agente las llama con harness.remote.
+      </es>
+      <en>
+        The remote MCPServer WeatherNode exposes the environment of another node: its properties
+        give the transport, the endpoint and the tools, and the agent calls them with
+        harness.remote.
+      </en>
+      <source><![CDATA[
+transport=http
+endpoint=http://127.0.0.1:8770/mcp
+tools=getWeather
+
++!harness_call(Call, getWeather, [Landmark]) <-
+    harness.remote(weatherNode, getWeather, [Landmark], Result);
+    harness.reply(Call, Result).
+]]></source>
+    </example>
   </entity>
 
   <!-- ═══ Relationships / Relaciones ═══ -->
@@ -1357,6 +2387,18 @@
       The agent, role or set of agents has that mental state. With the AgentSpeak profile, the
       mental state of an agent gives its initial beliefs and goals.
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;agent&gt;.asl">
+      <es>
+        El estado mental del agente da sus creencias y objetivos iniciales.
+      </es>
+      <en>
+        The mental state of the agent gives its initial beliefs and goals.
+      </en>
+      <source><![CDATA[
+count(5).
+!start.
+]]></source>
+    </example>
   </relationship>
   <relationship name="AContainsME">
     <es>
@@ -1367,6 +2409,30 @@
       The mental state contains that mental entity (belief, fact, goal, event) or that concrete
       instance. It is a composition.
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;agent&gt;.asl">
+      <es>
+        Cada FrameFact del estado mental es una creencia inicial, y cada Goal, un objetivo inicial.
+      </es>
+      <en>
+        Each FrameFact of the mental state is an initial belief, and each Goal, an initial goal.
+      </en>
+      <source><![CDATA[
+count(5).
+!start.
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/agents/&lt;Agent&gt;JADEAgent.java">
+      <es>
+        Cada entidad del estado mental se crea en el estado mental del agente al arrancar.
+      </es>
+      <en>
+        Each entity of the mental state is created in the mental state of the agent when it starts.
+      </en>
+      <source><![CDATA[
+ff= new GreetTriggerer();
+this.getMSM().addMentalEntity(ff);
+]]></source>
+    </example>
   </relationship>
   <relationship name="AHasMSManager">
     <es>
@@ -1443,6 +2509,19 @@
       The agent (or set of agents) plays that role and takes on its goals, tasks and
       interactions.
     </en>
+    <example profile="AgentSpeak" file="cinema.jcm">
+      <es>
+        El agente adopta el rol en su grupo Moise, y recibe sus objetivos, estado mental y planes.
+      </es>
+      <en>
+        The agent adopts the role in its Moise group, and gets its goals, mental state and plans.
+      </en>
+      <source><![CDATA[
+agent buyerAgent : buyerAgent.asl {
+    roles: buyer in cinemas.ticketMarket
+}
+]]></source>
+    </example>
   </relationship>
   <relationship name="WFResponsable">
     <es>
@@ -1453,6 +2532,33 @@
       The agent or role is responsible for that task: it runs it. A task of a role is run by the
       agent that plays the role.
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;agent&gt;.asl">
+      <es>
+        Las reglas de las tareas y planes de los que es responsable un agente (o un rol que
+        desempeña) van en su .asl.
+      </es>
+      <en>
+        The rules of the tasks and plans an agent (or a role it plays) is responsible for go in its
+        .asl.
+      </en>
+      <source><![CDATA[
+//#start_node:greet <--- DO NOT REMOVE THIS
++!start : true <- ...
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/agents/&lt;Agent&gt;JADEAgent.java">
+      <es>
+        El agente puede ejecutar las tareas de las que es responsable: aparecen en la elección de
+        tareas de su clase.
+      </es>
+      <en>
+        The agent can run the tasks it is responsible for: they appear in the choice of tasks of its
+        class.
+      </en>
+      <source><![CDATA[
+ttypes.add("HelloWorldTask");
+]]></source>
+    </example>
   </relationship>
   <relationship name="GTPursues">
     <es>
@@ -1464,6 +2570,29 @@
       The agent, role, organization or set of agents pursues that goal. With the AgentSpeak
       profile, a goal an agent pursues is an initial goal (!goal) if it is in its mental state.
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;agent&gt;.asl">
+      <es>
+        El objetivo que persigue el agente es un objetivo inicial.
+      </es>
+      <en>
+        The goal the agent pursues is an initial goal.
+      </en>
+      <source><![CDATA[
+!start.
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/agents/&lt;Agent&gt;JADEAgent.java">
+      <es>
+        El objetivo que persigue el agente es un StateGoal pendiente de su estado mental inicial.
+      </es>
+      <en>
+        The goal the agent pursues is a pending StateGoal of its initial mental state.
+      </en>
+      <source><![CDATA[
+sg= new ingenias.editor.entities.StateGoal("GreetWorld");
+sg.setState("pending");
+]]></source>
+    </example>
   </relationship>
   <relationship name="GTSatisfies">
     <es>
@@ -1481,6 +2610,32 @@
       With the AgentSpeak profile, the task is a rule +!goal and its SatisfactionBeliefs, the
       context of the rule. In a Moise organisation, it gives the goals of a scheme or a mission.
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;agent&gt;.asl">
+      <es>
+        La tarea o plan que satisface el objetivo g es una regla +!g; las SatisfactionBeliefs de la
+        relación son su condición: el contexto de la regla.
+      </es>
+      <en>
+        The task or plan that satisfies the goal g is a rule +!g; the SatisfactionBeliefs of the
+        relationship are its condition: the context of the rule.
+      </en>
+      <source><![CDATA[
++!g : enough <-
+    ...
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/agents/HelloWorldAgentJADEAgent.java">
+      <es>
+        El agente elige la tarea que satisface el objetivo cuando el objetivo está pendiente.
+      </es>
+      <en>
+        The agent chooses the task that satisfies the goal when the goal is pending.
+      </en>
+      <source><![CDATA[
+if (goalname.equals("GreetWorld")){
+   tobject=new HelloWorldTaskTask(...);
+]]></source>
+    </example>
   </relationship>
   <relationship name="GTFails">
     <es>
@@ -1598,6 +2753,34 @@
       consuming an ApplicationEventSlots makes the event trigger the rule (+tick(N) : true &lt;-
       ...).
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;agent&gt;.asl">
+      <es>
+        La tarea elimina la creencia: -b, con _ para un slot sin valor. Si consume un
+        ApplicationEventSlots, ese evento dispara la regla.
+      </es>
+      <en>
+        The task removes the belief: -b, with _ for a slot without value. If it consumes an
+        ApplicationEventSlots, that event triggers the rule.
+      </en>
+      <source><![CDATA[
+-count(_);
+
++tick(N) : true <- ...
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/components/HelloWorldTaskTask.java">
+      <es>
+        Lo que consume la tarea es su entrada: la tarea se ejecuta cuando está en el estado mental,
+        y la consume.
+      </es>
+      <en>
+        What the task consumes is its input: the task runs when it is in the mental state, and
+        consumes it.
+      </en>
+      <source><![CDATA[
+GreetTriggerer eiGreetTriggerer=(GreetTriggerer)this.getFirstInputOfType("GreetTriggerer");
+]]></source>
+    </example>
   </relationship>
   <relationship name="Consumes">
     <es>
@@ -1642,6 +2825,34 @@
       conversation of the task, if it has one, or in the mental state. With the AgentSpeak
       profile it is +belief in the body of the rule, with the values of its slots.
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;agent&gt;.asl">
+      <es>
+        La tarea añade la creencia: +b en el cuerpo de su regla, con una variable por cada slot sin
+        valor.
+      </es>
+      <en>
+        The task adds the belief: +b in the body of its rule, with a variable for each slot without
+        value.
+      </en>
+      <source><![CDATA[
++count(N);
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/components/TaskProcessingTheRequestTask.java">
+      <es>
+        La tarea recibe ya creada la entidad que produce, para rellenarla; al terminar va a la
+        conversación de la tarea (con GTCreates, al estado mental).
+      </es>
+      <en>
+        The task receives the entity it produces already created, to fill it in; when it ends it
+        goes to the conversation of the task (with GTCreates, to the mental state).
+      </en>
+      <source><![CDATA[
+Answer outputsdefaultAnswer=
+    (Answer)
+        outputsdefault.getEntityByType("Answer");
+]]></source>
+    </example>
   </relationship>
   <relationship name="GTCreates">
     <es>
@@ -1659,6 +2870,20 @@
       FrameFact, +belief; creating a Workspace, createWorkspace and joinWorkspace with its
       artifacts.
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;agent&gt;.asl">
+      <es>
+        La tarea crea un objetivo (!g en su cuerpo) o una creencia (+b); con un Workspace, lo crea
+        con createWorkspace.
+      </es>
+      <en>
+        The task creates a goal (!g in its body) or a belief (+b); with a Workspace, it creates it
+        with createWorkspace.
+      </en>
+      <source><![CDATA[
+!notify;
+createWorkspace("lab"); joinWorkspace("lab", _);
+]]></source>
+    </example>
   </relationship>
   <relationship name="GTDestroys">
     <es>
@@ -1701,6 +2926,34 @@
       an OrganizationGroup the group where it adopts its roles, with a Scheme it focuses on the
       scheme and with a Mission it is commitMission.
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;agent&gt;.asl">
+      <es>
+        La tarea llama a las operaciones marcadas en Operations del artefacto o de la biblioteca de
+        acciones internas; con un rol o grupo, lo adopta o se centra en él.
+      </es>
+      <en>
+        The task calls the operations checked in the Operations of the artifact or of the library of
+        internal actions; with a role or group, it adopts it or focuses on it.
+      </en>
+      <source><![CDATA[
+inc;
+util.show(X);
+adoptRole(worker)[artifact_name(team), wsp(shop)];
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/components/&lt;Task&gt;Task.java">
+      <es>
+        La tarea recibe la aplicación que usa y llama a sus métodos, como YellowPages en las tareas
+        que inician interacciones.
+      </es>
+      <en>
+        The task receives the application it uses and calls its methods, as YellowPages in the tasks
+        that initiate interactions.
+      </en>
+      <source><![CDATA[
+yp=(YellowPages)this.getApplication("YellowPages");
+]]></source>
+    </example>
   </relationship>
   <relationship name="WFUsesMethod">
     <es>
@@ -1719,6 +2972,17 @@
       The task is decomposed into the target subtask. With the AgentSpeak profile, the subtask
       is called with !subtask and is a rule of the same agent.
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;agent&gt;.asl">
+      <es>
+        La subtarea es otra regla del agente, que la tarea llama con !subtarea.
+      </es>
+      <en>
+        The subtask is another rule of the agent, which the task calls with !subtask.
+      </en>
+      <source><![CDATA[
+!subtask;
+]]></source>
+    </example>
   </relationship>
   <relationship name="WFContainsTask">
     <es>
@@ -1729,6 +2993,22 @@
       The plan or workflow contains that task or workflow. With the AgentSpeak profile, each
       task of a plan is one of its rules.
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;agent&gt;.asl">
+      <es>
+        Cada tarea del plan es una regla del bloque del plan.
+      </es>
+      <en>
+        Each task of the plan is a rule of the block of the plan.
+      </en>
+      <source><![CDATA[
+//#start_node:counting <--- DO NOT REMOVE THIS
+@done
++!reach_target : enough <- .print("done").
+@step
++!reach_target : true <- inc; !reach_target.
+//#end_node:counting <--- DO NOT REMOVE THIS
+]]></source>
+    </example>
   </relationship>
   <relationship name="WFSpecifiesExecution">
     <es>
@@ -1780,6 +3060,17 @@
       from a Role to a Mission it is a Moise norm: obligation or permission (Deontic), with its
       condition and time constraint.
     </en>
+    <example profile="AgentSpeak" file="src/org/&lt;organisation&gt;.xml">
+      <es>
+        Es una norma de Moise: obligación o permiso del rol sobre la misión.
+      </es>
+      <en>
+        It is a Moise norm: obligation or permission of the role on the mission.
+      </en>
+      <source><![CDATA[
+<norm id="n1" type="obligation" role="counter_role" mission="m_count"/>
+]]></source>
+    </example>
   </relationship>
   <relationship name="WFDecomposesWF">
     <es>
@@ -1792,6 +3083,17 @@
       from a Scheme to a Mission it gives the missions of the scheme, with the cardinality of
       each one.
     </en>
+    <example profile="AgentSpeak" file="src/org/&lt;organisation&gt;.xml">
+      <es>
+        La misión es una misión del esquema, con su cardinalidad.
+      </es>
+      <en>
+        The mission is a mission of the scheme, with its cardinality.
+      </en>
+      <source><![CDATA[
+<mission id="m_count" min="1">
+]]></source>
+    </example>
   </relationship>
   <relationship name="OHasWF">
     <es>
@@ -1839,6 +3141,17 @@
       the AgentSpeak profile, the roles of a group carry their cardinality (1, 0..1, 1..*,
       2..5...).
     </en>
+    <example profile="AgentSpeak" file="src/org/&lt;organisation&gt;.xml">
+      <es>
+        El rol es un rol del grupo, con la cardinalidad de la relación.
+      </es>
+      <en>
+        The role is a role of the group, with the cardinality of the relationship.
+      </en>
+      <source><![CDATA[
+<role id="buyer" min="1"/>
+]]></source>
+    </example>
   </relationship>
   <relationship name="ORoleDependency">
     <es>
@@ -1863,6 +3176,23 @@
       of the artifact and focuses on it; its Operations are the operations it uses and its
       Events, the perceptions and signals that trigger its rules.
     </en>
+    <example profile="AgentSpeak" file="hello.jcm  ·  src/agt/greeter.asl">
+      <es>
+        El agente se une al workspace del artefacto y se centra en él: sus propiedades observables
+        son creencias del agente y puede usar las operaciones marcadas en Operations.
+      </es>
+      <en>
+        The agent joins the workspace of the artifact and focuses on it: its observable properties
+        are beliefs of the agent and it can use the operations checked in Operations.
+      </en>
+      <source><![CDATA[
+agent greeter : greeter.asl {
+    join: env
+    focus: env.counter
+}
+// inc()    (operation of artifact counter)
+]]></source>
+    </example>
   </relationship>
   <relationship name="EPerceivesPolling">
     <es>
@@ -1873,6 +3203,19 @@
       The agent perceives the application by polling it: with the AgentSpeak profile, it
       perceives the observable properties of the artifact (+count(Value)).
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;agent&gt;.asl">
+      <es>
+        Además de centrarse en el artefacto, los Events de la relación son propiedades observables
+        cuyo cambio dispara las reglas de las tareas que los consumen.
+      </es>
+      <en>
+        Besides focusing on the artifact, the Events of the relationship are observable properties
+        whose change triggers the rules of the tasks that consume them.
+      </en>
+      <source><![CDATA[
++count(N) : true <- ...
+]]></source>
+    </example>
   </relationship>
   <relationship name="EPerceivesNotification">
     <es>
@@ -1885,6 +3228,20 @@
       ApplicationEventSlots events (its Event attribute); with the AgentSpeak profile, they are
       the signals the artifact emits with signal (+tick(N)).
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;agent&gt;.asl">
+      <es>
+        Los Events de la relación son señales del artefacto (signal(...)), que disparan las reglas
+        de las tareas que las consumen.
+      </es>
+      <en>
+        The Events of the relationship are signals of the artifact (signal(...)), which trigger the
+        rules of the tasks that consume them.
+      </en>
+      <source><![CDATA[
+signal("tick", N);       // in the artifact
++tick(N) : true <- ...    // in the agent
+]]></source>
+    </example>
   </relationship>
   <relationship name="EProvidesOperation">
     <es>
@@ -1906,6 +3263,21 @@
       The artifact has that observable property (AgentSpeak profile): defineObsProperty when it
       starts, perceived by the agents that focus on it.
     </en>
+    <example profile="AgentSpeak" file="src/env/tools/Counter.java">
+      <es>
+        El FrameFact es una propiedad observable del artefacto, definida en init con el valor de su
+        slot.
+      </es>
+      <en>
+        The FrameFact is an observable property of the artifact, defined in init with the value of
+        its slot.
+      </en>
+      <source><![CDATA[
+void init() {
+    defineObsProperty("count", 0);
+}
+]]></source>
+    </example>
   </relationship>
   <relationship name="EContainsArtifact">
     <es>
@@ -1914,6 +3286,19 @@
     <en>
       The workspace contains that artifact (AgentSpeak profile).
     </en>
+    <example profile="AgentSpeak" file="hello.jcm">
+      <es>
+        El artefacto se crea en ese workspace del .jcm.
+      </es>
+      <en>
+        The artifact is created in that workspace of the .jcm.
+      </en>
+      <source><![CDATA[
+workspace env {
+    artifact counter : tools.Counter()
+}
+]]></source>
+    </example>
   </relationship>
   <relationship name="EJoinsWorkspace">
     <es>
@@ -1922,6 +3307,19 @@
     <en>
       The agent joins that CArtAgO workspace when it starts (AgentSpeak profile).
     </en>
+    <example profile="AgentSpeak" file="&lt;project&gt;.jcm">
+      <es>
+        El agente se une al workspace en el .jcm.
+      </es>
+      <en>
+        The agent joins the workspace in the .jcm.
+      </en>
+      <source><![CDATA[
+agent greeter : greeter.asl {
+    join: env
+}
+]]></source>
+    </example>
   </relationship>
   <relationship name="ApplicationBelongsTo">
     <es>
@@ -1930,6 +3328,19 @@
     <en>
       The application belongs to that agent, role or group. It is an aggregation.
     </en>
+    <example profile="IAF" file="gensrc/ingenias/jade/agents/GUIAgentJADEAgent.java">
+      <es>
+        La aplicación es del agente: se registra en su gestor de aplicaciones y sus tareas la
+        reciben (WFUses).
+      </es>
+      <en>
+        The application belongs to the agent: it is registered in its application manager and its
+        tasks receive it (WFUses).
+      </en>
+      <source><![CDATA[
+this.getAM().addApplication("GUI",app);
+]]></source>
+    </example>
   </relationship>
   <relationship name="EResourceBelongsTo">
     <es>
@@ -1985,6 +3396,21 @@
       which gets access to the information exchanged, and conditions and a timeout for the
       sending.
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;sender&gt;.asl">
+      <es>
+        El agente o rol que inicia la unidad tiene una regla +!unidad con el .send a quien desempeña
+        el rol del receptor.
+      </es>
+      <en>
+        The agent or role that initiates the unit has a rule +!unit with the .send to whoever plays
+        the role of the receiver.
+      </en>
+      <source><![CDATA[
++!obtainTicket : true <-
+    .findall(Ag, play(Ag, seller, _) & Ag \== Me, ToSeller);
+    ... .send(ToSeller, tell, requestedMovie(...)).
+]]></source>
+    </example>
   </relationship>
   <relationship name="UIColaborates">
     <es>
@@ -1995,6 +3421,19 @@
       The agent or role receives that interaction unit. The task that receives it can be
       attached, and conditions to update the mental state of the receiver.
     </en>
+    <example profile="AgentSpeak" file="src/agt/&lt;receiver&gt;.asl">
+      <es>
+        La tarea del receptor (UIExecutes) se dispara cuando llega el mensaje: con tell, una
+        creencia con su fuente.
+      </es>
+      <en>
+        The task of the receiver (UIExecutes) is triggered when the message arrives: with tell, a
+        belief with its source.
+      </en>
+      <source><![CDATA[
++requestedMovie(MovieName, Session, MaxPrice, Cinema)[source(Sender)] : true <- ...
+]]></source>
+    </example>
   </relationship>
   <relationship name="UIPrecedes">
     <es>
@@ -2120,6 +3559,17 @@
     <en>
       The component realizes that element of the model.
     </en>
+    <example profile="IAF" file="permsrc/ingenias/jade/components/GUIAppImp.java">
+      <es>
+        El componente que realiza la aplicación da su fichero de implementación.
+      </es>
+      <en>
+        The component that realizes the application gives its implementation file.
+      </en>
+      <source><![CDATA[
+public class GUIAppImp extends GUIApp{ ... }
+]]></source>
+    </example>
   </relationship>
   <relationship name="CDUsesCode">
     <es>
@@ -2132,6 +3582,37 @@
       of a task; with the AgentSpeak profile, the body of the rule of a task, the code of a plan
       or an agent, or the condition of a belief defined by a rule.
     </en>
+    <example profile="AgentSpeak" file="src/agt/greeter.asl">
+      <es>
+        El componente de código va entre las marcas del plan, tarea o agente al que se une; unido a
+        un FrameFact, es la regla que define esa creencia.
+      </es>
+      <en>
+        The code component goes between the marks of the plan, task or agent it is joined to; joined
+        to a FrameFact, it is the rule that defines that belief.
+      </en>
+      <source><![CDATA[
+//#start_node:greet <--- DO NOT REMOVE THIS
+...
+//#end_node:greet <--- DO NOT REMOVE THIS
+
+enough :- count(C) & C >= 3.
+]]></source>
+    </example>
+    <example profile="IAF" file="gensrc/ingenias/jade/components/HelloWorldTaskTask.java">
+      <es>
+        El código del INGENIASCodeComponent es el cuerpo de execute() de la tarea.
+      </es>
+      <en>
+        The code of the INGENIASCodeComponent is the body of execute() of the task.
+      </en>
+      <source><![CDATA[
+public void execute() throws TaskException{
+  ...
+  javax.swing.JOptionPane.showMessageDialog(null,"Hello world", ...);
+}
+]]></source>
+    </example>
   </relationship>
   <relationship name="DefinesDeployment">
     <es>
@@ -2196,6 +3677,19 @@
       limits its tools, confirms the irreversible actions and checks its outcome. The tools of
       the intelligence must be allowed by the role of the agent (AllowedTools).
     </en>
+    <example profile="AgentSpeak" file="src/agt/uavc.asl">
+      <es>
+        El agente que gobierna la inteligencia la declara y tiene sus comisiones, herramientas y
+        confirmaciones.
+      </es>
+      <en>
+        The agent that governs the intelligence declares it and has its commissions, tools and
+        confirmations.
+      </en>
+      <source><![CDATA[
+intelligence(scanAdvisor, particular, [firefrontScanning], [getWeather, proposeScanTarget]).
+]]></source>
+    </example>
   </relationship>
   <relationship name="HRepresents">
     <es>
@@ -2222,6 +3716,18 @@
     <en>
       The intelligence runs with that language model.
     </en>
+    <example profile="AgentSpeak" file="src/resources/harness/capabilities/scanAdvisor.properties">
+      <es>
+        El modelo de lenguaje que usa la inteligencia.
+      </es>
+      <en>
+        The language model the intelligence uses.
+      </en>
+      <source><![CDATA[
+provider=anthropic
+model=claude-haiku-5-5
+]]></source>
+    </example>
   </relationship>
   <relationship name="HLoadsSkill">
     <es>
@@ -2230,6 +3736,17 @@
     <en>
       The intelligence loads that skill, in the given order (Order), to specialise.
     </en>
+    <example profile="AgentSpeak" file="src/resources/harness/capabilities/scanAdvisor.properties">
+      <es>
+        Las skills que carga la inteligencia.
+      </es>
+      <en>
+        The skills the intelligence loads.
+      </en>
+      <source><![CDATA[
+skills=skills/firefront-scanning.md
+]]></source>
+    </example>
   </relationship>
   <relationship name="HMaxScope">
     <es>
@@ -2240,6 +3757,18 @@
       The ceiling of tools of the intelligence: the marked operations of that application
       (Operations), for any commission. No commission can give more.
     </en>
+    <example profile="AgentSpeak" file="src/agt/uavc.asl">
+      <es>
+        Las herramientas que como mucho puede usar la inteligencia: el último argumento de su hecho
+        intelligence.
+      </es>
+      <en>
+        The tools the intelligence can use at most: the last argument of its fact intelligence.
+      </en>
+      <source><![CDATA[
+intelligence(scanAdvisor, particular, [firefrontScanning], [getWeather, proposeScanTarget]).
+]]></source>
+    </example>
   </relationship>
   <relationship name="HRunsIn">
     <es>
@@ -2250,6 +3779,18 @@
       Deployment: the engine of the intelligence runs in that Sandbox. It is drawn in the
       deployment diagram.
     </en>
+    <example profile="AgentSpeak" file="src/resources/harness/capabilities/scanAdvisor.properties">
+      <es>
+        El sandbox en el que se ejecuta la inteligencia.
+      </es>
+      <en>
+        The sandbox the intelligence runs in.
+      </en>
+      <source><![CDATA[
+sandbox=uavcProcess
+sandbox.kind=inProcess
+]]></source>
+    </example>
   </relationship>
   <relationship name="HIssues">
     <es>
@@ -2260,6 +3801,17 @@
       The task or plan commissions the work to an intelligence instead of doing it: it issues
       that commission.
     </en>
+    <example profile="AgentSpeak" file="src/agt/uavc.asl">
+      <es>
+        La tarea que emite la comisión la llama en el cuerpo de su regla.
+      </es>
+      <en>
+        The task that issues the commission calls it in the body of its rule.
+      </en>
+      <source><![CDATA[
+!commission_proposeScan;
+]]></source>
+    </example>
   </relationship>
   <relationship name="HAssignedTo">
     <es>
@@ -2268,6 +3820,17 @@
     <en>
       The intelligence that carries out the commission.
     </en>
+    <example profile="AgentSpeak" file="src/resources/harness/commissions/proposeScan.properties">
+      <es>
+        La comisión dice qué inteligencia la realiza.
+      </es>
+      <en>
+        The commission says which intelligence carries it out.
+      </en>
+      <source><![CDATA[
+capability=scanAdvisor
+]]></source>
+    </example>
   </relationship>
   <relationship name="HServes">
     <es>
@@ -2278,6 +3841,17 @@
       The goal the commission must achieve (like GTSatisfies). Its VerificationCriterion checks
       the outcome.
     </en>
+    <example profile="AgentSpeak" file="src/resources/harness/commissions/proposeScan.properties">
+      <es>
+        El objetivo al que sirve la comisión: su resultado se verifica contra él.
+      </es>
+      <en>
+        The goal the commission serves: its outcome is verified against it.
+      </en>
+      <source><![CDATA[
+goal=monitorFirefront
+]]></source>
+    </example>
   </relationship>
   <relationship name="HScope">
     <es>
@@ -2288,6 +3862,22 @@
       The tools of this commission: the marked operations of that application (Operations). They
       must be within the ceiling of the intelligence (HMaxScope) and of the role of the agent.
     </en>
+    <example profile="AgentSpeak" file="src/resources/harness/commissions/proposeScan.properties  ·  src/agt/uavc.asl">
+      <es>
+        Las herramientas que puede usar la comisión: el agente las ejecuta cuando la inteligencia
+        las llama.
+      </es>
+      <en>
+        The tools the commission can use: the agent runs them when the intelligence calls them.
+      </en>
+      <source><![CDATA[
+tools=proposeScanTarget,getWeather
+
++!harness_call(Call, proposeScanTarget, [Rank]) <-
+    proposeScanTarget(Rank, Result);
+    harness.reply(Call, Result).
+]]></source>
+    </example>
   </relationship>
   <relationship name="HUnderPolicy">
     <es>
@@ -2297,6 +3887,18 @@
       The commission is subject to that confirmation policy: which actions are submitted to the
       agent.
     </en>
+    <example profile="AgentSpeak" file="src/resources/harness/commissions/proposeScan.properties">
+      <es>
+        La política de confirmación de la comisión y su respuesta por defecto.
+      </es>
+      <en>
+        The confirmation policy of the commission and its default response.
+      </en>
+      <source><![CDATA[
+policy=
+defaultResponse=reject
+]]></source>
+    </example>
   </relationship>
   <relationship name="HProjects">
     <es>
@@ -2315,6 +3917,19 @@
     <en>
       The shape of the outcome of the commission.
     </en>
+    <example profile="AgentSpeak" file="src/resources/harness/commissions/proposeScan.properties">
+      <es>
+        La forma del resultado de la comisión.
+      </es>
+      <en>
+        The shape of the outcome of the commission.
+      </en>
+      <source><![CDATA[
+outcome.functor=scanProposal
+outcome.fields=target,reason
+outcome.types=String,String
+]]></source>
+    </example>
   </relationship>
   <relationship name="HEscalatesTo">
     <es>
@@ -2359,6 +3974,19 @@
       environment of this node (local server) or of the environment of another node (remote
       server). AllowedRoles limits which roles can use them.
     </en>
+    <example profile="AgentSpeak" file="src/resources/harness/mcp/weatherNode.properties">
+      <es>
+        Las operaciones de la aplicación que expone el servidor MCP.
+      </es>
+      <en>
+        The operations of the application the MCP server exposes.
+      </en>
+      <source><![CDATA[
+tool.getWeather.application=WeatherService
+tool.getWeather.params=landmark
+tools=getWeather
+]]></source>
+    </example>
   </relationship>
   <relationship name="AGORelationshipGroup">
     <es>

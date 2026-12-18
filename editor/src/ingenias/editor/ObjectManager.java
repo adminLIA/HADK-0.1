@@ -815,6 +815,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public DecisionNode createDecisionNode(String id) {
         DecisionNode object = new     DecisionNode(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         DecisionNodeNode.insert(nn, DecisionNodeNode.getChildCount());
         nn.setParent(DecisionNodeNode);
@@ -830,6 +831,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public FileSpecPatternMapping createFileSpecPatternMapping(String id) {
         FileSpecPatternMapping object = new     FileSpecPatternMapping(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         FileSpecPatternMappingNode.insert(nn, FileSpecPatternMappingNode.getChildCount());
         nn.setParent(FileSpecPatternMappingNode);
@@ -845,6 +847,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public TestingPackage createTestingPackage(String id) {
         TestingPackage object = new     TestingPackage(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         TestingPackageNode.insert(nn, TestingPackageNode.getChildCount());
         nn.setParent(TestingPackageNode);
@@ -860,6 +863,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public MethodParameter createMethodParameter(String id) {
         MethodParameter object = new     MethodParameter(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         MethodParameterNode.insert(nn, MethodParameterNode.getChildCount());
         nn.setParent(MethodParameterNode);
@@ -875,6 +879,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public MentalState createMentalState(String id) {
         MentalState object = new     MentalState(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         MentalStateNode.insert(nn, MentalStateNode.getChildCount());
         nn.setParent(MentalStateNode);
@@ -890,6 +895,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public InternalApplication createInternalApplication(String id) {
         InternalApplication object = new     InternalApplication(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         InternalApplicationNode.insert(nn, InternalApplicationNode.getChildCount());
         nn.setParent(InternalApplicationNode);
@@ -905,6 +911,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public FileSpecMapping createFileSpecMapping(String id) {
         FileSpecMapping object = new     FileSpecMapping(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         FileSpecMappingNode.insert(nn, FileSpecMappingNode.getChildCount());
         nn.setParent(FileSpecMappingNode);
@@ -920,6 +927,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Parameter createParameter(String id) {
         Parameter object = new     Parameter(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         ParameterNode.insert(nn, ParameterNode.getChildCount());
         nn.setParent(ParameterNode);
@@ -935,6 +943,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Goal createGoal(String id) {
         Goal object = new     Goal(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         GoalNode.insert(nn, GoalNode.getChildCount());
         nn.setParent(GoalNode);
@@ -950,6 +959,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public AgentWS createAgentWS(String id) {
         AgentWS object = new     AgentWS(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         AgentWSNode.insert(nn, AgentWSNode.getChildCount());
         nn.setParent(AgentWSNode);
@@ -965,6 +975,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Fact createFact(String id) {
         Fact object = new     Fact(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         FactNode.insert(nn, FactNode.getChildCount());
         nn.setParent(FactNode);
@@ -980,6 +991,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public AOPMentalStatePattern createAOPMentalStatePattern(String id) {
         AOPMentalStatePattern object = new     AOPMentalStatePattern(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         AOPMentalStatePatternNode.insert(nn, AOPMentalStatePatternNode.getChildCount());
         nn.setParent(AOPMentalStatePatternNode);
@@ -995,6 +1007,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public ShareTouple createShareTouple(String id) {
         ShareTouple object = new     ShareTouple(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         ShareToupleNode.insert(nn, ShareToupleNode.getChildCount());
         nn.setParent(ShareToupleNode);
@@ -1010,6 +1023,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public DeploymentUnitByTypeWithInitMS createDeploymentUnitByTypeWithInitMS(String id) {
         DeploymentUnitByTypeWithInitMS object = new     DeploymentUnitByTypeWithInitMS(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         DeploymentUnitByTypeWithInitMSNode.insert(nn, DeploymentUnitByTypeWithInitMSNode.getChildCount());
         nn.setParent(DeploymentUnitByTypeWithInitMSNode);
@@ -1025,6 +1039,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public JoinNode createJoinNode(String id) {
         JoinNode object = new     JoinNode(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         JoinNodeNode.insert(nn, JoinNodeNode.getChildCount());
         nn.setParent(JoinNodeNode);
@@ -1040,6 +1055,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Slot createSlot(String id) {
         Slot object = new     Slot(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         SlotNode.insert(nn, SlotNode.getChildCount());
         nn.setParent(SlotNode);
@@ -1055,6 +1071,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public RuntimeEvent createRuntimeEvent(String id) {
         RuntimeEvent object = new     RuntimeEvent(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         RuntimeEventNode.insert(nn, RuntimeEventNode.getChildCount());
         nn.setParent(RuntimeEventNode);
@@ -1070,6 +1087,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public InitialNode createInitialNode(String id) {
         InitialNode object = new     InitialNode(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         InitialNodeNode.insert(nn, InitialNodeNode.getChildCount());
         nn.setParent(InitialNodeNode);
@@ -1085,6 +1103,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Method createMethod(String id) {
         Method object = new     Method(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         MethodNode.insert(nn, MethodNode.getChildCount());
         nn.setParent(MethodNode);
@@ -1100,6 +1119,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public TextUseCase createTextUseCase(String id) {
         TextUseCase object = new     TextUseCase(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         TextUseCaseNode.insert(nn, TextUseCaseNode.getChildCount());
         nn.setParent(TextUseCaseNode);
@@ -1115,6 +1135,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public RemoteProcedureCall createRemoteProcedureCall(String id) {
         RemoteProcedureCall object = new     RemoteProcedureCall(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         RemoteProcedureCallNode.insert(nn, RemoteProcedureCallNode.getChildCount());
         nn.setParent(RemoteProcedureCallNode);
@@ -1130,6 +1151,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Resource createResource(String id) {
         Resource object = new     Resource(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         ResourceNode.insert(nn, ResourceNode.getChildCount());
         nn.setParent(ResourceNode);
@@ -1145,6 +1167,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public AgentModelBelieve createAgentModelBelieve(String id) {
         AgentModelBelieve object = new     AgentModelBelieve(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         AgentModelBelieveNode.insert(nn, AgentModelBelieveNode.getChildCount());
         nn.setParent(AgentModelBelieveNode);
@@ -1160,6 +1183,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public ActivityFinal createActivityFinal(String id) {
         ActivityFinal object = new     ActivityFinal(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         ActivityFinalNode.insert(nn, ActivityFinalNode.getChildCount());
         nn.setParent(ActivityFinalNode);
@@ -1175,6 +1199,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public INGENIASUseCase createINGENIASUseCase(String id) {
         INGENIASUseCase object = new     INGENIASUseCase(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         INGENIASUseCaseNode.insert(nn, INGENIASUseCaseNode.getChildCount());
         nn.setParent(INGENIASUseCaseNode);
@@ -1190,6 +1215,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public GRASIAAgentDescription createGRASIAAgentDescription(String id) {
         GRASIAAgentDescription object = new     GRASIAAgentDescription(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         GRASIAAgentDescriptionNode.insert(nn, GRASIAAgentDescriptionNode.getChildCount());
         nn.setParent(GRASIAAgentDescriptionNode);
@@ -1205,6 +1231,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public TextNote createTextNote(String id) {
         TextNote object = new     TextNote(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         TextNoteNode.insert(nn, TextNoteNode.getChildCount());
         nn.setParent(TextNoteNode);
@@ -1220,6 +1247,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public RuntimeFact createRuntimeFact(String id) {
         RuntimeFact object = new     RuntimeFact(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         RuntimeFactNode.insert(nn, RuntimeFactNode.getChildCount());
         nn.setParent(RuntimeFactNode);
@@ -1235,6 +1263,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public ForkNode createForkNode(String id) {
         ForkNode object = new     ForkNode(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         ForkNodeNode.insert(nn, ForkNodeNode.getChildCount());
         nn.setParent(ForkNodeNode);
@@ -1250,6 +1279,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public OrganizationNetwork createOrganizationNetwork(String id) {
         OrganizationNetwork object = new     OrganizationNetwork(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         OrganizationNetworkNode.insert(nn, OrganizationNetworkNode.getChildCount());
         nn.setParent(OrganizationNetworkNode);
@@ -1265,6 +1295,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public MessagePassing createMessagePassing(String id) {
         MessagePassing object = new     MessagePassing(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         MessagePassingNode.insert(nn, MessagePassingNode.getChildCount());
         nn.setParent(MessagePassingNode);
@@ -1280,6 +1311,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public SubProtocol createSubProtocol(String id) {
         SubProtocol object = new     SubProtocol(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         SubProtocolNode.insert(nn, SubProtocolNode.getChildCount());
         nn.setParent(SubProtocolNode);
@@ -1295,6 +1327,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public RuntimeConversation createRuntimeConversation(String id) {
         RuntimeConversation object = new     RuntimeConversation(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         RuntimeConversationNode.insert(nn, RuntimeConversationNode.getChildCount());
         nn.setParent(RuntimeConversationNode);
@@ -1310,6 +1343,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public SlotValueSpecification createSlotValueSpecification(String id) {
         SlotValueSpecification object = new     SlotValueSpecification(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         SlotValueSpecificationNode.insert(nn, SlotValueSpecificationNode.getChildCount());
         nn.setParent(SlotValueSpecificationNode);
@@ -1325,6 +1359,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public NaturalLanguageAgentDescription createNaturalLanguageAgentDescription(String id) {
         NaturalLanguageAgentDescription object = new     NaturalLanguageAgentDescription(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         NaturalLanguageAgentDescriptionNode.insert(nn, NaturalLanguageAgentDescriptionNode.getChildCount());
         nn.setParent(NaturalLanguageAgentDescriptionNode);
@@ -1340,6 +1375,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Organization createOrganization(String id) {
         Organization object = new     Organization(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         OrganizationNode.insert(nn, OrganizationNode.getChildCount());
         nn.setParent(OrganizationNode);
@@ -1355,6 +1391,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public ConditionalMentalState createConditionalMentalState(String id) {
         ConditionalMentalState object = new     ConditionalMentalState(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         ConditionalMentalStateNode.insert(nn, ConditionalMentalStateNode.getChildCount());
         nn.setParent(ConditionalMentalStateNode);
@@ -1370,6 +1407,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public ApplicationWS createApplicationWS(String id) {
         ApplicationWS object = new     ApplicationWS(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         ApplicationWSNode.insert(nn, ApplicationWSNode.getChildCount());
         nn.setParent(ApplicationWSNode);
@@ -1385,6 +1423,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public AUMLSpecification createAUMLSpecification(String id) {
         AUMLSpecification object = new     AUMLSpecification(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         AUMLSpecificationNode.insert(nn, AUMLSpecificationNode.getChildCount());
         nn.setParent(AUMLSpecificationNode);
@@ -1400,6 +1439,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Application createApplication(String id) {
         Application object = new     Application(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         ApplicationNode.insert(nn, ApplicationNode.getChildCount());
         nn.setParent(ApplicationNode);
@@ -1415,6 +1455,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public DeploymentPackage createDeploymentPackage(String id) {
         DeploymentPackage object = new     DeploymentPackage(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         DeploymentPackageNode.insert(nn, DeploymentPackageNode.getChildCount());
         nn.setParent(DeploymentPackageNode);
@@ -1430,6 +1471,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Plan createPlan(String id) {
         Plan object = new     Plan(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         PlanNode.insert(nn, PlanNode.getChildCount());
         nn.setParent(PlanNode);
@@ -1445,6 +1487,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public AUMLPort createAUMLPort(String id) {
         AUMLPort object = new     AUMLPort(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         AUMLPortNode.insert(nn, AUMLPortNode.getChildCount());
         nn.setParent(AUMLPortNode);
@@ -1460,6 +1503,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public INGENIASComponent createINGENIASComponent(String id) {
         INGENIASComponent object = new     INGENIASComponent(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         INGENIASComponentNode.insert(nn, INGENIASComponentNode.getChildCount());
         nn.setParent(INGENIASComponentNode);
@@ -1475,6 +1519,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public OrganizationGroup createOrganizationGroup(String id) {
         OrganizationGroup object = new     OrganizationGroup(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         OrganizationGroupNode.insert(nn, OrganizationGroupNode.getChildCount());
         nn.setParent(OrganizationGroupNode);
@@ -1490,6 +1535,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public IUConcurrence createIUConcurrence(String id) {
         IUConcurrence object = new     IUConcurrence(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         IUConcurrenceNode.insert(nn, IUConcurrenceNode.getChildCount());
         nn.setParent(IUConcurrenceNode);
@@ -1505,6 +1551,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public DeploymentUnitByType createDeploymentUnitByType(String id) {
         DeploymentUnitByType object = new     DeploymentUnitByType(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         DeploymentUnitByTypeNode.insert(nn, DeploymentUnitByTypeNode.getChildCount());
         nn.setParent(DeploymentUnitByTypeNode);
@@ -1520,6 +1567,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public IUIterate createIUIterate(String id) {
         IUIterate object = new     IUIterate(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         IUIterateNode.insert(nn, IUIterateNode.getChildCount());
         nn.setParent(IUIterateNode);
@@ -1535,6 +1583,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public InformationMentalEntity createInformationMentalEntity(String id) {
         InformationMentalEntity object = new     InformationMentalEntity(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         InformationMentalEntityNode.insert(nn, InformationMentalEntityNode.getChildCount());
         nn.setParent(InformationMentalEntityNode);
@@ -1550,6 +1599,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public AUMLAlternativeRow createAUMLAlternativeRow(String id) {
         AUMLAlternativeRow object = new     AUMLAlternativeRow(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         AUMLAlternativeRowNode.insert(nn, AUMLAlternativeRowNode.getChildCount());
         nn.setParent(AUMLAlternativeRowNode);
@@ -1565,6 +1615,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Column createColumn(String id) {
         Column object = new     Column(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         ColumnNode.insert(nn, ColumnNode.getChildCount());
         nn.setParent(ColumnNode);
@@ -1580,6 +1631,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public AutonomousEntityQuery createAutonomousEntityQuery(String id) {
         AutonomousEntityQuery object = new     AutonomousEntityQuery(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         AutonomousEntityQueryNode.insert(nn, AutonomousEntityQueryNode.getChildCount());
         nn.setParent(AutonomousEntityQueryNode);
@@ -1595,6 +1647,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public ConcreteAgent createConcreteAgent(String id) {
         ConcreteAgent object = new     ConcreteAgent(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         ConcreteAgentNode.insert(nn, ConcreteAgentNode.getChildCount());
         nn.setParent(ConcreteAgentNode);
@@ -1610,6 +1663,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public UMLComment createUMLComment(String id) {
         UMLComment object = new     UMLComment(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         UMLCommentNode.insert(nn, UMLCommentNode.getChildCount());
         nn.setParent(UMLCommentNode);
@@ -1625,6 +1679,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public AgentRequirementsQuery createAgentRequirementsQuery(String id) {
         AgentRequirementsQuery object = new     AgentRequirementsQuery(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         AgentRequirementsQueryNode.insert(nn, AgentRequirementsQueryNode.getChildCount());
         nn.setParent(AgentRequirementsQueryNode);
@@ -1640,6 +1695,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public UMLSpecification createUMLSpecification(String id) {
         UMLSpecification object = new     UMLSpecification(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         UMLSpecificationNode.insert(nn, UMLSpecificationNode.getChildCount());
         nn.setParent(UMLSpecificationNode);
@@ -1655,6 +1711,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Believe createBelieve(String id) {
         Believe object = new     Believe(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         BelieveNode.insert(nn, BelieveNode.getChildCount());
         nn.setParent(BelieveNode);
@@ -1670,6 +1727,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public WorkflowBox createWorkflowBox(String id) {
         WorkflowBox object = new     WorkflowBox(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         WorkflowBoxNode.insert(nn, WorkflowBoxNode.getChildCount());
         nn.setParent(WorkflowBoxNode);
@@ -1685,6 +1743,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public AgentComponent createAgentComponent(String id) {
         AgentComponent object = new     AgentComponent(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         AgentComponentNode.insert(nn, AgentComponentNode.getChildCount());
         nn.setParent(AgentComponentNode);
@@ -1700,6 +1759,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public GRASIAMentalStatePattern createGRASIAMentalStatePattern(String id) {
         GRASIAMentalStatePattern object = new     GRASIAMentalStatePattern(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         GRASIAMentalStatePatternNode.insert(nn, GRASIAMentalStatePatternNode.getChildCount());
         nn.setParent(GRASIAMentalStatePatternNode);
@@ -1715,6 +1775,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public DeploymentUnitByTypeEnumInitMS createDeploymentUnitByTypeEnumInitMS(String id) {
         DeploymentUnitByTypeEnumInitMS object = new     DeploymentUnitByTypeEnumInitMS(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         DeploymentUnitByTypeEnumInitMSNode.insert(nn, DeploymentUnitByTypeEnumInitMSNode.getChildCount());
         nn.setParent(DeploymentUnitByTypeEnumInitMSNode);
@@ -1730,6 +1791,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public GeneralEvent createGeneralEvent(String id) {
         GeneralEvent object = new     GeneralEvent(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         GeneralEventNode.insert(nn, GeneralEventNode.getChildCount());
         nn.setParent(GeneralEventNode);
@@ -1745,6 +1807,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Compromise createCompromise(String id) {
         Compromise object = new     Compromise(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         CompromiseNode.insert(nn, CompromiseNode.getChildCount());
         nn.setParent(CompromiseNode);
@@ -1760,6 +1823,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Role createRole(String id) {
         Role object = new     Role(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         RoleNode.insert(nn, RoleNode.getChildCount());
         nn.setParent(RoleNode);
@@ -1775,6 +1839,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public EnvironmentApplication createEnvironmentApplication(String id) {
         EnvironmentApplication object = new     EnvironmentApplication(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         EnvironmentApplicationNode.insert(nn, EnvironmentApplicationNode.getChildCount());
         nn.setParent(EnvironmentApplicationNode);
@@ -1790,6 +1855,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Workspace createWorkspace(String id) {
         Workspace object = new     Workspace(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         WorkspaceNode.insert(nn, WorkspaceNode.getChildCount());
         nn.setParent(WorkspaceNode);
@@ -1800,6 +1866,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public AgenticCapability createAgenticCapability(String id) {
         AgenticCapability object = new     AgenticCapability(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         AgenticCapabilityNode.insert(nn, AgenticCapabilityNode.getChildCount());
         nn.setParent(AgenticCapabilityNode);
@@ -1810,6 +1877,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Persona createPersona(String id) {
         Persona object = new     Persona(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         PersonaNode.insert(nn, PersonaNode.getChildCount());
         nn.setParent(PersonaNode);
@@ -1820,6 +1888,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public LLMModel createLLMModel(String id) {
         LLMModel object = new     LLMModel(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         LLMModelNode.insert(nn, LLMModelNode.getChildCount());
         nn.setParent(LLMModelNode);
@@ -1830,6 +1899,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Skill createSkill(String id) {
         Skill object = new     Skill(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         SkillNode.insert(nn, SkillNode.getChildCount());
         nn.setParent(SkillNode);
@@ -1840,6 +1910,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Commission createCommission(String id) {
         Commission object = new     Commission(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         CommissionNode.insert(nn, CommissionNode.getChildCount());
         nn.setParent(CommissionNode);
@@ -1850,6 +1921,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public ConfirmationPolicy createConfirmationPolicy(String id) {
         ConfirmationPolicy object = new     ConfirmationPolicy(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         ConfirmationPolicyNode.insert(nn, ConfirmationPolicyNode.getChildCount());
         nn.setParent(ConfirmationPolicyNode);
@@ -1860,6 +1932,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public ContextProjection createContextProjection(String id) {
         ContextProjection object = new     ContextProjection(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         ContextProjectionNode.insert(nn, ContextProjectionNode.getChildCount());
         nn.setParent(ContextProjectionNode);
@@ -1870,6 +1943,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public OutcomeSchema createOutcomeSchema(String id) {
         OutcomeSchema object = new     OutcomeSchema(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         OutcomeSchemaNode.insert(nn, OutcomeSchemaNode.getChildCount());
         nn.setParent(OutcomeSchemaNode);
@@ -1880,6 +1954,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Sandbox createSandbox(String id) {
         Sandbox object = new     Sandbox(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         SandboxNode.insert(nn, SandboxNode.getChildCount());
         nn.setParent(SandboxNode);
@@ -1890,6 +1965,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public MCPServer createMCPServer(String id) {
         MCPServer object = new     MCPServer(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         MCPServerNode.insert(nn, MCPServerNode.getChildCount());
         nn.setParent(MCPServerNode);
@@ -1955,6 +2031,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public ApplicationEventSlots createApplicationEventSlots(String id) {
         ApplicationEventSlots object = new     ApplicationEventSlots(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         ApplicationEventSlotsNode.insert(nn, ApplicationEventSlotsNode.getChildCount());
         nn.setParent(ApplicationEventSlotsNode);
@@ -1970,6 +2047,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public AgentDescription createAgentDescription(String id) {
         AgentDescription object = new     AgentDescription(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         AgentDescriptionNode.insert(nn, AgentDescriptionNode.getChildCount());
         nn.setParent(AgentDescriptionNode);
@@ -1985,6 +2063,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public MentalStatePattern createMentalStatePattern(String id) {
         MentalStatePattern object = new     MentalStatePattern(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         MentalStatePatternNode.insert(nn, MentalStatePatternNode.getChildCount());
         nn.setParent(MentalStatePatternNode);
@@ -2000,6 +2079,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Protocol createProtocol(String id) {
         Protocol object = new     Protocol(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         ProtocolNode.insert(nn, ProtocolNode.getChildCount());
         nn.setParent(ProtocolNode);
@@ -2015,6 +2095,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public MentalInstanceSpecification createMentalInstanceSpecification(String id) {
         MentalInstanceSpecification object = new     MentalInstanceSpecification(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         MentalInstanceSpecificationNode.insert(nn, MentalInstanceSpecificationNode.getChildCount());
         nn.setParent(MentalInstanceSpecificationNode);
@@ -2030,6 +2111,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public ActionUML createActionUML(String id) {
         ActionUML object = new     ActionUML(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         ActionUMLNode.insert(nn, ActionUMLNode.getChildCount());
         nn.setParent(ActionUMLNode);
@@ -2045,6 +2127,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public InteractionUnit createInteractionUnit(String id) {
         InteractionUnit object = new     InteractionUnit(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         InteractionUnitNode.insert(nn, InteractionUnitNode.getChildCount());
         nn.setParent(InteractionUnitNode);
@@ -2060,6 +2143,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public GRASIASpecification createGRASIASpecification(String id) {
         GRASIASpecification object = new     GRASIASpecification(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         GRASIASpecificationNode.insert(nn, GRASIASpecificationNode.getChildCount());
         nn.setParent(GRASIASpecificationNode);
@@ -2075,6 +2159,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public MentalStateProcessor createMentalStateProcessor(String id) {
         MentalStateProcessor object = new     MentalStateProcessor(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         MentalStateProcessorNode.insert(nn, MentalStateProcessorNode.getChildCount());
         nn.setParent(MentalStateProcessorNode);
@@ -2090,6 +2175,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public MergeNode createMergeNode(String id) {
         MergeNode object = new     MergeNode(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         MergeNodeNode.insert(nn, MergeNodeNode.getChildCount());
         nn.setParent(MergeNodeNode);
@@ -2105,6 +2191,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public EndNode createEndNode(String id) {
         EndNode object = new     EndNode(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         EndNodeNode.insert(nn, EndNodeNode.getChildCount());
         nn.setParent(EndNodeNode);
@@ -2120,6 +2207,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public FrameFact createFrameFact(String id) {
         FrameFact object = new     FrameFact(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         FrameFactNode.insert(nn, FrameFactNode.getChildCount());
         nn.setParent(FrameFactNode);
@@ -2135,6 +2223,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Test createTest(String id) {
         Test object = new     Test(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         TestNode.insert(nn, TestNode.getChildCount());
         nn.setParent(TestNode);
@@ -2150,6 +2239,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Lifeline createLifeline(String id) {
         Lifeline object = new     Lifeline(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         LifelineNode.insert(nn, LifelineNode.getChildCount());
         nn.setParent(LifelineNode);
@@ -2165,6 +2255,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public SymbolicMentalStatePattern createSymbolicMentalStatePattern(String id) {
         SymbolicMentalStatePattern object = new     SymbolicMentalStatePattern(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         SymbolicMentalStatePatternNode.insert(nn, SymbolicMentalStatePatternNode.getChildCount());
         nn.setParent(SymbolicMentalStatePatternNode);
@@ -2180,6 +2271,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public PROLOGAgentDescription createPROLOGAgentDescription(String id) {
         PROLOGAgentDescription object = new     PROLOGAgentDescription(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         PROLOGAgentDescriptionNode.insert(nn, PROLOGAgentDescriptionNode.getChildCount());
         nn.setParent(PROLOGAgentDescriptionNode);
@@ -2195,6 +2287,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Interaction createInteraction(String id) {
         Interaction object = new     Interaction(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         InteractionNode.insert(nn, InteractionNode.getChildCount());
         nn.setParent(InteractionNode);
@@ -2210,6 +2303,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Specification createSpecification(String id) {
         Specification object = new     Specification(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         SpecificationNode.insert(nn, SpecificationNode.getChildCount());
         nn.setParent(SpecificationNode);
@@ -2225,6 +2319,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Agent createAgent(String id) {
         Agent object = new     Agent(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         AgentNode.insert(nn, AgentNode.getChildCount());
         nn.setParent(AgentNode);
@@ -2240,6 +2335,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public MentalStateManager createMentalStateManager(String id) {
         MentalStateManager object = new     MentalStateManager(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         MentalStateManagerNode.insert(nn, MentalStateManagerNode.getChildCount());
         nn.setParent(MentalStateManagerNode);
@@ -2255,6 +2351,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public INGENIASCodeComponent createINGENIASCodeComponent(String id) {
         INGENIASCodeComponent object = new     INGENIASCodeComponent(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         INGENIASCodeComponentNode.insert(nn, INGENIASCodeComponentNode.getChildCount());
         nn.setParent(INGENIASCodeComponentNode);
@@ -2270,6 +2367,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public ingenias.editor.entities.AslCodeComponent createAslCodeComponent(String id) {
         ingenias.editor.entities.AslCodeComponent object = new ingenias.editor.entities.AslCodeComponent(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         AslCodeComponentNode.insert(nn, AslCodeComponentNode.getChildCount());
         nn.setParent(AslCodeComponentNode);
@@ -2285,6 +2383,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public CommunicationEvent createCommunicationEvent(String id) {
         CommunicationEvent object = new     CommunicationEvent(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         CommunicationEventNode.insert(nn, CommunicationEventNode.getChildCount());
         nn.setParent(CommunicationEventNode);
@@ -2300,6 +2399,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public TaskWS createTaskWS(String id) {
         TaskWS object = new     TaskWS(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         TaskWSNode.insert(nn, TaskWSNode.getChildCount());
         nn.setParent(TaskWSNode);
@@ -2315,6 +2415,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public ObjectSlot createObjectSlot(String id) {
         ObjectSlot object = new     ObjectSlot(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         ObjectSlotNode.insert(nn, ObjectSlotNode.getChildCount());
         nn.setParent(ObjectSlotNode);
@@ -2330,6 +2431,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public GoalStateWS createGoalStateWS(String id) {
         GoalStateWS object = new     GoalStateWS(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         GoalStateWSNode.insert(nn, GoalStateWSNode.getChildCount());
         nn.setParent(GoalStateWSNode);
@@ -2345,6 +2447,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public StateGoal createStateGoal(String id) {
         StateGoal object = new     StateGoal(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         StateGoalNode.insert(nn, StateGoalNode.getChildCount());
         nn.setParent(StateGoalNode);
@@ -2360,6 +2463,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Conversation createConversation(String id) {
         Conversation object = new     Conversation(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         ConversationNode.insert(nn, ConversationNode.getChildCount());
         nn.setParent(ConversationNode);
@@ -2375,6 +2479,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public ApplicationEvent createApplicationEvent(String id) {
         ApplicationEvent object = new     ApplicationEvent(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         ApplicationEventNode.insert(nn, ApplicationEventNode.getChildCount());
         nn.setParent(ApplicationEventNode);
@@ -2390,6 +2495,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Task createTask(String id) {
         Task object = new     Task(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         TaskNode.insert(nn, TaskNode.getChildCount());
         nn.setParent(TaskNode);
@@ -2405,6 +2511,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public DeploymentUnitByTypeMSEntity createDeploymentUnitByTypeMSEntity(String id) {
         DeploymentUnitByTypeMSEntity object = new     DeploymentUnitByTypeMSEntity(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         DeploymentUnitByTypeMSEntityNode.insert(nn, DeploymentUnitByTypeMSEntityNode.getChildCount());
         nn.setParent(DeploymentUnitByTypeMSEntityNode);
@@ -2420,6 +2527,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public RoleWS createRoleWS(String id) {
         RoleWS object = new     RoleWS(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         RoleWSNode.insert(nn, RoleWSNode.getChildCount());
         nn.setParent(RoleWSNode);
@@ -2435,6 +2543,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public AUMLAlternativeBox createAUMLAlternativeBox(String id) {
         AUMLAlternativeBox object = new     AUMLAlternativeBox(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         AUMLAlternativeBoxNode.insert(nn, AUMLAlternativeBoxNode.getChildCount());
         nn.setParent(AUMLAlternativeBoxNode);
@@ -2450,6 +2559,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Scheme createScheme(String id) {
         Scheme object = new     Scheme(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         SchemeNode.insert(nn, SchemeNode.getChildCount());
         nn.setParent(SchemeNode);
@@ -2465,6 +2575,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Mission createMission(String id) {
         Mission object = new     Mission(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         MissionNode.insert(nn, MissionNode.getChildCount());
         nn.setParent(MissionNode);
@@ -2480,6 +2591,7 @@ public class ObjectManager extends javax.swing.tree.DefaultMutableTreeNode imple
 
     public Workflow createWorkflow(String id) {
         Workflow object = new     Workflow(id);
+        ingenias.editor.i18n.DefaultDescription.set(object); // a new element asks for its description
         DefaultMutableTreeNode nn = new DefaultMutableTreeNode(object);
         WorkflowNode.insert(nn, WorkflowNode.getChildCount());
         nn.setParent(WorkflowNode);

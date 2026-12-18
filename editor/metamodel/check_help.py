@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Checks that help/metamodel-help.xml describes, in Spanish and English, every
 diagram of the editor, every entity and relationship of its palettes, and every type
-of the entities view.
+of the entities view, and that its examples of code (<example profile="AgentSpeak",
+"IAF" or "HTML">) have their texts in both languages and their code.
 
     python3 editor/metamodel/check_help.py        (from the root of the project)
 
@@ -38,7 +39,7 @@ def main():
             entities.add(n)
 
     doc = xml.dom.minidom.parse(HELP)
-    described, problems = {}, []
+    described, problems, examples = {}, [], 0
     for tag in ("diagram", "entity", "relationship"):
         for e in doc.getElementsByTagName(tag):
             name = e.getAttribute("name")
@@ -46,9 +47,22 @@ def main():
                 problems.append("described twice: " + name)
             described[name] = tag
             for lang in ("es", "en"):
-                l = e.getElementsByTagName(lang)
+                l = [c for c in e.childNodes if c.nodeName == lang]
                 if not l or len(l[0].firstChild.data.strip() if l[0].firstChild else "") < 20:
                     problems.append("no %s text: %s" % (lang, name))
+            # the examples of how it is reflected in the code
+            for x in [c for c in e.childNodes if c.nodeName == "example"]:
+                examples += 1
+                profile = x.getAttribute("profile")
+                if profile not in ("AgentSpeak", "IAF", "HTML"):
+                    problems.append("example of %s with an unknown profile: %s" % (name, profile))
+                for lang in ("es", "en"):
+                    l = x.getElementsByTagName(lang)
+                    if not l or len(l[0].firstChild.data.strip() if l[0].firstChild else "") < 20:
+                        problems.append("example %s of %s without %s text" % (profile, name, lang))
+                src = x.getElementsByTagName("source")
+                if profile != "HTML" and (not src or not src[0].firstChild or not src[0].firstChild.data.strip()):
+                    problems.append("example %s of %s without code" % (profile, name))
 
     for kind, names in (("diagram", diagrams), ("entity", entities), ("relationship", relationships)):
         for n in sorted(names):
@@ -61,8 +75,8 @@ def main():
 
     for p in problems:
         print(p)
-    print("%s: %d diagrams, %d entities, %d relationships; %d problems"
-          % (os.path.relpath(HELP), len(diagrams), len(entities), len(relationships), len(problems)))
+    print("%s: %d diagrams, %d entities, %d relationships, %d examples of code; %d problems"
+          % (os.path.relpath(HELP), len(diagrams), len(entities), len(relationships), examples, len(problems)))
     return 1 if problems else 0
 
 

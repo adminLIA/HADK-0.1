@@ -91,7 +91,13 @@ public class ObjectLoadImp1
                     };
                     java.lang.reflect.Method m = objectManager.getDeclaredMethod("create" +
                                                  className, paramtype);
-                    en = (ingenias.editor.entities.Entity) m.invoke(om, params);
+                    // an element read from a specification keeps its description, even if it has none
+                    ingenias.editor.i18n.DefaultDescription.suspend();
+                    try {
+                        en = (ingenias.editor.entities.Entity) m.invoke(om, params);
+                    } finally {
+                        ingenias.editor.i18n.DefaultDescription.resume();
+                    }
                 }
                 NodeList children = n.getChildNodes();
                 for (int k = 0; k < children.getLength(); k++) {

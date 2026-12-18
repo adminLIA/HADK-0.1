@@ -286,6 +286,11 @@ public final class HelpBrowser extends JFrame {
         kit.getStyleSheet().addRule("h3 { font-size: " + (size + 1) + "pt; margin-top: 12px; margin-bottom: 2px; }");
         kit.getStyleSheet().addRule("p { margin-top: 6px; }");
         kit.getStyleSheet().addRule("td { padding-right: 10px; vertical-align: top; }");
+        // the examples of code: a monospaced block on a light background (IDK palette)
+        kit.getStyleSheet().addRule("pre { font-family: Monospaced; font-size: " + (size - 1) + "pt; margin: 0; color: #1A2236; }");
+        kit.getStyleSheet().addRule("table.code { border: 1px solid #D5DBE6; margin-top: 2px; margin-bottom: 8px; }");
+        kit.getStyleSheet().addRule("p.ex { margin-top: 8px; margin-bottom: 4px; }");
+        kit.getStyleSheet().addRule("code { font-family: Monospaced; }");
         kit.getStyleSheet().addRule(".kind { " + (dim != null ? "color: " + hex(dim) + ";" : "") + " }");
         if (link != null)
             kit.getStyleSheet().addRule("a { color: " + hex(link) + "; }");

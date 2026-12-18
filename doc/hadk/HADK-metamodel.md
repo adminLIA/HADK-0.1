@@ -29,7 +29,10 @@ tool (*Preferences > Language*, or the *Español* / *English* buttons of the hel
 window). It shows it with *Help* in the context menu of each element,
 relationship and diagram (and of the project and entities views), with a right
 click on a palette button, in the tooltips of the palette and in *Help >
-Metamodel help*, which lists and searches them all. The other texts of a new
+Metamodel help*, which lists and searches them all; the edition dialog of an
+element has a blue *Help* button for its type. An `<example profile="AgentSpeak|IAF|HTML"
+file="...">` of an entry shows how it is reflected in the code (its texts in both
+languages and a `<source>` with the code); `check_help.py` checks them too. The other texts of a new
 element (its menu entries, messages) go in English in the sources and in Spanish
 in `editor/i18n/es.txt`; `python3 editor/i18n/check_i18n.py` lists those
 missing. It adds by itself what a relationship connects, the diagrams

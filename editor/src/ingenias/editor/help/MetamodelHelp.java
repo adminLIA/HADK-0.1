@@ -81,6 +81,30 @@ public final class MetamodelHelp {
         public String text(String lang) {
             return ES.equals(lang) ? es : en;
         }
+
+        /** How the element is reflected in the code, for each profile that generates it. */
+        public final List<Example> examples = new ArrayList<>();
+    }
+
+    /** An example of the code generated from an element: profile, file, explanation and code. */
+    public static final class Example {
+        public final String profile;
+        public final String file;
+        final String es;
+        final String en;
+        public final String source;
+
+        Example(String profile, String file, String es, String en, String source) {
+            this.profile = profile;
+            this.file = file;
+            this.es = es;
+            this.en = en;
+            this.source = source;
+        }
+
+        public String text(String lang) {
+            return ES.equals(lang) ? es : en;
+        }
     }
 
     private static final String RESOURCE = "help/metamodel-help.xml";
@@ -151,19 +175,40 @@ public final class MetamodelHelp {
         NodeList l = doc.getElementsByTagName(tag);
         for (int i = 0; i < l.getLength(); i++) {
             Element e = (Element) l.item(i);
-            entries.put(e.getAttribute("name"),
-                        new Entry(e.getAttribute("name"), kind, text(e, ES), text(e, EN)));
+            Entry entry = new Entry(e.getAttribute("name"), kind, text(e, ES), text(e, EN));
+            for (org.w3c.dom.Node n = e.getFirstChild(); n != null; n = n.getNextSibling())
+                if (n instanceof Element && "example".equals(n.getNodeName())) {
+                    Element x = (Element) n;
+                    NodeList src = x.getElementsByTagName("source");
+                    entry.examples.add(new Example(x.getAttribute("profile"), x.getAttribute("file"), text(x, ES),
+                                                   text(x, EN), src.getLength() == 0 ? "" : code(src.item(0).getTextContent())));
+                }
+            entries.put(e.getAttribute("name"), entry);
         }
+    }
+
+    /** Code as it is written: without its first and last empty lines, with its indentation. */
+    private static String code(String t) {
+        String[] lines = t.split("\n", -1);
+        int a = 0, b = lines.length;
+        while (a < b && lines[a].isBlank())
+            a++;
+        while (b > a && lines[b - 1].isBlank())
+            b--;
+        return String.join("\n", java.util.Arrays.copyOfRange(lines, a, b));
     }
 
     /** Paragraphs separated by a blank line; a line break inside a paragraph is a space. */
     private static String text(Element e, String tag) {
-        NodeList l = e.getElementsByTagName(tag);
-        if (l.getLength() == 0)
+        org.w3c.dom.Node child = null;
+        for (org.w3c.dom.Node n = e.getFirstChild(); n != null && child == null; n = n.getNextSibling())
+            if (n instanceof Element && tag.equals(n.getNodeName()))
+                child = n;
+        if (child == null)
             return "";
         StringBuilder sb = new StringBuilder();
         boolean newParagraph = false;
-        for (String line : l.item(0).getTextContent().split("\n")) {
+        for (String line : child.getTextContent().split("\n")) {
             String t = line.trim();
             if (t.isEmpty()) {
                 newParagraph = sb.length() > 0;
@@ -237,6 +282,39 @@ public final class MetamodelHelp {
             return;
         c.setToolTipText(tooltip(type, rightClick));
         DESCRIBED.put(c, new Object[] {type, rightClick});
+    }
+
+    /**
+     * A button, filled with the corporate blue of the IDK (IDKTheme.BLUE), that
+     * opens the help of a type of element or diagram: "Help: Agent" ("Ayuda:
+     * Agent"). Null if the help does not describe the type.
+     */
+    public static javax.swing.JButton helpButton(final String type) {
+        if (type == null || get(type) == null)
+            return null;
+        final javax.swing.JButton b = new javax.swing.JButton(menuLabel(type));
+        describe(b, type, false);
+        String blue = String.format("#%06X", ingenias.editor.IDKTheme.BLUE.getRGB() & 0xFFFFFF);
+        b.putClientProperty("FlatLaf.style", "background: " + blue + "; foreground: #FFFFFF; borderColor: " + blue
+                            + "; hoverBackground: darken(" + blue + ",6%); pressedBackground: darken(" + blue + ",12%); "
+                            + "focusedBackground: " + blue + "; hoverBorderColor: " + blue + "; focusedBorderColor: " + blue
+                            + "; font: bold");
+        if (!ingenias.editor.IDKTheme.isModern()) {
+            b.setBackground(ingenias.editor.IDKTheme.BLUE);
+            b.setForeground(java.awt.Color.WHITE);
+            b.setOpaque(true);
+        }
+        b.setFocusable(false);
+        b.addActionListener(e -> HelpBrowser.open(b, type));
+        return b;
+    }
+
+    /** The type of the help of an element or of the properties of a diagram (AgentModelDataEntity: AgentModel). */
+    public static String typeOf(ingenias.editor.entities.Entity e) {
+        String t = e.getType();
+        if (t != null && t.endsWith("DataEntity"))
+            t = t.substring(0, t.length() - "DataEntity".length());
+        return t;
     }
 
     /** The label of the menu entries that open the help of an element: "Help: Agent" ("Ayuda: Agent"). */
@@ -315,6 +393,7 @@ public final class MetamodelHelp {
                   + "it accept its specializations), an element created inside another one, in its edition "
                   + "dialog, or a run-time element.";
             case "rightHelp": return es ? "Clic derecho: ayuda" : "Right click: help";
+            case "toCode": return es ? "Del diseño al código" : "From the design to the code";
             case "help": return es ? "Ayuda" : "Help";
             case "window": return es ? "Ayuda del metamodelo" : "Metamodel help";
             case "search": return es ? "Buscar" : "Search";
@@ -352,7 +431,40 @@ public final class MetamodelHelp {
             case ENTITY -> appears(sb, name, lang);
             case DIAGRAM -> contents(sb, name, lang);
         }
+        examples(sb, e, lang);
         return sb.append("</body></html>").toString();
+    }
+
+    /**
+     * How the element is reflected in the code: an example for each profile that
+     * generates it, those of the active profile first.
+     */
+    private static void examples(StringBuilder sb, Entry e, String lang) {
+        if (e.examples.isEmpty())
+            return;
+        List<Example> xs = new ArrayList<>(e.examples);
+        String active = ProfileManager.getActiveProfile();
+        xs.sort((a, b) -> (active != null && active.contains(b.profile) ? 1 : 0)
+                          - (active != null && active.contains(a.profile) ? 1 : 0));
+        sb.append("<h3>").append(label("toCode", lang)).append("</h3>");
+        for (Example x : xs) {
+            sb.append("<p class='ex'><b>").append(esc(profileName(x.profile, lang))).append("</b>");
+            if (!x.file.isEmpty())
+                sb.append(" &middot; <code>").append(esc(x.file)).append("</code>");
+            sb.append("<br>").append(link(esc(x.text(lang)), e.name)).append("</p>");
+            if (!x.source.isEmpty())
+                sb.append("<table class='code' width='100%' cellpadding='6' cellspacing='0' bgcolor='#F3F5F9'><tr><td><pre>")
+                  .append(esc(x.source)).append("</pre></td></tr></table>");
+        }
+    }
+
+    private static String profileName(String p, String lang) {
+        switch (p) {
+            case "AgentSpeak": return "AgentSpeak (Jason/JaCaMo)";
+            case "IAF": return "IAF (Java/JADE)";
+            case "HTML": return ES.equals(lang) ? "Documentación HTML" : "HTML documentation";
+            default: return p;
+        }
     }
 
     /** The roles of a relationship and the entities that can play them. */

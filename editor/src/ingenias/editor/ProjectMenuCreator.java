@@ -72,9 +72,7 @@ public class ProjectMenuCreator {
                 }
                 public ModelJGraph execute(String diagramName, Object[] path, IDEState ids) {
                     EnvironmentModelModelJGraph mjg =
-                        new EnvironmentModelModelJGraph(new
-                                                            EnvironmentModelDataEntity(
-                                                                diagramName), diagramName, ids.om, new Model(ids),
+                        new EnvironmentModelModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new EnvironmentModelDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                             new BasicMarqueeHandler(), ids.prefs);
                     EnvironmentModelActionsFactory ema = new  EnvironmentModelActionsFactory(resources, ids);
                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -99,9 +97,7 @@ public class ProjectMenuCreator {
                 }
                 public ModelJGraph execute(String diagramName, Object[] path, IDEState ids) {
                     HarnessModelModelJGraph mjg =
-                        new HarnessModelModelJGraph(new
-                                                            HarnessModelDataEntity(
-                                                                diagramName), diagramName, ids.om, new Model(ids),
+                        new HarnessModelModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new HarnessModelDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                             new BasicMarqueeHandler(), ids.prefs);
                     HarnessModelActionsFactory ema = new  HarnessModelActionsFactory(resources, ids);
                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -127,9 +123,7 @@ public class ProjectMenuCreator {
                 }
                 public ModelJGraph execute(String diagramName, Object[] path, IDEState ids) {
                     ComponentDiagramModelJGraph mjg =
-                        new ComponentDiagramModelJGraph(new
-                                                            ComponentDiagramDataEntity(
-                                                                diagramName), diagramName, ids.om, new Model(ids),
+                        new ComponentDiagramModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new ComponentDiagramDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                             new BasicMarqueeHandler(), ids.prefs);
                     ComponentDiagramActionsFactory ema = new  ComponentDiagramActionsFactory(resources, ids);
                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -155,9 +149,7 @@ public class ProjectMenuCreator {
                 }
                 public ModelJGraph execute(String diagramName, Object[] path, IDEState ids) {
                     OrganizationModelModelJGraph mjg =
-                        new OrganizationModelModelJGraph(new
-                                                             OrganizationModelDataEntity(
-                                                                     diagramName), diagramName, ids.om, new Model(ids),
+                        new OrganizationModelModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new OrganizationModelDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                              new BasicMarqueeHandler(), ids.prefs);
                     OrganizationModelActionsFactory ema = new  OrganizationModelActionsFactory(resources, ids);
                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -183,9 +175,7 @@ public class ProjectMenuCreator {
                 }
                 public ModelJGraph execute(String diagramName, Object[] path, IDEState ids) {
                     TasksAndGoalsModelModelJGraph mjg =
-                        new TasksAndGoalsModelModelJGraph(new
-                                                              TasksAndGoalsModelDataEntity(
-                                                                      diagramName), diagramName, ids.om, new Model(ids),
+                        new TasksAndGoalsModelModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new TasksAndGoalsModelDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                               new BasicMarqueeHandler(), ids.prefs);
                     TasksAndGoalsModelActionsFactory ema = new  TasksAndGoalsModelActionsFactory(resources, ids);
                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -211,9 +201,7 @@ public class ProjectMenuCreator {
                 }
                 public ModelJGraph execute(String diagramName, Object[] path, IDEState ids) {
                     InteractionModelModelJGraph mjg =
-                        new InteractionModelModelJGraph(new
-                                                            InteractionModelDataEntity(
-                                                                diagramName), diagramName, ids.om, new Model(ids),
+                        new InteractionModelModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new InteractionModelDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                             new BasicMarqueeHandler(), ids.prefs);
                     InteractionModelActionsFactory ema = new  InteractionModelActionsFactory(resources, ids);
                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -239,9 +227,7 @@ public class ProjectMenuCreator {
                 }
                 public ModelJGraph execute(String diagramName, Object[] path, IDEState ids) {
                     ActivityDiagramModelJGraph mjg =
-                        new ActivityDiagramModelJGraph(new
-                                                           ActivityDiagramDataEntity(
-                                                               diagramName), diagramName, ids.om, new Model(ids),
+                        new ActivityDiagramModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new ActivityDiagramDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                            new BasicMarqueeHandler(), ids.prefs);
                     ActivityDiagramActionsFactory ema = new  ActivityDiagramActionsFactory(resources, ids);
                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -267,9 +253,7 @@ public class ProjectMenuCreator {
                 }
                 public ModelJGraph execute(String diagramName, Object[] path, IDEState ids) {
                     AgentModelModelJGraph mjg =
-                        new AgentModelModelJGraph(new
-                                                      AgentModelDataEntity(
-                                                          diagramName), diagramName, ids.om, new Model(ids),
+                        new AgentModelModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new AgentModelDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                       new BasicMarqueeHandler(), ids.prefs);
                     AgentModelActionsFactory ema = new  AgentModelActionsFactory(resources, ids);
                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -295,9 +279,7 @@ public class ProjectMenuCreator {
                 }
                 public ModelJGraph execute(String diagramName, Object[] path, IDEState ids) {
                     UseCaseDiagramModelJGraph mjg =
-                        new UseCaseDiagramModelJGraph(new
-                                                          UseCaseDiagramDataEntity(
-                                                              diagramName), diagramName, ids.om, new Model(ids),
+                        new UseCaseDiagramModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new UseCaseDiagramDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                           new BasicMarqueeHandler(), ids.prefs);
                     UseCaseDiagramActionsFactory ema = new  UseCaseDiagramActionsFactory(resources, ids);
                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -323,9 +305,7 @@ public class ProjectMenuCreator {
                 }
                 public ModelJGraph execute(String diagramName, Object[] path, IDEState ids) {
                     AUMLInteractionDiagramModelJGraph mjg =
-                        new AUMLInteractionDiagramModelJGraph(new
-                                AUMLInteractionDiagramDataEntity(
-                                    diagramName), diagramName, ids.om, new Model(ids),
+                        new AUMLInteractionDiagramModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new AUMLInteractionDiagramDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                 new BasicMarqueeHandler(), ids.prefs);
                     AUMLInteractionDiagramActionsFactory ema = new  AUMLInteractionDiagramActionsFactory(resources, ids);
                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -351,9 +331,7 @@ public class ProjectMenuCreator {
                 }
                 public ModelJGraph execute(String diagramName, Object[] path, IDEState ids) {
                     DeployDiagramModelJGraph mjg =
-                        new DeployDiagramModelJGraph(new
-                                                         DeployDiagramDataEntity(
-                                                             diagramName), diagramName, ids.om, new Model(ids),
+                        new DeployDiagramModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new DeployDiagramDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                          new BasicMarqueeHandler(), ids.prefs);
                     DeployDiagramActionsFactory ema = new  DeployDiagramActionsFactory(resources, ids);
                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -409,9 +387,7 @@ public class ProjectMenuCreator {
                                                                   JOptionPane.WARNING_MESSAGE);
                                 } else if (diagramName != null) {
                                     EnvironmentModelModelJGraph mjg =
-                                        new EnvironmentModelModelJGraph(new
-                                                                            EnvironmentModelDataEntity(
-                                                                                diagramName), diagramName, ids.om, new Model(ids),
+                                        new EnvironmentModelModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new EnvironmentModelDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                                             new BasicMarqueeHandler(), ids.prefs);
                                     EnvironmentModelActionsFactory ema = new  EnvironmentModelActionsFactory(resources, ids);
                                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -448,9 +424,7 @@ public class ProjectMenuCreator {
                                                                   JOptionPane.WARNING_MESSAGE);
                                 } else if (diagramName != null) {
                                     HarnessModelModelJGraph mjg =
-                                        new HarnessModelModelJGraph(new
-                                                                            HarnessModelDataEntity(
-                                                                                diagramName), diagramName, ids.om, new Model(ids),
+                                        new HarnessModelModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new HarnessModelDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                                             new BasicMarqueeHandler(), ids.prefs);
                                     HarnessModelActionsFactory ema = new  HarnessModelActionsFactory(resources, ids);
                                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -488,9 +462,7 @@ public class ProjectMenuCreator {
                                                                   JOptionPane.WARNING_MESSAGE);
                                 } else if (diagramName != null) {
                                     ComponentDiagramModelJGraph mjg =
-                                        new ComponentDiagramModelJGraph(new
-                                                                            ComponentDiagramDataEntity(
-                                                                                diagramName), diagramName, ids.om, new Model(ids),
+                                        new ComponentDiagramModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new ComponentDiagramDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                                             new BasicMarqueeHandler(), ids.prefs);
                                     ComponentDiagramActionsFactory ema = new  ComponentDiagramActionsFactory(resources, ids);
                                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -528,9 +500,7 @@ public class ProjectMenuCreator {
                                                                   JOptionPane.WARNING_MESSAGE);
                                 } else if (diagramName != null) {
                                     OrganizationModelModelJGraph mjg =
-                                        new OrganizationModelModelJGraph(new
-                                                                             OrganizationModelDataEntity(
-                                                                                     diagramName), diagramName, ids.om, new Model(ids),
+                                        new OrganizationModelModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new OrganizationModelDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                                              new BasicMarqueeHandler(), ids.prefs);
                                     OrganizationModelActionsFactory ema = new  OrganizationModelActionsFactory(resources, ids);
                                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -568,9 +538,7 @@ public class ProjectMenuCreator {
                                                                   JOptionPane.WARNING_MESSAGE);
                                 } else if (diagramName != null) {
                                     TasksAndGoalsModelModelJGraph mjg =
-                                        new TasksAndGoalsModelModelJGraph(new
-                                                                              TasksAndGoalsModelDataEntity(
-                                                                                      diagramName), diagramName, ids.om, new Model(ids),
+                                        new TasksAndGoalsModelModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new TasksAndGoalsModelDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                                               new BasicMarqueeHandler(), ids.prefs);
                                     TasksAndGoalsModelActionsFactory ema = new  TasksAndGoalsModelActionsFactory(resources, ids);
                                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -608,9 +576,7 @@ public class ProjectMenuCreator {
                                                                   JOptionPane.WARNING_MESSAGE);
                                 } else if (diagramName != null) {
                                     InteractionModelModelJGraph mjg =
-                                        new InteractionModelModelJGraph(new
-                                                                            InteractionModelDataEntity(
-                                                                                diagramName), diagramName, ids.om, new Model(ids),
+                                        new InteractionModelModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new InteractionModelDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                                             new BasicMarqueeHandler(), ids.prefs);
                                     InteractionModelActionsFactory ema = new  InteractionModelActionsFactory(resources, ids);
                                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -648,9 +614,7 @@ public class ProjectMenuCreator {
                                                                   JOptionPane.WARNING_MESSAGE);
                                 } else if (diagramName != null) {
                                     ActivityDiagramModelJGraph mjg =
-                                        new ActivityDiagramModelJGraph(new
-                                                                           ActivityDiagramDataEntity(
-                                                                               diagramName), diagramName, ids.om, new Model(ids),
+                                        new ActivityDiagramModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new ActivityDiagramDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                                            new BasicMarqueeHandler(), ids.prefs);
                                     ActivityDiagramActionsFactory ema = new  ActivityDiagramActionsFactory(resources, ids);
                                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -688,9 +652,7 @@ public class ProjectMenuCreator {
                                                                   JOptionPane.WARNING_MESSAGE);
                                 } else if (diagramName != null) {
                                     AgentModelModelJGraph mjg =
-                                        new AgentModelModelJGraph(new
-                                                                      AgentModelDataEntity(
-                                                                          diagramName), diagramName, ids.om, new Model(ids),
+                                        new AgentModelModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new AgentModelDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                                       new BasicMarqueeHandler(), ids.prefs);
                                     AgentModelActionsFactory ema = new  AgentModelActionsFactory(resources, ids);
                                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -728,9 +690,7 @@ public class ProjectMenuCreator {
                                                                   JOptionPane.WARNING_MESSAGE);
                                 } else if (diagramName != null) {
                                     UseCaseDiagramModelJGraph mjg =
-                                        new UseCaseDiagramModelJGraph(new
-                                                                          UseCaseDiagramDataEntity(
-                                                                              diagramName), diagramName, ids.om, new Model(ids),
+                                        new UseCaseDiagramModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new UseCaseDiagramDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                                           new BasicMarqueeHandler(), ids.prefs);
                                     UseCaseDiagramActionsFactory ema = new  UseCaseDiagramActionsFactory(resources, ids);
                                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -768,9 +728,7 @@ public class ProjectMenuCreator {
                                                                   JOptionPane.WARNING_MESSAGE);
                                 } else if (diagramName != null) {
                                     AUMLInteractionDiagramModelJGraph mjg =
-                                        new AUMLInteractionDiagramModelJGraph(new
-                                                AUMLInteractionDiagramDataEntity(
-                                                    diagramName), diagramName, ids.om, new Model(ids),
+                                        new AUMLInteractionDiagramModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new AUMLInteractionDiagramDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                 new BasicMarqueeHandler(), ids.prefs);
                                     AUMLInteractionDiagramActionsFactory ema = new  AUMLInteractionDiagramActionsFactory(resources, ids);
                                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));
@@ -808,9 +766,7 @@ public class ProjectMenuCreator {
                                                                   JOptionPane.WARNING_MESSAGE);
                                 } else if (diagramName != null) {
                                     DeployDiagramModelJGraph mjg =
-                                        new DeployDiagramModelJGraph(new
-                                                                         DeployDiagramDataEntity(
-                                                                             diagramName), diagramName, ids.om, new Model(ids),
+                                        new DeployDiagramModelJGraph(ingenias.editor.i18n.DefaultDescription.set(new DeployDiagramDataEntity(diagramName)), diagramName, ids.om, new Model(ids),
                                                                          new BasicMarqueeHandler(), ids.prefs);
                                     DeployDiagramActionsFactory ema = new  DeployDiagramActionsFactory(resources, ids);
                                     mjg.setUI(new EmbeddedAndPopupCellEditor(ids, resources));

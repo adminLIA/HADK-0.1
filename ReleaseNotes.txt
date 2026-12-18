@@ -50,6 +50,15 @@ outcome against the goal.
     it. The names of the metamodel and of the specification are not
     translated. The default locale of the JVM is English, so the numbers
     the generators write do not depend on the system.
+  - The help of the metamodel shows how the design is reflected in the code
+    (From the design to the code): 105 examples for 82 diagrams, entities and
+    relationships, for the AgentSpeak and IAF profiles, taken from the code
+    the generators write for the examples (Hello world, cinema, gamsfire).
+    The edition dialog of an element or diagram has a blue Help button (the
+    corporate blue of the IDK) that opens the help of its type. A new
+    element or diagram gets the quoted description "It is recommended to
+    write a description of the modelling element created" (in Spanish with
+    the Spanish tool); those read from a specification keep theirs.
   - Help of the metamodel in Spanish and English: every diagram, entity
     and relationship (11, 124 and 118) is described in
     editor/help/metamodel-help.xml, shown in the language of the tool (the
