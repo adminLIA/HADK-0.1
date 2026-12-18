@@ -210,7 +210,7 @@ def iadk():
         ['Project', 'Propiedades del proyecto, agrupadas por módulo'],
         ['Modules', '*Tools* y *Code Generator*: los módulos del perfil activo'],
         ['Profiles', 'Full INGENIAS, IAF y AgentSpeak'],
-        ['Preferences', 'Agentes de IA, tamaño de las entidades, *Eliminate overlap* (F3), notación'],
+        ['Preferences', '*Language* (inglés o español), *AI agents...*, tamaño de las entidades, *Eliminate overlap* (F3), notación'],
         ['Help', '*Tool manual* abre los manuales PDF de la carpeta doc'],
     ], [2.2, 9.0], notes='SVG y EPS conservan la calidad de los diagramas en los documentos.')
     d.cards('Consejos de uso', [
@@ -1066,15 +1066,15 @@ def ai():
         notes='Ayudan a completar descripciones, comprobar la coherencia del modelo, escribir o revisar código y '
               'explicar conceptos de INGENIAS, IAF, JADE, Jason, CArtAgO, Moise o JaCaMo.')
     d.steps('Usar la pestaña de un agente', [
-        ('Enviar', 'escribe la petición y pulsa Intro o *Enviar*; la respuesta aparece a medida que se genera'),
-        ('Detener y Limpiar', 'interrumpen la respuesta o empiezan una conversación nueva'),
-        ('Configurar...', 'abre el gestor de agentes'),
+        ('Send', 'escribe la petición y pulsa Intro o *Send*; la respuesta aparece a medida que se genera'),
+        ('Stop y Clear', 'interrumpen la respuesta o empiezan una conversación nueva'),
+        ('Configure...', 'abre el gestor de agentes'),
         ('Línea de estado', 'el programa o servicio que usa, y si no lo encuentra o falta la clave'),
         ('Contexto', 'se envía la especificación **guardada**: guarda antes de preguntar'),
     ], notes='Claude Code solo vuelve a enviar la especificación cuando cambia. Los agentes que pueden leer '
              'ficheros abren también el código del proyecto.')
     d.table('Los agentes de una instalación', ['Agente', 'Contexto', 'Distribuciones'], [
-        ['Claude', 'Automático: el perfil activo', 'Todas'],
+        ['Claude', 'Automatic: el perfil activo', 'Todas'],
         ['Asistente JaCaMo', 'Siempre AgentSpeak (.asl, CArtAgO, Moise, .jcm)', 'AgentSpeak y completa'],
         ['Asistente IAF', 'Siempre IAF (Java/JADE, gensrc y permsrc)', 'IAF y completa'],
     ], [2.8, 5.6, 2.8], intro='La primera vez que un usuario arranca el editor, sus agentes se crean a partir de '
@@ -1085,26 +1085,26 @@ def ai():
         notes='En una instalación compartida, editor/config/users necesita permiso de escritura para todos '
               '(chmod 1777).')
     d.bullets('El gestor de agentes', [
-        'Preferences > *Agentes de IA...* o *Configurar...*',
+        'Preferences > *AI agents...* o *Configure...*',
         'Añadir, editar, duplicar, reordenar y eliminar',
-        '*Guardar*: las pestañas cambian sin reiniciar',
-        '*Predeterminados...* añade los de la instalación',
+        '*Save*: las pestañas cambian sin reiniciar',
+        '*Defaults...* añade los de la instalación',
     ], image='idk_ai_manager.png', caption='El gestor de agentes', text_w=4.6,
         notes='El diálogo de edición solo muestra los campos del tipo de agente elegido.')
     d.table('Campos comunes', ['Campo', 'Significado'], [
-        ['Nombre (pestaña)', 'El nombre del agente y de su pestaña'],
-        ['Tipo', 'Claude Code (CLI), Agente de línea de órdenes, API de Anthropic, API compatible con OpenAI'],
-        ['Modelo', 'sonnet u opus con Claude Code; el nombre del modelo con las APIs'],
-        ['Contexto', 'Automático, INGENIAS, IAF (Java/JADE) o AgentSpeak (Jason/JaCaMo)'],
-        ['Enviar la especificación', 'La especificación abierta y las carpetas de su proyecto'],
-        ['Instrucciones adicionales', 'Por ejemplo, "Sigue las convenciones de la asignatura"'],
+        ['Name (tab)', 'El nombre del agente y de su pestaña'],
+        ['Type', 'Claude Code (CLI), Command-line agent, Anthropic API, OpenAI-compatible API'],
+        ['Model', 'sonnet u opus con Claude Code; el nombre del modelo con las APIs'],
+        ['Context', 'Automatic, INGENIAS, IAF (Java/JADE) o AgentSpeak (Jason/JaCaMo)'],
+        ['Send the open specification...', 'La especificación abierta y las carpetas de su proyecto'],
+        ['Additional instructions', 'Por ejemplo, "Sigue las convenciones de la asignatura"; el agente responde en el idioma de la herramienta'],
     ], [3.6, 7.6], notes='Las instrucciones adicionales son un buen sitio para las normas de una asignatura.')
     d.steps('Paso a paso: Claude Code', [
         ('Instalar', '`curl -fsSL https://claude.ai/install.sh | bash` o `npm install -g @anthropic-ai/claude-code`'),
         ('Iniciar sesión', 'ejecuta `claude` una vez en un terminal; /exit'),
         ('Arrancar el editor', 'la pestaña *Claude* ya lo usa'),
-        ('Si dice "NO ENCONTRADO"', 'escribe en *Programa* la ruta de `which claude` (`where claude` en Windows)'),
-        ('Ajustar', 'Modelo, Esfuerzo, Herramientas, Carpeta de trabajo'),
+        ('Si dice "NOT FOUND"', 'escribe en *Program* la ruta de `which claude` (`where claude` en Windows)'),
+        ('Ajustar', 'Model, Effort, Tools, Working folder'),
     ], image='idk_ai_edit_claude.png', caption='Configuración de un agente Claude Code', text_w=6.8,
         notes='El editor busca claude en el PATH, en el de un shell de inicio de sesión, en ~/.local/bin, '
               '/opt/homebrew/bin, /usr/local/bin y en la extensión de VS Code.')
@@ -1114,14 +1114,14 @@ def ai():
         ('Con Edit (y Write)', 'Puede cambiar el código: revisa sus cambios antes de volver a generar.'),
     ], intro='El código de los componentes está en el modelo, y los generadores reescriben gensrc y los .asl: los '
              'cambios del agente se suben con CodeUploader o Code synchronizer.',
-        notes='"default" da todas las herramientas, incluidas ejecutar órdenes. *No cargar mis servidores MCP* '
+        notes='"default" da todas las herramientas, incluidas ejecutar órdenes. *Do not load my MCP servers* '
               'hace que arranque más rápido.')
     d.table('Otros agentes de línea de órdenes', ['Agente', 'Programa', 'Argumentos'], [
         ['OpenAI Codex CLI', 'codex', '`exec --skip-git-repo-check --sandbox read-only -`'],
         ['Google Gemini CLI', 'gemini', '`-p "Responde a la petición recibida por la entrada estándar"`'],
         ['Ollama', 'ollama', '`run qwen2.5-coder`'],
         ['Un script propio', 'el script', 'Lee la petición de la entrada estándar e imprime la respuesta'],
-    ], [2.9, 1.9, 6.4], intro='Tipo *Agente de línea de órdenes*: la petición sustituye a {prompt} en los '
+    ], [2.9, 1.9, 6.4], intro='Tipo *Command-line agent*: la petición sustituye a {prompt} en los '
                               'argumentos o, sin {prompt}, va por la entrada estándar (recomendado).',
         after='Las opciones cambian de una versión a otra: compruébalas con `<programa> --help`.',
         notes='Instalar e iniciar sesión una vez: npm install -g @openai/codex o @google/gemini-cli. Para Ollama es '
@@ -1130,16 +1130,16 @@ def ai():
         ('Clave', 'créala en https://console.anthropic.com'),
         ('Variable de entorno', '`export ANTHROPIC_API_KEY=...` en ~/.zshrc (Windows: `setx`)'),
         ('Arrancar desde un terminal', 'con ese entorno'),
-        ('Añadir...', 'Tipo API de Anthropic, *Variable con la clave* ANTHROPIC_API_KEY'),
+        ('Add...', 'Type Anthropic API, *Variable with the key* ANTHROPIC_API_KEY'),
         ('Modelo y tokens', 'vacío: claude-sonnet-5; máximo 8192 tokens'),
     ], image='idk_ai_edit_anthropic.png', caption='Configuración de la API de Anthropic', text_w=6.8,
-        notes='La clave también se puede escribir en el campo Clave API, pero entonces se guarda en agents.json: '
+        notes='La clave también se puede escribir en el campo API key, pero entonces se guarda en agents.json: '
               'una variable de entorno es más segura.')
     d.table('APIs compatibles con OpenAI', ['Servidor', 'URL', 'Clave'], [
         ['Ollama (local)', '`http://localhost:11434/v1/chat/completions`', 'Ninguna'],
         ['LM Studio (local)', '`http://localhost:1234/v1/chat/completions`', 'Ninguna'],
         ['OpenAI', 'Vacía: api.openai.com', 'OPENAI_API_KEY'],
-    ], [2.6, 6.2, 2.4], intro='Tipo *API compatible con OpenAI* (chat completions). El *Modelo* es obligatorio: '
+    ], [2.6, 6.2, 2.4], intro='Tipo *OpenAI-compatible API* (chat completions). El *Model* es obligatorio: '
                               'por ejemplo qwen2.5-coder tras `ollama pull qwen2.5-coder`.',
         after='Con un modelo local, la especificación no sale del ordenador.',
         notes='Con LM Studio hay que arrancar su servidor local (pestaña Developer) con un modelo cargado.')
@@ -1150,13 +1150,13 @@ def ai():
                  '"¿Por qué no se ejecuta nunca la tarea CNNHelpT?" (con los logs)']),
         ('AgentSpeak', ['"¿Por qué no se satisface nunca reach_target?"',
                         '"Escribe la operación reset de Counter y dime cómo añadirla al modelo."']),
-    ], intro='Con *Automático* el agente sigue al perfil del editor; con un contexto fijo habla siempre de su '
+    ], intro='Con *Automatic* el agente sigue al perfil del editor; con un contexto fijo habla siempre de su '
              'plataforma. Se pueden tener varios agentes a la vez.',
         notes='Por ejemplo: Claude Code para el código y un modelo local para las preguntas que no deben salir del '
               'ordenador.')
     d.table('Problemas frecuentes', ['Problema', 'Solución'], [
-        ['"NO ENCONTRADO"', 'Instala Claude Code o escribe la ruta completa en Programa'],
-        ['"SIN CLAVE API"', 'Arranca el editor desde un terminal con la variable definida'],
+        ['"NOT FOUND"', 'Instala Claude Code o escribe la ruta completa en Program'],
+        ['"NO API KEY"', 'Arranca el editor desde un terminal con la variable definida'],
         ['HTTP 401 o 403', 'Clave incorrecta o sin permisos para el modelo'],
         ['HTTP 404 (OpenAI)', 'URL o modelo incorrectos (`ollama list`)'],
         ['Error de un agente de órdenes', 'Ejecuta la orden en un terminal para ver su mensaje'],

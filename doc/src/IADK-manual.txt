@@ -337,12 +337,20 @@ The main menu provides access to the following functionality:
 - **Project.** It opens the properties of the project ({fig:props}): a table with the name, value and description of each property, grouped by module. Only the Value column can be edited.
 - **Modules.** The modules installed in the editor, in two submenus: *Tools* (modules that analyse or update the specification) and *Code Generator* (modules that generate code). The menu follows the active profile ({fig:tools}).
 - **Profiles.** The profiles of the editor ({sec:profiles}).
-- **Preferences.** *Agentes de IA...* ({sec:ai}); resizing all entities of the current diagram, or of all diagrams, so that their information is visible; *Eliminate overlap* (key F3), which separates overlapping entities a little each time; *Modelling language*, to create the new entities with the INGENIAS or UML notation or switch all of them; and *Edit Properties Mode*, to edit the properties in a pop-up window or in the panel of the messages ({fig:prefs}).
-- **Help.** *Tool manual* opens the PDF manuals of the doc folder (this manual and the guides of the installed profiles) with the PDF viewer of the system; *About* and *Force GC*.
+- **Preferences.** *Language*, English or Spanish ({sec:language}); *AI agents...* ({sec:ai}); resizing all entities of the current diagram, or of all diagrams, so that their information is visible; *Eliminate overlap* (key F3), which separates overlapping entities a little each time; *Modelling language*, to create the new entities with the INGENIAS or UML notation or switch all of them; and *Edit Properties Mode*, to edit the properties in a pop-up window or in the panel of the messages ({fig:prefs}).
+- **Help.** *Metamodel help* describes every diagram, entity and relationship ({sec:language}); *Tool manual* opens the PDF manuals of the doc folder (this manual and the guides of the installed profiles) with the PDF viewer of the system; *About* and *Force GC*.
 
 !fig tools | idk_modules_tools.png | 10 | The tools of the IAF profile (Modules > Tools)
 
 !fig prefs | idk_preferences.png | 10 | The Preferences menu
+
+### Language of the tool and help of the metamodel {#language}
+
+The editor is in English by default. Preferences > *Language* > *Español* shows it in Spanish at once, and the choice is kept for the next sessions; Preferencias > *Idioma* > *English* goes back to English. The menus, buttons, dialogs and tooltips, the messages of the Logs tab and of the code generators, the help of the metamodel and the replies of the AI agents follow it. The names of the metamodel (Agent, WFResponsable...), of the profiles and of the elements of the specification are not translated. This manual uses the names of the menus in English, the ones the editor shows by default.
+
+Every diagram, entity and relationship of the metamodel has a description, in English and in Spanish, shown in the language of the tool. *Help* in the context menu of an element, a relationship, the background of a diagram or a node of the project and entities views opens it; so does a right click on a button of the palette, whose tooltip summarises it. Help > *Metamodel help* opens a window with all of them, a search field and links between the elements ({fig:metahelp}). Besides the description, the help says what a relationship connects, in which diagrams an element appears and which profiles use it.
+
+!fig metahelp | idk_metamodel_help.png | 15 | The help of the metamodel (Help > Metamodel help)
 
 ## Profiles {#profiles}
 
