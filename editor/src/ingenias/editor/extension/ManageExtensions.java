@@ -38,6 +38,7 @@ public class ManageExtensions {
                                  "\"");
         JMenuItem nentry = new JMenuItem(bt.getName());
         nentry.setToolTipText(bt.getDescription());
+        nentry.setName(bt.getName()); // removeEntry finds it by its name, as its text may be translated
         resources.getTools().add(nentry);
         showWithItsProfiles(bt, nentry);
         HistoryManager.updateProperties(bt.getProperties(), ids);
@@ -57,7 +58,7 @@ public class ManageExtensions {
         JMenu entry = null;
         while (!found && k < resources.getCodeGenerator().getItemCount()) {
             entry = (JMenu) resources.getCodeGenerator().getItem(k);
-            found = entry.getText().equals(bt.getName());
+            found = bt.getName().equals(entry.getName()); // its text may be translated
             if (!found) {
                 k = k + 1;
             }
@@ -71,7 +72,7 @@ public class ManageExtensions {
         k = 0;
         while (!found && k < resources.getTools().getItemCount()) {
             tentry = (JMenuItem) resources.getTools().getItem(k);
-            found = tentry.getText().equals(bt.getName());
+            found = bt.getName().equals(tentry.getName());
             if (!found) {
                 k = k + 1;
             }
@@ -86,6 +87,7 @@ public class ManageExtensions {
         Log.getInstance().logSYS("Added new module with name \"" + bcg.getName() +
                                  "\"");
         JMenu nentry = new JMenu(bcg.getName());
+        nentry.setName(bcg.getName()); // removeEntry finds it by its name, as its text may be translated
         JMenuItem generate = new JMenuItem("generate");
         nentry.add(generate);
         nentry.setToolTipText(bcg.getDescription());

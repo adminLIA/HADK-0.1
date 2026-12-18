@@ -34,6 +34,25 @@ public class ButtonToolBar extends JToolBar {
      */
     private final Editor editor;
     JComboBox jc = new JComboBox(new Object[] {"automatic", "manual"});
+    {
+        // its values are kept in English (the code compares them); it shows them in the language of the tool
+        jc.setRenderer(new javax.swing.DefaultListCellRenderer() {
+            @Override
+            public java.awt.Component getListCellRendererComponent(javax.swing.JList list, Object value, int index,
+                    boolean selected, boolean focus) {
+                return super.getListCellRendererComponent(list, value instanceof String
+                        ? ingenias.editor.i18n.Translator.tr((String) value) : value, index, selected, focus);
+            }
+        });
+        // the width of the longest value in the language of the tool
+        Runnable width = () -> {
+            String a = ingenias.editor.i18n.Translator.tr("automatic"), m = ingenias.editor.i18n.Translator.tr("manual");
+            jc.setPrototypeDisplayValue(a.length() >= m.length() ? a : m);
+            jc.revalidate();
+        };
+        width.run();
+        ingenias.editor.i18n.Language.addListener(width);
+    }
     // Actions which Change State
     /**
      *  Description of the Field

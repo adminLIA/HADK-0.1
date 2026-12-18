@@ -344,8 +344,8 @@ public abstract class IDEGUI extends javax.swing.JFrame  {
             }
         });
         help.setText("Help");
-        metamodelHelp.setText("Metamodel help \u00b7 Ayuda del metamodelo");
-        metamodelHelp.setToolTipText("Every diagram, entity and relationship, in Spanish and English");
+        metamodelHelp.setText("Metamodel help");
+        metamodelHelp.setToolTipText("What every diagram, entity and relationship of the metamodel is");
         metamodelHelp.addActionListener(e -> ingenias.editor.help.HelpBrowser.open(this, null));
         manual.setText("Tool manual");
         manual.addActionListener(new java.awt.event.ActionListener() {
@@ -483,8 +483,7 @@ public abstract class IDEGUI extends javax.swing.JFrame  {
         });
         preferences.setText("Preferences");
 
-        enableUMLView.setToolTipText("UML view" +
-                                     "instead of its type");
+        enableUMLView.setToolTipText("Show the entities in their UML view instead of their INGENIAS one");
         enableUMLView.setText("Enable UML view from now on");
         enableUMLView.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -532,8 +531,8 @@ public abstract class IDEGUI extends javax.swing.JFrame  {
         });
 
         {
-            JMenuItem agents = new JMenuItem("Agentes de IA…");
-            agents.setToolTipText("Añadir, editar o quitar los agentes de IA que tienen pestaña en el editor");
+            JMenuItem agents = new JMenuItem("AI agents…");
+            agents.setToolTipText("Add, edit or remove the AI agents that have a tab in the editor");
             agents.addActionListener(e -> agentTabs.openManager(null));
             preferences.add(agents);
             preferences.addSeparator();
@@ -621,7 +620,7 @@ public abstract class IDEGUI extends javax.swing.JFrame  {
         mainMenuBar.add(menuModules);
         mainMenuBar.add(profiles);
         preferences.addSeparator();
-        preferences.add(ingenias.editor.help.MetamodelHelp.languageMenu());
+        preferences.add(ingenias.editor.i18n.Language.menu());
         mainMenuBar.add(preferences);
         mainMenuBar.add(help);
         file.add(newProject);
@@ -699,7 +698,11 @@ public abstract class IDEGUI extends javax.swing.JFrame  {
                 searchField = new JTextField();
                 searchPanel.add(searchField);
                 searchField.setColumns(15);
-                searchField.putClientProperty("JTextField.placeholderText", "Search entities");
+                searchField.putClientProperty("JTextField.placeholderText", ingenias.editor.i18n.Translator.tr("Search entities"));
+                ingenias.editor.i18n.Language.addListener(() -> {
+                    searchField.putClientProperty("JTextField.placeholderText", ingenias.editor.i18n.Translator.tr("Search entities"));
+                    searchField.repaint();
+                });
                 searchField.putClientProperty("JTextField.showClearButton", Boolean.TRUE);
 
                 searchField.addKeyListener(new KeyAdapter() {
@@ -742,7 +745,6 @@ public abstract class IDEGUI extends javax.swing.JFrame  {
         edit.add(copyImage);
         edit.add(cpClipboard);
         help.add(metamodelHelp);
-        help.add(ingenias.editor.help.MetamodelHelp.languageMenu());
         help.addSeparator();
         help.add(manual);
         help.add(about);

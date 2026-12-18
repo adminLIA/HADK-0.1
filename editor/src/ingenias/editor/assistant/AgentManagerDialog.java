@@ -5,6 +5,7 @@
 
 package ingenias.editor.assistant;
 
+import static ingenias.editor.i18n.Translator.tr;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
@@ -39,7 +40,7 @@ public class AgentManagerDialog extends JDialog {
     private final JList<AgentConfig> list = new JList<>(model);
 
     private AgentManagerDialog(Window owner, String selectId) {
-        super(owner, "Agentes de IA", ModalityType.APPLICATION_MODAL);
+        super(owner, "AI agents", ModalityType.APPLICATION_MODAL);
         for (AgentConfig a : AgentStore.getAgents()) {
             model.addElement(a);
             if (a.id.equals(selectId))
@@ -57,14 +58,14 @@ public class AgentManagerDialog extends JDialog {
             }
         });
 
-        JButton add = new JButton("Añadir…");
-        JButton defaults = new JButton("Predeterminados…");
-        defaults.setToolTipText("Añade agentes predeterminados de esta instalación (uno para cada perfil...)");
-        JButton duplicate = new JButton("Duplicar");
-        JButton edit = new JButton("Editar…");
-        JButton remove = new JButton("Eliminar");
-        JButton up = new JButton("Subir");
-        JButton down = new JButton("Bajar");
+        JButton add = new JButton("Add…");
+        JButton defaults = new JButton("Defaults…");
+        defaults.setToolTipText("Adds default agents of this installation (one for each profile...)");
+        JButton duplicate = new JButton("Duplicate");
+        JButton edit = new JButton("Edit…");
+        JButton remove = new JButton("Remove");
+        JButton up = new JButton("Up");
+        JButton down = new JButton("Down");
         add.addActionListener(e -> add());
         defaults.addActionListener(e -> addDefaults());
         duplicate.addActionListener(e -> duplicate());
@@ -78,13 +79,13 @@ public class AgentManagerDialog extends JDialog {
         JPanel sideTop = new JPanel(new BorderLayout());
         sideTop.add(side, BorderLayout.NORTH);
 
-        JLabel where = new JLabel("<html>Cada agente tiene su pestaña en el panel inferior del editor.<br>"
-                + "Configuración de " + System.getProperty("user.name") + " en esta instalación: "
+        JLabel where = new JLabel("<html>Each agent has its tab in the bottom panel of the editor.<br>"
+                + "Settings of " + System.getProperty("user.name") + " in this installation: "
                 + AgentStore.file().getPath() + "</html>");
         where.setFont(where.getFont().deriveFont(11f));
 
-        JButton save = new JButton("Guardar");
-        JButton cancel = new JButton("Cancelar");
+        JButton save = new JButton("Save");
+        JButton cancel = new JButton("Cancel");
         save.addActionListener(e -> save());
         cancel.addActionListener(e -> dispose());
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT));
@@ -113,7 +114,7 @@ public class AgentManagerDialog extends JDialog {
 
     private void add() {
         AgentConfig fresh = new AgentConfig();
-        fresh.name = "Agente " + (model.size() + 1);
+        fresh.name = tr("Agent") + " " + (model.size() + 1);
         fresh.type = AgentConfig.Type.CLAUDE_CODE;
         AgentConfig a = AgentEditDialog.edit(this, fresh);
         if (a != null) {
@@ -138,11 +139,11 @@ public class AgentManagerDialog extends JDialog {
             if (!names.contains(defaults.get(i).name))
                 choice.addSelectionInterval(i, i);
         JPanel panel = new JPanel(new BorderLayout(0, 6));
-        panel.add(new JLabel("<html>Agentes predeterminados de esta instalación (" + AgentStore.defaultsFile().getPath()
-                + ").<br>Se añaden los seleccionados; los que ya tienes con el mismo nombre no están seleccionados.</html>"),
+        panel.add(new JLabel("<html>Default agents of this installation (" + AgentStore.defaultsFile().getPath()
+                + ").<br>The selected ones are added; those you already have with the same name are not selected.</html>"),
                 BorderLayout.NORTH);
         panel.add(new JScrollPane(choice), BorderLayout.CENTER);
-        if (JOptionPane.showConfirmDialog(this, panel, "Agentes predeterminados", JOptionPane.OK_CANCEL_OPTION,
+        if (JOptionPane.showConfirmDialog(this, panel, "Default agents", JOptionPane.OK_CANCEL_OPTION,
                 JOptionPane.PLAIN_MESSAGE) != JOptionPane.OK_OPTION)
             return;
         for (AgentConfig a : choice.getSelectedValuesList()) {
@@ -157,7 +158,7 @@ public class AgentManagerDialog extends JDialog {
             return;
         AgentConfig copy = sel.copy();
         copy.id = UUID.randomUUID().toString();
-        copy.name = sel.name + " (copia)";
+        copy.name = sel.name + " (" + tr("copy") + ")";
         model.add(list.getSelectedIndex() + 1, copy);
         list.setSelectedIndex(list.getSelectedIndex() + 1);
     }
@@ -175,8 +176,8 @@ public class AgentManagerDialog extends JDialog {
         int i = list.getSelectedIndex();
         if (i < 0)
             return;
-        if (JOptionPane.showConfirmDialog(this, "¿Eliminar el agente \"" + model.get(i).name + "\"?",
-                "Agentes de IA", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION)
+        if (JOptionPane.showConfirmDialog(this, "Remove the agent \"" + model.get(i).name + "\"?",
+                "AI agents", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION)
             return;
         model.remove(i);
         if (!model.isEmpty())
@@ -202,8 +203,8 @@ public class AgentManagerDialog extends JDialog {
             AgentStore.setAgents(agents);
             dispose();
         } catch (IOException e) {
-            JOptionPane.showMessageDialog(this, "No se pudo guardar " + AgentStore.file() + ":\n" + e.getMessage(),
-                    "Agentes de IA", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Could not save " + AgentStore.file() + ":\n" + e.getMessage(),
+                    "AI agents", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

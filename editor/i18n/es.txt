@@ -1,0 +1,587 @@
+# Spanish texts of the tool: the English text, a tab, the Spanish text.
+#
+# {} (or %s, %d) in the English text stands for any part of it (a name, a number...);
+# {1}, {2}... in the Spanish text are those parts, in the order of the English text.
+# \n is a new line. A text that is not here is shown in English.
+# After changing the sources, run python3 editor/i18n/check_i18n.py: it lists the texts
+# that are not here (with --missing, as lines of this file).
+#
+# The names of the metamodel (Agent, HarnessModel, WFResponsable...), of the profiles
+# and of the technologies are not translated: they are the language of the models.
+
+# ── generic ─────────────────────────────────────────────────────────────────
+Insert {}	Insertar {1}
+Object type {} is not allowed in this diagram	El tipo de objeto {1} no está permitido en este diagrama
+Add {}	Añadir {1}
+Help: {}	Ayuda: {1}
+WARNING	AVISO
+ERROR	ERROR
+diagram	diagrama
+element	elemento
+Language	Idioma
+The language of the tool: menus, dialogs, messages and help	El idioma de la herramienta: menús, diálogos, mensajes y ayuda
+Metamodel help	Ayuda del metamodelo
+What every diagram, entity and relationship of the metamodel is	Qué es cada diagrama, entidad y relación del metamodelo
+
+# ── AI agents ───────────────────────────────────────────────────────────────
+Send	Enviar
+Stop	Detener
+Clear	Limpiar
+Configure	Configurar
+Write a request and press Enter	Escribe una petición y pulsa Intro
+Conversation restarted.	Conversación reiniciada.
+Agent "{}". Write your request and press Send (or Enter).	Agente «{1}». Escribe tu petición y pulsa Enviar (o Intro).
+The open specification file is sent as context.	El fichero de especificación abierto se envía como contexto.
+Settings updated; the conversation starts again.	Configuración actualizada; la conversación empieza de nuevo.
+Replying… {} s   ({})	Respondiendo… {1} s   ({2})
+Error: {}	Error: {1}
+· last reply: {} s	· última respuesta: {1} s
+NOT FOUND	NO ENCONTRADO
+NO API KEY	SIN CLAVE API
+[System]	[Sistema]
+[You]	[Tú]
+stopped by the user	detenido por el usuario
+Claude Code not found: the Anthropic API is used (ANTHROPIC_API_KEY)	Claude Code no encontrado: se usa la API de Anthropic (ANTHROPIC_API_KEY)
+effort	esfuerzo
+NOT FOUND (give the command in Configure)	NO ENCONTRADO (indica la orden en Configurar)
+the claude program is not found; install Claude Code or give its path in Configure	no se encuentra el programa claude; instala Claude Code o indica su ruta en Configurar
+Claude Code ended with code {}	Claude Code terminó con el código {1}
+give in Configure the program that is run	indica en Configurar el programa que se ejecuta
+{} ended with code {}	{1} terminó con el código {2}
+Anthropic API	API de Anthropic
+the API key is missing (give the key or its environment variable in Configure)	falta la clave API (indica la clave o su variable de entorno en Configurar)
+OpenAI-compatible API	API compatible con OpenAI
+(no model)	(sin modelo)
+give the model in Configure	indica el modelo en Configurar
+Command-line agent	Agente de línea de órdenes
+Automatic (the active profile)	Automático (el perfil activo)
+INGENIAS (all the elements)	INGENIAS (todos los elementos)
+AI agents	Agentes de IA
+Add	Añadir
+Defaults	Predeterminados
+Adds default agents of this installation (one for each profile...)	Añade agentes predeterminados de esta instalación (uno para cada perfil...)
+Duplicate	Duplicar
+Edit	Editar
+Remove	Eliminar
+Up	Subir
+Down	Bajar
+<html>Each agent has its tab in the bottom panel of the editor.<br>Settings of {} in this installation: {}</html>	<html>Cada agente tiene su pestaña en el panel inferior del editor.<br>Configuración de {1} en esta instalación: {2}</html>
+Save	Guardar
+Cancel	Cancelar
+Agent	Agente
+<html>Default agents of this installation ({}).<br>The selected ones are added; those you already have with the same name are not selected.</html>	<html>Agentes predeterminados de esta instalación ({1}).<br>Se añaden los seleccionados; los que ya tienes con el mismo nombre no están seleccionados.</html>
+Default agents	Agentes predeterminados
+copy	copia
+Remove the agent "{}"?	¿Eliminar el agente «{1}»?
+Could not save {}:\n{}	No se pudo guardar {1}:\n{2}
+Do not load my MCP servers (starts faster)	No cargar mis servidores MCP (arranca más rápido)
+Send the open specification as context	Enviar como contexto la especificación abierta
+Save the conversation and the history in the project (folder history/)	Guardar la conversación y el historial en el proyecto (carpeta history/)
+Also version the project with git (a commit per event)	Versionar además el proyecto con git (un commit por evento)
+AI agent	Agente de IA
+Name (tab)	Nombre (pestaña)
+Type	Tipo
+Program	Programa
+Arguments	Argumentos
+Working folder	Carpeta de trabajo
+Model	Modelo
+Effort	Esfuerzo
+Tools	Herramientas
+API key	Clave API
+Variable with the key	Variable con la clave
+Maximum tokens	Máximo de tokens
+<html>What the user works with, for the agent: the active profile of the editor<br>(Automatic) or always INGENIAS, IAF (Java/JADE) or AgentSpeak (Jason/JaCaMo)</html>	<html>Con qué trabaja el usuario, según el agente: el perfil activo del editor<br>(Automático) o siempre INGENIAS, IAF (Java/JADE) o AgentSpeak (Jason/JaCaMo)</html>
+Context	Contexto
+<html>In history/, next to spec/: the messages and replies of this agent, the changes<br>proposed by the synchronizers (applied or not), the generations and a copy of the<br>specification each time it is saved. It travels with the project if it is handed in or shared.</html>	<html>En history/, junto a spec/: los mensajes y respuestas de este agente, los cambios<br>propuestos por los sincronizadores (aplicados o no), las generaciones y una copia de la<br>especificación cada vez que se guarda. Viaja con el proyecto si se entrega o se comparte.</html>
+<html>Creates a git repository in the folder of the project (if it is not already inside another one)<br>and commits the whole project with each message, save, generation and<br>synchronization, instead of copying the specification in history/spec. It needs git installed.</html>	<html>Crea un repositorio git en la carpeta del proyecto (si no está ya dentro de otro)<br>y hace un commit de todo el proyecto con cada mensaje, guardado, generación y<br>sincronización, en lugar de copiar la especificación en history/spec. Necesita git instalado.</html>
+Additional instructions	Instrucciones adicionales
+OK	Aceptar
+Program: empty = look for "claude" (PATH, ~/.local/bin, VS Code extension).	Programa: vacío = buscar "claude" (PATH, ~/.local/bin, extensión de VS Code).
+Model: alias (sonnet, opus, haiku…) or full name; empty = that of your account.	Modelo: alias (sonnet, opus, haiku…) o nombre completo; vacío = el de tu cuenta.
+Tools: empty = none (it only talks), "default" = all, or names: Read,Glob,Grep,Edit…	Herramientas: vacío = ninguna (solo conversa), "default" = todas, o nombres: Read,Glob,Grep,Edit…
+Working folder: empty = folder of the project of the open specification.	Carpeta de trabajo: vacío = carpeta del proyecto de la especificación abierta.
+The conversation is kept in Claude Code: only each new message is sent.	La conversación se mantiene en Claude Code: solo se envía cada mensaje nuevo.
+Any program that reads the request and writes the reply (codex exec, gemini, ollama run…).	Cualquier programa que lea la petición y escriba la respuesta (codex exec, gemini, ollama run…).
+Arguments: {prompt} is replaced by the whole request; if it does not appear, it is sent through the standard input.	Argumentos: {prompt} se sustituye por la petición completa; si no aparece, se envía por la entrada estándar.
+URL: empty = {}	URL: vacío = {1}
+Model: empty = {}	Modelo: vacío = {1}
+Key: better an environment variable (e.g. ANTHROPIC_API_KEY) than writing it here.	Clave: mejor una variable de entorno (p. ej. ANTHROPIC_API_KEY) que escribirla aquí.
+Model: required (gpt-…, llama3.1, qwen2.5-coder…). Key: empty for local servers.	Modelo: obligatorio (gpt-…, llama3.1, qwen2.5-coder…). Clave: vacía para servidores locales.
+Give a name for the tab of the agent.	Indica un nombre para la pestaña del agente.
+Give the program that is run.	Indica el programa que se ejecuta.
+Give the model.	Indica el modelo.
+Conversation with	Conversación con
+Engine	Motor
+model	modelo
+User	Usuario
+Claude Code session	Sesión de Claude Code
+specification	especificación
+Add, edit or remove the AI agents that have a tab in the editor	Añadir, editar o quitar los agentes de IA que tienen pestaña en el editor
+
+# ── editor, modules and generators ──────────────────────────────────────────
+Agent uses operation {} of {} {} (Operations of {}), but it is not one of its Methods: add it to them or uncheck it	El agente usa la operación {1} de {2} {3} (Operations de {4}), pero no es uno de sus Methods: añádela a ellos o desmárcala
+Agent {} is deployed by no deployment unit, so the .jcm does not start any agent of this type (its .asl file is generated). To start it, deploy it in a DeploymentPackage (Deploy Diagram) with a DeploymentUnitByType whose AgentTypeDeployed is {}	Ninguna unidad de despliegue despliega el agente {1}, así que el .jcm no arranca ningún agente de este tipo (sí se genera su fichero .asl). Para arrancarlo, despliégalo en un DeploymentPackage (Deploy Diagram) con un DeploymentUnitByType cuyo AgentTypeDeployed sea {2}
+Agent {} perceives the notifications of artifact {} (EPerceivesNotification), but the relationship does not say which signals: the agent only focuses on the artifact. Check in its Events the ApplicationEventSlots that stand for the signals (their slots are the arguments of signal(...))	El agente {1} percibe las notificaciones del artefacto {2} (EPerceivesNotification), pero la relación no dice qué señales: el agente solo se centra en el artefacto. Marca en sus Events los ApplicationEventSlots que representan las señales (sus slots son los argumentos de signal(...))
+Agent {} perceives {} of artifact {} (Events of EPerceivesPolling), but it is not one of the observable properties of the artifact (EHasObservableProperty): its rules are triggered by {}, which the artifact never changes. Start the id of the event with the name of the property (count_changed for count), or use EPerceivesNotification for a signal	El agente {1} percibe {2} del artefacto {3} (Events de EPerceivesPolling), pero no es una de las propiedades observables del artefacto (EHasObservableProperty): sus reglas se disparan con {4}, que el artefacto nunca cambia. Empieza el id del evento por el nombre de la propiedad (count_changed para count) o usa EPerceivesNotification para una señal
+Agent {} receives the {} of artifact {} (Events of its EPerceives* with it), but none of its tasks consumes event {}, so it is not handled. Join the task (rule) that handles it to the event with WFConsumes (Tasks and Goals Model), or give the event a code component (CDUsesCode, Component Diagram): its rules are then triggered by {}	El agente {1} recibe la {2} del artefacto {3} (Events de su EPerceives* con él), pero ninguna de sus tareas consume el evento {4}, así que no se atiende. Une la tarea (regla) que lo atiende al evento con WFConsumes (Tasks and Goals Model) o da al evento un componente de código (CDUsesCode, Component Diagram): sus reglas se disparan entonces con {5}
+Agent {} receives {}, an achieve of {} ({}), but it has no rule for +!{}, so it fails: give it a task that satisfies {} (GTSatisfies) or that receives the message (UIExecutes of its UIColaborates)	El agente {1} recibe {2}, un achieve de {3} ({4}), pero no tiene regla para +!{5}, así que falla: dale una tarea que satisfaga {6} (GTSatisfies) o que reciba el mensaje (UIExecutes de su UIColaborates)
+Agent {} sends {} ({} of the rules of {} {}), but it does not have them (it is not responsible for it, WFResponsable){}	El agente {1} envía {2} ({3} de las reglas de {4} {5}), pero no las tiene (no es responsable de ello, WFResponsable){6}
+Agent {} sends {} to role {} of organisation {}, but it plays no role there, so it does not see who plays it (play/3 of the group): make it play a role of {}	El agente {1} envía {2} al rol {3} de la organización {4}, pero no desempeña ningún rol en ella, así que no ve quién lo desempeña (play/3 del grupo): haz que desempeñe un rol de {5}
+Agent {} uses operation {} with AExecutes, but in the AgentSpeak profile the operations are the Methods of the application, checked in the Operations of the relationship of the agent with it (EPerceives*, Environment Model). Load the specification with the AgentSpeak profile active (the editor converts it) and save it	El agente {1} usa la operación {2} con AExecutes, pero en el perfil AgentSpeak las operaciones son los Methods de la aplicación, marcados en las Operations de la relación del agente con ella (EPerceives*, Environment Model). Carga la especificación con el perfil AgentSpeak activo (el editor la convierte) y guárdala
+Agent {} {}, but workspace {} is created by a rule (GTCreates : Task → Workspace), so the .jcm does not join it or focus on its artifacts when the agent starts. Do it in a rule of the agent after the workspace exists: {}	El agente {1} {2}, pero el workspace {3} lo crea una regla (GTCreates : Task → Workspace), así que el .jcm no se une a él ni se centra en sus artefactos cuando el agente arranca. Hazlo en una regla del agente después de que exista el workspace: {4}
+Agents {} and {} are both generated in src/agt/{} (the aslFile of their AslCodeComponents), so one of them overwrites the other. Give each agent its own aslFile	Los agentes {1} y {2} se generan ambos en src/agt/{3} (el aslFile de sus AslCodeComponent), así que uno sobrescribe al otro. Da a cada agente su propio aslFile
+Artifact {} is in the workspaces {} (EContainsArtifact), but a CArtAgO artifact is created in a single workspace: it is generated in {}. Leave it in one of them	El artefacto {1} está en los workspaces {2} (EContainsArtifact), pero un artefacto CArtAgO se crea en un único workspace: se genera en {3}. Déjalo en uno de ellos
+Cannot read {}: {}	No se puede leer {1}: {2}
+Could not copy the Gradle wrapper (gradlew) to {}: {}. Copy gradlew and the gradle folder from the root folder of the IDK	No se pudo copiar el wrapper de Gradle (gradlew) en {1}: {2}. Copia gradlew y la carpeta gradle de la carpeta raíz del IDK
+Could not copy the runtime of the Python gateways to {}: {}	No se pudo copiar el runtime de las pasarelas de Python en {1}: {2}
+Could not write the Moise organisation {}: {}	No se pudo escribir la organización Moise {1}: {2}
+Deployment unit {} does not say which agent it deploys, so it starts no agent. Choose the Agent in its AgentTypeDeployed attribute	La unidad de despliegue {1} no dice qué agente despliega, así que no arranca ningún agente. Elige el Agent en su atributo AgentTypeDeployed
+Deployment unit {} has NumberInstances {}, so it starts no agent. Write how many agents to create (for instance 1)	La unidad de despliegue {1} tiene NumberInstances {2}, así que no arranca ningún agente. Escribe cuántos agentes crear (por ejemplo, 1)
+Error processing MentalState {}: {}	Error al procesar el MentalState {1}: {2}
+Error processing agent {}: {}	Error al procesar el agente {1}: {2}
+Error processing role {}: {}	Error al procesar el rol {1}: {2}
+Error reading the deployments: {}	Error al leer los despliegues: {1}
+Error reading the {} relationships of {}: {}	Error al leer las relaciones {1} de {2}: {3}
+FrameFact {} is connected directly to agent {} with {}; it is generated as an initial belief. A belief goes in the MentalState of the agent (Agent Model); a perception is an observable property of an artifact (EHasObservableProperty, Environment Model)	El FrameFact {1} está unido directamente al agente {2} con {3}; se genera como creencia inicial. Una creencia va en el MentalState del agente (Agent Model); una percepción es una propiedad observable de un artefacto (EHasObservableProperty, Environment Model)
+FrameFact {} is defined by a rule (its code component), but no agent has it: put it in the MentalState of the agents or roles that use it (AContainsME, Agent Model), or use it in the condition of one of their tasks (SatisfactionBeliefs)	El FrameFact {1} lo define una regla (su componente de código), pero ningún agente lo tiene: ponlo en el MentalState de los agentes o roles que lo usan (AContainsME, Agent Model) o úsalo en la condición de una de sus tareas (SatisfactionBeliefs)
+Goal {} is connected to agent {} with {} outside the agent diagrams; it is generated as an initial goal of the agent. The goals of an agent belong to it: put it in the MentalState of the agent (Agent Model) or give it to a role it plays	El objetivo {1} está unido al agente {2} con {3} fuera de los diagramas de agente; se genera como objetivo inicial del agente. Los objetivos de un agente le pertenecen: ponlo en el MentalState del agente (Agent Model) o dáselo a un rol que desempeñe
+Internal error of the AgentSpeak generator ({}), so the generated files are incomplete. The details are in the standard error of the editor	Error interno del generador AgentSpeak ({1}), así que los ficheros generados están incompletos. Los detalles están en la salida de error estándar del editor
+Mission {} of {} {} is in no scheme (WFDecomposesWF from a Scheme, Organization Model)	La misión {1} de {2} {3} no está en ningún esquema (WFDecomposesWF desde un Scheme, Organization Model)
+Operation {} of {} {} is an ApplicationEventSlots joined with EProvidesOperation, but in the AgentSpeak profile the operations are the Methods of the application and an ApplicationEventSlots is the trigger of a perception or a signal. Load the specification with the AgentSpeak profile active (the editor converts it) and save it	La operación {1} de {2} {3} es un ApplicationEventSlots unido con EProvidesOperation, pero en el perfil AgentSpeak las operaciones son los Methods de la aplicación y un ApplicationEventSlots es el disparador de una percepción o de una señal. Carga la especificación con el perfil AgentSpeak activo (el editor la convierte) y guárdala
+Resource {} is generated as a CArtAgO artifact, but in the AgentSpeak profile the artifacts are EnvironmentApplications. Model it as an EnvironmentApplication in the Environment Model	El recurso {1} se genera como artefacto CArtAgO, pero en el perfil AgentSpeak los artefactos son EnvironmentApplications. Modélalo como una EnvironmentApplication en el Environment Model
+Role {} is in the groups {}; {} {} uses it in {}. Join the task with WFUses to the group to choose another one	El rol {1} está en los grupos {2}; {3} {4} lo usa en {5}. Une la tarea con WFUses al grupo para elegir otro
+Role {} is responsible for {} (WFResponsable), but no agent plays it (WFPlays, Organization Model), so their rules are in no .asl file. Make the agents that must have them play the role	El rol {1} es responsable de {2} (WFResponsable), pero ningún agente lo desempeña (WFPlays, Organization Model), así que sus reglas no están en ningún fichero .asl. Haz que los agentes que deben tenerlas desempeñen el rol
+Role {} of {} {} is in no group (OHasMember from a group or an Organization, Organization Model), so the rule does not say in which group it is adopted or left	El rol {1} de {2} {3} no está en ningún grupo (OHasMember desde un grupo o una Organization, Organization Model), así que la regla no dice en qué grupo se adopta o se abandona
+The GTSatisfies from plan {} to goal {} has SatisfactionBeliefs ({}), which are ignored: a plan satisfies its goals without conditions. Give the condition to the GTSatisfies of one of its tasks (Tasks and Goals Model), where it is the context of the rule of the task, and uncheck them in the GTSatisfies of the plan	La GTSatisfies del plan {1} al objetivo {2} tiene SatisfactionBeliefs ({3}), que se ignoran: un plan satisface sus objetivos sin condiciones. Da la condición a la GTSatisfies de una de sus tareas (Tasks and Goals Model), donde es el contexto de la regla de la tarea, y desmárcalas en la GTSatisfies del plan
+The JaCaMo project is created next to the specification, which has not been saved yet. Save the specification (or give the folder in the property asproject of this module) and generate again	El proyecto JaCaMo se crea junto a la especificación, que todavía no se ha guardado. Guarda la especificación (o indica la carpeta en la propiedad asproject de este módulo) y genera de nuevo
+The agents perceive the signal {} of artifact {} (EPerceivesNotification), but {} never emits it. Add {} where it happens{}	Los agentes perciben la señal {1} del artefacto {2} (EPerceivesNotification), pero {3} nunca la emite. Añade {4} donde ocurra{5}
+The initial state {} of deployment unit {} does not say which FrameFact it is an instance of, so it is not generated. Choose the FrameFact in its InstanceType attribute	El estado inicial {1} de la unidad de despliegue {2} no dice de qué FrameFact es instancia, así que no se genera. Elige el FrameFact en su atributo InstanceType
+The initial state {} of deployment unit {} gives no value to slot {} of {}, so it is not generated. Give it a value in the SlotsValues of {}	El estado inicial {1} de la unidad de despliegue {2} no da valor al slot {3} de {4}, así que no se genera. Dale un valor en los SlotsValues de {5}
+The property asdeployment of the generator names DeploymentPackage {}, which does not exist: the .jcm starts the agents of all the DeploymentPackages	La propiedad asdeployment del generador nombra el DeploymentPackage {1}, que no existe: el .jcm arranca los agentes de todos los DeploymentPackages
+The rule of {} for {} never runs: the rule of {}, before it in the .asl of agent {}, has no condition (true), so it is always the one chosen. Give that task a condition (SatisfactionBeliefs of its GTSatisfies to the goal) or join both rules in one	La regla de {1} para {2} nunca se ejecuta: la regla de {3}, antes que ella en el .asl del agente {4}, no tiene condición (true), así que siempre es la elegida. Da a esa tarea una condición (SatisfactionBeliefs de su GTSatisfies al objetivo) o une ambas reglas en una
+The rules of the code component of {} {} are not triggered by {}, so they do not run when it is perceived. Write them for {}, or write only their body and the generator gives them the trigger	Las reglas del componente de código de {1} {2} no se disparan con {3}, así que no se ejecutan cuando se percibe. Escríbelas para {4}, o escribe solo su cuerpo y el generador les da el disparador
+The rules of the harness (R1–R14) do not hold: no code has been generated. Correct the elements above and generate again	Las reglas del harness (R1–R14) no se cumplen: no se ha generado código. Corrige los elementos de arriba y genera de nuevo
+The rules of {} are written complete in its code component, so the generator does not give them its condition (SatisfactionBeliefs of its GTSatisfies), and their context does not have {}. Write it in their context, or write only their body and the generator writes the rule	Las reglas de {1} están escritas completas en su componente de código, así que el generador no les da su condición (SatisfactionBeliefs de su GTSatisfies), y su contexto no tiene {2}. Escríbelo en su contexto, o escribe solo su cuerpo y el generador escribe la regla
+The rules of {} {} are triggered by {}, but it consumes the signal {} (WFConsumes), so they do not run when it arrives. Write them for {}, or write only their body in the code component and the generator gives them the trigger	Las reglas de {1} {2} se disparan con {3}, pero consume la señal {4} (WFConsumes), así que no se ejecutan cuando llega. Escríbelas para {5}, o escribe solo su cuerpo en el componente de código y el generador les da el disparador
+The rules of {} {} are triggered by {}, but it receives messages (UIExecutes of their UIColaborates), so they do not run when those arrive. Write them for {}, or write only their body in the code component and the generator gives them the trigger	Las reglas de {1} {2} se disparan con {3}, pero recibe mensajes (UIExecutes de sus UIColaborates), así que no se ejecutan cuando llegan. Escríbelas para {4}, o escribe solo su cuerpo en el componente de código y el generador les da el disparador
+The rules of {} {} are triggered by {}, but it satisfies the goal{}+!{} (GTSatisfies), so they do not run when {} pursued. Write them for +!{}, or write only their body in the code component and the generator gives them the trigger	Las reglas de {1} {2} se disparan con {3}, pero satisface el objetivo{4}+!{5} (GTSatisfies), así que no se ejecutan cuando {6}. Escríbelas para +!{7}, o escribe solo su cuerpo en el componente de código y el generador les da el disparador
+The {} relationship between {} is not used by the AgentSpeak profile in {} diagrams, so the editor hides it and it is not generated.{}	La relación {1} entre {2} no la usa el perfil AgentSpeak en los diagramas {3}, así que el editor la oculta y no se genera.{4}
+The {} relationship between {} {} and {} {} is not used by the AgentSpeak profile, which only joins with {} {} in {} diagrams, so the editor hides it and it is not generated.{}	La relación {1} entre {2} {3} y {4} {5} no la usa el perfil AgentSpeak, que solo une con {6} {7} en los diagramas {8}, así que el editor la oculta y no se genera.{9}
+removed src/agt/{}: it is the program of no agent of the model (removed or renamed), and its rules are in the model	eliminado src/agt/{1}: es el programa de ningún agente del modelo (eliminado o renombrado), y sus reglas están en el modelo
+src/agt/{} is the program of no agent of the model (removed or renamed?), so it is not in the .jcm, but it has rules that are not in the model (blocks {}). Upload them with the Code synchronizer (AgentSpeak), or move them to the .asl of another agent, and remove the file	src/agt/{1} es el programa de ningún agente del modelo (¿eliminado o renombrado?), así que no está en el .jcm, pero tiene reglas que no están en el modelo (bloques {2}). Súbelas con el sincronizador de código (AgentSpeak) o muévelas al .asl de otro agente, y elimina el fichero
+{} calls operation {} of {} {} (Operations of WFUses), but it is not one of its Methods: add it to them or uncheck it	{1} llama a la operación {2} de {3} {4} (Operations de WFUses), pero no es uno de sus Methods: añádela a ellos o desmárcala
+{} calls operations of artifact {} (WFUses), but its agent {} does not focus on it: join the agent to the artifact with EPerceives, EPerceivesPolling or EPerceivesNotification (Environment Model)	{1} llama a operaciones del artefacto {2} (WFUses), pero su agente {3} no se centra en él: une el agente al artefacto con EPerceives, EPerceivesPolling o EPerceivesNotification (Environment Model)
+{} creates goal {} (GTCreates), so its rule calls !{}, but agent {} has no rule for +!{} and the call fails: give the agent (or a role it plays) a task or plan that satisfies {} (GTSatisfies)	{1} crea el objetivo {2} (GTCreates), así que su regla llama a !{3}, pero el agente {4} no tiene regla para +!{5} y la llamada falla: da al agente (o a un rol que desempeñe) una tarea o plan que satisfaga {6} (GTSatisfies)
+{} has no Language, so its code is included in the .asl file of the agent as AgentSpeak. Set its Language to AgentSpeak	{1} no tiene Language, así que su código se incluye en el fichero .asl del agente como AgentSpeak. Pon su Language a AgentSpeak
+{} has no function for the operation {} of {} {}: add def {}({}): to it{} (the module is generated only once)	{1} no tiene función para la operación {2} de {3} {4}: añádele def {5}({6}):{7} (el módulo solo se genera una vez)
+{} has the FIPA-ACL act {} (of the IAF and INGENIAS profiles), which has no equivalent in Jason, so it is sent as a tell with its content wrapped in {}(...). Choose a performative of Jason in its SpeechAct	{1} tiene el acto FIPA-ACL {2} (de los perfiles IAF e INGENIAS), que no tiene equivalente en Jason, así que se envía como tell con su contenido envuelto en {3}(...). Elige una performativa de Jason en su SpeechAct
+{} has the performative {}, which is not one of Jason ({}), so it is not sent. Choose one in its SpeechAct	{1} tiene la performativa {2}, que no es de Jason ({3}), así que no se envía. Elige una en su SpeechAct
+{} is received by no agent or role (UIColaborates, Interaction Model), so it is not sent	{1} no lo recibe ningún agente ni rol (UIColaborates, Interaction Model), así que no se envía
+{} is sent by no agent or role (UIInitiates, Interaction Model), so no agent sends it	{1} no lo envía ningún agente ni rol (UIInitiates, Interaction Model), así que ningún agente lo envía
+{} is sent to role {}, which is in no Moise group (OHasMember, Organization Model), nor is any role that extends it, so no agent plays it in JaCaMo and nobody receives it	{1} se envía al rol {2}, que no está en ningún grupo Moise (OHasMember, Organization Model), ni lo está ningún rol que lo extienda, así que ningún agente lo desempeña en JaCaMo y nadie lo recibe
+{} is sent with askHow, which asks for the plans of a goal: put the goal in its TransferredInfo	{1} se envía con askHow, que pide los planes de un objetivo: pon el objetivo en su TransferredInfo
+{} is sent with {}, which Jason handles by itself when it arrives ({}), so it does not trigger task {} (UIExecutes of its UIColaborates)	{1} se envía con {2}, que Jason atiende por sí mismo cuando llega ({3}), así que no dispara la tarea {4} (UIExecutes de su UIColaborates)
+{} is sent with {}, which {}: choose it in its PlanLabel	{1} se envía con {2}, que {3}: elígela en su PlanLabel
+{} is the answer to {} (UIPrecedes), which Jason sends by itself, so task {} does not send it (UIExecutes of its UIInitiates)	{1} es la respuesta a {2} (UIPrecedes), que Jason envía por sí mismo, así que la tarea {3} no la envía (UIExecutes de su UIInitiates)
+{} is the gateway to Python generated before, but {} {} is no longer implemented in Python (INGENIASComponent with Language Python joined with UMLRealizes): delete the class to get its Java skeleton	{1} es la pasarela a Python generada antes, pero {2} {3} ya no está implementado en Python (INGENIASComponent con Language Python unido con UMLRealizes): borra la clase para obtener su esqueleto Java
+{} is written in {}, but the code of a {} goes into the .asl file of its agent, where only AgentSpeak code can be included: its code is not generated. If it is AgentSpeak code, set its Language to AgentSpeak. Java code goes into the classes of the artifacts (src/env, EnvironmentApplication) and of the internal actions (src/agt, InternalApplication), generated once for you to write it; Python code, into the module of an artifact or internal action implemented in Python (an INGENIASComponent with Language Python that realizes it, Component Diagram)	{1} está escrito en {2}, pero el código de un {3} va en el fichero .asl de su agente, donde solo se puede incluir código AgentSpeak: su código no se genera. Si es código AgentSpeak, pon su Language a AgentSpeak. El código Java va en las clases de los artefactos (src/env, EnvironmentApplication) y de las acciones internas (src/agt, InternalApplication), que se generan una vez para que lo escribas; el código Python, en el módulo de un artefacto o acción interna implementado en Python (un INGENIASComponent con Language Python que lo realiza, Component Diagram)
+{} satisfies the goal {} only when the agent believes {} (SatisfactionBeliefs of its GTSatisfies, the context of its rule), but it is not a belief of agent {}, so the rule never runs: put it in the MentalState of the agent (AHasMS, AContainsME, Agent Model), make it an observable property of an artifact it perceives or add it in one of its rules (GTCreates, Tasks and Goals Model)	{1} satisface el objetivo {2} solo cuando el agente cree {3} (SatisfactionBeliefs de su GTSatisfies, el contexto de su regla), pero no es una creencia del agente {4}, así que la regla nunca se ejecuta: ponla en el MentalState del agente (AHasMS, AContainsME, Agent Model), hazla una propiedad observable de un artefacto que perciba o añádela en una de sus reglas (GTCreates, Tasks and Goals Model)
+{} uses group {} (WFUses), but adopts none of its roles: an agent is a member of a Moise group by adopting a role in it. Join the task also to the role with WFUses (the rule only focuses on the group)	{1} usa el grupo {2} (WFUses), pero no adopta ninguno de sus roles: un agente es miembro de un grupo Moise adoptando un rol en él. Une la tarea también al rol con WFUses (la regla solo se centra en el grupo)
+{} uses {} {} (WFUses), but checks none of its operations: check the ones the rule calls in the Operations of the relationship	{1} usa {2} {3} (WFUses), pero no marca ninguna de sus operaciones: marca las que llama la regla en las Operations de la relación
+{} was written in Java, but {} {} is implemented in Python (INGENIASComponent {}): the class is not replaced by the gateway to {}. Move its code to the module and delete the class, or set to Java the Language of the component	{1} se escribió en Java, pero {2} {3} está implementado en Python (INGENIASComponent {4}): la clase no se sustituye por la pasarela a {5}. Mueve su código al módulo y borra la clase, o pon a Java el Language del componente
+{} {} ({}) is joined to {} {}, whose code is not generated from the model: in a JaCaMo project only the AgentSpeak code of agents, plans and tasks is included, in the .asl files.{}	{1} {2} ({3}) está unido a {4} {5}, cuyo código no se genera desde el modelo: en un proyecto JaCaMo solo se incluye el código AgentSpeak de agentes, planes y tareas, en los ficheros .asl.{6}
+{} {} has {} AgentSpeak code components; only the code of {} is generated. Join all its rules in a single code component	{1} {2} tiene {3} componentes de código AgentSpeak; solo se genera el código de {4}. Une todas sus reglas en un único componente de código
+{} {} of {} is in no Moise organisation (Organization Model), so the rule cannot use it	{1} {2} de {3} no está en ninguna organización Moise (Organization Model), así que la regla no puede usarlo
+{} {} the rules of {} (PlanLabel), but there is no task or plan with that name: choose one of the model	{1} {2} las reglas de {3} (PlanLabel), pero no hay ninguna tarea ni plan con ese nombre: elige uno del modelo
+{} {} uses role {} in the groups it uses (WFUses), but none of them has it (OHasMember, Organization Model)	{1} {2} usa el rol {3} en los grupos que usa (WFUses), pero ninguno de ellos lo tiene (OHasMember, Organization Model)
+{} {} {} in the model, but its code does not. Add to its code: {} (or remove those relationships from the Tasks and Goals Model)	{1} {2} {3} en el modelo, pero su código no. Añade a su código: {4} (o quita esas relaciones del Tasks and Goals Model)
+{}, but it is also an observable property of {}: the agents that focus on it believe both the values of the artifact and those of the rule. Give the rule another name	{1}, pero también es una propiedad observable de {2}: los agentes que se centran en él creen tanto los valores del artefacto como los de la regla. Da otro nombre a la regla
+{}, but {} {} {} it ({}): a rule cannot be added or removed, the task adds or removes a fact besides it	{1}, pero {2} {3} lo {4} ({5}): no se puede añadir ni eliminar una regla; la tarea añade o elimina un hecho además de ella
+Browse...	Examinar...
+Choose the folder of the project	Elige la carpeta del proyecto
+Create	Crear
+Empty specification	Especificación vacía
+Hello world with Python: the counter artifact and an internal action are written in Python (src/python)	Hola mundo con Python: el artefacto contador y una acción interna están escritos en Python (src/python)
+Hello world: an agent that greets and uses a counter artifact	Hola mundo: un agente que saluda y usa un artefacto contador
+Interaction protocol: a buyer asks the sellers for their prices, teaches them a plan (tellHow) and orders from them	Protocolo de interacción: un comprador pide sus precios a los vendedores, les enseña un plan (tellHow) y les hace pedidos
+JaCaMo project created in {}: open a terminal there and run ./gradlew run	Proyecto JaCaMo creado en {1}: abre un terminal allí y ejecuta ./gradlew run
+Project folder:	Carpeta del proyecto:
+Start from	Empezar desde
+{} already has a specification (spec/specification.xml).\nChoose another folder: the creator does not replace a project.	{1} ya tiene una especificación (spec/specification.xml).\nElige otra carpeta: el creador no sustituye un proyecto.
+{}: the project could not be created in {} ({})	{1}: no se pudo crear el proyecto en {2} ({3})
+{}: cancelled, nothing was changed	{1}: cancelado, no se ha cambiado nada
+{}: the model is up to date with the code of {}	{1}: el modelo está al día con el código de {2}
+{}: the specification has not been saved yet, so its JaCaMo project (next to it) is unknown. Save it and generate the code first	{1}: la especificación todavía no se ha guardado, así que no se sabe cuál es su proyecto JaCaMo (junto a ella). Guárdala y genera primero el código
+File {} could not parsed due to syntax errors.\nCannot link the application {}.\n{}	El fichero {1} no se pudo analizar por errores de sintaxis.\nNo se puede enlazar la aplicación {2}.\n{3}
+File {} not found. Cannot link the application {}	No se encuentra el fichero {1}. No se puede enlazar la aplicación {2}
+<html>The code differs from the model in {} point(s). Choose the changes to apply; warnings are only informative.<br>Model changes are not saved until you save the specification.</html>	<html>El código difiere del modelo en {1} punto(s). Elige los cambios que quieres aplicar; los avisos son solo informativos.<br>Los cambios del modelo no se guardan hasta que guardes la especificación.</html>
+Apply selected	Aplicar los seleccionados
+Code synchronizer: cancelled, nothing was changed	Sincronizador de código: cancelado, no se ha cambiado nada
+Code synchronizer: the model is up to date with the code	Sincronizador de código: el modelo está al día con el código
+Code synchronizer: {}	Sincronizador de código: {1}
+The logo of the documentation (images/logo.png) was not found, so index.html shows no logo	No se encontró el logo de la documentación (images/logo.png), así que index.html no muestra logo
+The logo of the documentation could not be copied to {}: {}	No se pudo copiar el logo de la documentación en {1}: {2}
+<html><body style="color:#FFFFFF; font-weight:bold; width:375px"><center><font color="{}">IAg Development Kit</font></center><br>Version 1.0 (Release Arenteiro) Developed by:<blockquote>Juan Carlos Gonz&aacute;lez Moreno, Iv&aacute;n Luis (jcmoreno,ivan.luis@uvigo.gal)<br>Lorena Otero, Francisco J. Rodr&iacute;guez (locerdeira,franjrm@uvigo.gal)<br>with the help of Claude (Anthropic)</blockquote>Based on the INGENIAS Development Kit (IDK) Version 2.8 (Release Aranjuez), developed by:<blockquote>Jorge G&oacute;mez Sanz (jjgomez@sip.ucm.es), Rub&eacute;n Fuentes (ruben@sip.ucm.es)<br>Juan Pav&oacute;n (jpavon@sip.ucm.es)</blockquote><p> <br> </p></body></html>	<html><body style="color:#FFFFFF; font-weight:bold; width:375px"><center><font color="{1}">IAg Development Kit</font></center><br>Versión 1.0 (Release Arenteiro) desarrollada por:<blockquote>Juan Carlos Gonz&aacute;lez Moreno, Iv&aacute;n Luis (jcmoreno,ivan.luis@uvigo.gal)<br>Lorena Otero, Francisco J. Rodr&iacute;guez (locerdeira,franjrm@uvigo.gal)<br>con la ayuda de Claude (Anthropic)</blockquote>Basado en el INGENIAS Development Kit (IDK) versión 2.8 (Release Aranjuez), desarrollado por:<blockquote>Jorge G&oacute;mez Sanz (jjgomez@sip.ucm.es), Rub&eacute;n Fuentes (ruben@sip.ucm.es)<br>Juan Pav&oacute;n (jpavon@sip.ucm.es)</blockquote><p> <br> </p></body></html>
+Close	Cerrar
+Specification converted to the current AgentSpeak profile (save it to keep it): {}	Especificación convertida al perfil AgentSpeak actual (guárdala para conservarla): {1}
+The specification could not be converted to the current AgentSpeak profile (operations as Methods): {}	No se pudo convertir la especificación al perfil AgentSpeak actual (operaciones como Methods): {1}
+close this tab	cerrar esta pestaña
+Actual size	Tamaño real
+Copy	Copiar
+Delete the selection	Borrar la selección
+Element {} of type {} is no longer used in other diagrams. Do you want to remove it from the objects database (y/n)?	El elemento {1} de tipo {2} ya no se usa en otros diagramas. ¿Quieres eliminarlo de la base de objetos (s/n)?
+Paste	Pegar
+Redo last action	Rehacer la última acción
+Relationship Layout	Distribución de relaciones
+Remove?	¿Eliminar?
+Resize	Ajustar tamaño
+Undo an action	Deshacer una acción
+Zoom in	Acercar
+Zoom out	Alejar
+Description	Descripción
+Recommendation	Recomendación
+Connect	Conectar
+Edit diagram properties	Editar las propiedades del diagrama
+Hide fields	Ocultar campos
+Refined in diagram {}	Refinado en el diagrama {1}
+Refining {} “{}” into {}	Refinando {1} “{2}” en {3}
+Search occurrences	Buscar apariciones
+Show field {}	Mostrar el campo {1}
+Show in project view	Mostrar en la vista de proyecto
+There exists a model with the same name. Please, select another	Ya existe un modelo con el mismo nombre. Elige otro
+Type in the new name	Escribe el nuevo nombre
+Warning	Aviso
+rename	renombrar
+About	Acerca de
+Code Generator	Generador de código
+Copy diagram as a file	Copiar el diagrama como fichero
+Copy diagram to clipboard	Copiar el diagrama al portapapeles
+Delete	Borrar
+Edit Properties Mode	Modo de edición de propiedades
+Edit Properties in Messages Panel	Editar las propiedades en el panel de mensajes
+Edit Properties in a PopUp Window	Editar las propiedades en una ventana emergente
+Eliminate overlap	Eliminar solapamientos
+Enable INGENIAS view from now on	Activar la vista INGENIAS a partir de ahora
+Enable UML view from now on	Activar la vista UML a partir de ahora
+Exit	Salir
+File	Archivo
+Force GC	Forzar GC
+Help	Ayuda
+IAg Development Kit	IAg Development Kit
+INGENIAS view	Vista INGENIAS
+Import file	Importar fichero
+Load	Cargar
+Modelling language	Lenguaje de modelado
+Modules	Módulos
+New	Nuevo
+Preferences	Preferencias
+Profiles	Perfiles
+Project	Proyecto
+Properties	Propiedades
+Redo	Rehacer
+Resize all	Ajustar el tamaño de todo
+Resize all diagrams	Ajustar el tamaño de todos los diagramas
+Resize all entities within all defined diagram	Ajustar el tamaño de todas las entidades de todos los diagramas
+Resize all entities within current diagram	Ajustar el tamaño de todas las entidades del diagrama actual
+Save as	Guardar como
+Search	Buscar
+Select all	Seleccionar todo
+Switch to INGENIAS view	Cambiar a la vista INGENIAS
+Switch to UML view	Cambiar a la vista UML
+Tool manual	Manual de la herramienta
+Undo	Deshacer
+The {} profile uses no subtype of {} in the diagrams where it appears	El perfil {1} no usa ningún subtipo de {2} en los diagramas donde aparece
+{} has no subtypes	{1} no tiene subtipos
+Expand	Expandir
+This will remove permanently {}. Are you sure?	Esto eliminará definitivamente {1}. ¿Seguro?
+removing object	eliminando objeto
+The {} profile hides the entities and relationships it does not use in each diagram, the relationships between elements it does not join with them, the entities that only take part in hidden relationships (with their comments), and the relationships of the hidden entities (they are kept in the specification and are shown again with the {} profile): {}	El perfil {1} oculta en cada diagrama las entidades y relaciones que no usa, las relaciones entre elementos que no une con ellas, las entidades que solo participan en relaciones ocultas (con sus comentarios) y las relaciones de las entidades ocultas (se conservan en la especificación y se vuelven a mostrar con el perfil {2}): {3}
+New graph	Nuevo diagrama
+New package	Nuevo paquete
+Type a new package's name	Escribe el nombre del nuevo paquete
+Type graph name	Escribe el nombre del diagrama
+remove package/model	eliminar paquete/modelo
+removing package	eliminando paquete
+Project has a property which is not properly formatted. Please, add a "module" attribute to the <projectproperty> tag. Property omitted	El proyecto tiene una propiedad que no tiene el formato correcto. Añade un atributo "module" a la etiqueta <projectproperty>. Propiedad omitida
+Project has a property which is not properly formatted. Please, add a "module" attribute to the <projectproperty> tag. Property {} omitted	El proyecto tiene una propiedad que no tiene el formato correcto. Añade un atributo "module" a la etiqueta <projectproperty>. Propiedad {1} omitida
+Some fields are empty, need to declare id, value, and description of the property. Please, review <projectproperty> tags in your project file	Hay campos vacíos: hay que declarar el id, el valor y la descripción de la propiedad. Revisa las etiquetas <projectproperty> del fichero del proyecto
+You can define properties value at the middle column	Puedes dar el valor de las propiedades en la columna central
+Select one of the following assignations	Elige una de las siguientes asignaciones
+Select one of the following relationships	Elige una de las siguientes relaciones
+These elements cannot be related	Estos elementos no se pueden relacionar
+Valid Assignations	Asignaciones válidas
+Valid Relationships	Relaciones válidas
+Please, open a diagram first	Abre primero un diagrama
+Finding {}:{}	Buscando {1}:{2}
+Finished	Terminado
+Replacing with {}:{}	Sustituyendo por {1}:{2}
+If you exit, you will loose all changes. Are you sure?	Si sales, perderás todos los cambios. ¿Seguro?
+Free memory	Memoria libre
+Free memory before:{} and now:{}	Memoria libre antes: {1} y ahora: {2}
+Failure importing {}: {}	Fallo al importar {1}: {2}
+Failure importing: {}. See the Logs pane	Fallo al importar: {1}. Mira la pestaña Registro
+Failure loading: could not load anything. See MESSAGES pane	Fallo al cargar: no se pudo cargar nada. Mira el panel de mensajes
+Failure loading: format unknown. See MESSAGES pane	Fallo al cargar: formato desconocido. Mira el panel de mensajes
+Failure loading: some diagrams could not be loaded. See MESSAGES pane	Fallo al cargar: no se pudieron cargar algunos diagramas. Mira el panel de mensajes
+Project imported successfully	Proyecto importado correctamente
+Project:{}	Proyecto: {1}
+You will merge the imported file with current one. Do you want to continue (y/n)?	Vas a mezclar el fichero importado con el actual. ¿Quieres continuar (s/n)?
+You will loose current data. Do you want to continue (y/n)?	Perderás los datos actuales. ¿Quieres continuar (s/n)?
+Failure loading {}: {}	Fallo al cargar {1}: {2}
+Failure loading: {}. See the Logs pane	Fallo al cargar: {1}. Mira la pestaña Registro
+If you create a new project, you will loose all changes. Are you sure?	Si creas un proyecto nuevo, perderás todos los cambios. ¿Seguro?
+Cannot open {} ({}).\nOpen it with a PDF viewer.	No se puede abrir {1} ({2}).\nÁbrelo con un visor de PDF.
+Manual to open:	Manual que abrir:
+There are no manuals (PDF files) in the doc folder of the installation{}	No hay manuales (ficheros PDF) en la carpeta doc de la instalación{1}
+Are you sure you want to overwrite (y/n)?	¿Seguro que quieres sobrescribirlo (s/n)?
+Project saved successfully!!	¡Proyecto guardado correctamente!
+The file already exists. Do you want to overwrite (y/n)?	El fichero ya existe. ¿Quieres sobrescribirlo (s/n)?
+You cannot save your file to {}. That folder does not exist. Please, try again	No puedes guardar el fichero en {1}. Esa carpeta no existe. Inténtalo de nuevo
+Ollama: http://localhost:11434/v1/chat/completions · LM Studio: http://localhost:1234/v1/chat/completions	Ollama: http://localhost:11434/v1/chat/completions · LM Studio: http://localhost:1234/v1/chat/completions
+Could not create {}: {}	No se pudo crear {1}: {2}
+Could not read the agents of {}: {}	No se pudieron leer los agentes de {1}: {2}
+The project {} is inside another git repository, so it is not versioned by its history (Also version the project with git); history/ keeps copies of the specification	El proyecto {1} está dentro de otro repositorio git, así que su historial no lo versiona (Versionar además el proyecto con git); history/ guarda copias de la especificación
+git init failed in {}, so the project is not versioned	git init falló en {1}, así que el proyecto no se versiona
+git is not installed (or not in the PATH), so the project {} is not versioned (Also version the project with git); history/ keeps copies of the specification	git no está instalado (o no está en el PATH), así que el proyecto {1} no se versiona (Versionar además el proyecto con git); history/ guarda copias de la especificación
+Accept	Aceptar
+Code suggestion for the Code field:	Sugerencia de código para el campo Code:
+Copies the text of this area to the Code field of Properties	Copia el texto de esta área en el campo Code de las propiedades
+Transfer to Code ↓	Pasar a Code ↓
+A plan satisfies its goals without conditions: these beliefs are ignored.	Un plan satisface sus objetivos sin condiciones: estas creencias se ignoran.
+Condition of the task (context of its rule): beliefs of {} that must all hold:	Condición de la tarea (contexto de su regla): creencias de {1} que deben cumplirse todas:
+Condition of the task (context of its rule): the ones checked must all hold:	Condición de la tarea (contexto de su regla): las marcadas deben cumplirse todas:
+Create new	Crear nuevo
+Current value:	Valor actual:
+Do you really want to Unlink?	¿Seguro que quieres desvincularlo?
+Error	Error
+Id of the new ApplicationEventSlots (for an observable property, begin it with its name: count_changed for count):	Id del nuevo ApplicationEventSlots (para una propiedad observable, empiézalo por su nombre: count_changed para count):
+Observable properties and signals of the application (triggers of rules of the agent):	Propiedades observables y señales de la aplicación (disparadores de reglas del agente):
+Observable properties of the application the agent perceives (triggers of its rules):	Propiedades observables de la aplicación que percibe el agente (disparadores de sus reglas):
+Open selected element	Abrir el elemento seleccionado
+Operations (Methods) of the application that the agent uses:	Operaciones (Methods) de la aplicación que usa el agente:
+Operations (Methods) of the application that the rule calls:	Operaciones (Methods) de la aplicación que llama la regla:
+Remove selected element	Quitar el elemento seleccionado
+Select existing	Elegir uno existente
+Select one	Elige uno
+Select one model	Elige un modelo
+Show selected	Mostrar el seleccionado
+Signals of the application the agent receives (triggers of its rules):	Señales de la aplicación que recibe el agente (disparadores de sus reglas):
+The agent {} has no beliefs: add FrameFacts to its MentalState (AHasMS, AContainsME, Agent Model).	El agente {1} no tiene creencias: añade FrameFacts a su MentalState (AHasMS, AContainsME, Agent Model).
+The application has no operations: add them to its Methods.	La aplicación no tiene operaciones: añádelas a sus Methods.
+The id cannot be empty. The id is not changed.	El id no puede estar vacío. No se cambia el id.
+The task has no agent (WFResponsable): FrameFacts of the specification.	La tarea no tiene agente (WFResponsable): FrameFacts de la especificación.
+There are no instances of {}	No hay instancias de {1}
+There are no valid classes assignable to {}	No hay clases válidas asignables a {1}
+There is another entity with that ID.	Hay otra entidad con ese ID.
+There is another entity with that ID. Operation cancelled.	Hay otra entidad con ese ID. Operación cancelada.
+Uncheck them and give the condition to the GTSatisfies of a task of the plan:	Desmárcalas y da la condición a la GTSatisfies de una tarea del plan:
+Unlink	Desvincular
+You will loose current changes. Do you want to continue (y/n)?	Perderás los cambios actuales. ¿Quieres continuar (s/n)?
+Module {} failed while writing the files of template {} ({}: {}), so they may be missing or incomplete. The details are in the standard error of the editor	El módulo {1} falló al escribir los ficheros de la plantilla {2} ({3}: {4}), así que pueden faltar o estar incompletos. Los detalles están en la salida de error estándar del editor
+Module {} has no templates, so it generates nothing. Its implementation must add them with addTemplate	El módulo {1} no tiene plantillas, así que no genera nada. Su implementación debe añadirlas con addTemplate
+Module {} stopped because of the errors above: no file has been written	El módulo {1} se detuvo por los errores de arriba: no se ha escrito ningún fichero
+Template {} of module {} is not well-formed XML, so the files it describes were not generated. The module is damaged: rebuild it (./gradlew compile)	La plantilla {1} del módulo {2} no es XML bien formado, así que no se generaron los ficheros que describe. El módulo está dañado: reconstrúyelo (./gradlew compile)
+Added new module with name "{}"	Añadido un nuevo módulo con el nombre "{1}"
+generate	generar
+"{}" has to be a folder. If it does not exist, please create it	"{1}" tiene que ser una carpeta. Si no existe, créala
+<html>{} found errors in the specification (see the Logs tab).<br>The code has been generated, but it is incomplete and may not compile:<br>after an error, for instance, the inputs and outputs of the tasks are not generated.<br>Fix the errors and generate the code again.</html>	<html>{1} encontró errores en la especificación (mira la pestaña Registro).<br>El código se ha generado, pero está incompleto y puede no compilar:<br>después de un error, por ejemplo, no se generan las entradas y salidas de las tareas.<br>Corrige los errores y genera el código de nuevo.</html>
+Error loading module:{}	Error al cargar el módulo: {1}
+Loading model {}	Cargando el modelo {1}
+WARNING Relationship removed:Relationship {} of type {} has not been saved properly among objects {} in graph {}	AVISO Relación eliminada: la relación {1} de tipo {2} no se guardó bien entre los objetos {3} en el diagrama {4}
+WARNING!!! Cannot produce edges for relationship {} of type {}	¡¡¡AVISO!!! No se pueden crear las aristas de la relación {1} de tipo {2}
+WARNING!!!! Relationship{} of type {} already contains an id {}	¡¡¡AVISO!!! La relación {1} de tipo {2} ya contiene un id {3}
+Relationship of type {} could not load role {}	La relación de tipo {1} no pudo cargar el rol {2}
+Relationship {} discarded	Relación {1} descartada
+UMLRealizes {} turned to the current direction: {} realizes {}	UMLRealizes {1} cambiada a la dirección actual: {2} realiza {3}
+WARNING!!!!!!!!!!!!! role for {} is missing in {}	¡¡¡AVISO!!! Falta el rol de {1} en {2}
+Not a cardinality: {}. It keeps {}	No es una cardinalidad: {1}. Se mantiene {2}
+<html>Language of the code. The generators include it only in files of that language:<br>Java in the Java classes of the IAF, AgentSpeak in the .asl files of Jason/JaCaMo agents.<br>An INGENIASComponent in Python implements in Python the artifacts and internal actions it realizes</html>	<html>Lenguaje del código. Los generadores lo incluyen solo en ficheros de ese lenguaje:<br>Java en las clases Java del IAF, AgentSpeak en los ficheros .asl de los agentes Jason/JaCaMo.<br>Un INGENIASComponent en Python implementa en Python los artefactos y acciones internas que realiza</html>
+The task or plan whose rules tellHow sends (their label in the .asl) or untellHow removes	La tarea o plan cuyas reglas envía tellHow (su etiqueta en el .asl) o elimina untellHow
+The image of diagram {} could not be written to {}: {}	No se pudo escribir la imagen del diagrama {1} en {2}: {3}
+WARNING: internal error on connecting elements.  Cannot produce edges for this connection	AVISO: error interno al conectar elementos. No se pueden crear las aristas de esta conexión
+Commission {} can use irreversible tools ({}) but has no ConfirmationPolicy (HUnderPolicy)	La comisión {1} puede usar herramientas irreversibles ({2}), pero no tiene ConfirmationPolicy (HUnderPolicy)
+Commission {} can use {} (HScope), an operation of the environment of another node, but MCPServer {} does not expose it (Operations of its HExposes)	La comisión {1} puede usar {2} (HScope), una operación del entorno de otro nodo, pero el MCPServer {3} no la expone (Operations de su HExposes)
+Commission {} can use {} (HScope), but it is not in the maximum scope of intelligence {} (HMaxScope)	La comisión {1} puede usar {2} (HScope), pero no está en el alcance máximo de la inteligencia {3} (HMaxScope)
+Commission {} can use {} (HScope), but no role that agent {} plays allows it{}: add it to the AllowedTools of one of its roles, or to the Operations of a WFUses of a task of the role, or take it out of the scope	La comisión {1} puede usar {2} (HScope), pero ningún rol que desempeña el agente {3} lo permite{4}: añádelo a las AllowedTools de uno de sus roles o a las Operations de un WFUses de una tarea del rol, o sácalo del alcance
+Commission {} has no OutcomeSchema (HProduces)	La comisión {1} no tiene OutcomeSchema (HProduces)
+Commission {} has tools (HScope) but no task issues it (HIssues): its scope cannot be checked against the roles of an agent	La comisión {1} tiene herramientas (HScope), pero ninguna tarea la emite (HIssues): no se puede comprobar su alcance frente a los roles de un agente
+Commission {} is assigned to no intelligence (HAssignedTo)	La comisión {1} no está asignada a ninguna inteligencia (HAssignedTo)
+Commission {} is carried out by persona intelligence {}: goal {} needs a VerificationCriterion of coherence with the profile	La comisión {1} la realiza la inteligencia persona {2}: el objetivo {3} necesita un VerificationCriterion de coherencia con el perfil
+Commission {} is carried out by {} (engine {}, outside the JVM), but its tool {} is not exposed by an MCPServer (HExposes): it could only reach it without passing through the gate	La comisión {1} la realiza {2} (motor {3}, fuera de la JVM), pero su herramienta {4} no la expone ningún MCPServer (HExposes): solo podría alcanzarla sin pasar por la puerta
+Commission {} is issued by agent {} but is assigned to intelligence {}, which that agent does not govern (HGoverns)	La comisión {1} la emite el agente {2}, pero está asignada a la inteligencia {3}, que ese agente no gobierna (HGoverns)
+Commission {} is the last link of an escalation (HEscalatesTo) but is neither assigned to a generic intelligence nor raises its confirmations to a human role: if it fails, the agent keeps the decision (sovereignty fallback) with no further help	La comisión {1} es el último eslabón de una escalada (HEscalatesTo), pero no está asignada a una inteligencia genérica ni eleva sus confirmaciones a un rol humano: si falla, el agente conserva la decisión (soberanía como respaldo) sin más ayuda
+Commission {} serves no goal (HServes): its outcome cannot be verified	La comisión {1} no sirve a ningún objetivo (HServes): no se puede verificar su resultado
+EnvironmentApplication {} is exposed by remote MCPServer {}, so it is in another node, but it is also an artifact of this one: use an Application for the environment of another node	La EnvironmentApplication {1} la expone el MCPServer remoto {2}, así que está en otro nodo, pero también es un artefacto de este: usa una Application para el entorno de otro nodo
+Goal {}, served by commission {}, has no VerificationCriterion and no GTSatisfies with SatisfactionBeliefs: give it one, so that the agent can check the outcome	El objetivo {1}, al que sirve la comisión {2}, no tiene VerificationCriterion ni ninguna GTSatisfies con SatisfactionBeliefs: dale uno, para que el agente pueda comprobar el resultado
+Intelligence {} (engine {}) runs in Sandbox {} of Kind {}, but HADK 0.1 runs the engines inside the JVM in the process of the agent that governs them: the Sandbox only documents the deployment for now	La inteligencia {1} (motor {2}) se ejecuta en el Sandbox {3} de Kind {4}, pero HADK 0.1 ejecuta los motores dentro de la JVM, en el proceso del agente que los gobierna: por ahora el Sandbox solo documenta el despliegue
+Intelligence {} has engine {}, which runs outside the JVM: it needs a Sandbox (HRunsIn, in the Deployment diagram) of Kind local, docker or remote	La inteligencia {1} tiene el motor {2}, que se ejecuta fuera de la JVM: necesita un Sandbox (HRunsIn, en el Deployment diagram) de Kind local, docker o remote
+Intelligence {} is governed by no agent (HGoverns)	La inteligencia {1} no la gobierna ningún agente (HGoverns)
+Intelligence {} is particular but loads no skill (HLoadsSkill) and its maximum scope is not smaller than the one of a generic intelligence of the same agent: specialise it	La inteligencia {1} es particular, pero no carga ninguna skill (HLoadsSkill) y su alcance máximo no es menor que el de una inteligencia genérica del mismo agente: especialízala
+Intelligence {} runs in {} Sandboxes (HRunsIn): it runs in one	La inteligencia {1} se ejecuta en {2} Sandboxes (HRunsIn): se ejecuta en uno
+Irreversible tool {} of commission {} is not in the CoveredTools of its ConfirmationPolicy {}: the agent must confirm it	La herramienta irreversible {1} de la comisión {2} no está en las CoveredTools de su ConfirmationPolicy {3}: el agente debe confirmarla
+MCPServer {} exposes application {} (HExposes) but chooses none of its operations (Operations)	El MCPServer {1} expone la aplicación {2} (HExposes), pero no elige ninguna de sus operaciones (Operations)
+MCPServer {} is remote but has no Endpoint (its URL, or the command that starts it if its Transport is stdio)	El MCPServer {1} es remoto, pero no tiene Endpoint (su URL, o la orden que lo arranca si su Transport es stdio)
+OutcomeSchema {} has no SourceAnnotation: the beliefs it produces must say where they come from	El OutcomeSchema {1} no tiene SourceAnnotation: las creencias que produce deben decir de dónde vienen
+OutcomeSchema {} of commission {} updates no belief (HOutcomeUpdates)	El OutcomeSchema {1} de la comisión {2} no actualiza ninguna creencia (HOutcomeUpdates)
+Persona {} has no PlausibilityCriteria: say how its plausibility is validated	La persona {1} no tiene PlausibilityCriteria: indica cómo se valida su verosimilitud
+Persona {} is based on a real person but has no recorded Consent	La persona {1} se basa en una persona real, pero no tiene Consent registrado
+Persona {} must be embodied by exactly one intelligence of Kind persona (HEmbodies); it is by {}	La persona {1} debe encarnarla exactamente una inteligencia de Kind persona (HEmbodies); la encarnan {2}
+Persona {} must be represented by exactly one agent (HRepresents); it is by {}	La persona {1} debe representarla exactamente un agente (HRepresents); la representan {2}
+Persona {} must disclose that it is simulated (Disclosure = yes)	La persona {1} debe revelar que es simulada (Disclosure = yes)
+Sandbox {} is of Kind docker but has no Image	El Sandbox {1} es de Kind docker, pero no tiene Image
+Sandbox {} is of Kind remote but has no ServerUrl	El Sandbox {1} es de Kind remote, pero no tiene ServerUrl
+The escalation of commissions has a cycle: {} → {}	La escalada de comisiones tiene un ciclo: {1} → {2}
+Tool {} is exposed by an MCPServer but its ExposeMCP is not yes	La herramienta {1} la expone un MCPServer, pero su ExposeMCP no es yes
+{} located at \n{}\n	{1} en \n{2}\n
+Parser error at {}:{} {}	Error de análisis en {1}:{2} {3}
+Processing {}	Procesando {1}
+The following text contains non UTF-8 characters	El texto siguiente contiene caracteres que no son UTF-8
+Error interpreting a INGENIAS file	Error al interpretar un fichero INGENIAS
+Kept {}: it already exists and is only generated once, because it holds your code. Delete it to generate it again	Se conserva {1}: ya existe y solo se genera una vez, porque contiene tu código. Bórralo para generarlo de nuevo
+The text contained in {} contains non UTF-8 characters	El texto de {1} contiene caracteres que no son UTF-8
+skipping {} (only rewritten when it exists)	se omite {1} (solo se reescribe si existe)
+writing to {}	escribiendo en {1}
+Warning at {}:{} {}	Aviso en {1}:{2} {3}
+ERROR parsing. Not in UTF-8 {}:{}	ERROR de análisis. No está en UTF-8 {1}:{2}
+DeploymentUnitByType "{}" does not say how many agents to create. Fill in its NumberInstances attribute	El DeploymentUnitByType "{1}" no dice cuántos agentes crear. Rellena su atributo NumberInstances
+DeploymentUnitByType "{}" has a NumberInstances that is not a whole number. Write how many agents to create (for instance 1)	El DeploymentUnitByType "{1}" tiene un NumberInstances que no es un número entero. Escribe cuántos agentes crear (por ejemplo, 1)
+A template of the IAF generator is missing ({}): modiaf.jar is incomplete. Rebuild it with ./gradlew compile	Falta una plantilla del generador IAF ({1}): modiaf.jar está incompleto. Reconstrúyelo con ./gradlew compile
+Added the Gradle wrapper (gradlew) to {}	Añadido el wrapper de Gradle (gradlew) a {1}
+Added the libraries and the configuration of an IAF project to {}	Añadidas las bibliotecas y la configuración de un proyecto IAF a {1}
+Agent "{}" has no tasks (WFResponsable, from the agent or from the roles it plays), so it will do nothing when it runs	El agente "{1}" no tiene tareas (WFResponsable, del agente o de los roles que desempeña), así que no hará nada cuando se ejecute
+Agent "{}" plays no role (WFPlays), so it cannot take part in any interaction: interactions are defined between roles	El agente "{1}" no desempeña ningún rol (WFPlays), así que no puede participar en ninguna interacción: las interacciones se definen entre roles
+Agent "{}" produces {} but none of its tasks uses them as input, so they would pile up in its mental state. A task that deletes them has been generated; if some task should use them, connect them to it with WFConsumes	El agente "{1}" produce {2}, pero ninguna de sus tareas los usa como entrada, así que se acumularían en su estado mental. Se ha generado una tarea que los borra; si alguna tarea debería usarlos, conéctalos a ella con WFConsumes
+Application "{}" has no Java file associated, which the generator needs to create its code. Realize it with an INGENIASComponent (UMLRealizes, Component Diagram) and add to the Files of the component a FileSpecPatternMapping (or FileSpecMapping) whose Entity is the application	La aplicación "{1}" no tiene un fichero Java asociado, que el generador necesita para crear su código. Realízala con un INGENIASComponent (UMLRealizes, Component Diagram) y añade a los Files del componente un FileSpecPatternMapping (o FileSpecMapping) cuya Entity sea la aplicación
+Application "{}" is associated to its file in component "{}" with a FileSpecMapping, which has no pattern: it is generated as a singleton (shared) application. Use a FileSpecPatternMapping to choose Singleton or Individual	La aplicación "{1}" está asociada a su fichero en el componente "{2}" con un FileSpecMapping, que no tiene patrón: se genera como aplicación singleton (compartida). Usa un FileSpecPatternMapping para elegir Singleton o Individual
+Application "{}" is not realized by any INGENIASComponent, so the generator cannot know whether each agent needs its own instance of it: it is generated as a singleton (one instance shared by all the agents). To choose, realize it with an INGENIASComponent (UMLRealizes, Component Diagram) whose Files maps it with a FileSpecPatternMapping	La aplicación "{1}" no la realiza ningún INGENIASComponent, así que el generador no puede saber si cada agente necesita su propia instancia: se genera como singleton (una instancia compartida por todos los agentes). Para elegir, realízala con un INGENIASComponent (UMLRealizes, Component Diagram) cuyos Files la asocien con un FileSpecPatternMapping
+Conversation "{}" has no Interaction attribute: the generator needs it to know which protocol the conversation follows. Open the conversation and choose its interaction	La conversación "{1}" no tiene atributo Interaction: el generador lo necesita para saber qué protocolo sigue la conversación. Abre la conversación y elige su interacción
+Could not add the libraries of an IAF project to {}: {}	No se pudieron añadir las bibliotecas de un proyecto IAF a {1}: {2}
+Could not copy the Gradle wrapper (gradlew) to {}: {}. To run the project with ./gradlew, copy gradlew and the gradle folder from the root folder of the IDK	No se pudo copiar el wrapper de Gradle (gradlew) en {1}: {2}. Para ejecutar el proyecto con ./gradlew, copia gradlew y la carpeta gradle de la carpeta raíz del IDK
+GRASIASpecification "{}" is not connected to any interaction, so the protocol it describes is not generated. Connect the interaction to it with IHasSpec	La GRASIASpecification "{1}" no está conectada a ninguna interacción, así que no se genera el protocolo que describe. Conecta la interacción a ella con IHasSpec
+GRASIASpecification "{}" points to the protocol diagram "{}", which does not exist (it may have been renamed or deleted). Open the specification and choose the diagram again in ModelThatContainsSpecification	La GRASIASpecification "{1}" apunta al diagrama de protocolo "{2}", que no existe (puede haberse renombrado o borrado). Abre la especificación y elige de nuevo el diagrama en ModelThatContainsSpecification
+INGENIASComponent "{}" has an empty Files list: the generator needs it to know which Java file implements each application the component realizes. Open its properties and add to Files a FileSpecPatternMapping (or FileSpecMapping) whose Entity is the application and whose File is its Java file	El INGENIASComponent "{1}" tiene vacía la lista Files: el generador la necesita para saber qué fichero Java implementa cada aplicación que realiza el componente. Abre sus propiedades y añade a Files un FileSpecPatternMapping (o FileSpecMapping) cuya Entity sea la aplicación y cuyo File sea su fichero Java
+INGENIASComponent "{}" has an entry in Files without Entity: every file mapping must say which application it maps. Open that entry and choose the application in its Entity attribute, or remove it	El INGENIASComponent "{1}" tiene una entrada en Files sin Entity: cada asociación de fichero debe decir qué aplicación asocia. Abre esa entrada y elige la aplicación en su atributo Entity, o quítala
+INGENIASComponent "{}" has no Files attribute, so the generator cannot know which Java file implements each application it realizes. Open its properties and add a FileSpecPatternMapping (or FileSpecMapping) to Files	El INGENIASComponent "{1}" no tiene atributo Files, así que el generador no puede saber qué fichero Java implementa cada aplicación que realiza. Abre sus propiedades y añade a Files un FileSpecPatternMapping (o FileSpecMapping)
+Interaction "{}" has no collaborators: an interaction needs at least one role that collaborates in it (IColaborates) besides its initiator	La interacción "{1}" no tiene colaboradores: una interacción necesita al menos un rol que colabore en ella (IColaborates) además de su iniciador
+Internal error of the IAF generator ({}), so the generated code is incomplete. It is usually caused by an element of the specification with an empty attribute; the details are in the standard error of the editor	Error interno del generador IAF ({1}), así que el código generado está incompleto. Suele deberse a un elemento de la especificación con un atributo vacío; los detalles están en la salida de error estándar del editor
+Please, review task {}. It produces non-framefacts and non-conversation elements. A task should produce only FrameFacts and conversations  in this module	Revisa la tarea {1}. Produce elementos que no son FrameFacts ni conversaciones. En este módulo una tarea solo debería producir FrameFacts y conversaciones
+Role "{}" does not take part in any interaction, so no interaction code is generated for it. If it should communicate, connect it to an interaction as initiator (IInitiates) or collaborator (IColaborates)	El rol "{1}" no participa en ninguna interacción, así que no se genera código de interacción para él. Si debe comunicarse, conéctalo a una interacción como iniciador (IInitiates) o colaborador (IColaborates)
+Task "{}" does not satisfy any goal: in the IAF an agent runs a task to satisfy a goal, so it would never be chosen. Connect it to the goal it satisfies with GTSatisfies (Task -> Goal)	La tarea "{1}" no satisface ningún objetivo: en el IAF un agente ejecuta una tarea para satisfacer un objetivo, así que nunca se elegiría. Conéctala al objetivo que satisface con GTSatisfies (Task -> Goal)
+Task "{}" has more than one Java code component ({}), but only one INGENIASCodeComponent can give the code of a task. Leave a single CDUsesCode	La tarea "{1}" tiene más de un componente de código Java ({2}), pero solo un INGENIASCodeComponent puede dar el código de una tarea. Deja un único CDUsesCode
+Task "{}" has no Java code component{}, so its body is generated with a comment to be replaced by its code. Connect an INGENIASCodeComponent with the Java code to the task with CDUsesCode (Component Diagram)	La tarea "{1}" no tiene componente de código Java{2}, así que su cuerpo se genera con un comentario que hay que sustituir por su código. Conecta a la tarea un INGENIASCodeComponent con el código Java mediante CDUsesCode (Component Diagram)
+Task "{}" has no inputs: the IAF runs a task when its inputs are in the mental state of the agent, so a task without inputs would never run. Connect the facts it needs to it with WFConsumes (removed when the task runs) or GTModifies (kept)	La tarea "{1}" no tiene entradas: el IAF ejecuta una tarea cuando sus entradas están en el estado mental del agente, así que una tarea sin entradas nunca se ejecutaría. Conéctale los hechos que necesita con WFConsumes (se eliminan al ejecutarse la tarea) o GTModifies (se conservan)
+Task "{}" is not assigned to any agent or role, so no agent would ever run it. Connect its agent or role to it with WFResponsable	La tarea "{1}" no está asignada a ningún agente ni rol, así que ningún agente la ejecutaría nunca. Conecta a ella su agente o rol con WFResponsable
+Task "{}" of agent "{}" consumes "{}" and also produces an element of the same type, so its own output would trigger it again. Make sure that no input it consumes (WFConsumes) has the type of an output it produces (WFProduces)	La tarea "{1}" del agente "{2}" consume "{3}" y también produce un elemento del mismo tipo, así que su propia salida la volvería a disparar. Asegúrate de que ninguna entrada que consume (WFConsumes) tenga el tipo de una salida que produce (WFProduces)
+Task "{}" of agent "{}" creates a conversation of interaction "{}" (GTCreates), but the agent plays none of the roles of that interaction, so it could not take part in it. Make the agent play one of these roles with WFPlays: {}	La tarea "{1}" del agente "{2}" crea una conversación de la interacción "{3}" (GTCreates), pero el agente no desempeña ninguno de los roles de esa interacción, así que no podría participar en ella. Haz que el agente desempeñe uno de estos roles con WFPlays: {4}
+Task "{}" of agent "{}" uses application "{}" (WFUses), but the agent does not own it, so the task could not reach it at run time. Connect the agent to the application with ApplicationBelongsTo	La tarea "{1}" del agente "{2}" usa la aplicación "{3}" (WFUses), pero el agente no es su dueño, así que la tarea no podría alcanzarla en ejecución. Conecta el agente a la aplicación con ApplicationBelongsTo
+Task "{}" produces {} "{}" (WFProduces), but a task can only produce FrameFact, GeneralEvent or ApplicationEventSlots elements (conversations are created with GTCreates). Remove that WFProduces or change the element	La tarea "{1}" produce {2} "{3}" (WFProduces), pero una tarea solo puede producir elementos FrameFact, GeneralEvent o ApplicationEventSlots (las conversaciones se crean con GTCreates). Quita esa WFProduces o cambia el elemento
+Task "{}" produces {} "{}" (WFProduces), but in the IAF a task can only produce FrameFacts and conversations. Remove that WFProduces or produce a FrameFact instead	La tarea "{1}" produce {2} "{3}" (WFProduces), pero en el IAF una tarea solo puede producir FrameFacts y conversaciones. Quita esa WFProduces o produce un FrameFact en su lugar
+The code component "{}" of {} "{}" is not in a diagram of the package "system init" or "system shutdown": it is used as its system init code ({}Init.initialize)	El componente de código "{1}" de {2} "{3}" no está en un diagrama del paquete "system init" o "system shutdown": se usa como su código de inicio del sistema ({4}Init.initialize)
+The project {} has no libraries (lib/) and modpcreator.jar, which has them, was not found: copy them with the IAF project creator (scripts/create-iaf-project) before compiling it	El proyecto {1} no tiene bibliotecas (lib/) y no se encontró modpcreator.jar, que las tiene: cópialas con el creador de proyectos IAF (scripts/create-iaf-project) antes de compilarlo
+The {} relationship does not say which event the agent perceives: its Event and its Events are empty. Open the relationship and choose the event (an ApplicationEvent or ApplicationEventSlots)	La relación {1} no dice qué evento percibe el agente: su Event y sus Events están vacíos. Abre la relación y elige el evento (un ApplicationEvent o ApplicationEventSlots)
+{} "{}" has more than one code component ({}) in diagrams of the package "{}", but only one can give its {} code. Leave a single CDUsesCode	{1} "{2}" tiene más de un componente de código ({3}) en diagramas del paquete "{4}", pero solo uno puede dar su código {5}. Deja un único CDUsesCode
+{} "{}" has no Slots attribute, so its Java class has no fields and the mental state conditions that read its slots will fail. If it carries data, define its slots in its properties	{1} "{2}" no tiene atributo Slots, así que su clase Java no tiene campos y fallarán las condiciones del estado mental que leen sus slots. Si lleva datos, define sus slots en sus propiedades
+{} "{}" has no code component (CDUsesCode) in a diagram of the package "{}", so it has no {} code (optional)	{1} "{2}" no tiene componente de código (CDUsesCode) en un diagrama del paquete "{3}", así que no tiene código {4} (opcional)
+{} "{}" has no system init code (optional): connect a code component to it with CDUsesCode	{1} "{2}" no tiene código de inicio del sistema (opcional): conéctale un componente de código con CDUsesCode
+{} "{}" has no system shutdown code (optional): connect a code component to it with CDUsesCode in a diagram of the package "system shutdown"	{1} "{2}" no tiene código de cierre del sistema (opcional): conéctale un componente de código con CDUsesCode en un diagrama del paquete "system shutdown"
+{} "{}" is associated to more than one code component {}: put its initialisation and shutdown code in diagrams of the packages "system init" and "system shutdown"	{1} "{2}" está asociado a más de un componente de código {3}: pon su código de inicio y de cierre en diagramas de los paquetes "system init" y "system shutdown"
+{} "{}" of {} "{}" is written in {}, but its code goes into the Java class {}, where only Java code can be included: its code is not generated. If it is Java code, set its Language to Java	{1} "{2}" de {3} "{4}" está escrito en {5}, pero su código va en la clase Java {6}, donde solo se puede incluir código Java: su código no se genera. Si es código Java, pon su Language a Java
+{} is not in {}: copy it into {} by hand	{1} no está en {2}: cópialo a mano en {3}
+Diagram "{}", the mental condition of interaction unit "{}" (interaction "{}"), contains no FrameFact, so the condition cannot check any fact. Add the facts it requires; if a fact is not a FrameFact, right-click it and use Refine > FrameFact	El diagrama "{1}", la condición mental de la unidad de interacción "{2}" (interacción "{3}"), no contiene ningún FrameFact, así que la condición no puede comprobar ningún hecho. Añade los hechos que requiere; si un hecho no es un FrameFact, haz clic derecho sobre él y usa Refine > FrameFact
+Diagram "{}", the mental condition of interaction unit "{}" (interaction "{}"), has more than one ConditionalMentalState: a condition is described by exactly one. Leave only one	El diagrama "{1}", la condición mental de la unidad de interacción "{2}" (interacción "{3}"), tiene más de un ConditionalMentalState: una condición se describe con exactamente uno. Deja solo uno
+Diagram "{}", the mental condition of interaction unit "{}" (interaction "{}"), has no ConditionalMentalState. Add one and connect to it the facts of the condition with AContainsME	El diagrama "{1}", la condición mental de la unidad de interacción "{2}" (interacción "{3}"), no tiene ConditionalMentalState. Añade uno y conéctale los hechos de la condición con AContainsME
+FrameFact "{}" of the condition diagram "{}" has no label, and the condition refers to each fact by its label. Double-click the end of the AContainsME relationship that joins it and give it a label	El FrameFact "{1}" del diagrama de condición "{2}" no tiene etiqueta, y la condición se refiere a cada hecho por su etiqueta. Haz doble clic en el extremo de la relación AContainsME que lo une y dale una etiqueta
+FrameFact "{}" of the condition diagram "{}" is not connected to the ConditionalMentalState, so it is not part of the condition. Connect it with AContainsME	El FrameFact "{1}" del diagrama de condición "{2}" no está conectado al ConditionalMentalState, así que no forma parte de la condición. Conéctalo con AContainsME
+GRASIASpecification "{}" does not say which protocol diagram it describes. Open its properties and choose the diagram in ModelThatContainsSpecification	La GRASIASpecification "{1}" no dice qué diagrama de protocolo describe. Abre sus propiedades y elige el diagrama en ModelThatContainsSpecification
+In interaction "{}", role "{}" has several interaction units where its part of the protocol can start: each role must start at a single one. Review the precedence relationships between the interaction units	En la interacción "{1}", el rol "{2}" tiene varias unidades de interacción donde puede empezar su parte del protocolo: cada rol debe empezar en una sola. Revisa las relaciones de precedencia entre las unidades de interacción
+In interaction unit "{}", the mental condition of the collaboration has no description. Double-click the collaboration relationship and describe the condition with a GRASIA mental state pattern diagram	En la unidad de interacción "{1}", la condición mental de la colaboración no tiene descripción. Haz doble clic en la relación de colaboración y describe la condición con un diagrama de patrón de estado mental de GRASIA
+In interaction unit "{}", the mental condition of the collaboration is not a GRASIA mental state pattern. Double-click the collaboration relationship and choose a mental state pattern diagram	En la unidad de interacción "{1}", la condición mental de la colaboración no es un patrón de estado mental de GRASIA. Haz doble clic en la relación de colaboración y elige un diagrama de patrón de estado mental
+Interaction "{}" has more than one protocol specification (GRASIASpecification), so the generator does not know which one to use. Keep just one	La interacción "{1}" tiene más de una especificación de protocolo (GRASIASpecification), así que el generador no sabe cuál usar. Deja solo una
+Interaction "{}" has no interaction units, so its protocol cannot be generated. Create a protocol diagram with the interaction units (the messages) and point to it from the GRASIASpecification of the interaction	La interacción "{1}" no tiene unidades de interacción, así que no se puede generar su protocolo. Crea un diagrama de protocolo con las unidades de interacción (los mensajes) y apunta a él desde la GRASIASpecification de la interacción
+Interaction "{}" has no protocol specification. Create a GRASIASpecification, connect it to the interaction with IHasSpec and choose its protocol diagram	La interacción "{1}" no tiene especificación de protocolo. Crea una GRASIASpecification, conéctala a la interacción con IHasSpec y elige su diagrama de protocolo
+Interaction unit "{}" (interaction "{}") uses the diagram "{}" as its mental condition, but there is no diagram with that name. Choose an existing mental state pattern diagram in the collaboration relationship	La unidad de interacción "{1}" (interacción "{2}") usa el diagrama "{3}" como condición mental, pero no hay ningún diagrama con ese nombre. Elige un diagrama de patrón de estado mental existente en la relación de colaboración
+Interaction unit "{}" has no collaborator: connect the role or agent that receives it with UIColaborates	La unidad de interacción "{1}" no tiene colaborador: conecta el rol o agente que la recibe con UIColaborates
+Interaction unit "{}" has no initiator: connect the role or agent that sends it with UIInitiates	La unidad de interacción "{1}" no tiene iniciador: conecta el rol o agente que la envía con UIInitiates
+Protocol diagram "{}", chosen in GRASIASpecification "{}" of interaction "{}", has no interaction units. Add to it the interaction units (messages) of the protocol	El diagrama de protocolo "{1}", elegido en la GRASIASpecification "{2}" de la interacción "{3}", no tiene unidades de interacción. Añádele las unidades de interacción (mensajes) del protocolo
+The interaction units {} have several starting points ({}), but a protocol must start with a single interaction unit. Review the precedence relationships between them	Las unidades de interacción {1} tienen varios puntos de inicio ({2}), pero un protocolo debe empezar con una sola unidad de interacción. Revisa las relaciones de precedencia entre ellas
+INGENIASComponent "{}" has a file mapping with an empty File: write the path of the Java file of the mapped element	El INGENIASComponent "{1}" tiene una asociación de fichero con el File vacío: escribe la ruta del fichero Java del elemento asociado
+INGENIASComponent "{}" implements a test, so its Files must map exactly one Java file, but it maps {}. Leave a single FileSpecMapping	El INGENIASComponent "{1}" implementa una prueba, así que sus Files deben asociar exactamente un fichero Java, pero asocian {2}. Deja un único FileSpecMapping
+Test "{}" is not realized by any INGENIASComponent. Realize it with one (UMLRealizes, Component Diagram)	La prueba "{1}" no la realiza ningún INGENIASComponent. Realízala con uno (UMLRealizes, Component Diagram)
+Test "{}" is realized by more than one INGENIASComponent, but a test can only be implemented by one. Keep a single UMLRealizes	La prueba "{1}" la realiza más de un INGENIASComponent, pero una prueba solo la puede implementar uno. Deja una única UMLRealizes
+TestingPackage "{}" has no deployment: choose the DeploymentPackage the tests run on in its TestingDeployment attribute	El TestingPackage "{1}" no tiene despliegue: elige en su atributo TestingDeployment el DeploymentPackage en el que se ejecutan las pruebas
+TestingPackage "{}" has no tests: add the tests it must run to its Tests attribute	El TestingPackage "{1}" no tiene pruebas: añade a su atributo Tests las pruebas que debe ejecutar
+A directory has to be chosen	Hay que elegir una carpeta
+A directory has to be chosen and {} is not a folder	Hay que elegir una carpeta y {1} no es una carpeta
+Browse	Examinar
+Choose a template for the specification:	Elige una plantilla para la especificación:
+Confirm overwrite	Confirmar la sobrescritura
+Create project in selected location	Crear el proyecto en la ubicación elegida
+No directory has been chosen. Please, press on the browse button to select one	No se ha elegido ninguna carpeta. Pulsa el botón Examinar para elegir una
+No directory selected	No se ha elegido ninguna carpeta
+Project created	Proyecto creado
+Project created successfully	Proyecto creado correctamente
+Project creation wizard	Asistente de creación de proyectos
+The folder already exists. Do you want to reuse it?	La carpeta ya existe. ¿Quieres reutilizarla?
+(only {}, in another language)	(solo {1}, en otro lenguaje)
+(jacamo_api.signal("{}", ...) in Python)	(jacamo_api.signal("{1}", ...) en Python)
+Show the entities in their UML view instead of their INGENIAS one	Mostrar las entidades con su vista UML en lugar de la de INGENIAS
+
+# ── modules: their names and descriptions ───────────────────────────────────
+It demonstrates how a module can update/modify the entities of the specification in runtime	Muestra cómo un módulo puede actualizar o modificar las entidades de la especificación en ejecución
+This module uploads code embedded in taks up into the model	Este módulo sube al modelo el código incluido en las tareas
+This module generates an stats report using the standard output. The report indicates how many times each entity and relationship type is used in the whole specification and in each diagram	Este módulo genera un informe de estadísticas en la salida estándar. El informe indica cuántas veces se usa cada tipo de entidad y de relación en toda la especificación y en cada diagrama
+Example stats report	Informe de estadísticas de ejemplo
+Code synchronizer	Sincronizador de código
+Updates the model from the code of the IAF project: task code, application methods (and their abstract classes) and fact slots; creates the applications and facts that only exist in the code	Actualiza el modelo a partir del código del proyecto IAF: el código de las tareas, los métodos de las aplicaciones (y sus clases abstractas) y los slots de los hechos; crea las aplicaciones y hechos que solo existen en el código
+It updates Application entities with the methods of Java classes	Actualiza las entidades Application con los métodos de las clases Java
+HTML Document generator	Generador de documentación HTML
+It generates HTML documentation of your diagrams	Genera la documentación HTML de tus diagramas
+Jason/JaCaMo AgentSpeak generator	Generador AgentSpeak para Jason/JaCaMo
+Generates a JaCaMo project (.jcm, .asl agents, CArtAgO artifacts and internal actions) from the AgentSpeak profile diagrams.	Genera un proyecto JaCaMo (.jcm, agentes .asl, artefactos CArtAgO y acciones internas) a partir de los diagramas del perfil AgentSpeak.
+AppLinker (AgentSpeak)	AppLinker (AgentSpeak)
+Updates the EnvironmentApplications and InternalApplications with the operations and observable properties of the artifacts and internal actions of the JaCaMo project, in Java or in the Python modules of src/python (a module not linked yet gets an INGENIASComponent in Python)	Actualiza las EnvironmentApplications e InternalApplications con las operaciones y propiedades observables de los artefactos y acciones internas del proyecto JaCaMo, en Java o en los módulos Python de src/python (un módulo aún no enlazado recibe un INGENIASComponent en Python)
+Code synchronizer (AgentSpeak)	Sincronizador de código (AgentSpeak)
+Updates the model from the code of the JaCaMo project: the rules of the .asl (code components of plans, tasks and agents) and the operations and observable properties of the artifacts and internal actions, in Java or in the Python modules of src/python	Actualiza el modelo a partir del código del proyecto JaCaMo: las reglas de los .asl (componentes de código de planes, tareas y agentes) y las operaciones y propiedades observables de los artefactos y acciones internas, en Java o en los módulos Python de src/python
+CodeUploader (AgentSpeak)	CodeUploader (AgentSpeak)
+Uploads to the model the rules written in the .asl of the JaCaMo project: they become the code components (CDUsesCode) of their plans, tasks and agents	Sube al modelo las reglas escritas en los .asl del proyecto JaCaMo: pasan a ser los componentes de código (CDUsesCode) de sus planes, tareas y agentes
+JaCaMo project creator	Creador de proyectos JaCaMo
+Creates a JaCaMo project (AgentSpeak profile): its specification, empty or a Hello world example (in Java or Python), and its code, ready to run with ./gradlew run	Crea un proyecto JaCaMo (perfil AgentSpeak): su especificación, vacía o un ejemplo Hola mundo (en Java o Python), y su código, listo para ejecutarse con ./gradlew run
+Ingenias Agent Framework generator	Generador del Ingenias Agent Framework
+It generates communication and behavior infrastructure of MAS composed of JADE agents	Genera la infraestructura de comunicación y comportamiento de un SMA formado por agentes JADE
+It creates a full project	Crea un proyecto completo
+
+# ── texts of Swing and of the windows ───────────────────────────────────────
+Edit {}	Editar {1}
+Show Hidden Tabs	Mostrar las pestañas ocultas
+Entities	Entidades
+Objects	Objetos
+Logs	Registro
+Module Output	Salida de los módulos
+Search entities	Buscar entidades
+automatic	automática
+manual	manual
+
+# [fragments] pieces of messages, translated only inside the parts of a message
+", ...) in Python)	", ...) en Python)
+(jacamo_api.signal("	(jacamo_api.signal("
+, returning	, que devuelve
+, so .plan_label finds nothing and the rule fails	, así que .plan_label no encuentra nada y la regla falla
+WFConsumes	WFConsumes
+adds	añade
+no goal	ningún objetivo
+nothing	nada
+perception	percepción
+removes	elimina
+removes the rules of a task or plan	elimina las reglas de una tarea o plan
+sends	envía
+sends the rules of a task or plan	envía las reglas de una tarea o plan
+signal	señal
+tellHow	tellHow
+that goal is	se persigue ese objetivo
+those goals are	se persiguen esos objetivos
+(it plays no role, WFPlays)	(no desempeña ningún rol, WFPlays)
+task	tarea
+plan	plan
+agent	agente
+role	rol
+goal	objetivo

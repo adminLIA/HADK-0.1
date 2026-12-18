@@ -161,6 +161,8 @@ public class Editor
         this.gm = gm;
         this.prefs = prefs;
         graphPanel = new JTabbedPaneWithCloseIcons();
+        // the titles of its tabs are the names of the diagrams: they are never translated
+        graphPanel.putClientProperty(ingenias.editor.i18n.SwingTranslator.SKIP_TABS, Boolean.TRUE);
         System.err.println(graphPanel.getUI().getClass().getName());
         //graphPanel.setUI(new JTabbedPaneWithCloseIconsUI());
         graphPanel.setName("DiagramsPanel");

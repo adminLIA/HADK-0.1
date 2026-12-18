@@ -144,10 +144,14 @@ Agentes de IA del editor (pestañas junto a Logs):
   siempre de su perfil; se usa la pestaña que se prefiera.
 [[/All]]
   Usan Claude Code (https://claude.com/claude-code) o, sin él, la API de
-  Anthropic con la variable ANTHROPIC_API_KEY. Preferences > "Agentes de
+  Anthropic con la variable ANTHROPIC_API_KEY. Preferencias > "Agentes de
   IA..." los edita (su Contexto: Automático, INGENIAS, IAF o AgentSpeak),
   añade otros (Codex, Ollama, APIs...) y, con "Predeterminados...", recupera
   los de la instalación.
+
+Idioma del editor: está en inglés; Preferences > Language > Español lo pone
+en español (menús, diálogos, mensajes, ayuda del metamodelo y respuestas de
+los agentes de IA) al momento, y lo recuerda en las siguientes sesiones.
 
 Manuales (carpeta doc; en español los terminados en -es.pdf, en inglés los
 demás; Help > Tool manual los abre desde el editor):

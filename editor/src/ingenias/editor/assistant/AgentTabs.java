@@ -35,7 +35,7 @@ public class AgentTabs {
         AgentStore.addListener(() -> SwingUtilities.invokeLater(this::sync));
     }
 
-    /** Opens the agent manager (Preferences menu and "Configurar…" button of each tab). */
+    /** Opens the agent manager (Preferences menu and "Configure…" button of each tab). */
     public void openManager(String selectId) {
         AgentManagerDialog.open(owner, selectId);
     }

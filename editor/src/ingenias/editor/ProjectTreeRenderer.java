@@ -282,8 +282,11 @@ public class ProjectTreeRenderer extends javax.swing.tree.DefaultTreeCellRendere
         if (EntitiesTreeModel.isMasModel(value))
             setText("MASMODEL");
         ImageIcon img = this.selectIcon(value);
-        if (row == 0)
+        if (row == 0) {
             img = RootFolderIcon;
+            // the root ("Project", "Objects") is a label of the tool, the other nodes are names
+            setText(ingenias.editor.i18n.Translator.tr(getText()));
+        }
 
         if (img != null) {
             setIcon(img);

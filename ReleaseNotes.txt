@@ -38,13 +38,23 @@ outcome against the goal.
     the agents share.
   - GAMS-Fire: the UAV coordinator governs the intelligence ScanAdvisor,
     which proposes the target of each scan.
+  - The language of the tool: English by default, Spanish with Preferences >
+    Language > Español, at once and remembered. Menus, buttons, dialogs,
+    tooltips, titles, the messages of the Logs tab and of the generators,
+    the help of the metamodel and the replies of the AI agents follow it;
+    the dialogs of Swing (file chooser, Yes/No) too. The sources are in
+    English (the AI agents panel, which was in Spanish, too) and
+    ingenias.editor.i18n.SwingTranslator shows them in Spanish with the
+    dictionary editor/i18n/es.txt (texts and templates with {} parts);
+    editor/i18n/check_i18n.py checks that every text of the sources is in
+    it. The names of the metamodel and of the specification are not
+    translated. The default locale of the JVM is English, so the numbers
+    the generators write do not depend on the system.
   - Help of the metamodel in Spanish and English: every diagram, entity
     and relationship (11, 124 and 118) is described in
-    editor/help/metamodel-help.xml, and the user chooses the language to
-    read it in: Help > Help language · Idioma de la ayuda (also in
-    Preferences) or the Español / English buttons of the help window. The
-    choice is remembered and changes the window, the tooltips and the menu
-    entries at once. Ayuda / Help in the context menu of each element,
+    editor/help/metamodel-help.xml, shown in the language of the tool (the
+    Español / English buttons of the help window change it). Help in the
+    context menu of each element,
     relationship, diagram and node of the project and entities views, a
     right click on a palette button, the tooltips of the palette and
     Help > Metamodel help (a list with search and links between elements).

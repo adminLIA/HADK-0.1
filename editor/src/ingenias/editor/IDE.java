@@ -104,6 +104,9 @@ public class IDE
 
         // Apply IDK logo colour theme before any Swing component is created
         IDKTheme.apply();
+        // the language of the tool (English unless Spanish was chosen): the windows and the log
+        ingenias.editor.i18n.SwingTranslator.install();
+        Log.setTranslator(ingenias.editor.i18n.Translator::tr);
         // FlatLaf uses the font of the system (and its size scaling); the classic theme a fixed one
         if (!IDKTheme.isModern())
             setUIFont(new javax.swing.plaf.FontUIResource(FontConfiguration.getConfiguration().getGUIFont()));

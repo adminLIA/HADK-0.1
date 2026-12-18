@@ -66,6 +66,10 @@ public class ButtonTabComponent extends JPanel {
                 }
                 return null;
             }
+            {
+                // the name of a diagram is never translated
+                putClientProperty(ingenias.editor.i18n.SwingTranslator.SKIP, Boolean.TRUE);
+            }
             public Color getForeground() {
                 int i = pane.indexOfTabComponent(ButtonTabComponent.this);
                 if (i != -1 && pane.getSelectedIndex() == i) {

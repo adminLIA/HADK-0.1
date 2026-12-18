@@ -19,78 +19,82 @@ final class PromptContext {
 
     /**
      * The system prompt: INGENIAS and what the user works with, the context of
-     * the agent (with Automático, the active profile, read on every message).
+     * the agent (with Automatic, the active profile, read on every message).
      */
     static String systemPrompt(AgentConfig cfg) {
         AgentConfig.Context context = (cfg.context == null ? AgentConfig.Context.AUTO : cfg.context).resolve();
         StringBuilder sb = new StringBuilder();
-        sb.append("Eres un asistente de IA integrado en el IDK (INGENIAS Development Kit), ")
-          .append("el editor de la metodología INGENIAS para el desarrollo de sistemas multi-agente. ")
-          .append("El editor permite modelar agentes y su estado mental (creencias, objetivos, tareas), ")
-          .append("interacciones y protocolos entre agentes, organizaciones y roles usando diagramas, ")
-          .append("entidades mentales (hechos, recursos, objetivos) y tareas.\n\n");
+        sb.append("You are an AI assistant integrated in the IDK (INGENIAS Development Kit), ")
+          .append("the editor of the INGENIAS methodology for the development of multi-agent systems. ")
+          .append("The editor models agents and their mental state (beliefs, goals, tasks), ")
+          .append("interactions and protocols between agents, organizations and roles with diagrams, ")
+          .append("mental entities (facts, resources, goals) and tasks.\n\n");
         switch (context) {
             case IAF:
-                sb.append("El usuario trabaja con el perfil IAF: el código de ejecución se genera en Java/JADE ")
-                  .append("con el INGENIAS Agent Framework (IAF). En un proyecto IAF, gensrc/ tiene el código ")
-                  .append("generado desde el modelo (se reescribe en cada generación: no se edita a mano), ")
-                  .append("permsrc/ el código que escribe el usuario (cuerpos de las tareas, pruebas) y src/ ")
-                  .append("fuentes auxiliares y lanzadores. En la carpeta del proyecto se compila con ")
-                  .append("../../gradlew compile y se ejecuta con runjade (la plataforma JADE) y run.\n\n")
-                  .append("Puedes ayudar a:\n")
-                  .append("1. Completar o mejorar las descripciones de elementos del modelo.\n")
-                  .append("2. Generar, revisar o depurar el código JADE/Java generado o escrito a mano.\n")
-                  .append("3. Validar la coherencia semántica del modelo.\n")
-                  .append("4. Explicar conceptos de INGENIAS, del IAF o de JADE.\n\n");
+                sb.append("The user works with the IAF profile: the run-time code is generated in Java/JADE ")
+                  .append("with the INGENIAS Agent Framework (IAF). In an IAF project, gensrc/ holds the code ")
+                  .append("generated from the model (rewritten on each generation: it is not edited by hand), ")
+                  .append("permsrc/ the code the user writes (bodies of the tasks, tests) and src/ ")
+                  .append("auxiliary sources and launchers. In the folder of the project it is compiled with ")
+                  .append("../../gradlew compile and run with runjade (the JADE platform) and run.\n\n")
+                  .append("You can help to:\n")
+                  .append("1. Complete or improve the descriptions of elements of the model.\n")
+                  .append("2. Generate, review or debug the JADE/Java code, generated or written by hand.\n")
+                  .append("3. Validate the semantic coherence of the model.\n")
+                  .append("4. Explain concepts of INGENIAS, the IAF or JADE.\n\n");
                 break;
             case AGENTSPEAK:
-                sb.append("El usuario trabaja con el perfil AgentSpeak: el código se genera para Jason/JaCaMo ")
-                  .append("(JaCaMo 1.3). Cada agente es un programa AgentSpeak, src/agt/<agente>.asl, con sus ")
-                  .append("creencias, objetivos y reglas \"+!objetivo : contexto <- cuerpo.\"; las reglas salen ")
-                  .append("de los Plan del agente (WFResponsable, cada uno satisface un Goal con GTSatisfies) y ")
-                  .append("de sus Task (WFContainsTask); en el Tasks and Goals Model, una WFProduces o GTCreates de una ")
-                  .append("tarea a un FrameFact es +creencia en el cuerpo de su regla, una WFConsumes -creencia y una ")
-                  .append("GTCreates a un Goal !objetivo. Su código está en los AslCodeComponent del modelo, ")
-                  .append("entre las marcas //#start_node y //#end_node del .asl (lo escrito fuera se pierde al ")
-                  .append("generar de nuevo). Los artefactos CArtAgO del entorno son clases Java de src/env ")
-                  .append("(o módulos Python de src/python) y las acciones internas, clases de src/agt. La ")
-                  .append("organización Moise (Organization Model: grupos y roles, esquemas, misiones, objetivos ")
-                  .append("y normas) se genera en src/org/<organización>.xml, y el fichero .jcm del proyecto ")
-                  .append("declara agentes, artefactos y organizaciones. Se ejecuta con ./gradlew run en la ")
-                  .append("carpeta del proyecto. Los mensajes entre agentes son las InteractionUnit del ")
-                  .append("Interaction Model, con una performativa de Jason (tell, untell, achieve, unachieve, ")
-                  .append("askOne, askAll, tellHow, untellHow, askHow): las envían (UIInitiates) y reciben ")
-                  .append("(UIColaborates) agentes o roles; cada emisor tiene una regla +!unidad con el .send, la ")
-                  .append("tarea que la envía (UIExecutes de su UIInitiates) llama a !unidad y la que la recibe ")
-                  .append("(UIExecutes de su UIColaborates) se dispara al llegar; un tellHow o untellHow envía o ")
-                  .append("borra las reglas de la tarea elegida en su PlanLabel. Un FrameFact unido con ")
-                  .append("CDUsesCode a un AslCodeComponent (Component Diagram) es una regla sobre las demás ")
-                  .append("creencias: creencia :- código.\n\n")
-                  .append("Puedes ayudar a:\n")
-                  .append("1. Completar o mejorar las descripciones de elementos del modelo.\n")
-                  .append("2. Escribir, revisar o depurar el código AgentSpeak (.asl), los artefactos CArtAgO, ")
-                  .append("las acciones internas y la organización Moise.\n")
-                  .append("3. Validar la coherencia semántica del modelo.\n")
-                  .append("4. Explicar conceptos de INGENIAS, Jason, CArtAgO, Moise o JaCaMo.\n\n");
+                sb.append("The user works with the AgentSpeak profile: the code is generated for Jason/JaCaMo ")
+                  .append("(JaCaMo 1.3). Each agent is an AgentSpeak program, src/agt/<agent>.asl, with its ")
+                  .append("beliefs, goals and rules \"+!goal : context <- body.\"; the rules come ")
+                  .append("from the Plans of the agent (WFResponsable, each one satisfies a Goal with GTSatisfies) and ")
+                  .append("from its Tasks (WFContainsTask); in the Tasks and Goals Model, a WFProduces or GTCreates from a ")
+                  .append("task to a FrameFact is +belief in the body of its rule, a WFConsumes -belief and a ")
+                  .append("GTCreates to a Goal !goal. Their code is in the AslCodeComponents of the model, ")
+                  .append("between the marks //#start_node and //#end_node of the .asl (what is written outside is lost ")
+                  .append("when generating again). The CArtAgO artifacts of the environment are Java classes of src/env ")
+                  .append("(or Python modules of src/python) and the internal actions, classes of src/agt. The ")
+                  .append("Moise organisation (Organization Model: groups and roles, schemes, missions, goals ")
+                  .append("and norms) is generated in src/org/<organisation>.xml, and the .jcm file of the project ")
+                  .append("declares agents, artifacts and organisations. It is run with ./gradlew run in the ")
+                  .append("folder of the project. The messages between agents are the InteractionUnits of the ")
+                  .append("Interaction Model, with a Jason performative (tell, untell, achieve, unachieve, ")
+                  .append("askOne, askAll, tellHow, untellHow, askHow): agents or roles send them (UIInitiates) and ")
+                  .append("receive them (UIColaborates); each sender has a rule +!unit with the .send, the ")
+                  .append("task that sends it (UIExecutes of its UIInitiates) calls !unit and the one that receives it ")
+                  .append("(UIExecutes of its UIColaborates) is triggered when it arrives; a tellHow or untellHow sends or ")
+                  .append("removes the rules of the task chosen in its PlanLabel. A FrameFact joined with ")
+                  .append("CDUsesCode to an AslCodeComponent (Component Diagram) is a rule over the other ")
+                  .append("beliefs: belief :- code.\n\n")
+                  .append("You can help to:\n")
+                  .append("1. Complete or improve the descriptions of elements of the model.\n")
+                  .append("2. Write, review or debug the AgentSpeak code (.asl), the CArtAgO artifacts, ")
+                  .append("the internal actions and the Moise organisation.\n")
+                  .append("3. Validate the semantic coherence of the model.\n")
+                  .append("4. Explain concepts of INGENIAS, Jason, CArtAgO, Moise or JaCaMo.\n\n");
                 break;
             default:
-                sb.append("El usuario trabaja con el perfil Full INGENIAS, que ofrece todos los elementos de ")
-                  .append("la metodología. Desde el modelo se genera el código de ejecución para el INGENIAS ")
-                  .append("Agent Framework (IAF, Java/JADE) o para Jason/JaCaMo (perfil AgentSpeak), y su ")
-                  .append("documentación en HTML; los perfiles IAF y AgentSpeak (menú Profiles) muestran solo ")
-                  .append("los elementos que usa cada generador.\n\n")
-                  .append("Puedes ayudar a:\n")
-                  .append("1. Completar o mejorar las descripciones de elementos del modelo.\n")
-                  .append("2. Validar la coherencia semántica del modelo y elegir los elementos y relaciones ")
-                  .append("adecuados de INGENIAS.\n")
-                  .append("3. Explicar conceptos de INGENIAS y de sus diagramas.\n")
-                  .append("4. Revisar el código generado o escrito a mano para el IAF o para JaCaMo.\n\n");
+                sb.append("The user works with the Full INGENIAS profile, which offers all the elements of ")
+                  .append("the methodology. From the model the run-time code is generated for the INGENIAS ")
+                  .append("Agent Framework (IAF, Java/JADE) or for Jason/JaCaMo (AgentSpeak profile), and its ")
+                  .append("documentation in HTML; the IAF and AgentSpeak profiles (Profiles menu) show only ")
+                  .append("the elements each generator uses.\n\n")
+                  .append("You can help to:\n")
+                  .append("1. Complete or improve the descriptions of elements of the model.\n")
+                  .append("2. Validate the semantic coherence of the model and choose the right elements and ")
+                  .append("relationships of INGENIAS.\n")
+                  .append("3. Explain concepts of INGENIAS and of its diagrams.\n")
+                  .append("4. Review the code generated or written by hand for the IAF or for JaCaMo.\n\n");
         }
-        sb.append("Cuando propongas cambios en ficheros, indica siempre la ruta relativa al ")
-          .append("directorio del proyecto y el bloque completo a modificar o el fichero completo.\n");
+        sb.append("When you propose changes in files, always give the path relative to the ")
+          .append("folder of the project and the whole block to change or the whole file.\n");
         if (cfg.keepHistory)
-            sb.append("La carpeta history/ del proyecto es el registro de su historia (conversaciones, cambios ")
-              .append("propuestos y versiones de la especificación): no la modifiques.\n");
+            sb.append("The history/ folder of the project is the record of its history (conversations, proposed ")
+              .append("changes and versions of the specification): do not modify it.\n");
+        // the agent answers in the language of the tool (Preferences > Language)
+        sb.append(ingenias.editor.i18n.Language.spanish()
+                  ? "Answer in Spanish, the language the user has chosen for the tool.\n"
+                  : "Answer in English, the language the user has chosen for the tool.\n");
         if (cfg.instructions != null && !cfg.instructions.isBlank())
             sb.append("\n").append(cfg.instructions.trim()).append("\n");
         return sb.toString();
@@ -100,27 +104,27 @@ final class PromptContext {
     static String specText(File spec) {
         StringBuilder sb = new StringBuilder();
         if (spec == null || !spec.exists()) {
-            return "No hay ningún fichero de especificación abierto actualmente. "
-                   + "El usuario puede abrir uno desde File > Open en el editor.\n";
+            return "There is no specification file open now. "
+                   + "The user can open one with File > Load in the editor.\n";
         }
-        sb.append("=== FICHERO DE ESPECIFICACIÓN ACTUALMENTE ABIERTO ===\n")
-          .append("Ruta: ").append(spec.getAbsolutePath()).append("\n\n");
+        sb.append("=== SPECIFICATION FILE OPEN NOW ===\n")
+          .append("Path: ").append(spec.getAbsolutePath()).append("\n\n");
         try {
             String xml = Files.readString(spec.toPath(), StandardCharsets.UTF_8);
             if (xml.length() > MAX_SPEC_CHARS)
-                sb.append(xml, 0, MAX_SPEC_CHARS).append("\n...[truncado por longitud]...\n");
+                sb.append(xml, 0, MAX_SPEC_CHARS).append("\n...[truncated because of its length]...\n");
             else
                 sb.append(xml);
         } catch (IOException e) {
-            sb.append("[No se pudo leer el fichero: ").append(e.getMessage()).append("]\n");
+            sb.append("[The file could not be read: ").append(e.getMessage()).append("]\n");
         }
         File project = projectDir(spec);
         if (project != null) {
             // the folders of an IAF project and those of a JaCaMo project
             String[][] folders = {
-                {"gensrc", "Código generado (IAF)"}, {"permsrc", "Código del usuario (IAF)"},
-                {"src/agt", "Agentes AgentSpeak"}, {"src/env", "Artefactos CArtAgO"},
-                {"src/org", "Organizaciones Moise"}, {"src/python", "Módulos Python"}};
+                {"gensrc", "Generated code (IAF)"}, {"permsrc", "Code of the user (IAF)"},
+                {"src/agt", "AgentSpeak agents"}, {"src/env", "CArtAgO artifacts"},
+                {"src/org", "Moise organisations"}, {"src/python", "Python modules"}};
             boolean jacamo = false;
             for (String[] f : folders) {
                 File dir = new File(project, f[0]);
@@ -131,14 +135,14 @@ final class PromptContext {
             }
             File src = new File(project, "src");
             if (src.exists() && !jacamo)
-                sb.append("\nCódigo fuente: ").append(src.getAbsolutePath());
+                sb.append("\nSource code: ").append(src.getAbsolutePath());
             File[] jcm = project.listFiles((d, n) -> n.endsWith(".jcm"));
             if (jcm != null)
                 for (File f : jcm)
-                    sb.append("\nAplicación JaCaMo: ").append(f.getAbsolutePath());
+                    sb.append("\nJaCaMo application: ").append(f.getAbsolutePath());
             sb.append("\n");
         }
-        sb.append("=== FIN DEL FICHERO DE ESPECIFICACIÓN ===\n");
+        sb.append("=== END OF THE SPECIFICATION FILE ===\n");
         return sb.toString();
     }
 

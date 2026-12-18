@@ -10,6 +10,25 @@ public class Log {
   private static PrintWriter out = null;
   private static PrintWriter error = null;
   private static StringBuffer altbuffer = new StringBuffer();
+
+  /**
+   * Shows the messages in the language of the tool (the editor sets it to
+   * ingenias.editor.i18n.Translator::tr); the messages are written in English.
+   * What is recorded (startRecording) stays in English.
+   */
+  private static java.util.function.UnaryOperator<String> translator = java.util.function.UnaryOperator.identity();
+
+  public static void setTranslator(java.util.function.UnaryOperator<String> t) {
+    translator = t == null ? java.util.function.UnaryOperator.identity() : t;
+  }
+
+  private static String t(String message) {
+    try {
+      return message == null ? null : translator.apply(message);
+    } catch (RuntimeException e) {
+      return message;
+    }
+  }
   
 
   private Log(PrintWriter all) {
@@ -61,7 +80,7 @@ public class Log {
   }
 
   public void log(String message) {
-    this.out.println(message);
+    this.out.println(t(message));
     this.out.flush();
   }
 
@@ -100,7 +119,7 @@ public class Log {
 	    java.util.Date cdate = new java.util.Date();
 	    java.text.SimpleDateFormat df = new java.text.SimpleDateFormat("HH:mm");
 	    String sb = df.format(cdate);
-	     altbuffer.append("[" + sb + "] WARNING: " + withLocation(message, diagramName, entity));
+	     altbuffer.append("[" + sb + "] " + t("WARNING") + ": " + withLocation(message, diagramName, entity));
 	    this.flushErrors();
 	  }
   
@@ -113,7 +132,7 @@ public class Log {
 	    java.util.Date cdate = new java.util.Date();
 	    java.text.SimpleDateFormat df = new java.text.SimpleDateFormat("HH:mm");
 	    String sb = df.format(cdate);
-	     altbuffer.append("[" + sb + "] WARNING: " + withLocation(message, diagramName, null));
+	     altbuffer.append("[" + sb + "] " + t("WARNING") + ": " + withLocation(message, diagramName, null));
 	    this.flushErrors();
 	  }
 
@@ -139,7 +158,7 @@ public class Log {
 
     }*/
 
-      altbuffer.append("[" + sb + "] WARNING: " + message);
+      altbuffer.append("[" + sb + "] " + t("WARNING") + ": " + t(message));
     this.flushErrors();
   }
   
@@ -157,7 +176,7 @@ public class Log {
     // where the error was raised, for the developers, out of the Logs tab
     System.err.println("ERROR: " + message + " (raised at " + stes[1].getFileName() +
                        ":" + stes[1].getLineNumber() + ")");
-    altbuffer.append("[" + sb + "] ERROR: " + message);
+    altbuffer.append("[" + sb + "] " + t("ERROR") + ": " + t(message));
 
     this.flushErrors();
   }
@@ -168,7 +187,7 @@ public class Log {
     java.text.SimpleDateFormat df = new java.text.SimpleDateFormat("HH:mm");
     String sb = df.format(cdate);
 
-    altbuffer.append("[" + sb + "] " + message);
+    altbuffer.append("[" + sb + "] " + t(message));
     this.flushErrors();
   }
 
@@ -239,7 +258,7 @@ public void logERROR(String message, String graphid, String relid) {
       message = message + location;
 
     }*/
-    altbuffer.append("[" + sb + "] ERROR: " + withLocation(message, graphid, relid));
+    altbuffer.append("[" + sb + "] " + t("ERROR") + ": " + withLocation(message, graphid, relid));
 
     this.flushErrors();
 	
@@ -252,13 +271,13 @@ public void logERROR(String message, String graphid, String relid) {
 private static String withLocation(String message, String diagram, String element) {
     StringBuilder where = new StringBuilder();
     if (diagram != null && !diagram.isBlank())
-        where.append("diagram <a href=\"http://app/").append(diagram).append("\">").append(diagram).append("</a>");
+        where.append(t("diagram")).append(" <a href=\"http://app/").append(diagram).append("\">").append(diagram).append("</a>");
     if (element != null && !element.isBlank()) {
         if (where.length() > 0)
             where.append(", ");
-        where.append("element <a href=\"http://ent/").append(element).append("\">").append(element).append("</a>");
+        where.append(t("element")).append(" <a href=\"http://ent/").append(element).append("\">").append(element).append("</a>");
     }
-    String text = message == null ? "" : message.trim();
+    String text = message == null ? "" : t(message.trim());
     if (where.length() == 0)
         return text;
     if (!text.endsWith(".") && !text.endsWith(":"))

@@ -5,6 +5,7 @@
 
 package ingenias.editor.assistant;
 
+import static ingenias.editor.i18n.Translator.tr;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -17,9 +18,9 @@ public class AgentConfig {
 
     public enum Type {
         CLAUDE_CODE("claude-code", "Claude Code (CLI)"),
-        CLI("cli", "Agente de línea de órdenes"),
-        ANTHROPIC("anthropic", "API de Anthropic"),
-        OPENAI("openai", "API compatible con OpenAI");
+        CLI("cli", "Command-line agent"),
+        ANTHROPIC("anthropic", "Anthropic API"),
+        OPENAI("openai", "OpenAI-compatible API");
 
         public final String id;
         public final String label;
@@ -38,7 +39,7 @@ public class AgentConfig {
 
         @Override
         public String toString() {
-            return label;
+            return tr(label);
         }
     }
 
@@ -47,8 +48,8 @@ public class AgentConfig {
      * active profile of the editor (AUTO), or always the same one.
      */
     public enum Context {
-        AUTO("", "Automático (el perfil activo)"),
-        INGENIAS("ingenias", "INGENIAS (todos los elementos)"),
+        AUTO("", "Automatic (the active profile)"),
+        INGENIAS("ingenias", "INGENIAS (all the elements)"),
         IAF("iaf", "IAF (Java/JADE)"),
         AGENTSPEAK("agentspeak", "AgentSpeak (Jason/JaCaMo)");
 
@@ -80,7 +81,7 @@ public class AgentConfig {
 
         @Override
         public String toString() {
-            return label;
+            return tr(label);
         }
     }
 
@@ -207,6 +208,6 @@ public class AgentConfig {
 
     @Override
     public String toString() {
-        return name + "  [" + type.label + (context == Context.AUTO ? "" : " · " + context.label) + "]";
+        return name + "  [" + type + (context == Context.AUTO ? "" : " · " + context) + "]";
     }
 }

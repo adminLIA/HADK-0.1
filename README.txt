@@ -404,12 +404,30 @@ Artifacts and internal actions written in Python
     in the console of the application.
 
 
+LANGUAGE OF THE TOOL
+--------------------
+
+The editor is in English by default. Preferences > Language > Español shows it
+in Spanish (and Preferences > Idioma > English in English again): its menus,
+buttons, dialogs, tooltips, the messages of the Logs tab and of the code
+generators, the help of the metamodel and the replies of the AI agents. The
+change is immediate and the choice is remembered for the next sessions. The
+names of the metamodel (Agent, WFResponsable, HarnessModel...), of the profiles
+and those written in the specification are never translated.
+
+The Spanish texts are in editor/i18n/es.txt, one per line: the English text, a
+tab and the Spanish text, where {} stands for any part of the English text (a
+name, a number) and {1}, {2}... for those parts. After adding or changing a text
+in the sources, python3 editor/i18n/check_i18n.py lists the texts that have no
+Spanish translation (with --missing, as lines of es.txt).
+
+
 AI AGENTS IN THE EDITOR
 -----------------------
 
 Each user can add one or more AI agents to the editor; every agent gets its own
-tab next to Logs / Module Output / Search. Preferences > "Agentes de IA..." (or
-the "Configurar..." button of an agent tab) adds, edits, duplicates, reorders
+tab next to Logs / Module Output / Search. Preferences > "AI agents..." (or
+the "Configure..." button of an agent tab) adds, edits, duplicates, reorders
 and removes agents; the tabs change at once, without restarting the editor.
 
 The agents are stored per user and per installation in
@@ -422,12 +440,12 @@ before deploying the IDK (without it: one agent, "Claude", that uses Claude
 Code). When Claude Code is not installed but ANTHROPIC_API_KEY is set, the
 Claude Code agents use the Anthropic API instead, as the old Claude panel did.
 
-The Contexto of an agent says what it is told the user works with: the
-active profile of the editor (Automático, read on every message), or always
+The Context of an agent says what it is told the user works with: the
+active profile of the editor (Automatic, read on every message), or always
 INGENIAS, IAF (Java/JADE, gensrc/permsrc) or AgentSpeak (Jason/JaCaMo: .asl,
 CArtAgO artifacts, Moise organisations, .jcm). The installation defaults are
-"Claude" (Automático), "Asistente JaCaMo" and "Asistente IAF"; the user
-decides which tab to use, and the "Predeterminados..." button of the agent
+"Claude" (Automatic), "Asistente JaCaMo" and "Asistente IAF"; the user
+decides which tab to use, and the "Defaults..." button of the agent
 manager adds the defaults to the agents a user already has. The distribution
 of a profile only has the default agents with no context and those of its
 profile.

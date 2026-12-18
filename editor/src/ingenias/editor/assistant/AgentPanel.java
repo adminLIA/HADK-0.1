@@ -5,6 +5,7 @@
 
 package ingenias.editor.assistant;
 
+import static ingenias.editor.i18n.Translator.tr;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -34,10 +35,10 @@ public class AgentPanel extends JPanel {
 
     private final JTextArea  conversation = new JTextArea();
     private final JTextField input        = new JTextField();
-    private final JButton    send         = new JButton("Enviar");
-    private final JButton    stop         = new JButton("Detener");
-    private final JButton    clear        = new JButton("Limpiar");
-    private final JButton    settings     = new JButton("Configurar…");
+    private final JButton    send         = new JButton("Send");
+    private final JButton    stop         = new JButton("Stop");
+    private final JButton    clear        = new JButton("Clear");
+    private final JButton    settings     = new JButton("Configure…");
     private final JLabel     status       = new JLabel();
     private Timer            elapsed;
     /** session.describe(), computed off the event thread (it may look for the claude program). */
@@ -57,7 +58,11 @@ public class AgentPanel extends JPanel {
         conversation.setWrapStyleWord(true);
         conversation.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
         conversation.setMargin(new java.awt.Insets(6, 8, 6, 8));
-        input.putClientProperty("JTextField.placeholderText", "Escribe una petición y pulsa Intro");
+        input.putClientProperty("JTextField.placeholderText", tr("Write a request and press Enter"));
+        ingenias.editor.i18n.Language.addListener(() -> {
+            input.putClientProperty("JTextField.placeholderText", tr("Write a request and press Enter"));
+            input.repaint();
+        });
         // Enviar is the main action of the panel: it takes the accent colour
         send.putClientProperty("FlatLaf.style", "background: $Button.default.background; foreground: $Button.default.foreground; "
                              + "borderColor: $Button.default.borderColor; hoverBackground: $Button.default.hoverBackground; "
@@ -87,13 +92,13 @@ public class AgentPanel extends JPanel {
         clear.addActionListener(e -> {
             session.reset();
             conversation.setText("");
-            appendSystem("Conversación reiniciada.");
+            appendSystem(tr("Conversation restarted."));
         });
         settings.addActionListener(e -> openSettings.run());
         stop.setEnabled(false);
 
-        appendSystem("Agente \"" + cfg.name + "\". Escribe tu petición y pulsa Enviar (o Enter)."
-                     + (cfg.includeSpec ? "\nEl fichero de especificación abierto se envía como contexto." : ""));
+        appendSystem(tr("Agent \"" + cfg.name + "\". Write your request and press Send (or Enter).")
+                     + (cfg.includeSpec ? "\n" + tr("The open specification file is sent as context.") : ""));
         showIdleStatus();
     }
 
@@ -115,7 +120,7 @@ public class AgentPanel extends JPanel {
         if (!a.equals(b)) {
             session.cancel();
             session = AgentSession.create(newCfg, specFile);
-            appendSystem("Configuración actualizada; la conversación empieza de nuevo.");
+            appendSystem(tr("Settings updated; the conversation starts again."));
         }
         if (send.isEnabled())
             showIdleStatus();
@@ -138,7 +143,7 @@ public class AgentPanel extends JPanel {
         setBusy(true);
         final AgentSession current = session;
         final long start = System.currentTimeMillis();
-        elapsed = new Timer(1000, e -> status.setText("Respondiendo… "
+        elapsed = new Timer(1000, e -> status.setText("Replying… "
                 + (System.currentTimeMillis() - start) / 1000 + " s   (" + description + ")"));
         elapsed.setInitialDelay(0);
         elapsed.start();
@@ -158,10 +163,10 @@ public class AgentPanel extends JPanel {
             SwingUtilities.invokeLater(() -> {
                 conversation.append("\n\n");
                 if (err != null)
-                    appendSystem("Error: " + err);
+                    appendSystem(tr("Error: " + err));
                 elapsed.stop();
                 setBusy(false);
-                showIdleStatus("   · última respuesta: " + secs + " s");
+                showIdleStatus(tr("   · last reply: " + secs + " s"));
                 input.requestFocusInWindow();
             });
         }, "AgentPanel-" + cfg.name);
@@ -189,7 +194,7 @@ public class AgentPanel extends JPanel {
                 if (!send.isEnabled())
                     return; // a reply started meanwhile; the timer shows the status
                 status.setText(d + (suffix == null ? "" : suffix));
-                status.setForeground(d.contains("NO ENCONTRADO") || d.contains("SIN CLAVE")
+                status.setForeground(d.contains(tr("NOT FOUND")) || d.contains(tr("NO API KEY"))
                                      ? ingenias.editor.IDKTheme.errorColor() : ingenias.editor.IDKTheme.okColor());
             });
         }, "AgentPanel-status");
@@ -198,12 +203,12 @@ public class AgentPanel extends JPanel {
     }
 
     private void appendSystem(String text) {
-        conversation.append("[Sistema]\n" + text + "\n\n");
+        conversation.append(tr("[System]") + "\n" + text + "\n\n");
         scrollToBottom();
     }
 
     private void appendUser(String text) {
-        conversation.append("[Tú]\n" + text + "\n\n");
+        conversation.append(tr("[You]") + "\n" + text + "\n\n");
         scrollToBottom();
     }
 

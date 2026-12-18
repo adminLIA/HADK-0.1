@@ -68,7 +68,7 @@ public class TextAreaOutputStream
                 /*st.insertString(st.getLength(),
                                 out,
                                 st.getStyle("error"));*/
-            } else if (out.indexOf("WARNING:") > -1) {
+            } else if (out.indexOf("WARNING:") > -1 || out.indexOf("AVISO:") > -1) { // AVISO: in Spanish
                 out = "<span style=\"font-weight: bold; color: " + ingenias.editor.IDKTheme.warningCss() + ";\">" + out + "</span>";
                 /*  st.insertString(st.getLength(),
                                   out,

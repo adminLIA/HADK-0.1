@@ -50,6 +50,7 @@ task buildEditorJar(type: Jar, dependsOn: compileEditorSrc) {
     from('images')  { into 'images' }
     from('configs') { into 'configs' }
     from('help')    { into 'help' }      // configs/ holds only profiles: the editor reads every file there as one
+    from('i18n')    { include 'es.txt'; into 'i18n' }   // the Spanish texts of the tool
     from(fileTree(dir: 'src/ingenias/editor/rendererxml', include: '**/*')) {
         into 'ingenias/editor/rendererxml'
     }

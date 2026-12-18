@@ -5,6 +5,7 @@
 
 package ingenias.editor.assistant;
 
+import static ingenias.editor.i18n.Translator.tr;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -278,16 +279,17 @@ public final class ProjectHistory {
         f.getParentFile().mkdirs();
         StringBuilder sb = new StringBuilder();
         if (!f.exists()) {
-            sb.append("# Conversación con ").append(d.get("agent")).append("\n\n")
-              .append("- Motor: ").append(d.get("engine"))
-              .append(String.valueOf(d.get("model")).isBlank() ? "" : " · modelo " + d.get("model")).append('\n')
-              .append("- Usuario: ").append(e.get("user")).append('\n');
+            // in the language of the tool when the conversation starts
+            sb.append("# ").append(tr("Conversation with")).append(" ").append(d.get("agent")).append("\n\n")
+              .append("- ").append(tr("Engine")).append(": ").append(d.get("engine"))
+              .append(String.valueOf(d.get("model")).isBlank() ? "" : " · " + tr("model") + " " + d.get("model")).append('\n')
+              .append("- ").append(tr("User")).append(": ").append(e.get("user")).append('\n');
             if (d.get("sessionId") != null)
-                sb.append("- Sesión de Claude Code: ").append(d.get("sessionId")).append('\n');
+                sb.append("- ").append(tr("Claude Code session")).append(": ").append(d.get("sessionId")).append('\n');
             sb.append('\n');
         }
-        sb.append("## Usuario · ").append(e.get("time"))
-          .append(e.get("sha") == null ? "" : " · especificación " + e.get("sha")).append("\n\n")
+        sb.append("## ").append(tr("User")).append(" · ").append(e.get("time"))
+          .append(e.get("sha") == null ? "" : " · " + tr("specification") + " " + e.get("sha")).append("\n\n")
           .append(d.get("message")).append("\n\n")
           .append("## ").append(d.get("agent")).append(" · ").append(d.get("status")).append("\n\n");
         if (d.get("reply") != null)
@@ -351,9 +353,9 @@ public final class ProjectHistory {
         if (!ownRepository(project)) {
             warn(project, gitAvailable()
                     ? "The project " + project + " is inside another git repository, so it is not versioned "
-                      + "by its history (Versionar además el proyecto con git); history/ keeps copies of the specification"
+                      + "by its history (Also version the project with git); history/ keeps copies of the specification"
                     : "git is not installed (or not in the PATH), so the project " + project + " is not versioned "
-                      + "(Versionar además el proyecto con git); history/ keeps copies of the specification");
+                      + "(Also version the project with git); history/ keeps copies of the specification");
             return;
         }
         if (!new File(project, ".git").exists()) {

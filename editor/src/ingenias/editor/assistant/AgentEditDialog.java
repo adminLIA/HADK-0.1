@@ -5,6 +5,7 @@
 
 package ingenias.editor.assistant;
 
+import static ingenias.editor.i18n.Translator.tr;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.FlowLayout;
@@ -50,15 +51,15 @@ class AgentEditDialog extends JDialog {
     private final JTextField        model        = new JTextField(30);
     private final JComboBox<String> effort       = new JComboBox<>(new String[] {"", "low", "medium", "high", "xhigh", "max"});
     private final JTextField        tools        = new JTextField(30);
-    private final JCheckBox         strictMcp    = new JCheckBox("No cargar mis servidores MCP (arranca más rápido)");
+    private final JCheckBox         strictMcp    = new JCheckBox("Do not load my MCP servers (starts faster)");
     private final JTextField        url          = new JTextField(30);
     private final JPasswordField    apiKey       = new JPasswordField(30);
     private final JTextField        apiKeyEnv    = new JTextField(30);
     private final JSpinner          maxTokens    = new JSpinner(new SpinnerNumberModel(8192, 256, 200_000, 256));
     private final JComboBox<AgentConfig.Context> context = new JComboBox<>(AgentConfig.Context.values());
-    private final JCheckBox         includeSpec  = new JCheckBox("Enviar como contexto la especificación abierta");
-    private final JCheckBox         keepHistory  = new JCheckBox("Guardar la conversación y el historial en el proyecto (carpeta history/)");
-    private final JCheckBox         gitHistory   = new JCheckBox("Versionar además el proyecto con git (un commit por evento)");
+    private final JCheckBox         includeSpec  = new JCheckBox("Send the open specification as context");
+    private final JCheckBox         keepHistory  = new JCheckBox("Save the conversation and the history in the project (folder history/)");
+    private final JCheckBox         gitHistory   = new JCheckBox("Also version the project with git (a commit per event)");
     private final JTextArea         instructions = new JTextArea(4, 30);
     private final JLabel            hint         = new JLabel();
 
@@ -68,47 +69,47 @@ class AgentEditDialog extends JDialog {
     private boolean accepted;
 
     private AgentEditDialog(Window owner, AgentConfig cfg) {
-        super(owner, "Agente de IA", ModalityType.APPLICATION_MODAL);
+        super(owner, "AI agent", ModalityType.APPLICATION_MODAL);
         this.result = cfg.copy();
 
         JPanel form = new JPanel(new GridBagLayout());
         form.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
         Set<AgentConfig.Type> all = EnumSet.allOf(AgentConfig.Type.class);
-        row(form, "Nombre (pestaña)", name, all);
-        row(form, "Tipo", type, all);
-        row(form, "Programa", command, CLI_TYPES);
-        row(form, "Argumentos", args, CLI_TYPES);
-        row(form, "Carpeta de trabajo", withBrowse(workingDir), CLI_TYPES);
-        row(form, "Modelo", model, all);
-        row(form, "Esfuerzo", effort, EnumSet.of(AgentConfig.Type.CLAUDE_CODE));
-        row(form, "Herramientas", tools, EnumSet.of(AgentConfig.Type.CLAUDE_CODE));
+        row(form, "Name (tab)", name, all);
+        row(form, "Type", type, all);
+        row(form, "Program", command, CLI_TYPES);
+        row(form, "Arguments", args, CLI_TYPES);
+        row(form, "Working folder", withBrowse(workingDir), CLI_TYPES);
+        row(form, "Model", model, all);
+        row(form, "Effort", effort, EnumSet.of(AgentConfig.Type.CLAUDE_CODE));
+        row(form, "Tools", tools, EnumSet.of(AgentConfig.Type.CLAUDE_CODE));
         row(form, "", strictMcp, EnumSet.of(AgentConfig.Type.CLAUDE_CODE));
         row(form, "URL", url, API_TYPES);
-        row(form, "Clave API", apiKey, API_TYPES);
-        row(form, "Variable con la clave", apiKeyEnv, API_TYPES);
-        row(form, "Máximo de tokens", maxTokens, EnumSet.of(AgentConfig.Type.ANTHROPIC));
-        context.setToolTipText("<html>Con qué trabaja el usuario, según el agente: el perfil activo del editor"
-                + "<br>(Automático) o siempre INGENIAS, IAF (Java/JADE) o AgentSpeak (Jason/JaCaMo)</html>");
-        row(form, "Contexto", context, all);
+        row(form, "API key", apiKey, API_TYPES);
+        row(form, "Variable with the key", apiKeyEnv, API_TYPES);
+        row(form, "Maximum tokens", maxTokens, EnumSet.of(AgentConfig.Type.ANTHROPIC));
+        context.setToolTipText("<html>What the user works with, for the agent: the active profile of the editor"
+                + "<br>(Automatic) or always INGENIAS, IAF (Java/JADE) or AgentSpeak (Jason/JaCaMo)</html>");
+        row(form, "Context", context, all);
         row(form, "", includeSpec, all);
-        keepHistory.setToolTipText("<html>En history/, junto a spec/: los mensajes y respuestas de este agente, los cambios"
-                + "<br>propuestos por los sincronizadores (aplicados o no), las generaciones y una copia de la"
-                + "<br>especificación cada vez que se guarda. Viaja con el proyecto si se entrega o se comparte.</html>");
+        keepHistory.setToolTipText("<html>In history/, next to spec/: the messages and replies of this agent, the changes"
+                + "<br>proposed by the synchronizers (applied or not), the generations and a copy of the"
+                + "<br>specification each time it is saved. It travels with the project if it is handed in or shared.</html>");
         row(form, "", keepHistory, all);
-        gitHistory.setToolTipText("<html>Crea un repositorio git en la carpeta del proyecto (si no está ya dentro de otro)"
-                + "<br>y hace un commit de todo el proyecto con cada mensaje, guardado, generación y"
-                + "<br>sincronización, en lugar de copiar la especificación en history/spec. Necesita git instalado.</html>");
+        gitHistory.setToolTipText("<html>Creates a git repository in the folder of the project (if it is not already inside another one)"
+                + "<br>and commits the whole project with each message, save, generation and"
+                + "<br>synchronization, instead of copying the specification in history/spec. It needs git installed.</html>");
         row(form, "", gitHistory, all);
         keepHistory.addActionListener(e -> gitHistory.setEnabled(keepHistory.isSelected()));
         instructions.setLineWrap(true);
         instructions.setWrapStyleWord(true);
-        row(form, "Instrucciones adicionales", new JScrollPane(instructions), all);
+        row(form, "Additional instructions", new JScrollPane(instructions), all);
 
         hint.setFont(hint.getFont().deriveFont(11f));
         hint.setBorder(BorderFactory.createEmptyBorder(4, 8, 4, 8));
 
-        JButton ok = new JButton("Aceptar");
-        JButton cancel = new JButton("Cancelar");
+        JButton ok = new JButton("OK");
+        JButton cancel = new JButton("Cancel");
         ok.addActionListener(e -> accept());
         cancel.addActionListener(e -> dispose());
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT));
@@ -174,31 +175,33 @@ class AgentEditDialog extends JDialog {
         }
         switch (t) {
             case CLAUDE_CODE:
-                hint("Programa: vacío = buscar \"claude\" (PATH, ~/.local/bin, extensión de VS Code).",
-                     "Modelo: alias (sonnet, opus, haiku…) o nombre completo; vacío = el de tu cuenta.",
-                     "Herramientas: vacío = ninguna (solo conversa), \"default\" = todas, o nombres: Read,Glob,Grep,Edit…",
-                     "Carpeta de trabajo: vacío = carpeta del proyecto de la especificación abierta.",
-                     "La conversación se mantiene en Claude Code: solo se envía cada mensaje nuevo.");
+                hint("Program: empty = look for \"claude\" (PATH, ~/.local/bin, VS Code extension).",
+                     "Model: alias (sonnet, opus, haiku…) or full name; empty = that of your account.",
+                     "Tools: empty = none (it only talks), \"default\" = all, or names: Read,Glob,Grep,Edit…",
+                     "Working folder: empty = folder of the project of the open specification.",
+                     "The conversation is kept in Claude Code: only each new message is sent.");
                 break;
             case CLI:
-                hint("Cualquier programa que lea la petición y escriba la respuesta (codex exec, gemini, ollama run…).",
-                     "Argumentos: {prompt} se sustituye por la petición completa; si no aparece, se envía por la entrada estándar.",
-                     "Carpeta de trabajo: vacío = carpeta del proyecto de la especificación abierta.");
+                hint("Any program that reads the request and writes the reply (codex exec, gemini, ollama run…).",
+                     "Arguments: {prompt} is replaced by the whole request; if it does not appear, it is sent through the standard input.",
+                     "Working folder: empty = folder of the project of the open specification.");
                 break;
             case ANTHROPIC:
-                hint("URL: vacío = " + AgentConfig.DEFAULT_ANTHROPIC_URL,
-                     "Modelo: vacío = " + AgentSession.Anthropic.DEFAULT_MODEL,
-                     "Clave: mejor una variable de entorno (p. ej. ANTHROPIC_API_KEY) que escribirla aquí.");
+                hint("URL: empty = " + AgentConfig.DEFAULT_ANTHROPIC_URL,
+                     "Model: empty = " + AgentSession.Anthropic.DEFAULT_MODEL,
+                     "Key: better an environment variable (e.g. ANTHROPIC_API_KEY) than writing it here.");
                 break;
             default:
-                hint("URL: vacío = " + AgentConfig.DEFAULT_OPENAI_URL,
+                hint("URL: empty = " + AgentConfig.DEFAULT_OPENAI_URL,
                      "Ollama: http://localhost:11434/v1/chat/completions · LM Studio: http://localhost:1234/v1/chat/completions",
-                     "Modelo: obligatorio (gpt-…, llama3.1, qwen2.5-coder…). Clave: vacía para servidores locales.");
+                     "Model: required (gpt-…, llama3.1, qwen2.5-coder…). Key: empty for local servers.");
         }
         pack();
     }
 
     private void hint(String... lines) {
+        for (int i = 0; i < lines.length; i++)
+            lines[i] = tr(lines[i]);
         hint.setText("<html>" + String.join("<br>", lines) + "</html>");
     }
 
@@ -227,16 +230,16 @@ class AgentEditDialog extends JDialog {
 
     private void accept() {
         if (name.getText().isBlank()) {
-            JOptionPane.showMessageDialog(this, "Indica un nombre para la pestaña del agente.");
+            JOptionPane.showMessageDialog(this, "Give a name for the tab of the agent.");
             return;
         }
         AgentConfig.Type t = (AgentConfig.Type) type.getSelectedItem();
         if (t == AgentConfig.Type.CLI && command.getText().isBlank()) {
-            JOptionPane.showMessageDialog(this, "Indica el programa que se ejecuta.");
+            JOptionPane.showMessageDialog(this, "Give the program that is run.");
             return;
         }
         if (t == AgentConfig.Type.OPENAI && model.getText().isBlank()) {
-            JOptionPane.showMessageDialog(this, "Indica el modelo.");
+            JOptionPane.showMessageDialog(this, "Give the model.");
             return;
         }
         result.name = name.getText().trim();

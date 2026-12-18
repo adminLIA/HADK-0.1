@@ -26,6 +26,7 @@ import ingenias.editor.ProfileManager;
 import ingenias.editor.cell.NAryEdge;
 import ingenias.editor.filters.DiagramFilter;
 import ingenias.editor.filters.FilterManager;
+import ingenias.editor.i18n.Language;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -41,15 +42,10 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.WeakHashMap;
-import java.util.prefs.Preferences;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import javax.swing.ButtonGroup;
 import javax.swing.JComponent;
-import javax.swing.JMenu;
-import javax.swing.JRadioButtonMenuItem;
-import javax.swing.SwingUtilities;
 import javax.xml.parsers.DocumentBuilderFactory;
 
 import org.w3c.dom.Document;
@@ -215,53 +211,25 @@ public final class MetamodelHelp {
 
     // ── language ────────────────────────────────────────────────────────────
 
-    private static Preferences prefs() {
-        return Preferences.userRoot().node("ingenias/editor/help");
-    }
-
-    /** The language the help opens in: the last one chosen, or the one of the system. */
+    /** The language of the help: that of the tool (ingenias.editor.i18n.Language), English by default. */
     public static String language() {
-        String l = Locale.getDefault().getLanguage();
-        String def = l.equals("es") || l.equals("gl") || l.equals("ca") || l.equals("eu") ? ES : EN;
-        try {
-            return prefs().get("language", def);
-        } catch (Exception e) {
-            return def;
-        }
+        return Language.get();
     }
 
-    /** Chooses the language of the help: the window, the tooltips and the menu entries change at once. */
+    /** Chooses the language of the tool, and so of the help. */
     public static void setLanguage(String lang) {
-        if (!ES.equals(lang) && !EN.equals(lang))
-            return;
-        boolean changed = !lang.equals(language());
-        try {
-            prefs().put("language", lang);
-        } catch (Exception e) {
-            // not remembered
-        }
-        if (!changed)
-            return;
-        Runnable refresh = () -> {
-            for (Map.Entry<JComponent, Object[]> d : new ArrayList<>(DESCRIBED.entrySet()))
-                d.getKey().setToolTipText(tooltip((String) d.getValue()[0], (Boolean) d.getValue()[1]));
-            for (Runnable l : new ArrayList<>(LISTENERS))
-                l.run();
-        };
-        if (SwingUtilities.isEventDispatchThread())
-            refresh.run();
-        else
-            SwingUtilities.invokeLater(refresh);
+        Language.set(lang);
     }
 
-    /** Called when the language of the help changes. */
-    public static void addLanguageListener(Runnable l) {
-        LISTENERS.add(l);
-    }
-
-    private static final List<Runnable> LISTENERS = new ArrayList<>();
     /** The buttons and menu entries whose tooltip describes an element, and keep it in the chosen language. */
     private static final Map<JComponent, Object[]> DESCRIBED = new WeakHashMap<>();
+
+    static {
+        Language.addListener(() -> {
+            for (Map.Entry<JComponent, Object[]> d : new ArrayList<>(DESCRIBED.entrySet()))
+                d.getKey().setToolTipText(tooltip((String) d.getValue()[0], (Boolean) d.getValue()[1]));
+        });
+    }
 
     /** The tooltip of c describes the element type in the chosen language, and follows its changes. */
     public static void describe(JComponent c, String type, boolean rightClick) {
@@ -271,35 +239,9 @@ public final class MetamodelHelp {
         DESCRIBED.put(c, new Object[] {type, rightClick});
     }
 
-    /** The label of the menu entries that open the help of an element: "Ayuda: Agent", "Help: Agent". */
+    /** The label of the menu entries that open the help of an element: "Help: Agent" ("Ayuda: Agent"). */
     public static String menuLabel(String type) {
-        return label("help", language()) + ": " + type;
-    }
-
-    /**
-     * A menu to choose the language of the help, "Help language · Idioma de la ayuda",
-     * with one entry per language; it is named in both so that anybody finds it.
-     */
-    public static JMenu languageMenu() {
-        final JMenu menu = new JMenu("Help language \u00b7 Idioma de la ayuda");
-        menu.setToolTipText("The language of the descriptions of the metamodel \u00b7 "
-                            + "El idioma de las descripciones del metamodelo");
-        ButtonGroup group = new ButtonGroup();
-        final JRadioButtonMenuItem es = new JRadioButtonMenuItem("Espa\u00f1ol");
-        final JRadioButtonMenuItem en = new JRadioButtonMenuItem("English");
-        group.add(es);
-        group.add(en);
-        es.addActionListener(e -> setLanguage(ES));
-        en.addActionListener(e -> setLanguage(EN));
-        Runnable sync = () -> {
-            es.setSelected(ES.equals(language()));
-            en.setSelected(EN.equals(language()));
-        };
-        sync.run();
-        addLanguageListener(sync);
-        menu.add(es);
-        menu.add(en);
-        return menu;
+        return "Help: " + type;
     }
 
     // ── short texts ─────────────────────────────────────────────────────────

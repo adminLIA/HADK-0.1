@@ -65,9 +65,8 @@ import javax.swing.tree.TreePath;
 
 /**
  * The help of the metamodel: every diagram, entity and relationship, with
- * its description in the language the user chooses, Spanish or English (the
- * buttons on top of the page, or Help > Help language). The choice is
- * remembered and also changes the tooltips and menu entries of the help. The
+ * its description in the language of the tool, English or Spanish (the
+ * buttons on top of the page change it, as Preferences > Language does). The
  * names of other elements are links, and the search field filters the list by
  * name and text in both languages.
  */
@@ -110,7 +109,9 @@ public final class HelpBrowser extends JFrame {
         group.add(enButton);
         esButton.addActionListener(e -> MetamodelHelp.setLanguage(MetamodelHelp.ES));
         enButton.addActionListener(e -> MetamodelHelp.setLanguage(MetamodelHelp.EN));
-        MetamodelHelp.addLanguageListener(this::languageChanged);
+        ingenias.editor.i18n.Language.addListener(this::languageChanged);
+        // this window shows its texts in the language of the tool by itself
+        getRootPane().putClientProperty(ingenias.editor.i18n.SwingTranslator.SKIP, Boolean.TRUE);
 
         tree.setRootVisible(false);
         tree.setShowsRootHandles(true);

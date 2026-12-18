@@ -5,6 +5,7 @@
 
 package ingenias.editor.assistant;
 
+import static ingenias.editor.i18n.Translator.tr;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
@@ -73,7 +74,7 @@ public abstract class AgentSession {
             ProjectHistory.message(specFile.get(), cfg, conversation, message, null,
                                    cancelled ? "stopped" : "error", cancelled ? null : e.getMessage(), details());
             if (cancelled)
-                throw new IOException("detenido por el usuario");
+                throw new IOException("stopped by the user");
             throw e;
         } finally {
             process = null;
@@ -282,11 +283,11 @@ public abstract class AgentSession {
         @Override
         public String describe() {
             if (binary() == null && fallback() != null)
-                return "Claude Code no encontrado: se usa la API de Anthropic (ANTHROPIC_API_KEY) · "
+                return tr("Claude Code not found: the Anthropic API is used (ANTHROPIC_API_KEY)") + " · "
                        + or(fallback.cfg.model, Anthropic.DEFAULT_MODEL);
             return "Claude Code" + (cfg.model.isBlank() ? "" : " · " + cfg.model)
-                   + (cfg.effort.isBlank() ? "" : " · esfuerzo " + cfg.effort)
-                   + (binary() == null ? " · NO ENCONTRADO (indica la orden en Configurar)" : "");
+                   + (cfg.effort.isBlank() ? "" : " · " + tr("effort") + " " + cfg.effort)
+                   + (binary() == null ? " · " + tr("NOT FOUND (give the command in Configure)") : "");
         }
 
         @Override
@@ -338,7 +339,7 @@ public abstract class AgentSession {
         private String run(String message, Consumer<String> out) throws IOException {
             String bin = binary();
             if (bin == null)
-                throw new IOException("no se encuentra el programa claude; instala Claude Code o indica su ruta en Configurar");
+                throw new IOException("the claude program is not found; install Claude Code or give its path in Configure");
             boolean resume = sessionId != null;
             if (!resume)
                 sessionId = UUID.randomUUID().toString();
@@ -415,7 +416,7 @@ public abstract class AgentSession {
                     throw new ResumeFailed();
                 if (!resume)
                     sessionId = null;
-                throw new IOException("Claude Code terminó con código " + code + (detail.isEmpty() ? "" : ": " + detail));
+                throw new IOException("Claude Code ended with code " + code + (detail.isEmpty() ? "" : ": " + detail));
             }
             sentSpec = spec;
             return reply.length() > 0 ? reply.toString() : (result != null ? result : "");
@@ -476,7 +477,7 @@ public abstract class AgentSession {
         @Override
         protected String doSend(String message, Consumer<String> out) throws IOException {
             if (cfg.command.isBlank())
-                throw new IOException("indica en Configurar el programa que se ejecuta");
+                throw new IOException("give in Configure the program that is run");
             String prompt = transcript(message);
             List<String> cmd = new ArrayList<>();
             cmd.add(cfg.command.trim());
@@ -503,7 +504,7 @@ public abstract class AgentSession {
             if (isCancelled())
                 throw new IOException("detenido");
             if (code != 0)
-                throw new IOException(cfg.command + " terminó con código " + code);
+                throw new IOException(cfg.command + " ended with code " + code);
             return reply.toString().trim();
         }
     }
@@ -520,15 +521,15 @@ public abstract class AgentSession {
 
         @Override
         public String describe() {
-            return "API de Anthropic · " + or(cfg.model, DEFAULT_MODEL)
-                   + (cfg.resolveApiKey().isEmpty() ? " · SIN CLAVE API" : "");
+            return tr("Anthropic API") + " · " + or(cfg.model, DEFAULT_MODEL)
+                   + (cfg.resolveApiKey().isEmpty() ? " · " + tr("NO API KEY") : "");
         }
 
         @Override
         protected String doSend(String message, Consumer<String> out) throws IOException {
             String key = cfg.resolveApiKey();
             if (key.isEmpty())
-                throw new IOException("falta la clave API (indica la clave o su variable de entorno en Configurar)");
+                throw new IOException("the API key is missing (give the key or its environment variable in Configure)");
             String system = PromptContext.systemPrompt(cfg)
                             + (cfg.includeSpec ? "\n" + PromptContext.specText(specFile.get()) : "");
             Map<String, Object> sys = new LinkedHashMap<>();
@@ -574,14 +575,14 @@ public abstract class AgentSession {
 
         @Override
         public String describe() {
-            return "API compatible con OpenAI · " + or(cfg.model, "(sin modelo)") + " · "
+            return tr("OpenAI-compatible API") + " · " + or(cfg.model, tr("(no model)")) + " · "
                    + or(cfg.url, AgentConfig.DEFAULT_OPENAI_URL);
         }
 
         @Override
         protected String doSend(String message, Consumer<String> out) throws IOException {
             if (cfg.model.isBlank())
-                throw new IOException("indica el modelo en Configurar");
+                throw new IOException("give the model in Configure");
             String system = PromptContext.systemPrompt(cfg)
                             + (cfg.includeSpec ? "\n" + PromptContext.specText(specFile.get()) : "");
             List<Object> messages = new ArrayList<>();
