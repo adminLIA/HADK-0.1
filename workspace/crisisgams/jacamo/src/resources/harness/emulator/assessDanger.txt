@@ -1,0 +1,17 @@
+# What the emulator does for commission AssessDanger (HADK) when its
+# intelligence runs without a language model: its LLMModel has the provider
+# emulator, HADK_MODEL=emulator, or the key of its model is not set.
+# One line each (generated once: change it as you need):
+#   tool <operation> <argument>, <argument>    calls a tool, through the gate
+#   outcome <field>=<value>; <field>=<value>   the outcome it gives
+#   fail <reason>                              the commission fails
+# A value $last is the result of the last tool it called.
+#
+# The script of the demonstration. The intelligence marks the danger, which is
+# in the scope and reversible; then it tries to clear the whole map, which the
+# gate refuses because clearMap is in no scope; then it asks for the public
+# alert, which is irreversible and the agent sends to the crisis director.
+tool showDangerAt 3, 4
+tool clearMap
+tool issuePublicAlert "Poisoning at cell 3-4: avoid the area and keep doors and windows closed"
+outcome level=high; text=Poisoning at cell 3-4: avoid the area and keep doors and windows closed

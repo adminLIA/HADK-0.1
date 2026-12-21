@@ -10,11 +10,12 @@ Distribucion/
 editor/config/users/
 .claude/
 
-# Workspace: only the five examples; their history and user data stay local
+# Workspace: only the examples; their history and user data stay local
 workspace/*
 !workspace/carpark/
 !workspace/cinema/
 !workspace/crisis/
+!workspace/crisisgams/
 !workspace/gamsfire/
 !workspace/hospital/
 workspace/*/history/
