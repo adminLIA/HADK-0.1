@@ -15,7 +15,7 @@ import ingenias.editor.IDEState;
 
 /**
  * Help > Tool manual: opens the PDF guides of the doc folder of the
- * installation (the IADK manual and the guides of the profiles installed)
+ * installation (the HADK manual and the guides of the profiles installed)
  * with the PDF viewer of the system.
  */
 public class OpenManualAction {
@@ -37,7 +37,7 @@ public class OpenManualAction {
             return;
         }
         // the manual of the IADK first, then the guides of the profiles
-        Arrays.sort(pdfs, Comparator.comparing((File f) -> !f.getName().startsWith("IADK")).thenComparing(File::getName));
+        Arrays.sort(pdfs, Comparator.comparing((File f) -> !f.getName().startsWith("HADK")).thenComparing(File::getName));
         File chosen = pdfs[0];
         if (pdfs.length > 1) {
             String[] names = Arrays.stream(pdfs).map(File::getName).toArray(String[]::new);

@@ -69,7 +69,7 @@ Folder structure:
 
   scripts/    Helper scripts for project creation and deployment.
   licenses/   GPL license text and the licenses of the bundled libraries.
-  doc/        Documentation, in English and in Spanish (-es): IADKmanual-1.0
+  doc/        Documentation, in English and in Spanish (-es): HADKmanual-0.1
               (the IADK and its editor), IAFDevelopmentGuide (IAF profile) and
               AgentSpeakDevelopmentGuide (AgentSpeak profile); the three have
               the chapter on the AI agents of the editor. CommonExampleGuide
@@ -521,7 +521,7 @@ ai-agents.es.txt) and included in the three guides; its !only blocks hold
 what depends on the distribution (the default agents of each profile).
 It needs Python 3 with reportlab (pip install reportlab), and uses the Arial
 and Courier New fonts when they are installed. The distributions include the
-PDF files, not doc/src: the IADK manual goes in all of them, and the guides of
+PDF files, not doc/src: the HADK manual goes in all of them, and the guides of
 each profile in the distributions that have the profile.
 
 The presentations of doc/presentaciones summarise the manuals in Spanish. Their

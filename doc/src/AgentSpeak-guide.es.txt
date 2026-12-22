@@ -56,7 +56,7 @@ La tabla siguiente resume cómo se traducen los elementos del modelo. Los capít
 ## Requisitos
 
 - JDK 17 o posterior (el JDK completo) y conexión a Internet la primera vez que se ejecuta un proyecto: Gradle y las bibliotecas de JaCaMo 1.3.0 se descargan y quedan guardados.
-- La distribución AgentSpeak del IADK (IADK-1.0-AgentSpeak-<fecha>.zip), o una distribución con todos los perfiles. Arranca el editor como explica el manual del IADK (IADK.bat, IADK.command o scripts/run-editor).
+- La distribución AgentSpeak del IADK (IADK-1.0-AgentSpeak-<fecha>.zip), o una distribución con todos los perfiles. Arranca el editor como explica el manual del HADK (IADK.bat, IADK.command o scripts/run-editor).
 - Opcionalmente, Python 3, para artefactos y acciones internas escritos en Python ({sec:python}).
 
 ## Crear un proyecto {#creating}
@@ -138,7 +138,7 @@ La {fig:main} muestra el editor con la especificación del ejemplo.
 
 # Desarrollo del ejemplo paso a paso {#steps}
 
-Este capítulo construye paso a paso el ejemplo de la {sec:example} a partir del proyecto Hello world. Los capítulos siguientes explican cada elemento en detalle. Recuerda las operaciones básicas del editor (manual del IADK, capítulo "El editor gráfico"): una entidad se inserta con la paleta del diagrama o con las entradas *Insert* de su menú contextual; con un doble clic se abre su diálogo de edición, donde su id es su nombre; dos entidades se relacionan arrastrando desde el centro de la primera hasta la segunda, y el editor pregunta qué relación crear si hay varias posibles; una entidad existente se añade a otro diagrama con *Add to current graph* en la vista de entidades (o copiando y pegando).
+Este capítulo construye paso a paso el ejemplo de la {sec:example} a partir del proyecto Hello world. Los capítulos siguientes explican cada elemento en detalle. Recuerda las operaciones básicas del editor (manual del HADK, capítulo "El editor gráfico"): una entidad se inserta con la paleta del diagrama o con las entradas *Insert* de su menú contextual; con un doble clic se abre su diálogo de edición, donde su id es su nombre; dos entidades se relacionan arrastrando desde el centro de la primera hasta la segunda, y el editor pregunta qué relación crear si hay varias posibles; una entidad existente se añade a otro diagrama con *Add to current graph* en la vista de entidades (o copiando y pegando).
 
 **Paso 1. Crear y ejecutar el proyecto Hello world.** Crea el proyecto con el creador de proyectos JaCaMo (*Hello world*, {sec:creating}). Su especificación tiene tres diagramas: *Greeter agent* (el agente, su estado mental con el objetivo start y su plan greet), *Environment* (el artefacto Counter con su operación inc y su propiedad observable count) y *AgentSpeak code* (el código del plan greet). Ejecútalo con ./gradlew run en la carpeta del proyecto: el agente imprime "Hello world!" y "The counter is now 1".
 

@@ -2,4 +2,4 @@ This document explains how to develop Jason/JaCaMo applications with the AgentSp
 
 The guide follows a running example, from the Hello world project of the JaCaMo project creator to an agent that counts with an artifact, reaches a goal defined by a condition on its beliefs and plays a role in a Moise organisation. It also describes how each element of the model is translated, how the model is kept synchronized with the code, and how to use the AI agents of the editor with JaCaMo projects.
 
-Readers should be familiar with the IADK editor (IADK manual, doc/IADKmanual-1.0.pdf) and with the basics of Jason, CArtAgO and Moise (https://jacamo-lang.github.io).
+Readers should be familiar with the IADK editor (HADK manual, doc/HADKmanual-0.1.pdf) and with the basics of Jason, CArtAgO and Moise (https://jacamo-lang.github.io).

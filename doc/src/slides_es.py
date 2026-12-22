@@ -13,10 +13,10 @@ META = ['IAg Development Kit (IADK) 1.0', 'Noviembre de 2026']
 def iadk():
     d = Deck('IADK-presentacion', 'IADK 1.0 · El IAg Development Kit',
              'El IAg Development Kit (IADK) 1.0')
-    d.cover('Manual del IADK', 'IAg Development Kit 1.0',
+    d.cover('Manual del HADK', 'HADK 0.1',
             'Modelar sistemas multiagente con INGENIAS y generar su código para JADE y Jason/JaCaMo',
             'idk_main.png', META,
-            notes='Presentación general de la herramienta, basada en el manual del IADK (doc/IADKmanual-1.0-es.pdf). '
+            notes='Presentación general de la herramienta, basada en el manual del HADK (doc/HADKmanual-0.1-es.pdf). '
                   'Las guías del IAF y de AgentSpeak, y los agentes de IA, tienen sus propias presentaciones.')
     d.agenda(['Qué es el IADK', 'Instalación y arranque', 'El ejemplo Hello World', 'El editor gráfico',
               'Perfiles, sincronización y copias', 'Módulos', 'La metodología INGENIAS',
@@ -366,7 +366,7 @@ moduleJarTasks << addModule('modexample', 'modules/srcexample',
               'proyecto solo trae el código escrito a mano. Las '
               'pruebas GeneralTest y OnlyOneComesTest necesitan pulsar Need Help en un agente coordinador.')
     d.closing('Para seguir', [
-        'Manual del IADK: doc/IADKmanual-1.0-es.pdf (Help > Tool manual)',
+        'Manual del HADK: doc/HADKmanual-0.1-es.pdf (Help > Tool manual)',
         'Guía del IAF y su presentación: agentes JADE generados desde la especificación',
         'Guía de AgentSpeak y su presentación: aplicaciones Jason/JaCaMo',
         'Presentación de los agentes de IA del editor',

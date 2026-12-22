@@ -155,7 +155,7 @@ los agentes de IA) al momento, y lo recuerda en las siguientes sesiones.
 
 Manuales (carpeta doc; en español los terminados en -es.pdf, en inglés los
 demás; Help > Tool manual los abre desde el editor):
-  IADKmanual-1.0-es.pdf     el IADK y su editor.
+  HADKmanual-0.1-es.pdf     el IADK y su editor.
 [[AgentSpeak, All]]
   AgentSpeakDevelopmentGuide-es.pdf
                             desarrollo de aplicaciones Jason/JaCaMo con el

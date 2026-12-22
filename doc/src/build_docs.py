@@ -48,12 +48,12 @@ OUT = os.path.dirname(HERE)
 
 # the guides: source, output and title page
 GUIDES = [
-    dict(source='IADK-manual.txt', output='IADKmanual-1.0.pdf', lang='en', tags={'iadk'},
+    dict(source='IADK-manual.txt', output='HADKmanual-0.1.pdf', lang='en', tags={'iadk'},
          title='IAg Development Kit Manual',
-         subtitle='IADK MANUAL. VERSION: 1.0', header='IADK Manual. Version 1.0',
+         subtitle='HADK MANUAL. VERSION: 0.1', header='HADK Manual. Version 0.1',
          date='DATE: 10/11/2026',
          authors='Original authors: Jorge J. Gómez Sanz, Juan Pavón, Iván García-Magariño (UCM)',
-         revised='Revised for IADK 1.0, based on the INGENIAS Development Kit 2.8',
+         revised='Revised for HADK 0.1, based on IADK 1.0 and the INGENIAS Development Kit 2.8',
          abstract='abstract-IADK.txt'),
     dict(source='IAF-guide.txt', output='IAFDevelopmentGuide.pdf', lang='en', tags={'iaf'},
          title='INGENIAS Agent Framework',
@@ -77,12 +77,12 @@ GUIDES = [
          revised='A car park modelled once and generated for the IAF (JADE) and for JaCaMo, and four more common examples',
          abstract='abstract-CommonExample.txt'),
     # Spanish versions: the same sources with .es before .txt (ai-agents.es.txt is included the same way)
-    dict(source='IADK-manual.es.txt', output='IADKmanual-1.0-es.pdf', lang='es', tags={'iadk'},
+    dict(source='IADK-manual.es.txt', output='HADKmanual-0.1-es.pdf', lang='es', tags={'iadk'},
          title='Manual del IAg Development Kit',
-         subtitle='MANUAL DEL IADK. VERSIÓN: 1.0', header='Manual del IADK. Versión 1.0',
+         subtitle='MANUAL DEL HADK. VERSIÓN: 0.1', header='Manual del HADK. Versión 0.1',
          date='FECHA: 10/11/2026',
          authors='Autores originales: Jorge J. Gómez Sanz, Juan Pavón, Iván García-Magariño (UCM)',
-         revised='Revisado para IADK 1.0, a partir del INGENIAS Development Kit 2.8',
+         revised='Revisado para HADK 0.1, a partir del IADK 1.0 y del INGENIAS Development Kit 2.8',
          abstract='abstract-IADK.es.txt'),
     dict(source='IAF-guide.es.txt', output='IAFDevelopmentGuide-es.pdf', lang='es', tags={'iaf'},
          title='INGENIAS Agent Framework',
